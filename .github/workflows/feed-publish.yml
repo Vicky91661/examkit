@@ -1,0 +1,63 @@
+# When assets/feed/feed.json changes on main: check it with the app's own
+# parser, make sure the version went up, and publish it on GitHub Pages at
+#   https://<owner>.github.io/<repo>/feed.json
+# Release builds read it with --dart-define=FEED_URL=<that address>.
+name: Publish feed
+
+on:
+  push:
+    branches: [main]
+    paths: ["assets/feed/feed.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Basic checks and version against the live copy
+        run: |
+          python3 -I tool/feed_watch/check_feed.py assets/feed/feed.json \
+            --live "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/feed.json"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.1"
+          channel: stable
+          cache: true
+
+      - name: Parse with the app's code
+        run: |
+          flutter pub get
+          flutter test test/feed_test.dart test/jobs_test.dart
+
+      - name: Build the site
+        run: |
+          mkdir -p site
+          cp assets/feed/feed.json site/feed.json
+          touch site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}feed.json
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

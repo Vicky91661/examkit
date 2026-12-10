@@ -1,0 +1,7 @@
+{ "id": "rrb-ntpc", "name": "RRB NTPC / Group D", "body": "RRB", "group": "SSC & Railways",
+  "specVersion": 1, "lastVerified": "unverified", "verified": false, "sourceUrl": "https://www.rrbapply.gov.in",
+  "notes": ["Values are approximate and must be checked against the current official notification before use."],
+  "uploads": [
+    { "slot": "photo", "label": "Photograph", "from": "photo", "process": "photo", "cm": {"w": 3.5, "h": 4.5}, "dpi": 200, "kb": {"min": 30, "max": 70} },
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "cm": {"w": 5.0, "h": 2.0}, "dpi": 200, "kb": {"min": 30, "max": 70} }
+  ] }

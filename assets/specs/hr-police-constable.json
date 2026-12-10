@@ -1,0 +1,14 @@
+{ "id": "hr-police-constable", "name": "Haryana Police Constable (CET Phase-II)", "body": "HSSC", "group": "State Police", "state": "Haryana",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://www.hssc.gov.in/file/ac1f23cd-99c4-13a6-819b-75db7d59001d/advertisements",
+  "notes": [
+    "Checked against the official HSSC Advt. No. 01/2026 — CET Phase-II for Constables (Male, Female & GRP), published 01.01.2026. Only CET Group C qualified candidates can apply.",
+    "Photo: latest colour photo, white background, with your name and the date clearly written on it (use the name-and-date option in Photo Sheet). The advertisement gives no pixel or KB size, so ExamKit does not generate the uploads for this exam.",
+    "Also upload your signature, Aadhaar, educational certificates from Matric onwards, and the undertaking (Annexure V).",
+    "Age 18–25 on 01.01.2026. SC, BC and EWS of Haryana: +5 years. Reserved candidates from other states count as General. Choose OBC (NCL) for BC in the age check."
+  ],
+  "age": {"cutoff": "2026-01-01", "bornNotBefore": "2000-01-02", "bornNotAfter": "2008-01-01", "domicile": "Haryana",
+          "relaxation": {"OBC (NCL)": 5, "SC": 5, "EWS": 5}, "pwd": 0,
+          "label": "Constable 2026: 18–25 on 01.01.2026"},
+  "uploads": []
+}

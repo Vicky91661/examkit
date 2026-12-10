@@ -1,0 +1,15 @@
+{ "id": "uk-police-constable", "name": "Uttarakhand Police Constable (District / PAC / IRB)", "body": "UKSSSC", "group": "State Police", "state": "Uttarakhand",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://ukssscrecruitment.in/PDF_Documents/Adv_84.pdf",
+  "notes": [
+    "Checked against the official UKSSSC Advertisement No. 84/2026 dated 17 November 2026 (uniformed constable posts, Group C). The advertisement gave 25 November – 25 December 2026 for online applications; the corrigendum of 4 December 2026 lists revised dates, so check the current deadline on sssc.uk.gov.in. The PDF is on UKSSSC's official application portal, which sssc.uk.gov.in links to.",
+    "The age range here is for Constable (District Police, men and women), Constable PAC/IRB (men) and Fireman. Other posts in the same advertisement: Jail Warder and Woman Jail Warder 21–35, Secretariat Guard and Transport Constable 18–30, Excise Constable 18–35. Forest Guard and Special Tiger Guard were changed to 18–28 by the corrigendum of 4 December 2026.",
+    "Photo: taken live with the camera during the application, with face detection — no photo file to upload.",
+    "Signature: 150 × 100 px (W × H), JPG/JPEG. Left thumb impression: 150 × 100 px, JPG/JPEG. The advertisement gives no KB limit, so ExamKit does not make these files for this exam yet.",
+    "The 5-year relaxation for SC/ST/OBC is for candidates of Uttarakhand only. Home Guards with 3 years of regular service on 01.07.2026 get 5 more years for the District Police and PAC/IRB constable posts. The notice also allows 10 years for disabled candidates of Uttarakhand in Group C posts; ExamKit does not apply it here because the physical standards still apply.",
+    "You must upload your High School certificate and both sides of your Aadhaar card to verify your name and date of birth. Physical standards and the physical test also apply — see the advertisement."
+  ],
+  "age": {"cutoff": "2026-07-01", "bornNotBefore": "2001-07-02", "bornNotAfter": "2008-07-01", "domicile": "Uttarakhand",
+          "relaxation": {"OBC (NCL)": 5, "SC": 5, "ST": 5}, "pwd": 0,
+          "label": "Advt. 84/2026: 18–25 on 01.07.2026; +5 SC/ST/OBC of Uttarakhand"},
+  "uploads": [] }

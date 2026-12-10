@@ -1,0 +1,14 @@
+{ "id": "ssc-cpo-si", "name": "SSC SI in Delhi Police & CAPFs (CPO)", "body": "SSC", "group": "SSC & Railways",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_capf_2026.pdf",
+  "notes": [
+    "Checked against the official SSC notice for Sub-Inspector in Delhi Police and Central Armed Police Forces Examination 2026 (uploaded 10.09.2026).",
+    "No photo upload: the form captures a live photo. Good light, plain background, camera at eye level, face fully inside the frame; no cap, mask or glasses.",
+    "Signature: JPEG, 10–20 KB, about 4.0 cm × 2.0 cm. Blurred signatures are rejected.",
+    "Age 20–25 on 01.08.2026 (SI Fire in CISF: 18–30). SC/ST +5, OBC +3, ex-servicemen per rules. Delhi Police SI has extra relaxations for widows/divorced women — see the notice."
+  ],
+  "age": {"cutoff": "2026-08-01", "bornNotBefore": "2001-08-02", "bornNotAfter": "2006-08-01", "pwd": 0,
+          "label": "SI 2026: 20–25 years on 01.08.2026"},
+  "uploads": [
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "cm": {"w": 4.0, "h": 2.0}, "dpi": 100, "kb": {"min": 10, "max": 20} }
+  ] }

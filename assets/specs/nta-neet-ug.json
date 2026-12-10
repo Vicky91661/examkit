@@ -1,0 +1,16 @@
+{ "id": "nta-neet-ug", "name": "NEET-UG", "body": "NTA", "group": "Engineering & Medical",
+  "specVersion": 2, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602231394640855.pdf",
+  "notes": [
+    "Checked against the official NEET (UG) 2026 Information Bulletin. Re-check when the 2027 bulletin is out.",
+    "Photo: colour or black & white, white background, face about 80% of the frame, ears visible, no mask. The bulletin sets only file size, not pixel size; ExamKit makes a standard 3.5 × 4.5 cm photo.",
+    "A live photograph is also captured during the application.",
+    "NEET asks for one image with the fingers and thumb impressions of both left and right hands (JPG). The bulletin gives both 10–200 KB and 50–300 KB; aim for 50–200 KB. ExamKit does not make this image yet.",
+    "Class 10 certificate, marksheet, category and address proofs: PDF, 50–300 KB each — use Tools › Compress PDF.",
+    "Age: at least 17 years on 31 December of the exam year (GMER-2023, quoted in the bulletin). No upper age limit."
+  ],
+  "age": {"cutoff": "2027-12-31", "bornNotAfter": "2010-12-31", "label": "NEET (UG) 2027: at least 17 on 31.12.2027 (GMER rule), no upper limit"},
+  "uploads": [
+    { "slot": "photo", "label": "Passport size photograph", "from": "photo", "process": "photo", "cm": {"w": 3.5, "h": 4.5}, "dpi": 200, "kb": {"min": 10, "max": 200} },
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "cm": {"w": 3.5, "h": 1.5}, "dpi": 200, "kb": {"min": 10, "max": 100} }
+  ] }

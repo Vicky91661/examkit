@@ -1,0 +1,17 @@
+{ "id": "sbi-po", "name": "SBI PO", "body": "SBI", "group": "Banking",
+  "specVersion": 2, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://sbi.bank.in/csfile/18062026_1_Detailed_Adv.2026.pdf",
+  "notes": [
+    "Checked against the official SBI PO detailed advertisement CRPD/PO/2026-27/09 (18.06.2026). Re-check when the next advertisement is out.",
+    "A live photograph is also captured through webcam or mobile phone during registration.",
+    "Signature and declaration must not be in CAPITAL LETTERS.",
+    "Declaration (English): \"I ____ (Name of the candidate), ____ (Date of Birth) hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required. The signature, photograph and left-hand thumb impression is of mine.\"",
+    "No left thumb? The right-hand thumb impression may be used."
+  ],
+  "age": {"cutoff": "2026-04-01", "bornNotBefore": "1996-04-02", "bornNotAfter": "2005-04-01", "label": "PO 2026-27: 21–30 years on 01.04.2026"},
+  "uploads": [
+    { "slot": "photo", "label": "Photograph", "from": "photo", "process": "photo", "px": {"w": 200, "h": 230}, "kb": {"min": 20, "max": 50} },
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "px": {"w": 140, "h": 60}, "kb": {"min": 10, "max": 20} },
+    { "slot": "left_thumb", "label": "Left thumb impression", "from": "leftThumb", "process": "ink", "px": {"w": 240, "h": 240}, "kb": {"min": 20, "max": 50} },
+    { "slot": "declaration", "label": "Handwritten declaration", "from": "declaration", "process": "ink", "px": {"w": 800, "h": 400}, "kb": {"min": 50, "max": 100} }
+  ] }

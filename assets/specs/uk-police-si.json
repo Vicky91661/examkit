@@ -1,0 +1,15 @@
+{ "id": "uk-police-si", "name": "Uttarakhand Police SI / Platoon Commander", "body": "UKSSSC", "group": "State Police", "state": "Uttarakhand",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611251036354999.pdf",
+  "notes": [
+    "Checked against the official UKSSSC Advertisement No. 85/2026 dated 25 November 2026 (uniformed Sub-Inspector posts: SI Civil Police, SI Intelligence, Platoon Commander PAC/IRB, Deputy Excise Inspector). It is hosted on the government S3WaaS server linked from sssc.uk.gov.in.",
+    "The age range here is for SI Civil Police, SI Intelligence, Platoon Commander and Fire Second Officer. Deputy Excise Inspector allows up to 42 (born not before 02 July 1984).",
+    "Photo: taken live with the camera during the application, with face detection — no photo file to upload.",
+    "Signature: 150 × 100 px (W × H), JPG/JPEG. Left thumb impression: 150 × 100 px, JPG/JPEG. The advertisement gives no KB limit, so ExamKit does not make these files for this exam yet.",
+    "The 5-year relaxation for SC/ST/OBC is for candidates of Uttarakhand only; reservation is not given to non-domiciles.",
+    "You must also upload your High School certificate and both sides of your Aadhaar card to verify your name and date of birth."
+  ],
+  "age": {"cutoff": "2026-07-01", "bornNotBefore": "1991-07-02", "bornNotAfter": "2005-07-01", "domicile": "Uttarakhand",
+          "relaxation": {"OBC (NCL)": 5, "SC": 5, "ST": 5}, "pwd": 0,
+          "label": "Advt. 85/2026: 21–35 on 01.07.2026; +5 SC/ST/OBC of Uttarakhand"},
+  "uploads": [] }

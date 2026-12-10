@@ -1,0 +1,18 @@
+{ "id": "as-police-constable", "name": "Assam Police Constable (AB/UB)", "body": "SLPRB Assam", "group": "State Police", "state": "Assam",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://slprbassam.in/pdf/Notice2025/05122025/Advertisement-Constable-(AB-UB).pdf",
+  "notes": [
+    "Checked against the official SLPRB Assam advertisement No. SLPRB/REC/CONST (AB & UB)/727/2025/94 dated 05-12-2025 (Constable, Armed and Unarmed Branch).",
+    "Photo: passport size, JPEG/JPG/PNG, up to 450 KB. The advertisement gives no pixel size; ExamKit makes a standard 3.5 × 4.5 cm photo.",
+    "Signature: JPEG/JPG/PNG, up to 100 KB.",
+    "You must be a permanent resident of Assam, so ExamKit gives no age relaxation to candidates from other states.",
+    "SC, ST(P) and ST(H) get 5 years; OBC/MOBC get 3 years (ExamKit uses the OBC (NCL) category for OBC/MOBC).",
+    "Physical standards (height, chest) also apply — see the advertisement."
+  ],
+  "age": {"cutoff": "2026-01-01", "bornNotBefore": "2001-01-01", "bornNotAfter": "2008-01-01", "domicile": "Assam",
+          "relaxation": {"OBC (NCL)": 3, "SC": 5, "ST": 5}, "pwd": 0,
+          "label": "Advt. dated 05-12-2025: 18–25 on 01-01-2026; +3 OBC/MOBC, +5 SC/ST"},
+  "uploads": [
+    { "slot": "photo", "label": "Passport photo", "from": "photo", "process": "photo", "cm": {"w": 3.5, "h": 4.5}, "dpi": 200, "kb": {"min": 0, "max": 450} },
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "cm": {"w": 3.5, "h": 1.5}, "dpi": 200, "kb": {"min": 0, "max": 100} }
+  ] }

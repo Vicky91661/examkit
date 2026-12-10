@@ -1,0 +1,18 @@
+{ "id": "tn-police-si", "name": "TN Police SI (Taluk & Armed Reserve)", "body": "TNUSRB", "group": "State Police", "state": "Tamil Nadu",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://www.tnusrb.tn.gov.in/pdfs/SI(TK,%20AR)%202025%20Notification_n.pdf",
+  "notes": [
+    "Checked against the official TNUSRB Notification No. 01/2025 (Sub-Inspectors of Police, Taluk & Armed Reserve). Re-check when the next notification is out.",
+    "Photo: recent passport-size colour photo, white background, 3.5 cm × 4.5 cm.",
+    "Left thumb impression: 4.0 cm × 2.0 cm. Signature: 6.0 cm × 2.0 cm.",
+    "The notification gives no file-size (KB) limit; ExamKit keeps each file under 100 KB. Check the limit shown on the application portal.",
+    "Age 20–30 on 01.07.2025. BC, BC(M), MBC/DNC: up to 32. SC, SC(A), ST and transgender: up to 35. Destitute widows: 37. Ex-servicemen/ex-CAPF: 47. Choose OBC (NCL) for BC/MBC in the age check."
+  ],
+  "age": {"cutoff": "2025-07-01", "bornNotBefore": "1995-07-02", "bornNotAfter": "2005-07-01",
+          "relaxation": {"OBC (NCL)": 2, "SC": 5, "ST": 5}, "pwd": 0,
+          "label": "SI 2025: 20–30 on 01.07.2025"},
+  "uploads": [
+    { "slot": "photo", "label": "Photograph", "from": "photo", "process": "photo", "cm": {"w": 3.5, "h": 4.5}, "dpi": 200, "kb": {"min": 0, "max": 100} },
+    { "slot": "left_thumb", "label": "Left thumb impression", "from": "leftThumb", "process": "ink", "cm": {"w": 4.0, "h": 2.0}, "dpi": 200, "kb": {"min": 0, "max": 100} },
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "cm": {"w": 6.0, "h": 2.0}, "dpi": 200, "kb": {"min": 0, "max": 100} }
+  ] }

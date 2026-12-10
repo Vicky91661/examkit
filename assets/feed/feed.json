@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "updated": "2026-12-10",
+  "notices": [
+    {
+      "id": "up-police-si-2026-application",
+      "examId": "up-police-si",
+      "exam": "UP Police SI / Platoon Commander 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: SI Civil Police, Platoon Commander PAC / SI Armed Police, Platoon Commander / SI SSF (1,668 posts)",
+      "published": "2026-12-04",
+      "dates": {
+        "lastDate": "2027-01-04",
+        "feeLastDate": "2027-01-04"
+      },
+      "sourceUrl": "https://uppbpb.gov.in/FilesUploaded/Notice/1-%20Application%20Form%20Vigyapti%20Dated-04.12.20261e36f29e-6d40-44e1-afef-f0d3ddc6d69f.pdf",
+      "note": "Notice PRPB-B (SI cadre)-25/2026. Online application and fee: 05-12-2026 to 04-01-2027. Fee reconciliation till 07-01-2027. One Time Registration is required before applying.",
+      "job": {
+        "org": "Uttar Pradesh Police Recruitment and Promotion Board",
+        "posts": 1668,
+        "applyFrom": "2026-12-05",
+        "applyUrl": "https://www.upprpb.in/",
+        "fee": "General / EWS / OBC: Rs 500. SC / ST: Rs 400.",
+        "state": "Uttar Pradesh",
+        "otr": true
+      }
+    },
+    {
+      "id": "uk-police-si-2026-advt-85",
+      "examId": "uk-police-si",
+      "exam": "Uttarakhand Police SI / Platoon Commander 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Advertisement 85/2026: applications open",
+      "published": "2026-11-25",
+      "dates": {
+        "lastDate": "2026-12-31",
+        "correctionFrom": "2027-01-04",
+        "correctionTill": "2027-01-06",
+        "examDate": "2027-04-18"
+      },
+      "tentative": true,
+      "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611251036354999.pdf",
+      "note": "Applications open 01-12-2026. The written exam date is provisional.",
+      "job": {
+        "org": "Uttarakhand Subordinate Service Selection Commission",
+        "posts": 200,
+        "applyFrom": "2026-12-01",
+        "applyUrl": "https://sssc.uk.gov.in/",
+        "state": "Uttarakhand"
+      }
+    },
+    {
+      "id": "uk-police-constable-2026-advt-84",
+      "examId": "uk-police-constable",
+      "exam": "Uttarakhand Police Constable 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Advertisement 84/2026: applications open",
+      "published": "2026-11-17",
+      "dates": {
+        "lastDate": "2026-12-25",
+        "correctionFrom": "2026-12-28",
+        "correctionTill": "2026-12-30",
+        "examDate": "2027-04-04"
+      },
+      "tentative": true,
+      "sourceUrl": "https://ukssscrecruitment.in/PDF_Documents/Adv_84.pdf",
+      "note": "Applications open 25-11-2026. The written exam date is provisional.",
+      "job": {
+        "org": "Uttarakhand Subordinate Service Selection Commission",
+        "posts": 1694,
+        "applyFrom": "2026-11-25",
+        "applyUrl": "https://sssc.uk.gov.in/",
+        "state": "Uttarakhand"
+      }
+    },
+    {
+      "id": "nta-jee-main-2027-session-1",
+      "examId": "nta-jee-main",
+      "exam": "JEE Main 2027",
+      "year": 2027,
+      "kind": "notification",
+      "title": "Information bulletin: Session 1 (January 2027)",
+      "published": "2026-10-24",
+      "dates": {
+        "lastDate": "2026-11-22",
+        "feeLastDate": "2026-11-22",
+        "correctionFrom": "2026-11-27",
+        "correctionTill": "2026-11-29",
+        "admitCard": "2027-01-13",
+        "examDate": "2027-01-20"
+      },
+      "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+      "note": "Exam days: 20 to 24 and 28 January 2027. Late fee window 23 to 26 November (Rs 500). City intimation slip from 30-12-2026."
+    },
+    {
+      "id": "nta-jee-main-2027-session-2",
+      "examId": "nta-jee-main",
+      "exam": "JEE Main 2027",
+      "year": 2027,
+      "kind": "dates",
+      "title": "Information bulletin: Session 2 (April 2027)",
+      "published": "2026-10-24",
+      "dates": {
+        "lastDate": "2027-02-03",
+        "feeLastDate": "2027-02-03",
+        "correctionFrom": "2027-02-08",
+        "correctionTill": "2027-02-10",
+        "admitCard": "2027-03-25",
+        "examDate": "2027-04-02"
+      },
+      "applyToTracker": false,
+      "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+      "note": "Session 2 applications open 05-01-2027. Exam days: 2 to 7 April 2027."
+    },
+    {
+      "id": "upsc-cse-2027-calendar",
+      "examId": "upsc-cse",
+      "exam": "UPSC Civil Services 2027",
+      "year": 2027,
+      "kind": "calendar",
+      "title": "UPSC annual calendar 2027: Civil Services (Preliminary)",
+      "published": "2026-05-20",
+      "dates": {
+        "lastDate": "2027-02-02",
+        "examDate": "2027-05-23"
+      },
+      "tentative": true,
+      "sourceUrl": "https://www.upsc.gov.in/uploads/2026/06/AnnualCalendar-2027-Hindi-21052026_0.pdf",
+      "note": "Notification expected 13-01-2027. Mains from 20-08-2027. Calendar dates can change."
+    }
+  ]
+}

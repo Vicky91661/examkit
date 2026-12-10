@@ -1,0 +1,15 @@
+{ "id": "mh-police-constable", "name": "Maharashtra Police Constable (Police Bharti)", "body": "Maharashtra Police", "group": "State Police", "state": "Maharashtra",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://www.mahapolice.gov.in/pdfs/recruitment/3%20SUDHARIT%20FINAL%20CANDIDATE%20INSTRUCTION%2012.11.2025.pdf",
+  "notes": [
+    "Checked against the official revised candidate instructions (12.11.2025) for Police Constable / Driver / Bandsman / SRPF Armed Constable / Jail Constable Bharti 2024-25. Applications closed on 30.11.2025; re-check for the next bharti.",
+    "Backward classes (SC, ST, VJ-A, NT-B, NT-C, NT-D, SBC, OBC, SEBC) and EWS all get an upper limit of 33. ExamKit applies this to EWS, OBC (NCL), SC and ST.",
+    "One-time relief (GR dated 17/10/2025): candidates of any category who crossed the upper age limit between 01 January 2022 and 31 December 2025 are still eligible for this bharti. ExamKit does not apply this, so check it yourself if you are just over the limit.",
+    "Project-affected and earthquake-affected candidates: up to 45. Orphans: up to 33. Sportspersons: +5 years. Ex-servicemen: their service plus 3 years.",
+    "A Maharashtra domicile certificate is required, so ExamKit gives no relaxation to candidates from other states.",
+    "The instructions give no photo or signature sizes, so ExamKit does not make upload files for this exam yet."
+  ],
+  "age": {"cutoff": "2025-11-30", "bornNotBefore": "1996-12-01", "bornNotAfter": "2007-11-30", "domicile": "Maharashtra",
+          "relaxation": {"EWS": 5, "OBC (NCL)": 5, "SC": 5, "ST": 5}, "pwd": 0,
+          "label": "Bharti 2024-25: 18–28 (open), 18–33 (backward classes, EWS) on 30.11.2025"},
+  "uploads": [] }

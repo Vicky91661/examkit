@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "exams": [
+    "nta-jee-main.json",
+    "nta-neet-ug.json",
+    "upsc-cse.json",
+    "ssc-cgl.json",
+    "ibps-po.json",
+    "sbi-po.json",
+    "rrb-ntpc.json",
+    "ctet.json",
+    "br-police-si.json",
+    "up-police-si.json",
+    "br-police-constable.json",
+    "mp-police-constable.json",
+    "mp-police-asi.json",
+    "mppsc-sse.json",
+    "uppsc-pcs.json",
+    "tn-police-si.json",
+    "tn-police-constable.json",
+    "cgpsc-sse.json",
+    "ssc-cpo-si.json",
+    "hr-police-constable.json",
+    "gj-police-lrd.json",
+    "gj-police-psi.json",
+    "wb-police-constable.json",
+    "wb-police-si.json",
+    "as-police-constable.json",
+    "as-police-si.json",
+    "uk-police-si.json",
+    "mh-police-constable.json",
+    "apsc-cce.json",
+    "kerala-psc-otr.json",
+    "uk-police-constable.json"
+  ],
+  "defaultFields": [
+    {
+      "portalLabel": "Candidate's Name",
+      "profileKey": "fullName",
+      "transform": "upper"
+    },
+    {
+      "portalLabel": "Father's Name",
+      "profileKey": "fatherName",
+      "transform": "upper"
+    },
+    {
+      "portalLabel": "Mother's Name",
+      "profileKey": "motherName",
+      "transform": "upper"
+    },
+    {
+      "portalLabel": "Date of Birth",
+      "profileKey": "dob",
+      "transform": "date:dd/MM/yyyy"
+    },
+    {
+      "portalLabel": "Gender",
+      "profileKey": "gender"
+    },
+    {
+      "portalLabel": "Category",
+      "profileKey": "category"
+    },
+    {
+      "portalLabel": "PwD",
+      "profileKey": "pwd"
+    },
+    {
+      "portalLabel": "Mobile Number",
+      "profileKey": "mobile"
+    },
+    {
+      "portalLabel": "Email",
+      "profileKey": "email"
+    },
+    {
+      "portalLabel": "Address Line 1",
+      "profileKey": "addrLine1"
+    },
+    {
+      "portalLabel": "Address Line 2",
+      "profileKey": "addrLine2"
+    },
+    {
+      "portalLabel": "City / Town",
+      "profileKey": "city"
+    },
+    {
+      "portalLabel": "District",
+      "profileKey": "district"
+    },
+    {
+      "portalLabel": "State",
+      "profileKey": "state"
+    },
+    {
+      "portalLabel": "PIN Code",
+      "profileKey": "pin"
+    },
+    {
+      "portalLabel": "Class 10 Board",
+      "profileKey": "c10Board"
+    },
+    {
+      "portalLabel": "Class 10 Roll Number",
+      "profileKey": "c10Roll"
+    },
+    {
+      "portalLabel": "Class 10 Passing Year",
+      "profileKey": "c10Year"
+    },
+    {
+      "portalLabel": "Class 12 Board",
+      "profileKey": "c12Board"
+    },
+    {
+      "portalLabel": "Class 12 Passing Year",
+      "profileKey": "c12Year"
+    }
+  ]
+}

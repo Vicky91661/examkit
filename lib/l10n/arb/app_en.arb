@@ -1,0 +1,1326 @@
+{
+  "@@locale": "en",
+  "navHome": "Home",
+  "navExams": "Exams",
+  "navTools": "Tools",
+  "navVault": "Vault",
+  "navProfile": "Profile",
+  "cancel": "Cancel",
+  "save": "Save",
+  "share": "Share",
+  "saved": "Saved",
+  "delete": "Delete",
+  "add": "Add",
+  "replace": "Replace",
+  "continueLabel": "Continue",
+  "ok": "OK",
+  "retake": "Retake",
+  "settings": "Settings",
+  "takePhoto": "Take a photo",
+  "chooseFromGallery": "Choose from gallery",
+  "camera": "Camera",
+  "gallery": "Gallery",
+  "doesNotMeetSpec": "Does not meet the spec",
+  "checkFormat": "Format",
+  "checkDimensions": "Dimensions",
+  "checkFileSize": "File size",
+  "checkNeeds": "{value} (needs {required})",
+  "@checkNeeds": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
+  "notJpg": "Not a JPG",
+  "notAnImage": "This file is not a supported image.",
+  "specUnreachable": "Even at the lowest quality the image is above {maxKb} KB.",
+  "@specUnreachable": {
+    "placeholders": {
+      "maxKb": {
+        "type": "int"
+      }
+    }
+  },
+  "paddedNote": "The image was smaller than the minimum, so its file size was raised to the minimum without changing the picture.",
+  "chooseAPdf": "Choose a PDF",
+  "chooseAnotherPdf": "Choose another PDF",
+  "couldNotOpenPdf": "Could not open this PDF.",
+  "pageN": "Page {n}",
+  "@pageN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pageProgress": "Page {done} of {total}",
+  "@pageProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pagesCount": "{count, plural, =1{1 page} other{{count} pages}}",
+  "@pagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dragToReorder": "drag to reorder",
+  "language": "Language",
+  "phoneLanguage": "Phone language",
+  "homeDataBanner": "Your data is only on this phone. If you uninstall the app or lose the phone, it is gone. Save a backup file to keep it safe.",
+  "backUp": "Back up",
+  "homePrepareTitle": "Prepare an exam form",
+  "homePrepareSubtitle": "Photo, signature and other files in the exact size, plus your details ready to copy",
+  "homeComplete": "complete",
+  "homeOriginalsAdded": "originals added",
+  "quickTools": "Quick tools",
+  "couldNotLoadExams": "Could not load exams.",
+  "searchExams": "Search exam or body (e.g. IBPS, NTA)",
+  "noExamFound": "No exam found. For any other size, use Tools → Resize photo.",
+  "uploadsCount": "{count, plural, =1{1 upload} other{{count} uploads}}",
+  "@uploadsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notVerified": "Not yet checked against the official notification",
+  "examNotFound": "Exam not found",
+  "checkNotification": "Check the official notification",
+  "filesToUpload": "Files to upload",
+  "addDocInVault": "Add your {doc} in the Vault",
+  "@addDocInVault": {
+    "placeholders": {
+      "doc": {
+        "type": "String"
+      }
+    }
+  },
+  "generateKit": "Generate exam kit",
+  "openOfficialSite": "Open official website",
+  "formFieldsTitle": "Form fields: tap to copy",
+  "formFieldsHelp": "Values come from your profile, already formatted for this form. They stay in English, as the form needs.",
+  "notFilled": "Not filled. Add in Profile",
+  "copiedField": "Copied: {field}",
+  "@copiedField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "examKitTitle": "{exam} kit",
+  "@examKitTitle": {
+    "placeholders": {
+      "exam": {
+        "type": "String"
+      }
+    }
+  },
+  "examKit": "Exam kit",
+  "photoMayBeRejected": "Your photo may be rejected",
+  "generating": "Generating…",
+  "shareAllFiles": "{count, plural, =1{Share 1 file} other{Share all {count} files}}",
+  "@shareAllFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "generateAgain": "Generate again",
+  "addDocFirst": "Add your {doc} in the Vault first",
+  "@addDocFirst": {
+    "placeholders": {
+      "doc": {
+        "type": "String"
+      }
+    }
+  },
+  "openVault": "Open Vault",
+  "uploadFilesShareText": "{exam} upload files",
+  "@uploadFilesShareText": {
+    "placeholders": {
+      "exam": {
+        "type": "String"
+      }
+    }
+  },
+  "vaultIntro": "Add each original once. Every exam file is made from these, and they are never changed.",
+  "docSaved": "{doc} saved",
+  "@docSaved": {
+    "placeholders": {
+      "doc": {
+        "type": "String"
+      }
+    }
+  },
+  "photoLooksGood": "Photo looks good",
+  "checkYourPhoto": "Check your photo",
+  "photoAllGood": "Face found, straight, eyes open, good light and background.",
+  "keepAnyway": "Keep anyway",
+  "addedOn": "Added {date}",
+  "@addedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteDocTitle": "Delete {doc}?",
+  "@deleteDocTitle": {
+    "placeholders": {
+      "doc": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteDocBody": "This removes it from this phone.",
+  "docPhoto": "Photograph",
+  "docPhotoHint": "Recent colour photo, plain light background, face clearly visible",
+  "docSignature": "Signature",
+  "docSignatureHint": "Sign on plain white paper with a black pen, photograph it in good light",
+  "docLeftThumb": "Left thumb impression",
+  "docLeftThumbHint": "Thumb impression in blue or black ink on white paper",
+  "docDeclaration": "Handwritten declaration",
+  "docDeclarationHint": "The declaration text written by hand in English on white paper",
+  "ppNoFace": "No face found. Face the camera in good light.",
+  "ppManyFaces": "More than one face. Only you should be in the photo.",
+  "ppTooSmall": "Face is too small. Come closer so your face fills more of the photo.",
+  "ppTurned": "Look straight at the camera.",
+  "ppTilted": "Keep your head straight, not tilted.",
+  "ppEyesClosed": "Eyes look closed. Keep both eyes open.",
+  "ppTooDark": "Face is too dark. Face a window or a bright light.",
+  "ppTooBright": "Face is too bright. Avoid direct flash.",
+  "ppBackground": "Background should be plain and light (white or light colour wall).",
+  "myProfile": "My profile",
+  "percentComplete": "{pct}% complete",
+  "@percentComplete": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "profileIntro": "Fill this once. Exam forms copy from here. Type the values in English, as forms need.",
+  "filledOf": "{filled} of {total} filled",
+  "@filledOf": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionSaved": "{section} saved",
+  "@sectionSaved": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "tapToChoose": "Tap to choose",
+  "secPersonal": "Personal",
+  "secFamily": "Family",
+  "secContact": "Contact",
+  "secAddress": "Address",
+  "secCategory": "Category & reservation",
+  "secIdentity": "Identity",
+  "secClass10": "Class 10",
+  "secClass12": "Class 12",
+  "secGraduation": "Graduation",
+  "secPhysical": "Physical",
+  "fFullName": "Full name (as in 10th certificate)",
+  "fFirstName": "First name",
+  "fMiddleName": "Middle name",
+  "fLastName": "Last name / surname",
+  "fNameHindi": "Name in Hindi (Devanagari)",
+  "fDob": "Date of birth",
+  "fGender": "Gender",
+  "fMaritalStatus": "Marital status",
+  "fNationality": "Nationality",
+  "fFatherName": "Father's name",
+  "fMotherName": "Mother's name",
+  "fGuardianName": "Guardian's name (if any)",
+  "fMobile": "Mobile number",
+  "fAltMobile": "Alternate mobile",
+  "fEmail": "Email",
+  "fAddrLine1": "House / street",
+  "fAddrLine2": "Locality / village",
+  "fCity": "City / town",
+  "fDistrict": "District",
+  "fState": "State",
+  "fPin": "PIN code",
+  "fCategory": "Category",
+  "fPwd": "Person with disability (PwD)",
+  "fPwdType": "PwD type and percentage",
+  "fExServiceman": "Ex-serviceman",
+  "fDomicileState": "Domicile state",
+  "fAadhaarLast4": "Aadhaar (last 4 digits only)",
+  "fAadhaarHint": "Only the last 4 digits are stored",
+  "fBoard": "Board",
+  "fRollNo": "Roll number",
+  "fPassingYear": "Passing year",
+  "fPercent": "Percentage / CGPA",
+  "fStream": "Stream / subjects",
+  "fDegree": "Degree",
+  "fUniversity": "University",
+  "fHeight": "Height (cm)",
+  "fIdMark1": "Identification mark 1",
+  "fIdMark2": "Identification mark 2",
+  "optMale": "Male",
+  "optFemale": "Female",
+  "optTransgender": "Transgender",
+  "optUnmarried": "Unmarried",
+  "optMarried": "Married",
+  "optDivorced": "Divorced",
+  "optWidowed": "Widowed",
+  "optYes": "Yes",
+  "optNo": "No",
+  "optGeneral": "General (UR)",
+  "toolResize": "Resize photo",
+  "toolResizeSub": "Any size in px or cm, to a KB limit",
+  "toolImagesToPdf": "Photos to PDF",
+  "toolImagesToPdfSub": "Scan pages or pick photos",
+  "toolIdCopy": "ID card copy",
+  "toolIdCopySub": "Front and back on one A4",
+  "toolMerge": "Merge PDFs",
+  "toolMergeSub": "Join files in any order",
+  "toolOrganise": "Edit PDF pages",
+  "toolOrganiseSub": "Remove, reorder, rotate",
+  "toolCompress": "Compress PDF",
+  "toolCompressSub": "Shrink to a size like 200 KB",
+  "toolPdfToImages": "PDF to images",
+  "toolPdfToImagesSub": "Save each page as JPG",
+  "pickPhotoToResize": "Pick a photo to resize",
+  "pickPhoto": "Pick photo",
+  "changePhoto": "Change photo",
+  "pixels": "Pixels",
+  "centimetres": "Centimetres",
+  "widthCm": "Width (cm)",
+  "widthPx": "Width (px)",
+  "heightCm": "Height (cm)",
+  "heightPx": "Height (px)",
+  "keepProportions": "Leave one blank to keep the proportions.",
+  "minKb": "Min KB",
+  "maxKb": "Max KB",
+  "thisIsA": "This is a",
+  "kindAnyPhoto": "Any photo (no clean-up)",
+  "kindPassport": "Passport photo",
+  "kindSignature": "Signature / thumb (whiten paper)",
+  "resizeButton": "Resize",
+  "resizedPhoto": "Resized photo",
+  "originalInfo": "Original: {w}×{h} px",
+  "@originalInfo": {
+    "placeholders": {
+      "w": {
+        "type": "int"
+      },
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "errMaxKb": "Enter a maximum KB larger than the minimum",
+  "errCmNeeded": "Enter width and height in cm",
+  "scanDocuments": "Scan documents",
+  "scannerUnavailable": "The document scanner is not available on this phone.",
+  "addPagesHint": "Add pages with the camera or from your gallery",
+  "fileName": "File name",
+  "pageSize": "Page size",
+  "pageSizeFit": "Fit to image",
+  "createPdf": "Create PDF",
+  "pdfReady": "PDF ready",
+  "idCopyIntro": "Photograph the card on a dark surface, filling most of the frame. The PDF prints both sides at real card size on one A4 sheet.",
+  "tapToAddFront": "Tap to add front",
+  "tapToAddBack": "Tap to add back",
+  "createA4Copy": "Create A4 copy",
+  "idCopyReady": "ID copy ready to print",
+  "addPdfs": "Add PDFs",
+  "mergeHint": "Add two or more PDFs to join them",
+  "filesCount": "{count, plural, =1{1 file} other{{count} files}}",
+  "@filesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mergeButton": "Merge into one PDF",
+  "mergedPdf": "Merged PDF",
+  "couldNotOpenFile": "Could not open a file.",
+  "openAPdf": "Open a PDF",
+  "openAnotherPdf": "Open another PDF",
+  "organiseHint": "Open a PDF to remove, reorder or rotate its pages",
+  "pagesKept": "{count, plural, =1{1 page kept} other{{count} pages kept}}",
+  "@pagesKept": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pagesRemoved": "{count} removed",
+  "@pagesRemoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rotate": "Rotate",
+  "removePage": "Remove page",
+  "saveNewPdf": "Save new PDF",
+  "editedPdf": "Edited PDF",
+  "compressing": "Compressing…",
+  "enterTarget": "Enter a target size",
+  "couldNotReachTarget": "Could not get under {target}. This is the smallest possible ({size}). Remove pages to go smaller.",
+  "@couldNotReachTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadySmall": "This PDF is already small; compressing did not make it smaller. Use the original.",
+  "compressHint": "Choose a PDF to make it smaller",
+  "targetSize": "Target size",
+  "level": "Level",
+  "under": "Under",
+  "compression": "Compression",
+  "compressNote": "Pages are saved as images, so text can no longer be selected. Fine for scans, certificates and marksheets.",
+  "compressButton": "Compress",
+  "compressedPdf": "Compressed PDF",
+  "tryingLevel": "Trying: {level}…",
+  "@tryingLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "levelLight": "Light",
+  "levelMedium": "Medium",
+  "levelStrong": "Strong",
+  "levelSmallest": "Smallest",
+  "pdfToImagesHint": "Choose a PDF to save its pages as JPG images",
+  "qualitySmall": "Small",
+  "qualityNormal": "Normal",
+  "qualitySharp": "Sharp",
+  "convertToJpg": "Convert to JPG",
+  "shareAllImages": "{count, plural, =1{Share 1 image} other{Share all {count} images}}",
+  "@shareAllImages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onlyPhotosAndPdfs": "Only photos and PDFs can be opened in ExamKit",
+  "makePdfOfPhotos": "{count, plural, =1{Make a PDF of 1 photo} other{Make a PDF of {count} photos}}",
+  "@makePdfOfPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "saveToVault": "Save to Vault",
+  "removeOrReorderPages": "Remove or reorder pages",
+  "savePagesAsImages": "Save pages as images",
+  "mergeWithOthers": "Merge with other PDFs",
+  "mergeNPdfs": "Merge {count} PDFs",
+  "@mergeNPdfs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whatToDo": "What do you want to do?",
+  "saveThisPhotoAs": "Save this photo as",
+  "savedToVault": "{doc} saved to Vault",
+  "@savedToVault": {
+    "placeholders": {
+      "doc": {
+        "type": "String"
+      }
+    }
+  },
+  "appLockOn": "App lock is on",
+  "setBackupPassphrase": "Set a backup passphrase",
+  "backupPassphrase": "Backup passphrase",
+  "passphraseWarning": "You will need this to restore. If you forget it, the backup cannot be opened by anyone, including us.",
+  "passphrase": "Passphrase",
+  "repeatPassphrase": "Repeat passphrase",
+  "useAtLeast8": "Use at least 8 characters",
+  "passphrasesDontMatch": "The two passphrases do not match",
+  "backupReady": "Backup file ready",
+  "backupKeepNote": "Keep it somewhere other than this phone: Google Drive, email to yourself, or a pen drive. It is encrypted with your passphrase.",
+  "backupFailed": "Backup failed.",
+  "replaceDataTitle": "Replace data on this phone?",
+  "replaceDataBody": "Your profile and {count} Vault documents will be replaced with the ones in this backup.",
+  "@replaceDataBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restore": "Restore",
+  "restored": "Restored",
+  "deleteAllTitle": "Delete all my data?",
+  "deleteAllBody": "Your profile, Vault documents, generated files and app lock are removed from this phone. This cannot be undone.",
+  "deleteEverything": "Delete everything",
+  "allDataDeleted": "All data deleted",
+  "secSecurity": "Security",
+  "appLock": "App lock",
+  "appLockSub": "Ask for a PIN when the app opens. Also hides the app in recent apps and blocks screenshots.",
+  "unlockFingerprint": "Unlock with fingerprint",
+  "dataEncrypted": "Your data is encrypted",
+  "dataEncryptedSub": "Profile and Vault are stored encrypted on this phone with a key only this phone has.",
+  "secBackup": "Backup",
+  "saveBackupFile": "Save a backup file",
+  "saveBackupFileSub": "Encrypted with a passphrase you choose. Restore it on any phone.",
+  "restoreBackup": "Restore from a backup file",
+  "checkExamUpdates": "Check for exam updates",
+  "checkExamUpdatesSub": "Download the latest upload sizes for all exams",
+  "secPrivacy": "Privacy",
+  "deleteAllData": "Delete all my data",
+  "wrongPassphrase": "Wrong passphrase, or the file was changed.",
+  "notABackup": "This is not an ExamKit backup file.",
+  "updNotConfigured": "Exam updates are not set up in this build.",
+  "updUnreachable": "Could not reach the update server.",
+  "updUpToDate": "Exam sizes are up to date ({count} exams).",
+  "@updUpToDate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updUpdated": "Updated: {count} exams.",
+  "@updUpdated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updFailed": "Update failed. Keeping the current exam sizes.",
+  "account": "Account",
+  "accountsOff": "Sign-in is not set up in this version of the app. Everything else works without an account.",
+  "signInTitle": "Sign in with your phone number",
+  "signInWhy": "Optional. Signing in lets you back up your profile and Vault to the cloud and restore them on a new phone. Everything else works without an account.",
+  "sendOtp": "Send OTP",
+  "invalidMobile": "Enter a valid 10-digit mobile number",
+  "otpSentTo": "Enter the 6-digit code sent to {phone}",
+  "@otpSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "otp": "OTP",
+  "verify": "Verify",
+  "resendOtp": "Resend OTP",
+  "resendIn": "Resend in {seconds} s",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "changeNumber": "Change number",
+  "loginInvalidPhone": "This phone number is not valid.",
+  "loginInvalidCode": "Wrong OTP. Check the SMS and try again.",
+  "loginCodeExpired": "This OTP has expired. Send a new one.",
+  "loginTooMany": "Too many attempts. Try again after some time.",
+  "noInternet": "Could not connect. Check your internet connection.",
+  "somethingWrong": "Something went wrong. Try again.",
+  "signedInAs": "Signed in as {phone}",
+  "@signedInAs": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudBackup": "Cloud backup",
+  "cloudBackupExplain": "Your data is encrypted on this phone with your passphrase before upload. No one else can read it, including us. After that, changes are backed up when you leave the app.",
+  "turnOnCloudBackup": "Turn on cloud backup",
+  "lastBackup": "Last backup: {time}",
+  "@lastBackup": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notBackedUpYet": "Not backed up yet",
+  "backUpNow": "Back up now",
+  "backedUp": "Backed up",
+  "nothingToBackUp": "Nothing to back up yet. Fill your profile or add documents first.",
+  "cloudFoundTitle": "Backup found",
+  "cloudFoundBody": "There is a cloud backup from {date}. Restore it to this phone? The profile and Vault on this phone will be replaced.",
+  "@cloudFoundBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notNow": "Not now",
+  "restoreFromCloud": "Restore from cloud backup",
+  "stopCloudBackup": "Stop backing up from this phone",
+  "deleteCloudCopy": "Delete cloud backup",
+  "deleteCloudCopyBody": "The encrypted copy in the cloud is deleted. Data on this phone is not touched.",
+  "cloudCopyDeleted": "Cloud backup deleted",
+  "signOut": "Sign out",
+  "signOutBody": "Your data stays on this phone. Cloud backup stops until you sign in again.",
+  "deleteAccount": "Delete account",
+  "deleteAccountBody": "Your cloud backup and your account are deleted. Data on this phone is not touched.",
+  "accountDeleted": "Account deleted",
+  "cloudNotFound": "No cloud backup found for this number.",
+  "cloudNeedsLogin": "For safety, sign out and sign in again, then delete the account.",
+  "accountCardSignedOut": "Back up to the cloud",
+  "accountCardSignedOutSub": "Sign in with your phone number so a lost phone does not mean lost data",
+  "toolMyFiles": "My files",
+  "toolMyFilesSub": "Everything you made, ready to share again",
+  "toolAge": "Age eligibility",
+  "toolAgeSub": "Check the age limit with relaxation",
+  "toolPhotoSheet": "Photo print sheet",
+  "toolPhotoSheetSub": "Passport photos ready to print",
+  "noFilesYet": "Files you create appear here: exam kits, PDFs and resized photos.",
+  "filesKeptNote": "Files are kept on this phone for {days} days. Use Save to keep a copy longer.",
+  "@filesKeptNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "deleteFileTitle": "Delete this file?",
+  "fileDeleted": "File deleted",
+  "open": "Open",
+  "openProfile": "Open Profile",
+  "ageNoDob": "Add your date of birth in Profile first.",
+  "cutoffDate": "Age counted on",
+  "minAgeLabel": "Minimum age",
+  "maxAgeLabel": "Upper age limit",
+  "maxAgeHelp": "As in notifications: for \"20–30 years\", enter 30. You must not have turned 30 on the date above.",
+  "ageOnDate": "On {date} your age is {years} years, {months} months, {days} days.",
+  "@ageOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "years": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "ageEligible": "You are within the age limit",
+  "ageTooYoung": "You are below the minimum age",
+  "ageTooOld": "You are above the upper age limit",
+  "bornFrom": "Born on or after {date}",
+  "@bornFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bornUntil": "Born on or before {date}",
+  "@bornUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "relaxationApplied": "Includes {years} years of relaxation for your category or disability",
+  "@relaxationApplied": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "exServicemanNote": "Ex-servicemen get extra relaxation that depends on length of service. Check the notification.",
+  "ageDisclaimer": "Age limits and dates change every cycle. Confirm with the official notification before applying.",
+  "checkAgeButton": "Check",
+  "photoSheetIntro": "Makes a page of identical photos at the real printed size. Print at 100% scale, not \"fit to page\".",
+  "vaultPhoto": "Vault photo",
+  "photoSizeLabel": "Photo size",
+  "sizePassport": "Passport (35×45 mm)",
+  "sizeStamp": "Stamp (25×35 mm)",
+  "sizeSquare": "2×2 inch (51×51 mm)",
+  "paper": "Paper",
+  "paperA4": "A4",
+  "paperPhoto": "4×6 inch photo print",
+  "addNameDate": "Print name and date under the photo",
+  "photosPerSheet": "{count, plural, =1{1 photo per sheet} other{{count} photos per sheet}}",
+  "@photosPerSheet": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "createSheet": "Create print sheet",
+  "sheetReady": "Print sheet ready",
+  "ageFemale": "Female candidate",
+  "ageDomicile": "Domicile of {state}",
+  "@ageDomicile": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "ageDomicileHelp": "Age relaxation is only for the state's domiciles; others get the general limits.",
+  "examsAll": "All",
+  "examsNational": "All India",
+  "noUploadsToMake": "ExamKit can't make this exam's upload files yet. Follow the notes above.",
+  "docGroupExamUploads": "For exam forms",
+  "docGroupIdentity": "ID proof",
+  "docGroupEducation": "Education",
+  "docGroupCategory": "Category and residence",
+  "docGroupOther": "Other",
+  "docsAddedCount": "{added} of {total} added",
+  "@docsAddedCount": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "docAadhaar": "Aadhaar card",
+  "docAadhaarHint": "Both sides. Some forms ask for the front and back together.",
+  "docPan": "PAN card",
+  "docPanHint": "Front side",
+  "docVoterId": "Voter ID card",
+  "docVoterIdHint": "Both sides",
+  "docDrivingLicence": "Driving licence",
+  "docDrivingLicenceHint": "Needed for driver posts",
+  "docClass10": "Class 10 marksheet / certificate",
+  "docClass10Hint": "Most exams take your date of birth only from this",
+  "docClass12": "Class 12 marksheet / certificate",
+  "docClass12Hint": "Marksheet and pass certificate",
+  "docGraduation": "Graduation degree / marksheets",
+  "docGraduationHint": "Degree or provisional certificate, and the marksheets",
+  "docPostGraduation": "Post-graduation degree / marksheets",
+  "docPostGraduationHint": "If you have one",
+  "docCaste": "Caste certificate",
+  "docCasteHint": "SC, ST or OBC. In Bihar: EBC (Annexure-I) or BC (Annexure-II).",
+  "docNclCentral": "OBC-NCL certificate (central format)",
+  "docNclCentralHint": "For UPSC, SSC, banks, railways and NTA exams: Government of India format",
+  "docNclState": "Non-creamy layer certificate (state format)",
+  "docNclStateHint": "For state exams, e.g. BC/EBC non-creamy layer in Bihar",
+  "docEwsCentral": "EWS certificate (central format)",
+  "docEwsCentralHint": "Income and Asset Certificate in the Government of India format, for central exams",
+  "docEwsState": "EWS certificate (state format)",
+  "docEwsStateHint": "For state exams, in your state's own format",
+  "docIncome": "Income certificate",
+  "docIncomeHint": "Issued by your tehsil, circle or block office",
+  "docDomicile": "Domicile / residence certificate",
+  "docDomicileHint": "Needed for state reservation and age relaxation",
+  "docDisability": "Disability certificate (UDID)",
+  "docDisabilityHint": "For PwBD reservation and age relaxation",
+  "docOther": "Other document",
+  "docOtherHint": "Ex-servicemen, NCC, sports, hill-area or any other certificate",
+  "docRenewYearly": "Usually must be issued in the current financial year. Check the notice.",
+  "docScanPages": "Scan pages into one PDF",
+  "docChoosePdf": "Choose a PDF",
+  "docView": "View",
+  "docMakeSmaller": "Make smaller",
+  "saveThisFileAs": "Save this file as",
+  "docIssuedOn": "Issued {date}",
+  "@docIssuedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "docSetIssueDate": "Set issue date",
+  "docIssueDatePrompt": "Date printed on the certificate",
+  "docIssuedBeforeFy": "Issued before {date}, so it may be too old for new notices. Check the notice.",
+  "@docIssuedBeforeFy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "docNoIssueDate": "Add the issue date to be warned when it's out of date.",
+  "docsOutdated": "{count, plural, =1{1 may be out of date} other{{count} may be out of date}}",
+  "@docsOutdated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "docFileCount": "{count, plural, =1{1 file} other{{count} files}}",
+  "@docFileCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "docFileN": "File {n}",
+  "@docFileN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "docAddAnother": "Add another file",
+  "docCombinePdf": "Combine into one PDF",
+  "docMoveUp": "Move up",
+  "docMoveDown": "Move down",
+  "docDragToReorder": "Drag to change the order",
+  "editPage": "Edit page",
+  "done": "Done",
+  "dragCornersHint": "Drag the corners onto the edges of the document",
+  "edgesNotFound": "No edges found. Drag the corners onto the document yourself.",
+  "autoDetectEdges": "Auto-detect edges",
+  "wholePhoto": "Whole photo",
+  "cropTab": "Crop",
+  "filterTab": "Filter",
+  "filterOriginal": "Original",
+  "filterEnhanced": "Enhanced",
+  "filterGrayscale": "Greyscale",
+  "filterBlackWhite": "Black & white",
+  "scanWithCamera": "Scan with camera",
+  "scanWithCameraHint": "Finds the edges, straightens and cleans up each page",
+  "choosePhotos": "Choose photos",
+  "addPages": "Add pages",
+  "tapPageToEdit": "Tap a page to crop, rotate or change its look. Drag ⋮⋮ to reorder.",
+  "edgesFoundAdjust": "Edges found and cropped. Tap a page to adjust.",
+  "editPages": "Edit pages",
+  "startNewPdf": "New PDF",
+  "pdfSettings": "PDF settings",
+  "makeAnotherCopy": "Make another copy",
+  "gotIt": "Got it",
+  "undo": "Undo",
+  "allow": "Allow",
+  "reload": "Reload",
+  "openInBrowser": "Open in browser",
+  "copyLink": "Copy link",
+  "copyPanel": "Copy details",
+  "copyPanelHelp": "Tap a value to copy it, then paste it into the form.",
+  "toolFillTitle": "Fill forms",
+  "toolFillSubtitle": "Open an official portal and fill it from your profile",
+  "fillInExamKit": "Fill the form in ExamKit",
+  "fillThisPage": "Fill this page",
+  "fillNotOfficial": "Not an official site",
+  "fillOnlyOfficial": "ExamKit fills forms only on official government and exam-body sites, to keep your details safe.",
+  "fillNoFields": "No form fields on this page. Open the application form first.",
+  "fillProfileEmpty": "Your profile is empty. Add your details in Profile first.",
+  "fillNothingToDo": "Nothing new to fill here. Fields already filled were left as they are.",
+  "fillFailed": "Could not read this page. Use Copy details instead.",
+  "fillDone": "Filled {n} fields",
+  "@fillDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fillCheckBeforeSubmit": "Filled fields are outlined in green. Check each one before you submit. ExamKit never submits for you.",
+  "fillChooseYourself": "Choose these yourself:",
+  "fillOverwrite": "Fill again, replacing values",
+  "fillPickFile": "Choose a file to upload",
+  "fillFromKit": "From this exam's kit",
+  "fillNoKitYet": "No kit made for this exam yet. Make one from the exam page.",
+  "fillOtherFile": "Other",
+  "fillChooseFromPhone": "Choose from phone",
+  "fillCameraTitle": "Allow camera?",
+  "fillCameraBody": "{site} wants to use the camera, for example to take a live photo.",
+  "@fillCameraBody": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "fillIntroTitle": "How form filling works",
+  "fillIntro1": "Log in and open the application form as usual.",
+  "fillIntro2": "Tap Fill this page. Your profile details go into the matching boxes.",
+  "fillIntro3": "Check every value. Captcha, OTP, declarations and the submit button are always left to you.",
+  "fillIntro4": "It works only on official sites. Your details never leave your phone.",
+  "portalsNational": "National exams",
+  "portalsState": "State exams",
+  "portalSearch": "Search portals",
+  "portalOpenOther": "Open another official site",
+  "portalUrlHint": "https://….gov.in",
+  "portalOpen": "Open",
+  "remindersChannel": "Certificate expiry",
+  "remindersChannelSub": "Reminders before an income, EWS or NCL certificate lapses",
+  "reminderSoonTitle": "{doc} is valid till {date}",
+  "@reminderSoonTitle": {
+    "placeholders": {
+      "doc": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderSoonBody": "Apply for a new one now so it's ready for your next form.",
+  "reminderExpiredTitle": "{doc} has lapsed",
+  "@reminderExpiredTitle": {
+    "placeholders": {
+      "doc": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderExpiredBody": "It was valid till {date}. Get a new one before you apply.",
+  "@reminderExpiredBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersSetting": "Reminders",
+  "remindersSettingSub": "Application dates you track, and certificates in the Vault before they lapse",
+  "docsExpireSoon": "{count, plural, =1{1 lapses soon} other{{count} lapse soon}}",
+  "@docsExpireSoon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "docExpiredOn": "Lapsed on {date}",
+  "@docExpiredOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "docDaysLeft": "{days, plural, =0{last day today} =1{1 day left} other{{days} days left}}",
+  "@docDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "docValidTill": "Valid till {date}",
+  "@docValidTill": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "docSetValidUntil": "Set valid-till date",
+  "docClearValidUntil": "Remove valid-till date",
+  "docValidUntilPrompt": "Valid till (as printed on the certificate)",
+  "homeCertsLapsing": "Certificates to renew",
+  "ocrTitle": "Fill from a document",
+  "ocrProfileCard": "Fill from Aadhaar or marksheet",
+  "ocrProfileCardSub": "Take a photo; check each detail before it's saved",
+  "ocrReadIntoProfile": "Read details into profile",
+  "ocrChooseDoc": "Which document?",
+  "ocrReadsAadhaar": "Name, date of birth, gender, address, last 4 digits",
+  "ocrReadsMarksheet": "Board, roll number, year, marks, parents' names",
+  "ocrPhotoTips": "Lay it flat in good light, with the whole page in the frame and no glare.",
+  "ocrFromVault": "From the Vault",
+  "ocrNewPhotoOrPdf": "Take a photo or choose a file",
+  "ocrNewPhotoOrPdfSub": "Camera, gallery, scanner or a PDF (DigiLocker PDFs work best)",
+  "ocrReading": "Reading the document on your phone…",
+  "ocrPrivacy": "Read on your phone; nothing is uploaded. From Aadhaar only the last 4 digits are kept.",
+  "ocrCheckEach": "Check each value against the document. Edit anything read wrongly; untick what you don't want.",
+  "ocrAlreadyInProfile": "Already in your profile",
+  "ocrReplaces": "Replaces: {value}",
+  "@ocrReplaces": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrAddToProfile": "{count, plural, =0{Save} =1{Add 1 detail} other{Add {count} details}}",
+  "@ocrAddToProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrSaved": "{count, plural, =0{Saved} =1{Added 1 detail to your profile} other{Added {count} details to your profile}}",
+  "@ocrSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrAlsoSaveToVault": "Also keep this {doc} in the Vault",
+  "@ocrAlsoSaveToVault": {
+    "placeholders": {
+      "doc": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrNothingFound": "No details could be read. Try a sharper photo in good light, or a DigiLocker PDF.",
+  "ocrTryAgain": "Try another photo",
+  "ocrShowText": "Show the text that was read",
+  "ocrFailed": "Couldn't read this file. Try a photo instead.",
+  "ocrLockedPdf": "This PDF is locked. Enter its password, or use a photo instead.",
+  "ocrPdfPassword": "PDF password",
+  "ocrPdfPasswordHint": "For e-Aadhaar: the first 4 letters of your name in capitals, then your birth year (e.g. RAHU2001).",
+  "myApplications": "My applications",
+  "trackAnExam": "Track an exam",
+  "trackerEmpty": "Keep every application in one place: application number, fee, last date, admit card and exam date, with reminders. Tap Track an exam to start.",
+  "feePaid": "Fee paid",
+  "feeNotPaid": "Fee not paid",
+  "inDays": "{days, plural, =0{today} =1{tomorrow} other{in {days} days}}",
+  "@inDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "appNoShort": "Application no. {no}",
+  "@appNoShort": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "trackOtherExam": "Track \"{name}\" (not in the list)",
+  "@trackOtherExam": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteApplication": "Delete application",
+  "deleteApplicationBody": "Delete {name} and its files from this phone? This doesn't affect the application on the portal.",
+  "@deleteApplicationBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationNotFound": "This application was deleted.",
+  "copy": "Copy",
+  "openExamPage": "Open exam page",
+  "applicationYear": "Year",
+  "openPortal": "Open portal",
+  "applicationStatus": "Status",
+  "applicationNumbers": "Numbers",
+  "applicationNo": "Application number",
+  "registrationNo": "Registration / OTR number",
+  "registrationNoHelp": "One Time Registration ID, if the portal uses one (UPSC, SSC, state PSCs)",
+  "passwordHint": "Password hint",
+  "passwordHintHelp": "Only a hint to help you remember, never the password itself",
+  "fee": "Fee",
+  "feeAmount": "Amount (₹)",
+  "transactionId": "Transaction / reference ID",
+  "importantDates": "Important dates",
+  "importantDatesHelp": "Add the dates from the notification. You'll be reminded before each one.",
+  "addDate": "Add date",
+  "resultNote": "Result (qualified, marks, rank…)",
+  "applicationFiles": "Files",
+  "addApplicationFile": "Add confirmation page, receipt or admit card",
+  "notes": "Notes",
+  "trackerPrivacy": "Saved encrypted on this phone, and in your backup if you use one.",
+  "applicationsCount": "{count, plural, =1{1 application} other{{count} applications}}",
+  "@applicationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openMyApplication": "Open my application",
+  "trackThisApplication": "Track this application",
+  "comingUp": "Coming up",
+  "seeAll": "See all",
+  "saveToTracker": "Save to my applications",
+  "kdLastDate": "Last date to apply",
+  "kdFeeLastDate": "Last date for fee",
+  "kdCorrectionFrom": "Correction window opens",
+  "kdCorrectionTill": "Correction window closes",
+  "kdAdmitCard": "Admit card release",
+  "kdExamDate": "Exam date",
+  "kdAnswerKey": "Answer key",
+  "kdResult": "Result",
+  "stPlanned": "Planning to apply",
+  "stApplied": "Applied",
+  "stAdmitCard": "Admit card out",
+  "stAppeared": "Exam given",
+  "stResult": "Result out",
+  "fkConfirmation": "Confirmation page",
+  "fkFeeReceipt": "Fee receipt",
+  "fkAdmitCard": "Admit card",
+  "fkOther": "Other file",
+  "reminderAppTitle": "{exam}: {what}",
+  "@reminderAppTitle": {
+    "placeholders": {
+      "exam": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderAppEarly": "In 3 days, on {date}. Don't wait for the last day; portals slow down.",
+  "@reminderAppEarly": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderAppToday": "Today, {date}.",
+  "@reminderAppToday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderExamEve": "Tomorrow. Keep your admit card, original photo ID and photos ready, and check the reporting time.",
+  "reminderExamDay": "Today. Carry your admit card and original photo ID, and reach before the gate closes. All the best!",
+  "remindersAppChannel": "Application dates",
+  "remindersAppChannelSub": "Last dates, admit card, exam day and results for the exams you track",
+  "notices": "Exam notices",
+  "noticesFollowing": "Following",
+  "noticesAll": "All",
+  "noticesNone": "No notices yet.",
+  "noticesNoneFollowing": "Follow an exam, or track an application, to see its notices here.",
+  "noticeNew": "New",
+  "noticeTentative": "Tentative",
+  "noticeTentativeHelp": "Dates can change. Check the official notice.",
+  "noticeSource": "Official notice",
+  "noticePublished": "Published {date}",
+  "@noticePublished": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeReferenceOnly": "For reference: these dates aren't added to your application.",
+  "followExam": "Follow",
+  "followingExam": "Following",
+  "followHelp": "Get reminders for last dates from official notices",
+  "followedViaApplication": "Followed while you track this application",
+  "feedUpdated": "Notices updated",
+  "feedUpToDate": "Notices are up to date",
+  "feedOffline": "Couldn't check for new notices. Try again when you're online.",
+  "feedNotConfigured": "This build shows the notices it shipped with.",
+  "officialDatesTitle": "Official dates",
+  "officialDatesBody": "The official notice has dates that aren't in your application:",
+  "officialDateYours": "yours: {date}",
+  "@officialDateYours": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "useOfficialDates": "Use official dates",
+  "officialDatesApplied": "Official dates added",
+  "homeNewNotices": "New exam notices",
+  "nkCalendar": "Annual calendar",
+  "nkNotification": "Notification",
+  "nkDates": "Schedule",
+  "nkCorrection": "Correction window",
+  "nkAdmitCard": "Admit card",
+  "nkAnswerKey": "Answer key",
+  "nkResult": "Result",
+  "nkOther": "Notice",
+  "fillAuto": "Fill automatically",
+  "rememberTitle": "Remember for next forms",
+  "rememberHelp": "You typed these yourself. ExamKit can fill the same questions on other official forms. They are kept encrypted with your profile.",
+  "rememberToProfile": "Goes into your profile",
+  "rememberDiscard": "Don't save",
+  "rememberSaved": "Saved {n} answers",
+  "@rememberSaved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fillAttachTitle": "Attach from your kit:",
+  "fillAttach": "Attach files",
+  "fillAttached": "Attached {n} files. Check the preview on the page.",
+  "@fillAttached": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "savedAnswersTitle": "Saved form answers",
+  "savedAnswersSub": "{n} answers for questions not in your profile",
+  "@savedAnswersSub": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "savedAnswersHelp": "Answers you typed on official portals. ExamKit fills the same questions on other forms.",
+  "savedAnswersEmpty": "Nothing saved yet. When you type an answer on a portal that isn't in your profile, ExamKit offers to remember it.",
+  "savedAnswersDeleteAll": "Delete all saved answers",
+  "editAnswer": "Edit answer",
+  "secPostGraduation": "Post-graduation",
+  "fReligion": "Religion",
+  "optHindu": "Hindu",
+  "optMuslim": "Muslim",
+  "optChristian": "Christian",
+  "optSikh": "Sikh",
+  "optBuddhist": "Buddhist",
+  "optJain": "Jain",
+  "optParsi": "Parsi",
+  "optOther": "Other",
+  "jobsTitle": "Latest jobs",
+  "jobsOpenNow": "Open now",
+  "jobsUpcoming": "Upcoming",
+  "jobsEmpty": "Nothing here right now. Pull down to check for new notices.",
+  "jobsOfficialOnly": "Every job comes from the recruiting body's own notice. Apply opens the official site.",
+  "jobsMyState": "My state + all-India",
+  "jobPosts": "{n} posts",
+  "@jobPosts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "jobClosesIn": "Open · {n} days left",
+  "@jobClosesIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "jobLastDayToday": "Open · last day today",
+  "jobOpen": "Open",
+  "jobOpensOn": "Opens {date}",
+  "@jobOpensOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "jobLastDate": "Last date {date}",
+  "@jobLastDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "jobFee": "Fee",
+  "jobApply": "Apply",
+  "jobApplied": "Applied",
+  "fitLikely": "Likely eligible",
+  "fitTooYoung": "Too young on the cutoff date",
+  "fitTooOld": "Over the age limit",
+  "fitQualification": "Needs a higher qualification",
+  "fitNeedDob": "Add your date of birth to check age",
+  "fitHint": "A hint from your profile. Confirm in the official notice.",
+  "applyChecklistTitle": "Before you open the form",
+  "applyProfileReady": "Your profile has what forms usually ask for.",
+  "applyProfileMissing": "Empty in your profile: {fields}",
+  "@applyProfileMissing": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "applyFillProfile": "Fill profile",
+  "applyKitReady": "Photo and signature kit for this exam is ready.",
+  "applyKitMissing": "No photo and signature kit for this exam yet.",
+  "applyMakeKit": "Make kit",
+  "applyOtrNote": "This notice needs One Time Registration (OTR) first. Register on the same site, then apply.",
+  "applyOpenForm": "Open the form",
+  "applyDidSubmit": "Did you submit the form?",
+  "applyDidSubmitBody": "ExamKit adds it to My applications with the official dates and reminds you.",
+  "applyYesSubmitted": "Yes, submitted",
+  "applyNotYet": "Not yet",
+  "applyTrackedApplied": "Added to My applications as Applied",
+  "applyTrackedPlanned": "Added to My applications. You'll be reminded before the last date.",
+  "homeJobsOpen": "Jobs open now: {n}",
+  "@homeJobsOpen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unlockApp": "Unlock ExamKit",
+  "enterPin": "Enter your PIN",
+  "wrongPin": "Wrong PIN",
+  "tooManyTries": "Too many tries. Wait {seconds} s",
+  "@tooManyTries": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "setPin": "Set PIN",
+  "choosePin": "Choose a 4-digit PIN",
+  "enterPinAgain": "Enter the PIN again",
+  "pinsDidNotMatch": "PINs did not match. Start again."
+}

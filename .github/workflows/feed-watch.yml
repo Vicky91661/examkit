@@ -1,0 +1,55 @@
+# Every 6 hours: look for new notices on official recruitment pages and open
+# an issue listing them. Nothing is published from here: a person reads each
+# document and adds it to assets/feed/feed.json (see tool/feed_watch/README.md).
+name: Watch official notices
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write # records the links it has seen (tool/feed_watch/seen.json)
+  issues: write
+
+concurrency:
+  group: feed-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check official pages
+        run: python3 -I tool/feed_watch/watch.py
+
+      - name: Open an issue for new notices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f tool/feed_watch/out/new.md ]; then
+            gh label create feed-watch --color 1D76DB --description "New official notices to review" --force
+            gh issue create \
+              --title "New official notices $(date -u +%F)" \
+              --body-file tool/feed_watch/out/new.md \
+              --label feed-watch
+          else
+            echo "Nothing new."
+          fi
+
+      - name: Remember what was seen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add tool/feed_watch/seen.json
+          if ! git diff --cached --quiet; then
+            git commit -m "feed-watch: record notices seen $(date -u +%F)"
+            git push
+          fi

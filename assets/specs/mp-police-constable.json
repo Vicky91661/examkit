@@ -1,0 +1,16 @@
+{ "id": "mp-police-constable", "name": "MP Police Constable (GD)", "body": "MPESB", "group": "State Police", "state": "Madhya Pradesh",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://esb.mp.gov.in/rulebooks/RB_2026/PCRT_GD_2026_RuleBook_09092026.pdf",
+  "notes": [
+    "Checked against the official MPESB Police Constable (GD) Recruitment Test-2026 rule book (09/09/2026). Exam dates were later changed — see the ESB notices.",
+    "Upload is ONE scanned image: your colour photo in the top part and your signature below it, white background. The rule book gives no pixel or KB size (the MP Online form sets it), so ExamKit does not generate this image yet.",
+    "The photo must be under 3 months old and show your name and the date it was taken (use the name-and-date option in Photo Sheet). Both ears visible; no dark glasses. Keep at least 5 copies — the same photo is used at counselling.",
+    "Signature below the photo: clear, full signature — no initials, no CAPITAL letters, only one signature.",
+    "You must also type a declaration in your own handwriting style in the form (text given in the rule book, section 2.15).",
+    "Age on 06/10/2026: 18–33. MP domiciles: women of all categories and SC/ST/OBC men up to 38. Candidates from other states: only unreserved posts, max 33, no relaxation."
+  ],
+  "age": {"cutoff": "2026-10-06", "bornNotBefore": "1993-10-07", "bornNotAfter": "2008-10-06", "domicile": "Madhya Pradesh",
+          "relaxation": {"General (UR)|F": 5, "EWS|F": 5, "OBC (NCL)": 5, "SC": 5, "ST": 5}, "pwd": 0,
+          "label": "PCRT 2026: 18–33 on 06/10/2026 (38 for MP women and MP SC/ST/OBC men)"},
+  "uploads": []
+}

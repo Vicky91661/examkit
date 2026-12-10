@@ -1,0 +1,69 @@
+{
+  "id": "gj-police-psi",
+  "name": "Gujarat Police PSI",
+  "body": "GPRB",
+  "group": "State Police",
+  "state": "Gujarat",
+  "specVersion": 1,
+  "lastVerified": "2026-12-10",
+  "verified": true,
+  "sourceUrl": "https://gprb.gujarat.gov.in/ViewDocument.aspx?CDID=8522e6646d748ed9fc2b48323545de00",
+  "notes": [
+    "Checked against the official Gujarat Police Recruitment Board detailed notice for PSI Cadre 2026-27, Advt. No. GPRB/202627/4 (26.11.2026). Apply on ojas.gujarat.gov.in from 26.11.2026 (14:00) to 16.12.2026 (23:59).",
+    "Photo: recent colour passport-size photo, JPG, not more than 15 KB. Signature: clearly readable, JPG, not more than 15 KB. Upload them separately. The notice gives no pixel size; ExamKit makes a standard 3.5 × 4.5 cm photo.",
+    "Women of the General category: +5 years. Reserved-category men (SC, ST, SEBC, EWS of Gujarat): +5. Reserved-category women: +10 (max 45). Only candidates from Gujarat get reserved-category benefits. Choose OBC (NCL) for SEBC in the age check.",
+    "Ex-servicemen: service period + 3 years. Sportspersons: +5 more (max 45).",
+    "Education: any bachelor's degree. Serving constables / head constables / ASIs get 3 more years (max 45). The notice prints only the maximum age."
+  ],
+  "age": {
+    "cutoff": "2026-12-16",
+    "bornNotBefore": "1991-12-16",
+    "domicile": "Gujarat",
+    "relaxation": {
+      "General (UR)|F": 5,
+      "EWS": 5,
+      "OBC (NCL)": 5,
+      "SC": 5,
+      "ST": 5,
+      "EWS|F": 10,
+      "OBC (NCL)|F": 10,
+      "SC|F": 10,
+      "ST|F": 10
+    },
+    "pwd": 0,
+    "maxRelax": 10,
+    "label": "PSI 2026-27: max 35 on 16.12.2026 (born on or after 16.12.1991)"
+  },
+  "uploads": [
+    {
+      "slot": "photo",
+      "label": "Photograph (passport size, colour)",
+      "from": "photo",
+      "process": "photo",
+      "cm": {
+        "w": 3.5,
+        "h": 4.5
+      },
+      "dpi": 200,
+      "kb": {
+        "min": 0,
+        "max": 15
+      }
+    },
+    {
+      "slot": "signature",
+      "label": "Signature",
+      "from": "signature",
+      "process": "ink",
+      "cm": {
+        "w": 3.5,
+        "h": 1.5
+      },
+      "dpi": 200,
+      "kb": {
+        "min": 0,
+        "max": 15
+      }
+    }
+  ]
+}

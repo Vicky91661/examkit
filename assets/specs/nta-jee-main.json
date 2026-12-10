@@ -1,0 +1,14 @@
+{ "id": "nta-jee-main", "name": "JEE Main", "body": "NTA", "group": "Engineering & Medical",
+  "specVersion": 2, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+  "notes": [
+    "Checked against the official JEE (Main) 2027 Information Bulletin.",
+    "Photo: colour, white background, face about 80% of the frame, ears visible, no mask. The bulletin sets only file size, not pixel size; ExamKit makes a standard 3.5 × 4.5 cm photo.",
+    "A live photograph is also captured during the application.",
+    "Class 10 certificate/marksheet: PDF, 50–300 KB — use Tools › Compress PDF.",
+    "No age limit for JEE (Main) 2027."
+  ],
+  "uploads": [
+    { "slot": "photo", "label": "Photograph", "from": "photo", "process": "photo", "cm": {"w": 3.5, "h": 4.5}, "dpi": 200, "kb": {"min": 10, "max": 200} },
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "cm": {"w": 3.5, "h": 1.5}, "dpi": 200, "kb": {"min": 10, "max": 100} }
+  ] }

@@ -1,0 +1,13 @@
+{ "id": "kerala-psc-otr", "name": "Kerala PSC (One-Time Registration)", "body": "Kerala PSC", "group": "State PSC", "state": "Kerala",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://www.keralapsc.gov.in/sites/default/files/inline-files/otr.pdf",
+  "notes": [
+    "Checked against the official Kerala PSC One-Time Registration instructions (otr.pdf) and 'Instructions regarding Photo' (photo_0.pdf) on keralapsc.gov.in. Every Kerala PSC exam (KAS, Police Constable, LDC and others) uses the photo and signature saved in your profile.",
+    "Photo: 150 × 200 px (W × H), JPG, up to 30 KB, colour or black-and-white, on a white or light background. Your name and the date the photo was taken must be printed on it. An uploaded photo stays valid for 10 years.",
+    "Signature: 150 × 100 px (W × H), JPG, up to 30 KB.",
+    "Age limits differ for each post, so this preset has no age check. See the notification for the post you are applying to."
+  ],
+  "uploads": [
+    { "slot": "photo", "label": "Photo (with name and date)", "from": "photo", "process": "photo", "px": {"w": 150, "h": 200}, "kb": {"min": 0, "max": 30}, "dateStrip": true },
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "px": {"w": 150, "h": 100}, "kb": {"min": 0, "max": 30} }
+  ] }

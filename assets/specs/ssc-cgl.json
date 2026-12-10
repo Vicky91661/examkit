@@ -1,0 +1,13 @@
+{ "id": "ssc-cgl", "name": "SSC CGL", "body": "SSC", "group": "SSC & Railways",
+  "specVersion": 2, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2025.pdf",
+  "notes": [
+    "Checked against the official SSC Combined Graduate Level Examination 2026 notice (published 21-05-2026). Re-check when the CGL 2027 notice is out.",
+    "SSC does not take an uploaded photo: the application captures it live. Face the camera fully, no cap or spectacles, good light. Do not point the camera at an old photo — such applications are rejected.",
+    "Signature: JPEG/JPG, 10–20 KB, about 6.0 cm × 2.0 cm. Blurred or tiny signatures are rejected.",
+    "Age depends on the post: 18–27, 20–30, 18–30 or 18–32 years on 01-08-2026. The check below uses the widest window (18–32); confirm the limit for your post in the notice."
+  ],
+  "age": {"cutoff": "2026-08-01", "bornNotBefore": "1994-08-02", "bornNotAfter": "2008-08-01", "label": "CGL 2026: 18–32 years on 01-08-2026 (widest; varies by post)"},
+  "uploads": [
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "cm": {"w": 6.0, "h": 2.0}, "dpi": 100, "kb": {"min": 10, "max": 20} }
+  ] }

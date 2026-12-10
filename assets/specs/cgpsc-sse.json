@@ -1,0 +1,17 @@
+{ "id": "cgpsc-sse", "name": "CGPSC State Service Exam", "body": "CGPSC", "group": "State PSC", "state": "Chhattisgarh",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://psc.cg.gov.in/PDFs/advertisement/STATE_SERVICE_EXAMINATION-2025_ADVERTISEMENT%20(26-11-2025).pdf",
+  "notes": [
+    "Checked against the official CGPSC advertisement No. 06/2025 for State Service Examination 2025 (26/11/2025) and corrigenda 05/2025 and 06/2025 (vacancy changes only). This is the latest SSE advertisement on the CGPSC site.",
+    "The advertisement gives no photo or signature sizes, so ExamKit does not generate them for this exam.",
+    "Age is counted on 01.01.2025. Minimum 21. Maximum 30 for candidates from other states; 40 for Chhattisgarh domiciles (35 + 5).",
+    "Chhattisgarh domiciles also get: SC/ST/OBC +5, women +10, PwD +5 — but never above 45 in total.",
+    "Deputy SP (State Police Service) has its own limit: 21–28 with category relaxation; physical standards apply."
+  ],
+  "age": {"cutoff": "2025-01-01", "bornNotBefore": "1995-01-02", "bornNotAfter": "2004-01-01", "domicile": "Chhattisgarh",
+          "relaxation": {"General (UR)": 10, "EWS": 10, "OBC (NCL)": 15, "SC": 15, "ST": 15,
+                         "General (UR)|F": 20, "EWS|F": 20, "OBC (NCL)|F": 25, "SC|F": 25, "ST|F": 25},
+          "pwd": 5, "maxRelax": 15,
+          "label": "SSE 2025 (non-DSP): 21–30 on 01.01.2025; CG domiciles up to 40, max 45 with relaxation"},
+  "uploads": []
+}

@@ -1,0 +1,18 @@
+{ "id": "br-police-si", "name": "Bihar Police SI (Special Branch)", "body": "BPSSC", "group": "State Police", "state": "Bihar",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://bpssc.bihar.gov.in/Notices/Advt.%20No-09-2026%20Pdf.pdf",
+  "notes": [
+    "Checked against the official BPSSC Advt. No. 09/2026 (Police Sub-Inspector, General Closed Cadre, Special Branch). Applications were open 09/07/2026–09/08/2026; re-check for the next advertisement.",
+    "Photo: colour, taken within the last 2 months, white background, 15–25 KB, JPG/JPEG/GIF. The notice gives no pixel size; ExamKit makes a standard 3.5 × 4.5 cm photo.",
+    "Signature: sign separately in English and in Hindi (black or blue ink) on a white background, 15–25 KB.",
+    "Age is counted from the date of birth on your Matric certificate.",
+    "BC and EBC both use the OBC (NCL) limit here (40 years). All reservation, including the 35% for women, is only for Bihar domiciles; others apply as Unreserved.",
+    "Physical standards (height, chest) also apply — see the notice."
+  ],
+  "age": {"cutoff": "2025-08-01", "bornNotBefore": "1988-08-02", "bornNotAfter": "2005-08-01", "domicile": "Bihar",
+          "relaxation": {"General (UR)|F": 3, "EWS|F": 3, "OBC (NCL)": 3, "SC": 5, "ST": 5}, "pwd": 0,
+          "label": "Advt. 09/2026: min 20; max 37 (UR men), 40 (UR women, BC/EBC), 42 (SC/ST) on 01.08.2025"},
+  "uploads": [
+    { "slot": "photo", "label": "Photograph", "from": "photo", "process": "photo", "cm": {"w": 3.5, "h": 4.5}, "dpi": 200, "kb": {"min": 15, "max": 25} },
+    { "slot": "signature", "label": "Signature (English + Hindi)", "from": "signature", "process": "ink", "cm": {"w": 3.5, "h": 1.5}, "dpi": 200, "kb": {"min": 15, "max": 25} }
+  ] }

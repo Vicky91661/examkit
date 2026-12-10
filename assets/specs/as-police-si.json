@@ -1,0 +1,18 @@
+{ "id": "as-police-si", "name": "Assam Police SI (UB / Communication)", "body": "SLPRB Assam", "group": "State Police", "state": "Assam",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://slprbassam.in/pdf/Notice2025/12122025/adv_SI_UB_communication_station_officer_etc.pdf",
+  "notes": [
+    "Checked against the official SLPRB Assam advertisement dated 12-12-2025 for Sub-Inspector (UB), Sub-Inspector (Communication) and other posts.",
+    "The age range here is for SI. The same advertisement sets 20–24 for Station Officer and Squad Commander, and 21–40 for Assistant Jailor.",
+    "Photo: passport size, JPEG/JPG/PNG, up to 450 KB. The advertisement gives no pixel size; ExamKit makes a standard 3.5 × 4.5 cm photo.",
+    "Signature: JPEG/JPG/PNG, up to 100 KB.",
+    "You must be a permanent resident of Assam, so ExamKit gives no age relaxation to candidates from other states.",
+    "SC, ST(P) and ST(H) get 5 years; OBC/MOBC get 3 years (ExamKit uses the OBC (NCL) category for OBC/MOBC)."
+  ],
+  "age": {"cutoff": "2026-01-01", "bornNotBefore": "2000-01-01", "bornNotAfter": "2006-01-01", "domicile": "Assam",
+          "relaxation": {"OBC (NCL)": 3, "SC": 5, "ST": 5}, "pwd": 0,
+          "label": "Advt. dated 12-12-2025: SI 20–26 on 01-01-2026; +3 OBC/MOBC, +5 SC/ST"},
+  "uploads": [
+    { "slot": "photo", "label": "Passport photo", "from": "photo", "process": "photo", "cm": {"w": 3.5, "h": 4.5}, "dpi": 200, "kb": {"min": 0, "max": 450} },
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "cm": {"w": 3.5, "h": 1.5}, "dpi": 200, "kb": {"min": 0, "max": 100} }
+  ] }

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "trustedHostSuffixes": [".gov.in", ".nic.in", "ibps.in", "sbi.bank.in", "slprbassam.in", "ukssscrecruitment.in", "upprpb.in"],
+  "portals": [
+    {"id": "ssc", "name": "SSC (Staff Selection Commission)", "url": "https://ssc.gov.in/", "exams": ["ssc-cgl", "ssc-cpo-si"]},
+    {"id": "upsc", "name": "UPSC Online", "url": "https://upsconline.gov.in/", "exams": ["upsc-cse"]},
+    {"id": "jee-main", "name": "NTA – JEE (Main)", "url": "https://jeemain.nta.nic.in/", "exams": ["nta-jee-main"]},
+    {"id": "neet-ug", "name": "NTA – NEET (UG)", "url": "https://neet.nta.nic.in/", "exams": ["nta-neet-ug"]},
+    {"id": "nta", "name": "NTA – all exams", "url": "https://exams.nta.nic.in/", "exams": []},
+    {"id": "ibps", "name": "IBPS", "url": "https://www.ibps.in/", "exams": ["ibps-po"]},
+    {"id": "sbi", "name": "SBI Careers", "url": "https://sbi.bank.in/web/careers", "exams": ["sbi-po"]},
+    {"id": "rrb", "name": "RRB (rrbapply.gov.in)", "url": "https://www.rrbapply.gov.in/", "exams": ["rrb-ntpc"]},
+    {"id": "ctet", "name": "CTET", "url": "https://ctet.nic.in/", "exams": ["ctet"]},
+    {"id": "bpssc", "name": "BPSSC (Bihar Police SI)", "url": "https://bpssc.bihar.gov.in/", "exams": ["br-police-si"], "state": "Bihar"},
+    {"id": "csbc", "name": "CSBC (Bihar Constable)", "url": "https://csbc.bihar.gov.in/", "exams": ["br-police-constable"], "state": "Bihar"},
+    {"id": "upprpb-otr", "name": "UP Police OTR (upprpb.in)", "url": "https://www.upprpb.in/", "exams": ["up-police-si"], "state": "Uttar Pradesh"},
+    {"id": "uppbpb", "name": "UP Police Recruitment Board", "url": "https://uppbpb.gov.in/", "exams": [], "state": "Uttar Pradesh"},
+    {"id": "uppsc", "name": "UPPSC", "url": "https://uppsc.up.nic.in/", "exams": ["uppsc-pcs"], "state": "Uttar Pradesh"},
+    {"id": "mpesb", "name": "MP Employee Selection Board", "url": "https://esb.mp.gov.in/", "exams": ["mp-police-constable", "mp-police-asi"], "state": "Madhya Pradesh"},
+    {"id": "mponline", "name": "MP Online", "url": "https://www.mponline.gov.in/portal/", "exams": [], "state": "Madhya Pradesh"},
+    {"id": "mppsc", "name": "MPPSC", "url": "https://mppsc.mp.gov.in/", "exams": ["mppsc-sse"], "state": "Madhya Pradesh"},
+    {"id": "cgpsc", "name": "CGPSC", "url": "https://psc.cg.gov.in/", "exams": ["cgpsc-sse"], "state": "Chhattisgarh"},
+    {"id": "tnusrb", "name": "TNUSRB", "url": "https://www.tnusrb.tn.gov.in/", "exams": ["tn-police-si", "tn-police-constable"], "state": "Tamil Nadu"},
+    {"id": "hssc", "name": "HSSC", "url": "https://hssc.gov.in/", "exams": ["hr-police-constable"], "state": "Haryana"},
+    {"id": "ojas", "name": "OJAS Gujarat", "url": "https://ojas.gujarat.gov.in/", "exams": ["gj-police-lrd", "gj-police-psi"], "state": "Gujarat"},
+    {"id": "wbprb", "name": "WB Police Recruitment Board", "url": "https://prb.wb.gov.in/", "exams": ["wb-police-constable", "wb-police-si"], "state": "West Bengal"},
+    {"id": "slprb-assam", "name": "SLPRB Assam", "url": "https://slprbassam.in/", "exams": ["as-police-constable", "as-police-si"], "state": "Assam"},
+    {"id": "apsc", "name": "APSC", "url": "https://apsc.nic.in/", "exams": ["apsc-cce"], "state": "Assam"},
+    {"id": "uksssc", "name": "UKSSSC Recruitment", "url": "https://ukssscrecruitment.in/", "exams": ["uk-police-constable", "uk-police-si"], "state": "Uttarakhand"},
+    {"id": "kerala-psc", "name": "Kerala PSC Thulasi", "url": "https://thulasi.psc.kerala.gov.in/", "exams": ["kerala-psc-otr"], "state": "Kerala"},
+    {"id": "mahapolice", "name": "Maharashtra Police", "url": "https://www.mahapolice.gov.in/", "exams": ["mh-police-constable"], "state": "Maharashtra"}
+  ]
+}

@@ -1,0 +1,11 @@
+{ "id": "ctet", "name": "CTET", "body": "CBSE", "group": "Teaching",
+  "specVersion": 2, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf",
+  "notes": [
+    "Checked against the official CTET September 2026 Information Bulletin. Re-check when the next session's bulletin is out.",
+    "Photo and signature must be JPG/JPEG."
+  ],
+  "uploads": [
+    { "slot": "photo", "label": "Photograph", "from": "photo", "process": "photo", "cm": {"w": 3.5, "h": 4.5}, "dpi": 200, "kb": {"min": 10, "max": 100} },
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "cm": {"w": 3.5, "h": 1.5}, "dpi": 200, "kb": {"min": 3, "max": 30} }
+  ] }

@@ -1,0 +1,17 @@
+{ "id": "br-police-constable", "name": "Bihar Police Constable", "body": "CSBC", "group": "State Police", "state": "Bihar",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://csbc.bihar.gov.in/Advt/Advt-01-2025-Constables.pdf",
+  "notes": [
+    "Checked against the official CSBC Advt. No. 01/2025 (Constables in Bihar Police and BSAP). Re-check when the next constable advertisement is out.",
+    "Photo: colour, taken within the last 2 months, white background, 15–25 KB, JPG/JPEG/GIF. The notice gives no pixel size; ExamKit makes a standard 3.5 × 4.5 cm photo.",
+    "Signature: sign separately in English and in Hindi (black or blue ink) on a white background, 15–25 KB.",
+    "Two cutoff dates: minimum age 18 on 01-08-2025, maximum age counted on 01-08-2023. The check below already uses both.",
+    "BC and EBC use the OBC (NCL) setting: men +2, women +3 years. SC/ST +5. Home Guards get 5 more years. Caste reservation is only for Bihar domiciles."
+  ],
+  "age": {"cutoff": "2025-08-01", "bornNotBefore": "1998-08-02", "bornNotAfter": "2007-08-01", "domicile": "Bihar",
+          "relaxation": {"OBC (NCL)": 2, "OBC (NCL)|F": 3, "SC": 5, "ST": 5}, "pwd": 0,
+          "label": "Advt. 01/2025: min 18 on 01-08-2025; max 25 (UR) on 01-08-2023"},
+  "uploads": [
+    { "slot": "photo", "label": "Photograph", "from": "photo", "process": "photo", "cm": {"w": 3.5, "h": 4.5}, "dpi": 200, "kb": {"min": 15, "max": 25} },
+    { "slot": "signature", "label": "Signature (English + Hindi)", "from": "signature", "process": "ink", "cm": {"w": 3.5, "h": 1.5}, "dpi": 200, "kb": {"min": 15, "max": 25} }
+  ] }

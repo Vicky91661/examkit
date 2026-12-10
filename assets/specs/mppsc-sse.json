@@ -1,0 +1,15 @@
+{ "id": "mppsc-sse", "name": "MPPSC State Service Exam", "body": "MPPSC", "group": "State PSC", "state": "Madhya Pradesh",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_State_Service_Exam_2026_Dated_31_12_2025.pdf",
+  "notes": [
+    "Checked against the official MPPSC advertisement No. 29/2025 for State Service Examination 2026 (dated 31.12.2025). The 2027 cycle will need its own advertisement.",
+    "Apply on MP Online. The advertisement gives no photo or signature size, so ExamKit does not generate them for this exam.",
+    "Age is counted on 01.01.2026, from the date of birth on your Class 10 marksheet.",
+    "Non-uniformed posts: 21–40. Uniformed posts (police, excise, jail, transport): 21–33.",
+    "SC, ST, OBC, women (all categories), PwD, government employees: +5 years — only for MP domiciles. With every relaxation the limit is still at most 45 (38 for uniformed posts). The check below is for non-uniformed posts."
+  ],
+  "age": {"cutoff": "2026-01-01", "bornNotBefore": "1986-01-02", "bornNotAfter": "2005-01-01", "domicile": "Madhya Pradesh",
+          "relaxation": {"General (UR)|F": 5, "EWS|F": 5, "OBC (NCL)": 5, "SC": 5, "ST": 5}, "pwd": 5, "maxRelax": 5,
+          "label": "SSE 2026 (non-uniformed): 21–40 on 01.01.2026, at most 45 with relaxation"},
+  "uploads": []
+}

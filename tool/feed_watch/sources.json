@@ -1,0 +1,30 @@
+{
+  "_comment": "Official pages whose notice links the watcher reads (checked 2026-12-10). include/exclude are regexes on the link URL or text; the default include is a PDF link. Pages that build their lists with scripts are in manual_checks.",
+  "sources": [
+    {"id": "uppbpb", "name": "UP Police Recruitment Board", "url": "https://uppbpb.gov.in/", "examIds": ["up-police-si"]},
+    {"id": "uksssc", "name": "UKSSSC (Uttarakhand)", "url": "https://sssc.uk.gov.in/", "examIds": ["uk-police-si", "uk-police-constable"]},
+    {"id": "jee-main", "name": "NTA – JEE (Main)", "url": "https://jeemain.nta.nic.in/", "examIds": ["nta-jee-main"]},
+    {"id": "neet-ug", "name": "NTA – NEET (UG)", "url": "https://neet.nta.nic.in/", "examIds": ["nta-neet-ug"]},
+    {"id": "ctet", "name": "CTET", "url": "https://ctet.nic.in/", "examIds": ["ctet"]},
+    {"id": "bpssc", "name": "BPSSC (Bihar Police SI)", "url": "https://bpssc.bihar.gov.in/", "examIds": ["br-police-si"]},
+    {"id": "csbc", "name": "CSBC (Bihar Constable)", "url": "https://csbc.bihar.gov.in/", "examIds": ["br-police-constable"]},
+    {"id": "mppsc", "name": "MPPSC", "url": "https://mppsc.mp.gov.in/", "examIds": ["mppsc-sse"]},
+    {"id": "cgpsc", "name": "CGPSC", "url": "https://psc.cg.gov.in/Notifications.php", "examIds": ["cgpsc-sse"]},
+    {"id": "hssc", "name": "HSSC (Haryana)", "url": "https://hssc.gov.in/publicNotice", "include": "/file/[0-9a-f-]+/publicNotice", "examIds": ["hr-police-constable"]},
+    {"id": "ojas", "name": "OJAS Gujarat", "url": "https://ojas.gujarat.gov.in/", "examIds": ["gj-police-lrd", "gj-police-psi"]},
+    {"id": "apsc", "name": "APSC (Assam)", "url": "https://apsc.nic.in/", "examIds": ["apsc-cce"]},
+    {"id": "mahapolice", "name": "Maharashtra Police", "url": "https://www.mahapolice.gov.in/", "exclude": "external_links", "examIds": ["mh-police-constable"]}
+  ],
+  "manual_checks": [
+    {"name": "SSC", "url": "https://ssc.gov.in/", "why": "notice board loads by script"},
+    {"name": "UPSC", "url": "https://upsc.gov.in/whats-new", "why": "list loads by script"},
+    {"name": "UPPSC", "url": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx", "why": "list loads by script"},
+    {"name": "RRB", "url": "https://www.rrbapply.gov.in/", "why": "loads by script"},
+    {"name": "NTA (all exams)", "url": "https://exams.nta.nic.in/", "why": "blocks automated readers"},
+    {"name": "IBPS", "url": "https://www.ibps.in/", "why": "server refuses the connection"},
+    {"name": "MP ESB", "url": "https://esb.mp.gov.in/", "why": "list loads by script"},
+    {"name": "WB Police Recruitment Board", "url": "https://prb.wb.gov.in/", "why": "list loads by script"},
+    {"name": "TNUSRB", "url": "https://www.tnusrb.tn.gov.in/", "why": "certificate chain incomplete"},
+    {"name": "SLPRB Assam", "url": "https://slprbassam.in/", "why": "certificate chain incomplete"}
+  ]
+}

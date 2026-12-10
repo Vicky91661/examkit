@@ -1,0 +1,18 @@
+{ "id": "apsc-cce", "name": "APSC Combined Competitive Exam (CCE)", "body": "APSC", "group": "State PSC", "state": "Assam",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://apsc.nic.in/advt_2026/Advt_CCE-2025.pdf",
+  "notes": [
+    "Checked against the official APSC Advt. No. 01/2026 dated 10 April 2026 (Combined Competitive Preliminary Examination, 2025).",
+    "Photo: recent (not older than 3 months), 50–200 KB. The advertisement gives no pixel size; ExamKit makes a standard 3.5 × 4.5 cm photo.",
+    "Signature: 50–200 KB.",
+    "Age is counted only from your Matriculation/HSLC/HSSLC admit card, pass certificate or marksheet.",
+    "SC, ST(P) and ST(H) get 5 years (up to 43); OBC/MOBC get 3 years (up to 41); PwBD get 10 years.",
+    "You must be able to speak Assamese or another official or tribal language of the state."
+  ],
+  "age": {"cutoff": "2025-01-01", "bornNotBefore": "1986-01-02", "bornNotAfter": "2004-01-01",
+          "relaxation": {"OBC (NCL)": 3, "SC": 5, "ST": 5}, "pwd": 10,
+          "label": "Advt. 01/2026: 21–38 on 01.01.2025; +3 OBC/MOBC, +5 SC/ST, +10 PwBD"},
+  "uploads": [
+    { "slot": "photo", "label": "Photograph", "from": "photo", "process": "photo", "cm": {"w": 3.5, "h": 4.5}, "dpi": 200, "kb": {"min": 50, "max": 200} },
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "cm": {"w": 3.5, "h": 1.5}, "dpi": 200, "kb": {"min": 50, "max": 200} }
+  ] }

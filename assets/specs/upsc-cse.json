@@ -1,0 +1,15 @@
+{ "id": "upsc-cse", "name": "Civil Services (CSE)", "body": "UPSC", "group": "Civil Services",
+  "specVersion": 2, "lastVerified": "2026-12-10", "verified": false,
+  "sourceUrl": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "notes": [
+    "Partly checked: age limits and the signature rule come from the official CSE 2026 notice (No. 05/2026-CSE). Photo and signature sizes are on the login-only UPSC portal and are NOT yet confirmed.",
+    "Signature: sign three times, one below the other, on plain white paper in black ink, and upload that single image.",
+    "A live photograph is also captured while filling the Common Application Form (CAF).",
+    "Photo must show your name and the date the photo was taken; this kit prints both under the photo.",
+    "Use the same photo you will carry to the exam."
+  ],
+  "age": {"cutoff": "2026-08-01", "bornNotBefore": "1994-08-02", "bornNotAfter": "2005-08-01", "label": "CSE 2026 notice: 21–32 years on 01.08.2026"},
+  "uploads": [
+    { "slot": "photo", "label": "Photograph with name and date", "from": "photo", "process": "photo", "px": {"w": 500, "h": 600}, "kb": {"min": 20, "max": 300}, "dateStrip": true },
+    { "slot": "signature", "label": "Signature (3 times)", "from": "signature", "process": "ink", "px": {"w": 600, "h": 350}, "kb": {"min": 20, "max": 300} }
+  ] }

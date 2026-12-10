@@ -1,0 +1,18 @@
+{ "id": "wb-police-constable", "name": "West Bengal Police Constable", "body": "WBPRB", "group": "State Police", "state": "West Bengal",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://prb.wb.gov.in/uploads/recruitment/170973908876971.pdf",
+  "notes": [
+    "Checked against the official WBPRB 'Information to Applicants' for Constables in West Bengal Police – 2024. This is the latest constable notice on prb.wb.gov.in; re-check when a new one is out.",
+    "Photo: recent (not more than 3 months old) colour passport photo on a white background, JPG, 10–50 KB, 138 × 177 px (3.5 × 4.5 cm). No selfies or photos cropped from group pictures.",
+    "Signature: full name and surname in long hand, JPG, 5–20 KB, 350 × 63 px (9.2 × 1.7 cm).",
+    "Age is counted from the date of birth on your Madhyamik (or equivalent) admit card or certificate.",
+    "SC/ST/OBC-A/OBC-B candidates of other states are treated as General, so the age relaxation is for West Bengal candidates only. OBC-A and OBC-B both use the OBC (NCL) limit here.",
+    "You must be able to speak, read and write Bengali; this does not apply to permanent residents of the Darjeeling and Kalimpong hill sub-divisions."
+  ],
+  "age": {"cutoff": "2024-01-01", "bornNotBefore": "1993-01-02", "bornNotAfter": "2006-01-01", "domicile": "West Bengal",
+          "relaxation": {"OBC (NCL)": 3, "SC": 5, "ST": 5}, "pwd": 0,
+          "label": "2024 notice: 18–30 on 01.01.2024; +3 OBC-A/B, +5 SC/ST"},
+  "uploads": [
+    { "slot": "photo", "label": "Photograph", "from": "photo", "process": "photo", "px": {"w": 138, "h": 177}, "kb": {"min": 10, "max": 50} },
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "px": {"w": 350, "h": 63}, "kb": {"min": 5, "max": 20} }
+  ] }

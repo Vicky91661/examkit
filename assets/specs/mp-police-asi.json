@@ -1,0 +1,15 @@
+{ "id": "mp-police-asi", "name": "MP Police ASI (Ministerial) / Subedar (Steno)", "body": "MPESB", "group": "State Police", "state": "Madhya Pradesh",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://esb.mp.gov.in/rulebooks/RB_2026/Steno_ASI_2026_Rulebook_17092026.pdf",
+  "notes": [
+    "Checked against the official MPESB rule book for Subedar (Ministerial) Stenographer and Assistant Sub-Inspector (Ministerial) direct recruitment 2026 (17/09/2026). Written exam from 03.11.2026.",
+    "Upload is ONE scanned image: colour photo on top, signature below, white background, as on MP Online. The rule book gives no pixel or KB size, so ExamKit does not generate this image yet.",
+    "The photo must show your name and the date it was taken (use the name-and-date option in Photo Sheet).",
+    "Age on 08.10.2026: max 33. MP domiciles: women of all categories and SC/ST/OBC men up to 38. Other states: max 33, no relaxation. The rule book does not print a minimum age.",
+    "ASI (Ministerial) needs a computer qualification listed in the rule book (diploma, COPA, DOEACC etc.)."
+  ],
+  "age": {"cutoff": "2026-10-08", "bornNotBefore": "1993-10-09", "domicile": "Madhya Pradesh",
+          "relaxation": {"General (UR)|F": 5, "EWS|F": 5, "OBC (NCL)": 5, "SC": 5, "ST": 5}, "pwd": 0,
+          "label": "2026: max 33 on 08.10.2026 (38 for MP women and MP SC/ST/OBC men)"},
+  "uploads": []
+}

@@ -1,0 +1,18 @@
+{ "id": "ibps-po", "name": "IBPS PO / MT", "body": "IBPS", "group": "Banking",
+  "specVersion": 2, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+  "notes": [
+    "Checked against the official IBPS CRP PO/MT-XVI notification (dated 01.07.2026). Next cycle may change; re-check when a new notification is out.",
+    "A live photograph is also captured with your webcam/phone camera during the application.",
+    "Signature must not be in capital letters; sign in black ink.",
+    "Declaration (English, not capitals): \"I, ____ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.\"",
+    "Also upload your 10th certificate (and Clause J(ix) certificate if applicable) as a PDF, A4, up to 500 KB — use Tools › Compress PDF."
+  ],
+  "age": {"cutoff": "2026-07-01", "bornNotBefore": "1996-07-02", "bornNotAfter": "2006-07-01",
+          "label": "CRP PO/MT-XVI: 20–30 years as on 01.07.2026"},
+  "uploads": [
+    { "slot": "photo", "label": "Photograph", "from": "photo", "process": "photo", "px": {"w": 200, "h": 230}, "kb": {"min": 20, "max": 50} },
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "px": {"w": 140, "h": 60}, "kb": {"min": 10, "max": 20} },
+    { "slot": "left_thumb", "label": "Left thumb impression", "from": "leftThumb", "process": "ink", "px": {"w": 240, "h": 240}, "kb": {"min": 20, "max": 50} },
+    { "slot": "declaration", "label": "Handwritten declaration", "from": "declaration", "process": "ink", "px": {"w": 800, "h": 400}, "kb": {"min": 50, "max": 100} }
+  ] }

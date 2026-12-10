@@ -1,0 +1,216 @@
+import 'dart:io';
+import 'dart:isolate';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:image/image.dart' as img;
+
+import '../../../core/imaging/image_pipeline.dart';
+import '../../../core/imaging/image_spec.dart';
+import '../../../core/storage/app_files.dart';
+import '../../../l10n/l10n.dart';
+import '../../../l10n/labels.dart';
+import '../../../shared/widgets.dart';
+
+/// Resize any photo to custom pixels or centimetres and a KB window, for
+/// exams that are not in the catalog or for everyday use.
+class ResizeScreen extends StatefulWidget {
+  const ResizeScreen({super.key, this.initial});
+  final Uint8List? initial;
+
+  @override
+  State<ResizeScreen> createState() => _ResizeScreenState();
+}
+
+class _ResizeScreenState extends State<ResizeScreen> {
+  Uint8List? _src;
+  int _srcW = 0, _srcH = 0;
+  bool _cm = false;
+  ImageProcess _process = ImageProcess.none;
+  final _w = TextEditingController();
+  final _h = TextEditingController();
+  final _dpi = TextEditingController(text: '200');
+  final _minKb = TextEditingController(text: '10');
+  final _maxKb = TextEditingController(text: '50');
+  bool _busy = false;
+  File? _out;
+  ProcessResult? _result;
+
+  @override
+  void dispose() {
+    for (final c in [_w, _h, _dpi, _minKb, _maxKb]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initial != null) _setSource(widget.initial!);
+  }
+
+  Future<void> _pick() async {
+    final picked = await pickImage(context);
+    if (picked == null) return;
+    await _setSource(picked.bytes);
+  }
+
+  Future<void> _setSource(Uint8List bytes) async {
+    final dims = await Isolate.run(() {
+      final i = img.decodeImage(bytes);
+      if (i == null) return null;
+      final o = img.bakeOrientation(i);
+      return (o.width, o.height);
+    });
+    if (dims == null) {
+      if (mounted) showSnack(context, context.l10n.notAnImage);
+      return;
+    }
+    setState(() {
+      _src = bytes;
+      _srcW = dims.$1;
+      _srcH = dims.$2;
+      _out = null;
+      _result = null;
+    });
+  }
+
+  ImageSpec? _spec() {
+    final minKb = double.tryParse(_minKb.text) ?? 0;
+    final maxKb = double.tryParse(_maxKb.text);
+    if (maxKb == null || maxKb <= minKb) {
+      showSnack(context, context.l10n.errMaxKb);
+      return null;
+    }
+    if (_cm) {
+      final w = double.tryParse(_w.text), h = double.tryParse(_h.text);
+      if (w == null || h == null) {
+        showSnack(context, context.l10n.errCmNeeded);
+        return null;
+      }
+      return ImageSpec(widthCm: w, heightCm: h, dpi: int.tryParse(_dpi.text) ?? 200,
+          minKb: minKb, maxKb: maxKb, process: _process);
+    }
+    var w = int.tryParse(_w.text), h = int.tryParse(_h.text);
+    if (w == null && h == null) {
+      w = _srcW;
+      h = _srcH;
+    } else {
+      h ??= (w! * _srcH / _srcW).round();
+      w ??= (h * _srcW / _srcH).round();
+    }
+    return ImageSpec(widthPx: w, heightPx: h, minKb: minKb, maxKb: maxKb, process: _process);
+  }
+
+  Future<void> _run() async {
+    final spec = _spec();
+    if (spec == null || _src == null) return;
+    setState(() => _busy = true);
+    try {
+      final r = await processImageInBackground(_src!, spec);
+      final f = await AppFiles.saveExport('resized',
+          'photo_${spec.targetWidth}x${spec.targetHeight}_${DateTime.now().millisecondsSinceEpoch}.jpg',
+          r.bytes);
+      setState(() {
+        _result = r;
+        _out = f;
+      });
+    } catch (e) {
+      if (mounted) showSnack(context, context.l10n.error(e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final num = [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))];
+    final l = context.l10n;
+    return Scaffold(
+      appBar: AppBar(title: Text(l.toolResize)),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          if (_src == null)
+            EmptyHint(icon: Icons.add_photo_alternate_outlined, text: l.pickPhotoToResize)
+          else
+            Row(children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.memory(_src!, width: 72, height: 72, fit: BoxFit.cover, cacheWidth: 200),
+              ),
+              const SizedBox(width: 12),
+              Text('${l.originalInfo(_srcW, _srcH)}\n${AppFiles.sizeLabel(_src!.length)}'),
+            ]),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: _pick,
+            icon: const Icon(Icons.photo_library_outlined),
+            label: Text(_src == null ? l.pickPhoto : l.changePhoto),
+          ),
+          const SizedBox(height: 16),
+          SegmentedButton<bool>(
+            segments: [
+              ButtonSegment(value: false, label: Text(l.pixels)),
+              ButtonSegment(value: true, label: Text(l.centimetres)),
+            ],
+            selected: {_cm},
+            onSelectionChanged: (s) => setState(() => _cm = s.first),
+          ),
+          const SizedBox(height: 12),
+          Row(children: [
+            Expanded(child: TextField(controller: _w, inputFormatters: num,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: _cm ? l.widthCm : l.widthPx,
+                    border: const OutlineInputBorder()))),
+            const SizedBox(width: 12),
+            Expanded(child: TextField(controller: _h, inputFormatters: num,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: _cm ? l.heightCm : l.heightPx,
+                    border: const OutlineInputBorder()))),
+            if (_cm) ...[
+              const SizedBox(width: 12),
+              SizedBox(width: 80, child: TextField(controller: _dpi, inputFormatters: num,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(labelText: 'DPI', border: OutlineInputBorder()))),
+            ],
+          ]),
+          if (!_cm)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(l.keepProportions),
+            ),
+          const SizedBox(height: 12),
+          Row(children: [
+            Expanded(child: TextField(controller: _minKb, inputFormatters: num,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: l.minKb, border: const OutlineInputBorder()))),
+            const SizedBox(width: 12),
+            Expanded(child: TextField(controller: _maxKb, inputFormatters: num,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: l.maxKb, border: const OutlineInputBorder()))),
+          ]),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<ImageProcess>(
+            initialValue: _process,
+            decoration: InputDecoration(labelText: l.thisIsA, border: const OutlineInputBorder()),
+            items: [
+              DropdownMenuItem(value: ImageProcess.none, child: Text(l.kindAnyPhoto)),
+              DropdownMenuItem(value: ImageProcess.photo, child: Text(l.kindPassport)),
+              DropdownMenuItem(value: ImageProcess.ink, child: Text(l.kindSignature)),
+            ],
+            onChanged: (v) => setState(() => _process = v ?? ImageProcess.none),
+          ),
+          const SizedBox(height: 16),
+          BusyButton(label: l.resizeButton, busy: _busy, onPressed: _src == null ? null : _run,
+              icon: Icons.photo_size_select_large),
+          const SizedBox(height: 16),
+          if (_out != null && _result != null)
+            OutputCard(file: _out!, title: l.resizedPhoto, checks: _result!.checks,
+                preview: _result!.bytes),
+        ],
+      ),
+    );
+  }
+}

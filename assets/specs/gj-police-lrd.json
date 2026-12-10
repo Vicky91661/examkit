@@ -1,0 +1,70 @@
+{
+  "id": "gj-police-lrd",
+  "name": "Gujarat Police Lokrakshak (Constable)",
+  "body": "GPRB",
+  "group": "State Police",
+  "state": "Gujarat",
+  "specVersion": 1,
+  "lastVerified": "2026-12-10",
+  "verified": true,
+  "sourceUrl": "https://gprb.gujarat.gov.in/ViewDocument.aspx?CDID=8522e6646d748ed9fc2b483235452b21",
+  "notes": [
+    "Checked against the official Gujarat Police Recruitment Board detailed notice for Lokrakshak Cadre 2026-27 (Unarmed/Armed Police Constable, Jail Sepoy, SRPF), Advt. No. GPRB/202627/1 (26.11.2026). Apply on ojas.gujarat.gov.in from 26.11.2026 (14:00) to 16.12.2026 (23:59).",
+    "Photo: recent colour passport-size photo, JPG, not more than 15 KB. Signature: clearly readable, JPG, not more than 15 KB. Upload them separately. The notice gives no pixel size; ExamKit makes a standard 3.5 × 4.5 cm photo.",
+    "Women of the General category: +5 years. Reserved-category men (SC, ST, SEBC, EWS of Gujarat): +5. Reserved-category women: +10 (max 45). Only candidates from Gujarat get reserved-category benefits. Choose OBC (NCL) for SEBC in the age check.",
+    "Ex-servicemen: service period + 3 years. Sportspersons: +5 more (max 45).",
+    "Education: Class 12 (HSC). Basic computer knowledge and Gujarati/Hindi required."
+  ],
+  "age": {
+    "cutoff": "2026-12-16",
+    "bornNotBefore": "1993-12-16",
+    "bornNotAfter": "2008-12-16",
+    "domicile": "Gujarat",
+    "relaxation": {
+      "General (UR)|F": 5,
+      "EWS": 5,
+      "OBC (NCL)": 5,
+      "SC": 5,
+      "ST": 5,
+      "EWS|F": 10,
+      "OBC (NCL)|F": 10,
+      "SC|F": 10,
+      "ST|F": 10
+    },
+    "pwd": 0,
+    "maxRelax": 12,
+    "label": "Lokrakshak 2026-27: 18–33 on 16.12.2026 (born 16.12.1993–16.12.2008)"
+  },
+  "uploads": [
+    {
+      "slot": "photo",
+      "label": "Photograph (passport size, colour)",
+      "from": "photo",
+      "process": "photo",
+      "cm": {
+        "w": 3.5,
+        "h": 4.5
+      },
+      "dpi": 200,
+      "kb": {
+        "min": 0,
+        "max": 15
+      }
+    },
+    {
+      "slot": "signature",
+      "label": "Signature",
+      "from": "signature",
+      "process": "ink",
+      "cm": {
+        "w": 3.5,
+        "h": 1.5
+      },
+      "dpi": 200,
+      "kb": {
+        "min": 0,
+        "max": 15
+      }
+    }
+  ]
+}

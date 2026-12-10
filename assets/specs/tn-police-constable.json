@@ -1,0 +1,14 @@
+{ "id": "tn-police-constable", "name": "TN Police Constable Gr. II (Common Recruitment)", "body": "TNUSRB", "group": "State Police", "state": "Tamil Nadu",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://www.tnusrb.tn.gov.in/pdfs/Notification_CR_2025.pdf",
+  "notes": [
+    "Checked against the official TNUSRB Notification 2/2025 (Common Recruitment: Grade II Police Constables, Jail Warders, Firemen; Tamil). Re-check when the next notification is out.",
+    "The notification asks for an image of your left-hand thumb impression in the document upload section, but gives no photo, signature or thumb sizes — so ExamKit does not generate them for this exam. Use the sizes shown on the TNUSRB portal.",
+    "Age on 01.07.2025: OC 18–26. BC, BC(M), MBC/DNC: up to 28. SC, SC(A), ST and transgender: up to 31. Destitute widows: 37. Ex-servicemen/ex-CAPF: 47. Choose OBC (NCL) for BC/MBC in the age check.",
+    "Exam fee ₹250, online only."
+  ],
+  "age": {"cutoff": "2025-07-01", "bornNotBefore": "1999-07-02", "bornNotAfter": "2007-07-01",
+          "relaxation": {"OBC (NCL)": 2, "SC": 5, "ST": 5}, "pwd": 0,
+          "label": "Constable 2025: 18–26 (OC) on 01.07.2025"},
+  "uploads": []
+}

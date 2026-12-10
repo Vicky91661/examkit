@@ -1,0 +1,16 @@
+{ "id": "up-police-si", "name": "UP Police SI / Platoon Commander", "body": "UPPRPB", "group": "State Police", "state": "Uttar Pradesh",
+  "specVersion": 1, "lastVerified": "2026-12-10", "verified": true,
+  "sourceUrl": "https://uppbpb.gov.in/FilesUploaded/Notice/1-%20Application%20Form%20Vigyapti%20Dated-04.12.20261e36f29e-6d40-44e1-afef-f0d3ddc6d69f.pdf",
+  "notes": [
+    "Checked against the official UPPRPB notice for SI Civil Police and equivalent posts, Direct Recruitment-2026 (dated 04.12.2026).",
+    "No photo upload: the form takes a live (real-time) photo. No cap, no uniform, eyes clearly visible, no glare on glasses, not blurred.",
+    "Signature: black pen on white paper inside a 50 mm × 20 mm box, in running letters (not block letters). Upload as JPG/JPEG, 140 × 60 px, 30–50 KB.",
+    "Age 21–28 on 01-07-2026. SC, ST and OBC of Uttar Pradesh get 5 years. Platoon Commander / Armed Police / SSF (men only) allow birth from 01-07-1998.",
+    "Women can apply only for SI Civil Police."
+  ],
+  "age": {"cutoff": "2026-07-01", "bornNotBefore": "1998-07-02", "bornNotAfter": "2005-07-01", "domicile": "Uttar Pradesh",
+          "relaxation": {"OBC (NCL)": 5, "SC": 5, "ST": 5}, "pwd": 0,
+          "label": "SI Civil Police 2026: 21–28 years on 01-07-2026"},
+  "uploads": [
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "px": {"w": 140, "h": 60}, "kb": {"min": 30, "max": 50} }
+  ] }
