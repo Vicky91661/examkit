@@ -65,9 +65,13 @@ void main() {
       }
     });
 
-    test('every exam id is in the catalog', () {
+    test('every exam id is in the catalog; only job notices may have none', () {
       for (final n in feed.notices) {
-        expect(examIds, contains(n.examId), reason: n.id);
+        if (n.examId == null) {
+          expect(n.job, isNotNull, reason: '${n.id}: a notice without examId must be a job');
+        } else {
+          expect(examIds, contains(n.examId), reason: n.id);
+        }
       }
     });
 
