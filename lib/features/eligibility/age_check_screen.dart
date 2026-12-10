@@ -10,6 +10,7 @@ import '../exams/data/exam_repository.dart';
 import '../profile/data/profile_repository.dart';
 import '../profile/data/profile_schema.dart';
 import 'age_rules.dart';
+import '../../app/theme.dart';
 
 /// Age eligibility from the profile's date of birth, category and PwD
 /// status. With [examId], uses that exam's preset; otherwise the student
@@ -175,12 +176,12 @@ class _ResultCard extends StatelessWidget {
     final ok = result.verdict == AgeVerdict.eligible;
     final a = result.age;
     return Card(
-      color: ok ? Colors.green.withValues(alpha: 0.12) : theme.colorScheme.errorContainer,
+      color: ok ? AppColors.successSoft : theme.colorScheme.errorContainer,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Icon(ok ? Icons.check_circle : Icons.cancel, color: ok ? Colors.green.shade700 : theme.colorScheme.error),
+            Icon(ok ? Icons.check_circle : Icons.cancel, color: ok ? AppColors.success : theme.colorScheme.error),
             const SizedBox(width: 8),
             Expanded(
               child: Text(

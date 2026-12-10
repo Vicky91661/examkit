@@ -1891,7 +1891,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInTitle.
   ///
   /// In en, this message translates to:
-  /// **'Sign in with your phone number'**
+  /// **'Sign in with Google'**
   String get signInTitle;
 
   /// No description provided for @signInWhy.
@@ -1899,72 +1899,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Optional. Signing in lets you back up your profile and Vault to the cloud and restore them on a new phone. Everything else works without an account.'**
   String get signInWhy;
-
-  /// No description provided for @sendOtp.
-  ///
-  /// In en, this message translates to:
-  /// **'Send OTP'**
-  String get sendOtp;
-
-  /// No description provided for @invalidMobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid 10-digit mobile number'**
-  String get invalidMobile;
-
-  /// No description provided for @otpSentTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the 6-digit code sent to {phone}'**
-  String otpSentTo(String phone);
-
-  /// No description provided for @otp.
-  ///
-  /// In en, this message translates to:
-  /// **'OTP'**
-  String get otp;
-
-  /// No description provided for @verify.
-  ///
-  /// In en, this message translates to:
-  /// **'Verify'**
-  String get verify;
-
-  /// No description provided for @resendOtp.
-  ///
-  /// In en, this message translates to:
-  /// **'Resend OTP'**
-  String get resendOtp;
-
-  /// No description provided for @resendIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Resend in {seconds} s'**
-  String resendIn(int seconds);
-
-  /// No description provided for @changeNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Change number'**
-  String get changeNumber;
-
-  /// No description provided for @loginInvalidPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'This phone number is not valid.'**
-  String get loginInvalidPhone;
-
-  /// No description provided for @loginInvalidCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Wrong OTP. Check the SMS and try again.'**
-  String get loginInvalidCode;
-
-  /// No description provided for @loginCodeExpired.
-  ///
-  /// In en, this message translates to:
-  /// **'This OTP has expired. Send a new one.'**
-  String get loginCodeExpired;
 
   /// No description provided for @loginTooMany.
   ///
@@ -1987,8 +1921,8 @@ abstract class AppLocalizations {
   /// No description provided for @signedInAs.
   ///
   /// In en, this message translates to:
-  /// **'Signed in as {phone}'**
-  String signedInAs(String phone);
+  /// **'Signed in as {name}'**
+  String signedInAs(String name);
 
   /// No description provided for @cloudBackup.
   ///
@@ -2137,7 +2071,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountCardSignedOutSub.
   ///
   /// In en, this message translates to:
-  /// **'Sign in with your phone number so a lost phone does not mean lost data'**
+  /// **'Sign in with Google so a lost phone does not mean lost data'**
   String get accountCardSignedOutSub;
 
   /// No description provided for @toolMyFiles.
@@ -4353,6 +4287,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Jobs open now: {n}'**
   String homeJobsOpen(int n);
+
+  /// No description provided for @loginNotSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in is not set up for this app yet ({code}). Try again later.'**
+  String loginNotSetUp(String code);
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to ExamKit'**
+  String get welcomeTitle;
+
+  /// No description provided for @welcomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your Google account to keep your profile, documents and applications safe.'**
+  String get welcomeSubtitle;
+
+  /// No description provided for @welcomeSkipWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'You can skip and use everything without an account. But then your profile, documents and applications are kept only on this phone: if you uninstall the app, clear its data, or lose or change the phone, they are gone for good.'**
+  String get welcomeSkipWarning;
+
+  /// No description provided for @welcomeSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get welcomeSkip;
+
+  /// No description provided for @goalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you preparing for?'**
+  String get goalsTitle;
+
+  /// No description provided for @goalsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one or more. Jobs and official notices for these show first; you can change this any time.'**
+  String get goalsHint;
+
+  /// No description provided for @goalsPickOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one'**
+  String get goalsPickOne;
+
+  /// No description provided for @goalsContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue ({n} selected)'**
+  String goalsContinue(int n);
+
+  /// No description provided for @goalsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my goals'**
+  String get goalsEdit;
+
+  /// No description provided for @goalsAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what you are preparing for, to see matching jobs first'**
+  String get goalsAsk;
+
+  /// No description provided for @goalsMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My exam goals'**
+  String get goalsMine;
+
+  /// No description provided for @jobsMyGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'My goals'**
+  String get jobsMyGoals;
+
+  /// No description provided for @goalGroupEntrance.
+  ///
+  /// In en, this message translates to:
+  /// **'Entrance exams'**
+  String get goalGroupEntrance;
+
+  /// No description provided for @goalGroupGovernment.
+  ///
+  /// In en, this message translates to:
+  /// **'Government jobs'**
+  String get goalGroupGovernment;
+
+  /// No description provided for @goalJee.
+  ///
+  /// In en, this message translates to:
+  /// **'JEE (Engineering)'**
+  String get goalJee;
+
+  /// No description provided for @goalNeet.
+  ///
+  /// In en, this message translates to:
+  /// **'NEET UG (Medical)'**
+  String get goalNeet;
+
+  /// No description provided for @goalNeetPg.
+  ///
+  /// In en, this message translates to:
+  /// **'NEET PG'**
+  String get goalNeetPg;
+
+  /// No description provided for @goalCuet.
+  ///
+  /// In en, this message translates to:
+  /// **'CUET (UG)'**
+  String get goalCuet;
+
+  /// No description provided for @goalClat.
+  ///
+  /// In en, this message translates to:
+  /// **'CLAT (Law)'**
+  String get goalClat;
+
+  /// No description provided for @goalCat.
+  ///
+  /// In en, this message translates to:
+  /// **'CAT (MBA)'**
+  String get goalCat;
+
+  /// No description provided for @goalGate.
+  ///
+  /// In en, this message translates to:
+  /// **'GATE'**
+  String get goalGate;
+
+  /// No description provided for @goalUpsc.
+  ///
+  /// In en, this message translates to:
+  /// **'UPSC Civil Services'**
+  String get goalUpsc;
+
+  /// No description provided for @goalStatePsc.
+  ///
+  /// In en, this message translates to:
+  /// **'State PSC / PCS'**
+  String get goalStatePsc;
+
+  /// No description provided for @goalSsc.
+  ///
+  /// In en, this message translates to:
+  /// **'SSC (CGL, CHSL, GD)'**
+  String get goalSsc;
+
+  /// No description provided for @goalRailways.
+  ///
+  /// In en, this message translates to:
+  /// **'Railways (RRB)'**
+  String get goalRailways;
+
+  /// No description provided for @goalBanking.
+  ///
+  /// In en, this message translates to:
+  /// **'Banking (IBPS, SBI, RBI)'**
+  String get goalBanking;
+
+  /// No description provided for @goalPolice.
+  ///
+  /// In en, this message translates to:
+  /// **'Police (Constable, SI)'**
+  String get goalPolice;
+
+  /// No description provided for @goalDefence.
+  ///
+  /// In en, this message translates to:
+  /// **'Defence (NDA, CDS, Agniveer)'**
+  String get goalDefence;
+
+  /// No description provided for @goalTeaching.
+  ///
+  /// In en, this message translates to:
+  /// **'Teaching (TET, CTET)'**
+  String get goalTeaching;
+
+  /// No description provided for @goalJudiciary.
+  ///
+  /// In en, this message translates to:
+  /// **'Judiciary (PCS-J)'**
+  String get goalJudiciary;
+
+  /// No description provided for @goalStateJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Other state govt jobs'**
+  String get goalStateJobs;
+
+  /// No description provided for @homeHello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}'**
+  String homeHello(String name);
+
+  /// No description provided for @homeHelloAnon.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello!'**
+  String get homeHelloAnon;
+
+  /// No description provided for @homeHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your details and documents ready for every form.'**
+  String get homeHeroSub;
+
+  /// No description provided for @homeForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'For you'**
+  String get homeForYou;
+
+  /// No description provided for @toolsGroupForms.
+  ///
+  /// In en, this message translates to:
+  /// **'Forms and files'**
+  String get toolsGroupForms;
+
+  /// No description provided for @toolsGroupPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo, signature and ID'**
+  String get toolsGroupPhotos;
+
+  /// No description provided for @toolsGroupPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF tools'**
+  String get toolsGroupPdf;
+
+  /// No description provided for @profileDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get profileDetails;
+
+  /// No description provided for @profileMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get profileMore;
+
+  /// No description provided for @vaultCertificates.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificates and ID proofs'**
+  String get vaultCertificates;
+
+  /// No description provided for @signInGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get signInGoogle;
+
+  /// No description provided for @signInGoogleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We only see your name and email address. We never post anything or read your mail.'**
+  String get signInGoogleNote;
 
   /// No description provided for @unlockApp.
   ///

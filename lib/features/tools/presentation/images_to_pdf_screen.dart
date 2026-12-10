@@ -12,6 +12,7 @@ import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../../shared/page_editor.dart';
 import '../../../shared/widgets.dart';
+import '../../../app/theme.dart';
 
 /// One page: the untouched photo, how it is edited, and the result.
 class _Page {
@@ -350,7 +351,7 @@ class _ImagesToPdfScreenState extends State<ImagesToPdfScreen> {
       padding: const EdgeInsets.all(16),
       children: [
         const SizedBox(height: 8),
-        Icon(Icons.check_circle, size: 56, color: Colors.green.shade600),
+        Icon(Icons.check_circle, size: 56, color: AppColors.success),
         const SizedBox(height: 8),
         Text(l.pdfReady, style: theme.textTheme.titleLarge, textAlign: TextAlign.center),
         Text('${l.pagesCount(_pages.length)} · ${AppFiles.sizeLabel(out.lengthSync())}',

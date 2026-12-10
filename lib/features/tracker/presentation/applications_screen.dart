@@ -11,6 +11,7 @@ import '../../feed/data/feed_repository.dart';
 import '../../feed/data/notice.dart';
 import '../data/application.dart';
 import '../data/tracker_repository.dart';
+import '../../../app/theme.dart';
 
 /// The cycle a new application for [examId] belongs to: the one the
 /// official notices are about (JEE Main 2027 is applied for in 2026),
@@ -123,7 +124,7 @@ class ApplicationCard extends StatelessWidget {
                 if (app.status != AppStatus.planned)
                   _Chip(
                     text: app.feePaid ? l.feePaid : l.feeNotPaid,
-                    color: app.feePaid ? Colors.green.shade100 : theme.colorScheme.errorContainer,
+                    color: app.feePaid ? AppColors.successSoft : theme.colorScheme.errorContainer,
                   ),
               ],
             ),

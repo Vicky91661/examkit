@@ -97,7 +97,7 @@ class Run(unittest.TestCase):
 class CheckFeed(unittest.TestCase):
     FEED = {"version": 3, "updated": "2026-12-10", "notices": [
         {"id": "a", "sourceUrl": "https://x.gov.in/a.pdf", "dates": {"lastDate": "2027-01-04"},
-         "job": {"org": "Board", "applyUrl": "https://x.gov.in/apply"}},
+         "job": {"org": "Board", "applyUrl": "https://x.gov.in/apply", "goals": ["police"]}},
     ]}
 
     def test_valid_feed(self):
@@ -109,7 +109,7 @@ class CheckFeed(unittest.TestCase):
             {"id": "a", "sourceUrl": "https://x.gov.in/b.pdf"},
         ]}
         p = " | ".join(check_feed.problems(bad))
-        for want in ["version", "updated", "sourceUrl", "job.org", "applyUrl", "lastDate", "duplicate"]:
+        for want in ["version", "updated", "sourceUrl", "job.org", "applyUrl", "lastDate", "job.goals", "duplicate"]:
             self.assertIn(want, p)
 
     def test_version_must_rise_when_content_changes(self):

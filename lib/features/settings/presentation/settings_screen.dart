@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../feed/data/feed_repository.dart';
+import '../../goals/data/goals.dart';
 import '../../../core/security/app_lock.dart';
 import '../../../core/security/crypto_box.dart';
 import '../../../core/storage/app_files.dart';
@@ -99,6 +100,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       ref.invalidate(vaultProvider);
       ref.invalidate(trackerProvider);
       ref.invalidate(followProvider);
+      ref.invalidate(goalsProvider);
       if (mounted) showSnack(context, context.l10n.restored);
     } catch (e) {
       if (mounted) showSnack(context, context.l10n.error(e));
@@ -128,6 +130,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     await ref.read(vaultRepositoryProvider).deleteAll();
     await ref.read(trackerRepositoryProvider).deleteAll();
     await saveFollowed(const {});
+    await saveGoals(null);
     await AppFiles.deleteExports();
     await ref.read(appLockProvider.notifier).disable();
     await KeyManager.storage.deleteAll(); // also forgets the cloud backup passphrase
@@ -136,6 +139,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     ref.invalidate(vaultProvider);
     ref.invalidate(trackerProvider);
     ref.invalidate(followProvider);
+    ref.invalidate(goalsProvider);
     if (mounted) showSnack(context, context.l10n.allDataDeleted);
   }
 

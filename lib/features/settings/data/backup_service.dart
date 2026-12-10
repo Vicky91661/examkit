@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import '../../../core/security/crypto_box.dart';
 import '../../../core/storage/app_files.dart';
 import '../../feed/data/feed_repository.dart';
+import '../../goals/data/goals.dart';
 import '../../profile/data/profile_repository.dart';
 import '../../tracker/data/application.dart';
 import '../../tracker/data/tracker_repository.dart';
@@ -83,6 +84,7 @@ class BackupService {
     final docs = await _vault.load();
     final apps = await _tracker.load();
     final followed = await loadFollowed();
+    final goals = await loadGoals();
     final payload = {
       'format': 1,
       'createdAt': DateTime.now().toIso8601String(),
@@ -110,6 +112,7 @@ class BackupService {
           },
       ],
       'followedExams': followed.toList()..sort(),
+      if (goals != null) 'goals': [for (final g in goals) g.id]..sort(),
     };
     return BackupCodec.encode(payload, passphrase);
   }
@@ -136,6 +139,9 @@ class BackupService {
       );
     }
     if (payload['followedExams'] case final List<dynamic> followed) await saveFollowed({...followed.cast<String>()});
+    if (payload['goals'] case final List<dynamic> goals) {
+      await saveGoals({for (final id in goals.cast<String>()) ?Goal.byId(id)});
+    }
     final saved = payload['applications'] as List<dynamic>?;
     if (saved == null) return;
     await _tracker.deleteAll();

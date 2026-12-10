@@ -17,6 +17,7 @@ import '../../profile/data/profile_repository.dart';
 import '../../profile/data/profile_schema.dart';
 import '../../vault/data/vault_repository.dart';
 import '../data/exam_repository.dart';
+import '../../../app/theme.dart';
 
 /// Spec card for one exam: what to upload, the copy panel for form fields,
 /// and the button that generates the kit.
@@ -78,7 +79,7 @@ class ExamDetailScreen extends ConsumerWidget {
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(
                     vault.has(u.from) ? Icons.check_circle : Icons.radio_button_unchecked,
-                    color: vault.has(u.from) ? Colors.green.shade700 : null,
+                    color: vault.has(u.from) ? AppColors.success : null,
                   ),
                   title: Text(u.label),
                   subtitle: Text(

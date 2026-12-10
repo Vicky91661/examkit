@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 /// Starts Firebase if this build has a config (android/app/google-services.json).
 /// Without one the app works exactly as before, with accounts turned off.
@@ -29,87 +30,91 @@ final authUserProvider = StreamProvider<User?>((ref) {
 /// The signed-in user's id, or null.
 final currentUidProvider = Provider<String?>((ref) => ref.watch(authUserProvider).value?.uid);
 
-enum LoginError { invalidPhone, invalidCode, codeExpired, tooManyRequests, network, unknown }
+enum LoginError {
+  tooManyRequests,
+  network,
+
+  /// The Firebase project refuses: Google sign-in off, or this app's
+  /// signing key (SHA-1) not added to the Firebase project.
+  notSetUp,
+  unknown,
+}
 
 class LoginException implements Exception {
-  const LoginException(this.error);
+  const LoginException(this.error, [this.code]);
   final LoginError error;
+
+  /// Firebase's own error code, shown with unexpected errors so they can be
+  /// looked up.
+  final String? code;
   @override
-  String toString() => 'Login failed: ${error.name}';
+  String toString() => 'Login failed: ${error.name}${code == null ? '' : ' ($code)'}';
 }
 
-/// An OTP has been sent; [verificationId] is needed to check the code.
-class OtpSent {
-  const OtpSent(this.phone, this.verificationId, this.resendToken);
-  final String phone;
-  final String verificationId;
-  final int? resendToken;
-}
-
-/// Phone number + OTP sign-in.
-class PhoneLogin {
+/// Google sign-in. Free on Firebase, unlike phone OTP, which costs per SMS.
+class GoogleLogin {
   FirebaseAuth get _auth => FirebaseAuth.instance;
+  GoogleSignIn get _google => GoogleSignIn.instance;
+  Future<void>? _init;
 
-  /// Sends an OTP to [phone] (E.164, e.g. +919876543210). Returns null when
-  /// Android read the SMS by itself and the user is already signed in.
-  Future<OtpSent?> sendCode(String phone, {int? resendToken}) {
-    final done = Completer<OtpSent?>();
-    _auth.verifyPhoneNumber(
-      phoneNumber: phone,
-      forceResendingToken: resendToken,
-      timeout: const Duration(seconds: 60),
-      verificationCompleted: (credential) async {
-        try {
-          await _auth.signInWithCredential(credential);
-          if (!done.isCompleted) done.complete(null);
-        } on FirebaseAuthException catch (e) {
-          if (!done.isCompleted) done.completeError(LoginException(_map(e)));
-        }
-      },
-      verificationFailed: (e) {
-        if (!done.isCompleted) done.completeError(LoginException(_map(e)));
-      },
-      codeSent: (id, token) {
-        if (!done.isCompleted) done.complete(OtpSent(phone, id, token));
-      },
-      codeAutoRetrievalTimeout: (_) {},
-    ).catchError((Object e) {
-      if (!done.isCompleted) {
-        done.completeError(LoginException(e is FirebaseAuthException ? _map(e) : LoginError.unknown));
-      }
-    });
-    return done.future;
-  }
+  /// On Android the web client id is read from google-services.json
+  /// (default_web_client_id), so nothing is passed here.
+  Future<void> _ready() => _init ??= _google.initialize();
 
-  Future<void> verify(OtpSent sent, String code) async {
+  /// Shows Google's account picker and signs in to Firebase. Returns false
+  /// if the student closed the picker.
+  Future<bool> signIn() async {
+    final GoogleSignInAccount account;
     try {
-      await _auth.signInWithCredential(
-        PhoneAuthProvider.credential(verificationId: sent.verificationId, smsCode: code),
+      await _ready();
+      account = await _google.authenticate();
+    } on GoogleSignInException catch (e) {
+      debugPrint('Google sign-in failed: ${e.code} ${e.description}');
+      if (e.code == GoogleSignInExceptionCode.canceled) return false;
+      throw LoginException(
+        switch (e.code) {
+          GoogleSignInExceptionCode.clientConfigurationError ||
+          GoogleSignInExceptionCode.providerConfigurationError => LoginError.notSetUp,
+          _ => LoginError.unknown,
+        },
+        e.code.name,
       );
+    }
+    final idToken = account.authentication.idToken;
+    if (idToken == null) throw const LoginException(LoginError.notSetUp, 'no-id-token');
+    try {
+      await _auth.signInWithCredential(GoogleAuthProvider.credential(idToken: idToken));
+      return true;
     } on FirebaseAuthException catch (e) {
-      throw LoginException(_map(e));
+      debugPrint('Firebase sign-in failed: ${e.code} ${e.message}');
+      throw LoginException(mapLoginError(e.code), e.code);
     }
   }
 
-  Future<void> signOut() => _auth.signOut();
+  Future<void> signOut() async {
+    await _auth.signOut();
+    try {
+      await _ready();
+      // Next sign-in shows the account picker again instead of reusing
+      // the last account silently.
+      await _google.signOut();
+    } catch (e) {
+      debugPrint('Google sign-out: $e');
+    }
+  }
+}
 
-  static LoginError _map(FirebaseAuthException e) => switch (e.code) {
-        'invalid-phone-number' || 'missing-phone-number' => LoginError.invalidPhone,
-        'invalid-verification-code' || 'missing-verification-code' => LoginError.invalidCode,
-        'session-expired' || 'code-expired' || 'invalid-verification-id' => LoginError.codeExpired,
+LoginError mapLoginError(String code) => switch (code) {
         'too-many-requests' || 'quota-exceeded' => LoginError.tooManyRequests,
         'network-request-failed' => LoginError.network,
+        'operation-not-allowed' ||
+        'app-not-authorized' ||
+        'invalid-credential' ||
+        'invalid-app-credential' => LoginError.notSetUp,
         _ => LoginError.unknown,
       };
-}
 
-final phoneLoginProvider = Provider((ref) => PhoneLogin());
+final googleLoginProvider = Provider((ref) => GoogleLogin());
 
-/// Turns a 10-digit Indian mobile number into +91XXXXXXXXXX, or null.
-String? indianMobile(String input) {
-  var d = input.replaceAll(RegExp(r'\D'), '');
-  if (d.length == 12 && d.startsWith('91')) d = d.substring(2);
-  if (d.length == 11 && d.startsWith('0')) d = d.substring(1);
-  if (!RegExp(r'^[6-9]\d{9}$').hasMatch(d)) return null;
-  return '+91$d';
-}
+/// What to show for the signed-in account: email, else name, else phone.
+String accountLabel(User u) => u.email ?? u.displayName ?? u.phoneNumber ?? '';

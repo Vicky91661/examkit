@@ -11,6 +11,7 @@ import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../../shared/page_editor.dart';
 import '../../../shared/widgets.dart';
+import '../../../app/theme.dart';
 
 class _Side {
   _Side(this.original, this.edit, this.out);
@@ -189,7 +190,7 @@ class _IdCopyScreenState extends State<IdCopyScreen> {
             const SizedBox(height: 12),
             _sideCard(l.tapToAddBack, _back, false),
           ] else ...[
-            Icon(Icons.check_circle, size: 56, color: Colors.green.shade600),
+            Icon(Icons.check_circle, size: 56, color: AppColors.success),
             const SizedBox(height: 8),
             OutputCard(file: out, title: l.idCopyReady),
             const SizedBox(height: 8),

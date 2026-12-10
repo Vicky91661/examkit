@@ -47,3 +47,10 @@ app.*.map.json
 # Feed watcher run output (the workflow turns it into an issue)
 /tool/feed_watch/out/
 __pycache__/
+
+# Firebase config (kept out of the public repository)
+/android/app/google-services.json
+/ios/Runner/GoogleService-Info.plist
+
+# Gradle output inside android/
+/android/build/

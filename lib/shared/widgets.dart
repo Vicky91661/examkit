@@ -10,6 +10,7 @@ import '../core/imaging/image_pipeline.dart';
 import '../core/storage/app_files.dart';
 import '../l10n/l10n.dart';
 import '../l10n/labels.dart';
+import '../app/theme.dart';
 
 /// A file handed to a tool screen (picked, or shared in from another app).
 typedef InputFile = ({String name, Uint8List bytes});
@@ -111,7 +112,7 @@ class OutputCard extends StatelessWidget {
                     Row(children: [
                       Icon(c.ok ? Icons.check_circle : Icons.error,
                           size: 16,
-                          color: c.ok ? Colors.green.shade700 : theme.colorScheme.error),
+                          color: c.ok ? AppColors.success : theme.colorScheme.error),
                       const SizedBox(width: 4),
                       Expanded(
                           child: Text('${l.checkLabel(c.kind)}: ${l.checkDetail(c)}',
@@ -186,9 +187,9 @@ class EmptyHint extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.all(32),
         child: Column(children: [
-          Icon(icon, size: 48, color: Theme.of(context).colorScheme.outline),
-          const SizedBox(height: 12),
-          Text(text, textAlign: TextAlign.center),
+          IconBadge(icon, size: 72, color: Theme.of(context).colorScheme.outline),
+          const SizedBox(height: 16),
+          Text(text, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
         ]),
       );
 }
@@ -281,4 +282,81 @@ class _TextPromptState extends State<_TextPrompt> {
           FilledButton(onPressed: () => Navigator.pop(context, _ctrl.text), child: Text(widget.okLabel)),
         ],
       );
+}
+
+/// A heading that starts a group of cards, with an optional action on the right.
+class SectionHeader extends StatelessWidget {
+  const SectionHeader(this.title, {super.key, this.action, this.onAction, this.padding});
+  final String title;
+  final String? action;
+  final VoidCallback? onAction;
+  final EdgeInsetsGeometry? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: padding ?? const EdgeInsets.fromLTRB(4, 20, 4, 8),
+      child: Row(children: [
+        Container(
+          width: 4,
+          height: 18,
+          decoration: BoxDecoration(color: AppColors.amber, borderRadius: BorderRadius.circular(2)),
+        ),
+        const SizedBox(width: 8),
+        Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
+        if (action != null)
+          TextButton(
+            onPressed: onAction,
+            style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+            child: Text(action!),
+          ),
+      ]),
+    );
+  }
+}
+
+/// A rounded, tinted square holding an icon: the leading mark of a card.
+class IconBadge extends StatelessWidget {
+  const IconBadge(this.icon, {super.key, this.color, this.background, this.size = 44});
+  final IconData icon;
+  final Color? color;
+  final Color? background;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final fg = color ?? (dark ? theme.colorScheme.primary : AppColors.navy);
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: background ?? fg.withValues(alpha: dark ? 0.18 : 0.08),
+        borderRadius: BorderRadius.circular(size * 0.3),
+      ),
+      child: Icon(icon, color: fg, size: size * 0.52),
+    );
+  }
+}
+
+/// For screens whose content starts with a band in the app bar's colour:
+/// paints that colour behind the top edge so no hairline shows where the
+/// list meets the app bar on screens with fractional pixel ratios.
+class SeamlessTop extends StatelessWidget {
+  const SeamlessTop({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Stack(children: [
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 3,
+          child: ColoredBox(color: Theme.of(context).appBarTheme.backgroundColor ?? Colors.transparent),
+        ),
+        Positioned.fill(child: child),
+      ]);
 }

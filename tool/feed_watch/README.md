@@ -52,10 +52,12 @@ For each link in the issue:
        "fee": "General: Rs 500. SC / ST: Rs 250.",
        "qualification": "c12",
        "state": "State name, or leave out for all-India",
-       "otr": true
+       "otr": true,
+       "goals": ["police"]
      }
    }
    ```
+   - `job.goals` (required): who the job is for, so it shows under the student's goals. One or more of `jee`, `neet`, `neet-pg`, `cuet`, `clat`, `cat`, `gate`, `upsc`, `state-psc`, `ssc`, `railways`, `banking`, `police`, `defence`, `teaching`, `judiciary`, `state-jobs` (see `lib/features/goals/data/goals.dart`).
    - `kind`: `calendar`, `notification`, `dates`, `correction`, `admitCard`, `answerKey`, `result` or `other`.
    - `dates` keys: `lastDate`, `feeLastDate`, `correctionFrom`, `correctionTill`, `admitCard`, `examDate`, `answerKey`, `result`.
    - `job` only for notices that open applications. Leave out any value the document doesn't state clearly. `qualification` is the minimum level (`c10`, `c12`, `ug`, `pg`); leave it out when students who are still appearing may apply. `age` takes the preset format (`cutoff`, `bornNotBefore`, `bornNotAfter`, `relaxation`) for exams without a preset.

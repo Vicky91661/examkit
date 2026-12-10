@@ -6,6 +6,7 @@ import '../features/account/data/account_service.dart';
 import '../features/account/data/cloud_backup.dart';
 import '../features/exams/data/exam_repository.dart';
 import '../features/feed/data/notice.dart';
+import '../features/goals/data/goals.dart';
 import '../features/profile/data/profile_schema.dart';
 import '../features/settings/data/backup_service.dart';
 import '../features/tracker/data/application.dart';
@@ -99,6 +100,31 @@ extension Labels on AppLocalizations {
         NoticeKind.other => nkOther,
       };
 
+  String goalLabel(Goal g) => switch (g) {
+        Goal.jee => goalJee,
+        Goal.neet => goalNeet,
+        Goal.neetPg => goalNeetPg,
+        Goal.cuet => goalCuet,
+        Goal.clat => goalClat,
+        Goal.cat => goalCat,
+        Goal.gate => goalGate,
+        Goal.upsc => goalUpsc,
+        Goal.statePsc => goalStatePsc,
+        Goal.ssc => goalSsc,
+        Goal.railways => goalRailways,
+        Goal.banking => goalBanking,
+        Goal.police => goalPolice,
+        Goal.defence => goalDefence,
+        Goal.teaching => goalTeaching,
+        Goal.judiciary => goalJudiciary,
+        Goal.stateJobs => goalStateJobs,
+      };
+
+  String goalGroupLabel(GoalGroup g) => switch (g) {
+        GoalGroup.entrance => goalGroupEntrance,
+        GoalGroup.government => goalGroupGovernment,
+      };
+
   String appStatusLabel(AppStatus s) => switch (s) {
         AppStatus.planned => stPlanned,
         AppStatus.applied => stApplied,
@@ -166,13 +192,11 @@ extension Labels on AppLocalizations {
         FormatException() => notAnImage,
         WrongPassphrase() => wrongPassphrase,
         NotABackup() => notABackup,
-        LoginException(:final error) => switch (error) {
-            LoginError.invalidPhone => loginInvalidPhone,
-            LoginError.invalidCode => loginInvalidCode,
-            LoginError.codeExpired => loginCodeExpired,
+        LoginException(:final error, :final code) => switch (error) {
             LoginError.tooManyRequests => loginTooMany,
             LoginError.network => noInternet,
-            LoginError.unknown => somethingWrong,
+            LoginError.notSetUp => loginNotSetUp(code ?? '-'),
+            LoginError.unknown => code == null ? somethingWrong : '$somethingWrong ($code)',
           },
         CloudException(:final error) => switch (error) {
             CloudError.wrongPassphrase => wrongPassphrase,

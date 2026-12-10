@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../feed/data/feed_repository.dart';
+import '../../goals/data/goals.dart';
 import '../../../core/security/crypto_box.dart';
 import '../../../core/storage/data_changes.dart';
 import '../../profile/data/profile_repository.dart';
@@ -182,6 +183,7 @@ class CloudBackupController extends Notifier<CloudBackupState> {
       ref.invalidate(vaultProvider);
       ref.invalidate(trackerProvider);
       ref.invalidate(followProvider);
+      ref.invalidate(goalsProvider);
     } finally {
       state = state.copyWith(busy: false);
     }
@@ -202,7 +204,7 @@ class CloudBackupController extends Notifier<CloudBackupState> {
   /// Signs out. Data stays on this phone; backups stop.
   Future<void> signOut() async {
     await disable();
-    await ref.read(phoneLoginProvider).signOut();
+    await ref.read(googleLoginProvider).signOut();
   }
 
   /// Deletes the cloud copy and the account itself.

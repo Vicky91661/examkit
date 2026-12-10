@@ -21,6 +21,7 @@ class JobInfo {
     this.age,
     this.state,
     this.otr = false,
+    this.goals = const [],
   });
 
   /// Recruiting body, e.g. "UP Police Recruitment and Promotion Board".
@@ -48,6 +49,9 @@ class JobInfo {
   /// The notice requires One Time Registration before applying.
   final bool otr;
 
+  /// Goal ids (see Goal in goals.dart) the job is for, e.g. police, banking.
+  final List<String> goals;
+
   factory JobInfo.fromJson(Map<String, dynamic> j, String id) {
     final url = j['applyUrl'] as String?;
     if (url != null && Uri.tryParse(url)?.scheme != 'https') throw FormatException('$id: applyUrl must be https');
@@ -63,6 +67,7 @@ class JobInfo {
       age: j['age'] == null ? null : AgeRule.fromJson(j['age'] as Map<String, dynamic>),
       state: j['state'] as String?,
       otr: j['otr'] as bool? ?? false,
+      goals: [...?(j['goals'] as List<dynamic>?)?.cast<String>()],
     );
   }
 }

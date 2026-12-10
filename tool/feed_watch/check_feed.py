@@ -41,6 +41,9 @@ def problems(feed: dict) -> list[str]:
             url = job.get("applyUrl")
             if url is not None and not str(url).startswith("https://"):
                 out.append(f"{nid}: job.applyUrl must be https")
+            goals = job.get("goals")
+            if not isinstance(goals, list) or not goals:
+                out.append(f"{nid}: job.goals must list at least one goal id (police, banking, state-psc, ...)")
             if not (n.get("dates") or {}).get("lastDate"):
                 out.append(f"{nid}: a job needs dates.lastDate")
     return out

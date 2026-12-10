@@ -68,7 +68,7 @@ See *Milestone 5* below for which presets are verified.
 
 ## Milestone 3: account and cloud backup (code done, needs Firebase)
 
-- **Optional sign-in:** phone number and OTP (+91 numbers), under Profile → Account. Everything else still works without an account.
+- **Optional sign-in:** Google account (free on Firebase; phone OTP was dropped because every SMS costs money), under Profile → Account and on the start screen. Everything else still works without an account.
 - **Cloud backup:** uses the same `.examkit` format as the backup file, encrypted on the phone with a passphrase before upload. Firebase stores only ciphertext.
   - The passphrase is kept in the phone's secure storage, so backups run by themselves when the student leaves the app and something has changed.
   - The passphrase is only typed again to restore on a new phone.
@@ -83,13 +83,34 @@ See *Milestone 5* below for which presets are verified.
 
 1. Create a project at [console.firebase.google.com](https://console.firebase.google.com).
 2. Add an Android app with package name `in.examkit.examkit`.
-3. Add the SHA-1 and SHA-256 fingerprints of your signing key. To print them, run `cd android && ./gradlew signingReport`. Phone sign-in does not work without them.
-4. Download `google-services.json` into `android/app/`. The Gradle build applies the Google services plugin only when this file exists.
-5. Under **Authentication → Sign-in method**, enable **Phone**. For testing without SMS costs, add test numbers with fixed codes on the same page.
-6. Under **Storage**, create the default bucket. Then paste the rules from `firebase/storage.rules`.
+3. Add the SHA-1 and SHA-256 fingerprints of every key that signs the app: the debug key, the upload key and, after the first Play upload, Play's **app signing key** (Play Console → Test and release → App integrity). To print the first two, run `cd android && ./gradlew signingReport`. Google sign-in fails with a configuration error without them.
+4. Under **Security → Authentication → Sign-in method**, enable **Google**. If **Phone** is enabled from earlier builds, disable it so no SMS can be billed.
+5. Download `google-services.json` into `android/app/` **after** steps 3 and 4: it must contain an `oauth_client` entry, which Google sign-in reads. The Gradle build applies the Google services plugin only when this file exists.
+6. Under **Databases & Storage → Storage**, click **Get started** and create the default bucket. This needs the pay-as-you-go **Blaze** plan; buckets in US-CENTRAL1, US-EAST1 or US-WEST1 get Google Cloud's no-cost tier (backups are encrypted on the phone, so the region holds only ciphertext). Then replace the rules with `firebase/storage.rules` and publish them.
 7. Rebuild the APK.
 
-Firebase phone sign-in has a free SMS quota and then costs per SMS; check the current pricing. iOS also needs `GoogleService-Info.plist` and APNs setup for phone sign-in. That is not done yet.
+Google sign-in on Firebase is free. iOS also needs `GoogleService-Info.plist` and the reversed client id URL scheme. That is not done yet.
+
+### Release signing
+
+Play needs every upload signed with the same **upload key**.
+
+- The keystore is outside the project, in `~/.android-keys/examkit/upload-keystore.jks`, with a copy of its passwords in `key.properties` next to it.
+- `android/key.properties` points the release build at it. It is ignored by git, like `*.jks`.
+- Without `android/key.properties`, release builds are signed with the debug key; they run, but Play rejects them.
+- **Back up the whole `~/.android-keys/examkit/` folder** in two private places (e.g. an encrypted USB drive and a password manager). With Play App Signing a lost upload key can be reset through Play support, but it takes days.
+
+Build for Play:
+
+```
+flutter build appbundle --release --target-platform android-arm,android-arm64 --dart-define=FEED_URL=https://vicky91661.github.io/examkit/feed.json
+```
+
+The bundle is `build/app/outputs/bundle/release/app-release.aab`. Raise `version:` in `pubspec.yaml` (the number after `+`) before every upload.
+
+### Privacy policy
+
+`pages/privacy.html` is published by the feed workflow at `https://vicky91661.github.io/examkit/privacy.html`. Fill in the developer name and contact email before linking it from Play.
 
 ## Milestone 4: beta-ready v1
 

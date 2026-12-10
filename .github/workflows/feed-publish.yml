@@ -1,13 +1,15 @@
-# When assets/feed/feed.json changes on main: check it with the app's own
-# parser, make sure the version went up, and publish it on GitHub Pages at
+# When assets/feed/feed.json or pages/ changes on main: check the feed with
+# the app's own parser, make sure the version went up, and publish it on
+# GitHub Pages at
 #   https://<owner>.github.io/<repo>/feed.json
+# along with the static pages, e.g. .../privacy.html
 # Release builds read it with --dart-define=FEED_URL=<that address>.
 name: Publish feed
 
 on:
   push:
     branches: [main]
-    paths: ["assets/feed/feed.json"]
+    paths: ["assets/feed/feed.json", "pages/**"]
   workflow_dispatch:
 
 permissions:
@@ -46,6 +48,8 @@ jobs:
         run: |
           mkdir -p site
           cp assets/feed/feed.json site/feed.json
+          # Static pages: privacy policy (linked from the Play listing).
+          cp -R pages/. site/
           touch site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3

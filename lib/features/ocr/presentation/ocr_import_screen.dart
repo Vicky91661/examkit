@@ -14,6 +14,7 @@ import '../../vault/data/vault_repository.dart';
 import '../../vault/presentation/vault_screen.dart' show pickDocument;
 import '../data/ocr_parse.dart';
 import '../data/ocr_reader.dart';
+import '../../../app/theme.dart';
 
 extension on OcrDocKind {
   DocType get docType => switch (this) {
@@ -329,7 +330,7 @@ class _OcrImportScreenState extends ConsumerState<OcrImportScreen> {
                     ),
                   const SizedBox(height: 4),
                   if (r.same)
-                    Text(l.ocrAlreadyInProfile, style: theme.textTheme.bodySmall?.copyWith(color: Colors.green.shade700))
+                    Text(l.ocrAlreadyInProfile, style: theme.textTheme.bodySmall?.copyWith(color: AppColors.success))
                   else if (r.current.isNotEmpty)
                     Text(l.ocrReplaces(show(r, r.current)),
                         style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error)),

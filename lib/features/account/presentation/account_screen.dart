@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
@@ -12,8 +11,9 @@ import '../../../shared/widgets.dart';
 import '../../settings/presentation/passphrase_dialog.dart';
 import '../data/account_service.dart';
 import '../data/cloud_backup.dart';
+import '../../../app/theme.dart';
 
-/// Optional phone + OTP account and encrypted cloud backup.
+/// Optional Google account and encrypted cloud backup.
 class AccountScreen extends ConsumerWidget {
   const AccountScreen({super.key});
 
@@ -29,7 +29,9 @@ class AccountScreen extends ConsumerWidget {
           : user.when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (e, _) => Center(child: Text(l.somethingWrong)),
-              data: (u) => u == null ? const _PhoneLogin() : _SignedIn(user: u),
+              data: (u) => u == null
+                  ? ListView(padding: const EdgeInsets.all(16), children: const [LoginForm()])
+                  : _SignedIn(user: u),
             ),
     );
   }
@@ -38,71 +40,25 @@ class AccountScreen extends ConsumerWidget {
 String _when(BuildContext context, DateTime t) =>
     DateFormat('d MMM yyyy, h:mm a', Localizations.localeOf(context).languageCode).format(t.toLocal());
 
-/// Phone number, then the OTP.
-class _PhoneLogin extends ConsumerStatefulWidget {
-  const _PhoneLogin();
+/// The "Continue with Google" button. Used by Account and the start screen.
+class LoginForm extends ConsumerStatefulWidget {
+  const LoginForm({super.key, this.showIntro = true});
+
+  /// The "why sign in" heading and text above the button.
+  final bool showIntro;
 
   @override
-  ConsumerState<_PhoneLogin> createState() => _PhoneLoginState();
+  ConsumerState<LoginForm> createState() => _LoginFormState();
 }
 
-class _PhoneLoginState extends ConsumerState<_PhoneLogin> {
-  final _phone = TextEditingController();
-  final _code = TextEditingController();
-  OtpSent? _sent;
+class _LoginFormState extends ConsumerState<LoginForm> {
   bool _busy = false;
   String? _error;
-  int _wait = 0;
-  Timer? _timer;
 
-  @override
-  void dispose() {
-    _timer?.cancel();
-    _phone.dispose();
-    _code.dispose();
-    super.dispose();
-  }
-
-  void _startTimer() {
-    _timer?.cancel();
-    setState(() => _wait = 30);
-    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
-      if (!mounted) return t.cancel();
-      setState(() => _wait--);
-      if (_wait <= 0) t.cancel();
-    });
-  }
-
-  Future<void> _send({bool resend = false}) async {
-    final phone = indianMobile(_phone.text);
-    if (phone == null) {
-      setState(() => _error = context.l10n.invalidMobile);
-      return;
-    }
+  Future<void> _signIn() async {
     setState(() { _busy = true; _error = null; });
     try {
-      final sent = await ref
-          .read(phoneLoginProvider)
-          .sendCode(phone, resendToken: resend ? _sent?.resendToken : null);
-      if (!mounted) return;
-      // null: Android read the SMS itself and the user is signed in.
-      if (sent != null) {
-        setState(() => _sent = sent);
-        _startTimer();
-      }
-    } catch (e) {
-      if (mounted) setState(() => _error = context.l10n.error(e));
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  Future<void> _verify() async {
-    final sent = _sent;
-    if (sent == null || _code.text.length != 6) return;
-    setState(() { _busy = true; _error = null; });
-    try {
-      await ref.read(phoneLoginProvider).verify(sent, _code.text);
+      await ref.read(googleLoginProvider).signIn();
     } catch (e) {
       if (mounted) setState(() => _error = context.l10n.error(e));
     } finally {
@@ -114,56 +70,16 @@ class _PhoneLoginState extends ConsumerState<_PhoneLogin> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final sent = _sent;
-    return ListView(padding: const EdgeInsets.all(16), children: [
-      Text(l.signInTitle, style: theme.textTheme.titleMedium),
-      const SizedBox(height: 8),
-      Text(l.signInWhy),
-      const SizedBox(height: 20),
-      if (sent == null) ...[
-        TextField(
-          controller: _phone,
-          keyboardType: TextInputType.phone,
-          autofillHints: const [AutofillHints.telephoneNumberNational],
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(10)],
-          decoration: InputDecoration(
-            labelText: l.fMobile,
-            prefixText: '+91 ',
-            border: const OutlineInputBorder(),
-          ),
-          onSubmitted: (_) => _send(),
-        ),
-        const SizedBox(height: 16),
-        BusyButton(label: l.sendOtp, busy: _busy, onPressed: _send, icon: Icons.sms_outlined),
-      ] else ...[
-        Text(l.otpSentTo(sent.phone)),
-        const SizedBox(height: 12),
-        TextField(
-          controller: _code,
-          autofocus: true,
-          keyboardType: TextInputType.number,
-          autofillHints: const [AutofillHints.oneTimeCode],
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
-          decoration: InputDecoration(labelText: l.otp, border: const OutlineInputBorder()),
-          onChanged: (v) {
-            if (v.length == 6) _verify();
-          },
-        ),
-        const SizedBox(height: 16),
-        BusyButton(label: l.verify, busy: _busy, onPressed: _verify, icon: Icons.verified_outlined),
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (widget.showIntro) ...[
+        Text(l.signInTitle, style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
-        Row(children: [
-          TextButton(
-            onPressed: _busy ? null : () => setState(() { _sent = null; _code.clear(); _error = null; }),
-            child: Text(l.changeNumber),
-          ),
-          const Spacer(),
-          TextButton(
-            onPressed: _busy || _wait > 0 ? null : () => _send(resend: true),
-            child: Text(_wait > 0 ? l.resendIn(_wait) : l.resendOtp),
-          ),
-        ]),
+        Text(l.signInWhy),
+        const SizedBox(height: 20),
       ],
+      BusyButton(label: l.signInGoogle, busy: _busy, onPressed: _signIn, icon: Icons.account_circle_outlined),
+      const SizedBox(height: 12),
+      Text(l.signInGoogleNote, style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
       if (_error != null)
         Padding(
           padding: const EdgeInsets.only(top: 12),
@@ -295,14 +211,14 @@ class _SignedInState extends ConsumerState<_SignedIn> {
     final theme = Theme.of(context);
     final cloud = ref.watch(cloudBackupProvider);
     final busy = _busy || cloud.busy;
-    final phone = widget.user.phoneNumber ?? '';
+    final who = accountLabel(widget.user);
     return AbsorbPointer(
       absorbing: busy,
       child: ListView(children: [
         if (busy) const LinearProgressIndicator(),
         ListTile(
-          leading: const CircleAvatar(child: Icon(Icons.phone_android)),
-          title: Text(l.signedInAs(phone)),
+          leading: const CircleAvatar(child: Icon(Icons.account_circle_outlined)),
+          title: Text(l.signedInAs(who)),
         ),
         const Divider(),
         Padding(
@@ -320,7 +236,7 @@ class _SignedInState extends ConsumerState<_SignedIn> {
           )
         else ...[
           ListTile(
-            leading: Icon(Icons.cloud_done_outlined, color: Colors.green.shade700),
+            leading: Icon(Icons.cloud_done_outlined, color: AppColors.success),
             title: Text(cloud.lastBackupAt == null ? l.notBackedUpYet : l.lastBackup(_when(context, cloud.lastBackupAt!))),
           ),
           Padding(

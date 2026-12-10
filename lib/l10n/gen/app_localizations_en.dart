@@ -1033,48 +1033,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sign-in is not set up in this version of the app. Everything else works without an account.';
 
   @override
-  String get signInTitle => 'Sign in with your phone number';
+  String get signInTitle => 'Sign in with Google';
 
   @override
   String get signInWhy =>
       'Optional. Signing in lets you back up your profile and Vault to the cloud and restore them on a new phone. Everything else works without an account.';
-
-  @override
-  String get sendOtp => 'Send OTP';
-
-  @override
-  String get invalidMobile => 'Enter a valid 10-digit mobile number';
-
-  @override
-  String otpSentTo(String phone) {
-    return 'Enter the 6-digit code sent to $phone';
-  }
-
-  @override
-  String get otp => 'OTP';
-
-  @override
-  String get verify => 'Verify';
-
-  @override
-  String get resendOtp => 'Resend OTP';
-
-  @override
-  String resendIn(int seconds) {
-    return 'Resend in $seconds s';
-  }
-
-  @override
-  String get changeNumber => 'Change number';
-
-  @override
-  String get loginInvalidPhone => 'This phone number is not valid.';
-
-  @override
-  String get loginInvalidCode => 'Wrong OTP. Check the SMS and try again.';
-
-  @override
-  String get loginCodeExpired => 'This OTP has expired. Send a new one.';
 
   @override
   String get loginTooMany => 'Too many attempts. Try again after some time.';
@@ -1086,8 +1049,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get somethingWrong => 'Something went wrong. Try again.';
 
   @override
-  String signedInAs(String phone) {
-    return 'Signed in as $phone';
+  String signedInAs(String name) {
+    return 'Signed in as $name';
   }
 
   @override
@@ -1174,7 +1137,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountCardSignedOutSub =>
-      'Sign in with your phone number so a lost phone does not mean lost data';
+      'Sign in with Google so a lost phone does not mean lost data';
 
   @override
   String get toolMyFiles => 'My files';
@@ -2505,6 +2468,150 @@ class AppLocalizationsEn extends AppLocalizations {
   String homeJobsOpen(int n) {
     return 'Jobs open now: $n';
   }
+
+  @override
+  String loginNotSetUp(String code) {
+    return 'Sign-in is not set up for this app yet ($code). Try again later.';
+  }
+
+  @override
+  String get welcomeTitle => 'Welcome to ExamKit';
+
+  @override
+  String get welcomeSubtitle =>
+      'Sign in with your Google account to keep your profile, documents and applications safe.';
+
+  @override
+  String get welcomeSkipWarning =>
+      'You can skip and use everything without an account. But then your profile, documents and applications are kept only on this phone: if you uninstall the app, clear its data, or lose or change the phone, they are gone for good.';
+
+  @override
+  String get welcomeSkip => 'Skip for now';
+
+  @override
+  String get goalsTitle => 'What are you preparing for?';
+
+  @override
+  String get goalsHint =>
+      'Pick one or more. Jobs and official notices for these show first; you can change this any time.';
+
+  @override
+  String get goalsPickOne => 'Pick at least one';
+
+  @override
+  String goalsContinue(int n) {
+    return 'Continue ($n selected)';
+  }
+
+  @override
+  String get goalsEdit => 'Change my goals';
+
+  @override
+  String get goalsAsk =>
+      'Tell us what you are preparing for, to see matching jobs first';
+
+  @override
+  String get goalsMine => 'My exam goals';
+
+  @override
+  String get jobsMyGoals => 'My goals';
+
+  @override
+  String get goalGroupEntrance => 'Entrance exams';
+
+  @override
+  String get goalGroupGovernment => 'Government jobs';
+
+  @override
+  String get goalJee => 'JEE (Engineering)';
+
+  @override
+  String get goalNeet => 'NEET UG (Medical)';
+
+  @override
+  String get goalNeetPg => 'NEET PG';
+
+  @override
+  String get goalCuet => 'CUET (UG)';
+
+  @override
+  String get goalClat => 'CLAT (Law)';
+
+  @override
+  String get goalCat => 'CAT (MBA)';
+
+  @override
+  String get goalGate => 'GATE';
+
+  @override
+  String get goalUpsc => 'UPSC Civil Services';
+
+  @override
+  String get goalStatePsc => 'State PSC / PCS';
+
+  @override
+  String get goalSsc => 'SSC (CGL, CHSL, GD)';
+
+  @override
+  String get goalRailways => 'Railways (RRB)';
+
+  @override
+  String get goalBanking => 'Banking (IBPS, SBI, RBI)';
+
+  @override
+  String get goalPolice => 'Police (Constable, SI)';
+
+  @override
+  String get goalDefence => 'Defence (NDA, CDS, Agniveer)';
+
+  @override
+  String get goalTeaching => 'Teaching (TET, CTET)';
+
+  @override
+  String get goalJudiciary => 'Judiciary (PCS-J)';
+
+  @override
+  String get goalStateJobs => 'Other state govt jobs';
+
+  @override
+  String homeHello(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get homeHelloAnon => 'Hello!';
+
+  @override
+  String get homeHeroSub =>
+      'Keep your details and documents ready for every form.';
+
+  @override
+  String get homeForYou => 'For you';
+
+  @override
+  String get toolsGroupForms => 'Forms and files';
+
+  @override
+  String get toolsGroupPhotos => 'Photo, signature and ID';
+
+  @override
+  String get toolsGroupPdf => 'PDF tools';
+
+  @override
+  String get profileDetails => 'Your details';
+
+  @override
+  String get profileMore => 'More';
+
+  @override
+  String get vaultCertificates => 'Certificates and ID proofs';
+
+  @override
+  String get signInGoogle => 'Continue with Google';
+
+  @override
+  String get signInGoogleNote =>
+      'We only see your name and email address. We never post anything or read your mail.';
 
   @override
   String get unlockApp => 'Unlock ExamKit';

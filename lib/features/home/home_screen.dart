@@ -7,9 +7,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/labels.dart';
 import '../../l10n/language_picker.dart';
+import '../../shared/widgets.dart';
+import '../../app/theme.dart';
 import '../account/data/cloud_backup.dart';
 import '../feed/data/feed_repository.dart';
 import '../feed/data/job.dart';
+import '../goals/data/goals.dart';
 import '../profile/data/profile_repository.dart';
 import '../tools/presentation/tools_screen.dart';
 import '../tracker/data/application.dart';
@@ -32,7 +35,6 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
     final l = context.l10n;
     final profile = ref.watch(profileProvider).value ?? {};
     final vault = ref.watch(vaultProvider).value ?? {};
@@ -49,10 +51,14 @@ class HomeScreen extends ConsumerWidget {
     final fmt = DateFormat('d MMM yyyy', Localizations.localeOf(context).languageCode);
     final upcoming = upcomingDates(ref.watch(trackerProvider).value ?? const [], now, days: 30);
     final fresh = ref.watch(newNoticesProvider);
-    final openJobs = [
+    final openJobs = forGoals([
       for (final n in currentJobs(ref.watch(feedProvider).value?.notices ?? const [], now))
         if (jobStatus(n, now) == JobStatus.open) n,
-    ];
+    ], ref.watch(goalsProvider).value ?? const {});
+
+    final firstName = (profile['fullName'] ?? '').trim().split(RegExp(r'\s+')).first;
+    final vaultDone = uploads.where(vault.has).length;
+    final hasForYou = openJobs.isNotEmpty || fresh.isNotEmpty;
 
     return Scaffold(
       appBar: AppBar(
@@ -65,149 +71,149 @@ class HomeScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          if (hasData && !dismissed && !cloudOn)
-            MaterialBanner(
-              padding: const EdgeInsets.all(12),
-              leading: const Icon(Icons.phone_android),
-              content: Text(l.homeDataBanner),
-              actions: [
-                TextButton(onPressed: () => context.go('/profile/settings'), child: Text(l.backUp)),
-                TextButton(
-                  onPressed: () async {
-                    final prefs = await SharedPreferences.getInstance();
-                    await prefs.setInt('dataBannerDismissedAt', DateTime.now().millisecondsSinceEpoch);
-                    ref.invalidate(_bannerDismissedProvider);
-                  },
-                  child: Text(l.ok),
+      body: SeamlessTop(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            _Hero(
+              greeting: firstName.isEmpty ? l.homeHelloAnon : l.homeHello(firstName),
+              stats: [
+                _HeroStat(
+                  label: l.navProfile,
+                  value: '${(pct * 100).round()}%',
+                  caption: l.homeComplete,
+                  progress: pct,
+                  onTap: () => context.go('/profile'),
+                ),
+                _HeroStat(
+                  label: l.navVault,
+                  value: '$vaultDone/${uploads.length}',
+                  caption: l.homeOriginalsAdded,
+                  progress: uploads.isEmpty ? 0 : vaultDone / uploads.length,
+                  onTap: () => context.go('/vault'),
                 ),
               ],
             ),
-          if (openJobs.isNotEmpty)
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.work_outline),
-                title: Text(l.homeJobsOpen(openJobs.length), style: theme.textTheme.titleMedium),
-                subtitle: Text([for (final n in openJobs.take(3)) n.exam].join('\n')),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push('/exams/jobs'),
-              ),
-            ),
-          if (fresh.isNotEmpty)
-            Card(
-              color: theme.colorScheme.secondaryContainer,
-              child: ListTile(
-                leading: Badge(label: Text('${fresh.length}'), child: const Icon(Icons.campaign_outlined)),
-                title: Text(l.homeNewNotices, style: theme.textTheme.titleMedium),
-                subtitle: Text(
-                  [for (final n in fresh.take(3)) '${n.exam}: ${l.noticeKindLabel(n.kind)}'].join('\n'),
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push('/exams/notices'),
-              ),
-            ),
-          if (upcoming.isNotEmpty)
-            Card(
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  ListTile(
-                    leading: const Icon(Icons.event_note),
-                    title: Text(l.comingUp, style: theme.textTheme.titleMedium),
-                    trailing: TextButton(onPressed: () => context.push('/exams/applications'), child: Text(l.seeAll)),
-                  ),
-                  for (final u in upcoming.take(3))
-                    ListTile(
-                      dense: true,
-                      title: Text('${u.app.examName} · ${l.keyDateLabel(u.kind)}'),
-                      subtitle: Text('${fmt.format(u.date)} · ${l.inDays(u.daysFrom(now))}'),
-                      trailing: u.daysFrom(now) <= 3
-                          ? Icon(Icons.priority_high, color: theme.colorScheme.error, size: 20)
-                          : null,
-                      onTap: () => context.push('/exams/applications/${u.app.id}'),
+                  if (hasData && !dismissed && !cloudOn)
+                    _AlertCard(
+                      icon: Icons.phone_android,
+                      text: l.homeDataBanner,
+                      tone: _Tone.warn,
+                      actions: [
+                        TextButton(
+                          onPressed: () async {
+                            final prefs = await SharedPreferences.getInstance();
+                            await prefs.setInt('dataBannerDismissedAt', DateTime.now().millisecondsSinceEpoch);
+                            ref.invalidate(_bannerDismissedProvider);
+                          },
+                          child: Text(l.ok),
+                        ),
+                        FilledButton(onPressed: () => context.go('/profile/settings'), child: Text(l.backUp)),
+                      ],
                     ),
-                  const SizedBox(height: 4),
-                ],
-              ),
-            ),
-          if (lapsing.isNotEmpty)
-            Card(
-              color: theme.colorScheme.errorContainer,
-              child: ListTile(
-                leading: Icon(Icons.event_busy, color: theme.colorScheme.onErrorContainer),
-                title: Text(l.homeCertsLapsing, style: TextStyle(color: theme.colorScheme.onErrorContainer)),
-                subtitle: Text(
-                  [
-                    for (final (t, e, gone) in lapsing.take(3))
-                      '${l.docLabel(t)}: ${gone ? l.docExpiredOn(fmt.format(e)) : l.docValidTill(fmt.format(e))}',
-                  ].join('\n'),
-                  style: TextStyle(color: theme.colorScheme.onErrorContainer),
-                ),
-                trailing: Icon(Icons.chevron_right, color: theme.colorScheme.onErrorContainer),
-                onTap: () => context.go('/vault'),
-              ),
-            ),
-          const SizedBox(height: 8),
-          Card(
-            color: theme.colorScheme.primaryContainer,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(12),
-              onTap: () => context.go('/exams'),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    Icon(Icons.auto_fix_high, size: 36, color: theme.colorScheme.onPrimaryContainer),
-                    const SizedBox(width: 16),
-                    Expanded(
+                  if (lapsing.isNotEmpty)
+                    _AlertCard(
+                      icon: Icons.event_busy,
+                      title: l.homeCertsLapsing,
+                      text: [
+                        for (final (t, e, gone) in lapsing.take(3))
+                          '${l.docLabel(t)}: ${gone ? l.docExpiredOn(fmt.format(e)) : l.docValidTill(fmt.format(e))}',
+                      ].join('\n'),
+                      tone: _Tone.danger,
+                      onTap: () => context.go('/vault'),
+                    ),
+                  _PrepareCard(onTap: () => context.go('/exams')),
+                  if (hasForYou) ...[
+                    SectionHeader(l.homeForYou),
+                    if (openJobs.isNotEmpty)
+                      _LinkCard(
+                        icon: Icons.work_outline,
+                        title: l.homeJobsOpen(openJobs.length),
+                        lines: [for (final n in openJobs.take(3)) n.exam],
+                        onTap: () => context.push('/exams/jobs'),
+                      ),
+                    if (fresh.isNotEmpty)
+                      _LinkCard(
+                        icon: Icons.campaign_outlined,
+                        accent: true,
+                        badge: '${fresh.length}',
+                        title: l.homeNewNotices,
+                        lines: [for (final n in fresh.take(3)) '${n.exam}: ${l.noticeKindLabel(n.kind)}'],
+                        onTap: () => context.push('/exams/notices'),
+                      ),
+                  ],
+                  if (upcoming.isNotEmpty) ...[
+                    SectionHeader(l.comingUp, action: l.seeAll, onAction: () => context.push('/exams/applications')),
+                    Card(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(l.homePrepareTitle, style: theme.textTheme.titleMedium),
-                          Text(l.homePrepareSubtitle),
+                          for (final (i, u) in upcoming.take(3).indexed) ...[
+                            if (i > 0) const Divider(indent: 72),
+                            ListTile(
+                              leading: _DateChip(date: u.date, urgent: u.daysFrom(now) <= 3),
+                              title: Text(u.app.examName, maxLines: 1, overflow: TextOverflow.ellipsis),
+                              subtitle: Text('${l.keyDateLabel(u.kind)} · ${l.inDays(u.daysFrom(now))}'),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () => context.push('/exams/applications/${u.app.id}'),
+                            ),
+                          ],
                         ],
                       ),
                     ),
                   ],
-                ),
+                  SectionHeader(l.quickTools, action: l.seeAll, onAction: () => context.go('/tools')),
+                  GridView.count(
+                    shrinkWrap: true,
+                    padding: EdgeInsets.zero,
+                    physics: const NeverScrollableScrollPhysics(),
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 10,
+                    childAspectRatio: 1.25,
+                    children: [for (final t in tools.take(4)) ToolTile(tool: t)],
+                  ),
+                ],
               ),
             ),
-          ),
-          const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The navy band under the app bar: greeting and how ready the student is.
+class _Hero extends StatelessWidget {
+  const _Hero({required this.greeting, required this.stats});
+  final String greeting;
+  final List<_HeroStat> stats;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+      decoration: BoxDecoration(
+        color: dark ? theme.colorScheme.surfaceContainer : AppColors.navy,
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(greeting, style: theme.textTheme.headlineSmall?.copyWith(color: Colors.white)),
+          const SizedBox(height: 4),
+          Text(context.l10n.homeHeroSub, style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70)),
+          const SizedBox(height: 16),
           Row(
             children: [
-              Expanded(
-                child: _StatusCard(
-                  title: l.navProfile,
-                  value: '${(pct * 100).round()}%',
-                  caption: l.homeComplete,
-                  onTap: () => context.go('/profile'),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _StatusCard(
-                  title: l.navVault,
-                  value: '${uploads.where(vault.has).length}/${uploads.length}',
-                  caption: l.homeOriginalsAdded,
-                  onTap: () => context.go('/vault'),
-                ),
-              ),
+              for (final (i, s) in stats.indexed) ...[if (i > 0) const SizedBox(width: 12), Expanded(child: s)],
             ],
-          ),
-          const SizedBox(height: 20),
-          Text(l.quickTools, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          GridView.count(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            crossAxisCount: 2,
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: 1.15,
-            children: [for (final t in tools.take(4)) ToolTile(tool: t)],
           ),
         ],
       ),
@@ -215,30 +221,239 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _StatusCard extends StatelessWidget {
-  const _StatusCard({required this.title, required this.value, required this.caption, required this.onTap});
-  final String title, value, caption;
+class _HeroStat extends StatelessWidget {
+  const _HeroStat({
+    required this.label,
+    required this.value,
+    required this.caption,
+    required this.progress,
+    required this.onTap,
+  });
+  final String label, value, caption;
+  final double progress;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
+    return Material(
+      color: Colors.white.withValues(alpha: 0.10),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: theme.textTheme.labelLarge),
-              const SizedBox(height: 6),
-              Text(value, style: theme.textTheme.headlineSmall),
-              Text(caption, style: theme.textTheme.bodySmall),
+              Text(label, style: theme.textTheme.labelLarge?.copyWith(color: Colors.white70)),
+              const SizedBox(height: 4),
+              Text(value, style: theme.textTheme.headlineSmall?.copyWith(color: Colors.white)),
+              Text(caption, style: theme.textTheme.bodySmall?.copyWith(color: Colors.white70)),
+              const SizedBox(height: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: progress.clamp(0, 1).toDouble(),
+                  minHeight: 6,
+                  color: AppColors.amber,
+                  backgroundColor: Colors.white.withValues(alpha: 0.18),
+                ),
+              ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The main action: start preparing a form.
+class _PrepareCard extends StatelessWidget {
+  const _PrepareCard({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l = context.l10n;
+    return Card(
+      color: AppColors.amber,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              const IconBadge(Icons.auto_fix_high, color: AppColors.navy, background: Colors.white, size: 48),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.homePrepareTitle, style: theme.textTheme.titleMedium?.copyWith(color: AppColors.navyDeep)),
+                    const SizedBox(height: 2),
+                    Text(
+                      l.homePrepareSubtitle,
+                      style: theme.textTheme.bodySmall?.copyWith(color: AppColors.navyDeep.withValues(alpha: 0.8)),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.arrow_forward, color: AppColors.navy),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A card that leads to a list: icon, title, up to three lines.
+class _LinkCard extends StatelessWidget {
+  const _LinkCard({
+    required this.icon,
+    required this.title,
+    required this.lines,
+    required this.onTap,
+    this.badge,
+    this.accent = false,
+  });
+  final IconData icon;
+  final String title;
+  final List<String> lines;
+  final VoidCallback onTap;
+  final String? badge;
+  final bool accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    Widget lead = IconBadge(icon, color: accent ? AppColors.blue : null);
+    if (badge != null) lead = Badge(label: Text(badge!), child: lead);
+    return Card(
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              lead,
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: theme.textTheme.titleSmall),
+                    const SizedBox(height: 4),
+                    for (final line in lines)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Text(
+                          '• $line',
+                          style: theme.textTheme.bodySmall,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right, color: theme.colorScheme.outline),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+enum _Tone { warn, danger }
+
+class _AlertCard extends StatelessWidget {
+  const _AlertCard({required this.icon, required this.text, required this.tone, this.title, this.actions, this.onTap});
+  final IconData icon;
+  final String? title;
+  final String text;
+  final _Tone tone;
+  final List<Widget>? actions;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final (bg, fg) = switch (tone) {
+      _Tone.warn => (theme.colorScheme.secondaryContainer, theme.colorScheme.onSecondaryContainer),
+      _Tone.danger => (theme.colorScheme.errorContainer, theme.colorScheme.onErrorContainer),
+    };
+    return Card(
+      color: bg,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(icon, color: fg),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (title != null) Text(title!, style: theme.textTheme.titleSmall?.copyWith(color: fg)),
+                        Text(text, style: theme.textTheme.bodySmall?.copyWith(color: fg)),
+                      ],
+                    ),
+                  ),
+                  if (onTap != null) Icon(Icons.chevron_right, color: fg),
+                ],
+              ),
+              if (actions != null)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [for (final a in actions!) Padding(padding: const EdgeInsets.only(left: 8), child: a)],
+                )
+              else
+                const SizedBox(height: 6),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Day and month of a date, as a small calendar leaf.
+class _DateChip extends StatelessWidget {
+  const _DateChip({required this.date, required this.urgent});
+  final DateTime date;
+  final bool urgent;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final fg = urgent
+        ? theme.colorScheme.error
+        : (theme.brightness == Brightness.dark ? theme.colorScheme.primary : AppColors.navy);
+    return Container(
+      width: 44,
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      decoration: BoxDecoration(color: fg.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12)),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text('${date.day}', style: theme.textTheme.titleMedium?.copyWith(color: fg, height: 1.1)),
+          Text(DateFormat('MMM', lang).format(date), style: theme.textTheme.labelSmall?.copyWith(color: fg)),
+        ],
       ),
     );
   }

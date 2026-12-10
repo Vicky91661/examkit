@@ -135,12 +135,4 @@ void main() {
     expect(() => n.restore('x'),
         throwsA(isA<CloudException>().having((e) => e.error, 'error', CloudError.notFound)));
   });
-
-  test('Indian mobile numbers are normalised', () {
-    expect(indianMobile('98765 43210'), '+919876543210');
-    expect(indianMobile('+91 98765-43210'), '+919876543210');
-    expect(indianMobile('09876543210'), '+919876543210');
-    expect(indianMobile('12345'), isNull);
-    expect(indianMobile('5876543210'), isNull);
-  });
 }

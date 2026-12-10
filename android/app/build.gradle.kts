@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -5,10 +7,15 @@ plugins {
     id("com.google.gms.google-services") apply false
 }
 
-// Accounts (phone OTP, cloud backup) need a Firebase project. Builds without
+// Accounts (Google sign-in, cloud backup) need a Firebase project. Builds without
 // google-services.json still work; the app then runs with accounts turned off.
 if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
+}
+
+val keystoreProperties = Properties().apply {
+    val f = rootProject.file("key.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
@@ -34,12 +41,40 @@ android {
         versionName = flutter.versionName
     }
 
+    // Play upload key. android/key.properties points at the keystore, which
+    // lives outside the project (see README, "Release signing"). Neither file
+    // is ever committed. Without key.properties, release builds fall back to
+    // the debug key so `flutter run --release` still works on a dev machine;
+    // such builds cannot be uploaded to Play.
+    signingConfigs {
+        if (keystoreProperties.isNotEmpty()) {
+            create("upload") {
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (keystoreProperties.isNotEmpty()) {
+                signingConfigs.getByName("upload")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
+    }
+}
+
+// Release builds are for ARM phones only (built with --target-platform
+// android-arm,android-arm64). ML Kit and some plugins still ship x86_64
+// libraries; drop them so Play doesn't offer a broken app to x86_64 devices
+// (Chromebooks, emulators). Debug builds keep them for the emulator.
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.packaging.jniLibs.excludes.addAll(listOf("lib/x86_64/**", "lib/x86/**"))
     }
 }
 

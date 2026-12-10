@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdfrx/pdfrx.dart';
 
 import 'app/router.dart';
+import 'app/theme.dart';
 import 'core/security/app_lock.dart';
 import 'core/storage/app_files.dart';
 import 'features/account/data/account_service.dart';
@@ -33,16 +34,11 @@ class ExamKitApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ThemeData theme(Brightness b) => ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2F5BD3), brightness: b),
-          useMaterial3: true,
-          cardTheme: const CardThemeData(margin: EdgeInsets.symmetric(vertical: 4)),
-        );
     return MaterialApp.router(
       title: 'ExamKit',
       debugShowCheckedModeBanner: false,
-      theme: theme(Brightness.light),
-      darkTheme: theme(Brightness.dark),
+      theme: appTheme(Brightness.light),
+      darkTheme: appTheme(Brightness.dark),
       routerConfig: appRouter,
       locale: ref.watch(localeProvider),
       supportedLocales: AppLocalizations.supportedLocales,

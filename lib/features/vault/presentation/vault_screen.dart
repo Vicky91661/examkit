@@ -21,6 +21,7 @@ import '../../../shared/widgets.dart';
 import '../../ocr/presentation/ocr_import_screen.dart';
 import '../data/vault_doc.dart';
 import '../data/vault_repository.dart';
+import '../../../app/theme.dart';
 
 class VaultScreen extends ConsumerWidget {
   const VaultScreen({super.key});
@@ -39,12 +40,10 @@ class VaultScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             Text(l.vaultIntro, style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 16),
-            Text(l.docGroupLabel(DocGroup.examUploads), style: theme.textTheme.titleMedium),
-            const SizedBox(height: 4),
+            SectionHeader(l.docGroupLabel(DocGroup.examUploads)),
             for (final type in DocType.inGroup(DocGroup.examUploads))
               _DocCard(type: type, doc: docs.primary(type)),
-            const SizedBox(height: 12),
+            SectionHeader(l.vaultCertificates),
             for (final g in DocGroup.values.where((g) => g != DocGroup.examUploads))
               _GroupCard(group: g, docs: docs),
           ],
@@ -81,7 +80,7 @@ class _DocCard extends ConsumerWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         icon: Icon(report.ok ? Icons.check_circle : Icons.warning_amber,
-            color: report.ok ? Colors.green.shade700 : Theme.of(ctx).colorScheme.error),
+            color: report.ok ? AppColors.success : Theme.of(ctx).colorScheme.error),
         title: Text(report.ok ? ctx.l10n.photoLooksGood : ctx.l10n.checkYourPhoto),
         content: Text(report.ok ? ctx.l10n.photoAllGood : ctx.l10n.photoProblems(report)),
         actions: [
@@ -152,7 +151,13 @@ class _GroupCard extends StatelessWidget {
     return Card(
       clipBehavior: Clip.antiAlias,
       child: ExpansionTile(
-        title: Text(l.docGroupLabel(group)),
+        shape: const Border(),
+        collapsedShape: const Border(),
+        leading: IconBadge(
+          Icons.folder_copy_outlined,
+          color: outdated + soon > 0 ? Theme.of(context).colorScheme.error : AppColors.blue,
+        ),
+        title: Text(l.docGroupLabel(group), style: Theme.of(context).textTheme.titleSmall),
         subtitle: Text(
           [
             l.docsAddedCount(added, types.length),

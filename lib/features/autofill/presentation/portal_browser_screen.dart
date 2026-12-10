@@ -30,6 +30,7 @@ import '../data/kit_files.dart';
 import '../data/portals.dart';
 import '../data/saved_answers.dart';
 import '../data/upload_match.dart';
+import '../../../app/theme.dart';
 
 /// What to open: a portal's start page, optionally for one exam (its kit
 /// files and field formats are then used).
@@ -394,7 +395,7 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
           padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Icon(Icons.check_circle, color: Colors.green.shade600),
+              Icon(Icons.check_circle, color: AppColors.success),
               const SizedBox(width: 8),
               Expanded(child: Text(l.fillDone(done), style: theme.textTheme.titleMedium)),
             ]),
@@ -585,7 +586,7 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
             Text(widget.target.title, maxLines: 1, overflow: TextOverflow.ellipsis),
             Row(children: [
               Icon(trusted ? Icons.verified_user : Icons.public, size: 14,
-                  color: trusted ? Colors.green.shade600 : theme.colorScheme.outline),
+                  color: trusted ? AppColors.success : theme.colorScheme.outline),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(_url?.host ?? '', style: theme.textTheme.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),

@@ -9,6 +9,8 @@ import '../features/autofill/presentation/portal_list_screen.dart';
 import '../features/eligibility/age_check_screen.dart';
 import '../features/exams/presentation/exam_detail_screen.dart';
 import '../features/feed/presentation/jobs_screen.dart';
+import '../features/goals/presentation/goals_screen.dart';
+import '../features/onboarding/welcome_screen.dart';
 import '../features/feed/presentation/notices_screen.dart';
 import '../features/ocr/presentation/ocr_import_screen.dart';
 import '../features/files/file_viewer_screen.dart';
@@ -50,6 +52,11 @@ final appRouter = GoRouter(
           examId: s.uri.queryParameters['exam'],
         ),
       ),
+    ),
+    GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
+    GoRoute(
+      path: '/goals',
+      builder: (_, s) => GoalsScreen(afterLogin: s.uri.queryParameters['after'] == 'login'),
     ),
     GoRoute(
       path: '/ocr',
@@ -159,7 +166,7 @@ class _Shell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: ShareInListener(child: shell),
+      body: StartupPrompt(child: ShareInListener(child: shell)),
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (i) =>

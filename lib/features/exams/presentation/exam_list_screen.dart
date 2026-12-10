@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/theme.dart';
 import '../../../l10n/l10n.dart';
+import '../../../shared/widgets.dart';
 import '../../feed/presentation/notices_screen.dart';
 import '../../../l10n/labels.dart';
 import '../../profile/data/profile_repository.dart';
@@ -85,7 +87,7 @@ class _ExamListScreenState extends ConsumerState<ExamListScreen> {
             padding: const EdgeInsets.only(bottom: 24),
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
                 child: SearchBar(
                   hintText: l.searchExams,
                   leading: const Icon(Icons.search),
@@ -94,10 +96,10 @@ class _ExamListScreenState extends ConsumerState<ExamListScreen> {
               ),
               if (ref.watch(trackerProvider).value case final apps? when apps.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                   child: Card(
                     child: ListTile(
-                      leading: const Icon(Icons.fact_check_outlined),
+                      leading: const IconBadge(Icons.fact_check_outlined),
                       title: Text(l.myApplications),
                       subtitle: Text(switch (upcomingDates(apps, DateTime.now()).firstOrNull) {
                         final u? =>
@@ -132,25 +134,80 @@ class _ExamListScreenState extends ConsumerState<ExamListScreen> {
                   ),
                 ),
               if (filtered.isEmpty) Padding(padding: const EdgeInsets.all(24), child: Text(l.noExamFound)),
-              for (final g in groups.entries) ...[
+              for (final g in groups.entries)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-                  child: Text(g.key, style: Theme.of(context).textTheme.titleSmall),
-                ),
-                for (final e in g.value)
-                  ListTile(
-                    leading: CircleAvatar(child: Text(e.body.substring(0, 1))),
-                    title: Text(e.state == null || _state == e.state ? e.name : '${e.name} · ${e.state}'),
-                    subtitle: Text('${e.body} · ${l.uploadsCount(e.uploads.length)}'),
-                    trailing: e.verified
-                        ? null
-                        : Tooltip(message: l.notVerified, child: const Icon(Icons.info_outline, size: 18)),
-                    onTap: () => context.go('/exams/${e.id}'),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SectionHeader(g.key, padding: const EdgeInsets.fromLTRB(4, 18, 4, 6)),
+                      Card(
+                        child: Column(
+                          children: [
+                            for (final (i, e) in g.value.indexed) ...[
+                              if (i > 0) const Divider(indent: 72),
+                              ListTile(
+                                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+                                leading: _BodyMark(e.body),
+                                title: Text(
+                                  e.state == null || _state == e.state ? e.name : '${e.name} · ${e.state}',
+                                  style: Theme.of(context).textTheme.titleSmall,
+                                ),
+                                subtitle: Text('${e.body} · ${l.uploadsCount(e.uploads.length)}'),
+                                trailing: e.verified
+                                    ? const Icon(Icons.chevron_right)
+                                    : Tooltip(
+                                        message: l.notVerified,
+                                        child: Icon(
+                                          Icons.info_outline,
+                                          size: 20,
+                                          color: Theme.of(context).colorScheme.outline,
+                                        ),
+                                      ),
+                                onTap: () => context.go('/exams/${e.id}'),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-              ],
+                ),
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// The conducting body's short name in a tinted square (NTA, UPSC, SSC...).
+class _BodyMark extends StatelessWidget {
+  const _BodyMark(this.body);
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final short = body.split(RegExp(r'\s+')).first;
+    final fg = dark ? theme.colorScheme.primary : AppColors.navy;
+    return Container(
+      width: 44,
+      height: 44,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: fg.withValues(alpha: dark ? 0.18 : 0.07),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: FittedBox(
+        child: Padding(
+          padding: const EdgeInsets.all(4),
+          child: Text(
+            short,
+            style: theme.textTheme.labelMedium?.copyWith(color: fg, fontWeight: FontWeight.w800),
+          ),
+        ),
       ),
     );
   }

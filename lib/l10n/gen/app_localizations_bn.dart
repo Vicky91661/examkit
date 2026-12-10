@@ -1029,48 +1029,11 @@ class AppLocalizationsBn extends AppLocalizations {
       'অ্যাপের এই সংস্করণে সাইন-ইন চালু নেই। বাকি সব অ্যাকাউন্ট ছাড়াই চলে।';
 
   @override
-  String get signInTitle => 'আপনার ফোন নম্বর দিয়ে সাইন ইন করুন';
+  String get signInTitle => 'Google দিয়ে সাইন ইন করুন';
 
   @override
   String get signInWhy =>
       'ঐচ্ছিক। সাইন ইন করলে আপনার প্রোফাইল ও ভল্টের ক্লাউডে ব্যাকআপ রাখা যায় এবং নতুন ফোনে ফিরিয়ে আনা যায়। বাকি সব অ্যাকাউন্ট ছাড়াই চলে।';
-
-  @override
-  String get sendOtp => 'OTP পাঠান';
-
-  @override
-  String get invalidMobile => 'সঠিক 10 সংখ্যার মোবাইল নম্বর দিন';
-
-  @override
-  String otpSentTo(String phone) {
-    return '$phone-এ পাঠানো 6 সংখ্যার কোড দিন';
-  }
-
-  @override
-  String get otp => 'OTP';
-
-  @override
-  String get verify => 'যাচাই করুন';
-
-  @override
-  String get resendOtp => 'আবার OTP পাঠান';
-
-  @override
-  String resendIn(int seconds) {
-    return '$seconds সেকেন্ড পরে আবার পাঠান';
-  }
-
-  @override
-  String get changeNumber => 'নম্বর বদলান';
-
-  @override
-  String get loginInvalidPhone => 'এই ফোন নম্বরটি সঠিক নয়।';
-
-  @override
-  String get loginInvalidCode => 'ভুল OTP। SMS দেখে আবার দিন।';
-
-  @override
-  String get loginCodeExpired => 'এই OTP-র মেয়াদ শেষ। নতুন একটি পাঠান।';
 
   @override
   String get loginTooMany =>
@@ -1083,8 +1046,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get somethingWrong => 'কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।';
 
   @override
-  String signedInAs(String phone) {
-    return '$phone দিয়ে সাইন ইন করা আছে';
+  String signedInAs(String name) {
+    return '$name দিয়ে সাইন ইন করা আছে';
   }
 
   @override
@@ -1171,7 +1134,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get accountCardSignedOutSub =>
-      'ফোন নম্বর দিয়ে সাইন ইন করুন, যাতে ফোন হারালেও ডেটা না হারায়';
+      'Google দিয়ে সাইন ইন করুন, যাতে ফোন হারালেও ডেটা না হারায়';
 
   @override
   String get toolMyFiles => 'আমার ফাইল';
@@ -2492,6 +2455,149 @@ class AppLocalizationsBn extends AppLocalizations {
   String homeJobsOpen(int n) {
     return 'এখন খোলা নিয়োগ: $n';
   }
+
+  @override
+  String loginNotSetUp(String code) {
+    return 'এই অ্যাপের জন্য সাইন-ইন এখনও সেট করা হয়নি ($code)। পরে আবার চেষ্টা করুন।';
+  }
+
+  @override
+  String get welcomeTitle => 'ExamKit-এ স্বাগতম';
+
+  @override
+  String get welcomeSubtitle =>
+      'আপনার প্রোফাইল, নথি ও আবেদন সুরক্ষিত রাখতে Google অ্যাকাউন্ট দিয়ে সাইন ইন করুন।';
+
+  @override
+  String get welcomeSkipWarning =>
+      'অ্যাকাউন্ট ছাড়াও সব কিছু ব্যবহার করা যায়। কিন্তু তখন আপনার প্রোফাইল, নথি ও আবেদন শুধু এই ফোনেই থাকবে: অ্যাপ আনইনস্টল করলে, তার ডেটা মুছলে, বা ফোন হারালে বা বদলালে সেগুলি চিরতরে মুছে যাবে।';
+
+  @override
+  String get welcomeSkip => 'এখন বাদ দিন';
+
+  @override
+  String get goalsTitle => 'আপনি কীসের প্রস্তুতি নিচ্ছেন?';
+
+  @override
+  String get goalsHint =>
+      'এক বা একাধিক বাছুন। এগুলির নিয়োগ ও সরকারি বিজ্ঞপ্তি আগে দেখানো হবে; যখন খুশি বদলাতে পারেন।';
+
+  @override
+  String get goalsPickOne => 'অন্তত একটি বাছুন';
+
+  @override
+  String goalsContinue(int n) {
+    return 'এগিয়ে যান ($nটি বাছা)';
+  }
+
+  @override
+  String get goalsEdit => 'আমার লক্ষ্য বদলান';
+
+  @override
+  String get goalsAsk =>
+      'আপনি কীসের প্রস্তুতি নিচ্ছেন জানান, মিলে যাওয়া নিয়োগ আগে দেখতে';
+
+  @override
+  String get goalsMine => 'আমার পরীক্ষার লক্ষ্য';
+
+  @override
+  String get jobsMyGoals => 'আমার লক্ষ্য';
+
+  @override
+  String get goalGroupEntrance => 'প্রবেশিকা পরীক্ষা';
+
+  @override
+  String get goalGroupGovernment => 'সরকারি চাকরি';
+
+  @override
+  String get goalJee => 'JEE (ইঞ্জিনিয়ারিং)';
+
+  @override
+  String get goalNeet => 'NEET UG (মেডিক্যাল)';
+
+  @override
+  String get goalNeetPg => 'NEET PG';
+
+  @override
+  String get goalCuet => 'CUET (UG)';
+
+  @override
+  String get goalClat => 'CLAT (আইন)';
+
+  @override
+  String get goalCat => 'CAT (MBA)';
+
+  @override
+  String get goalGate => 'GATE';
+
+  @override
+  String get goalUpsc => 'UPSC সিভিল সার্ভিস';
+
+  @override
+  String get goalStatePsc => 'রাজ্য PSC / PCS';
+
+  @override
+  String get goalSsc => 'SSC (CGL, CHSL, GD)';
+
+  @override
+  String get goalRailways => 'রেলওয়ে (RRB)';
+
+  @override
+  String get goalBanking => 'ব্যাংকিং (IBPS, SBI, RBI)';
+
+  @override
+  String get goalPolice => 'পুলিশ (কনস্টেবল, SI)';
+
+  @override
+  String get goalDefence => 'প্রতিরক্ষা (NDA, CDS, অগ্নিবীর)';
+
+  @override
+  String get goalTeaching => 'শিক্ষকতা (TET, CTET)';
+
+  @override
+  String get goalJudiciary => 'বিচার বিভাগ (PCS-J)';
+
+  @override
+  String get goalStateJobs => 'অন্যান্য রাজ্য সরকারি চাকরি';
+
+  @override
+  String homeHello(String name) {
+    return 'নমস্কার, $name';
+  }
+
+  @override
+  String get homeHelloAnon => 'নমস্কার!';
+
+  @override
+  String get homeHeroSub => 'প্রতিটি ফর্মের জন্য আপনার তথ্য ও নথি তৈরি রাখুন।';
+
+  @override
+  String get homeForYou => 'আপনার জন্য';
+
+  @override
+  String get toolsGroupForms => 'ফর্ম ও ফাইল';
+
+  @override
+  String get toolsGroupPhotos => 'ছবি, সই ও ID';
+
+  @override
+  String get toolsGroupPdf => 'PDF টুলস';
+
+  @override
+  String get profileDetails => 'আপনার তথ্য';
+
+  @override
+  String get profileMore => 'আরও';
+
+  @override
+  String get vaultCertificates => 'সার্টিফিকেট ও পরিচয়পত্র';
+
+  @override
+  String get signInGoogle => 'Google দিয়ে চালিয়ে যান';
+
+  @override
+  String get signInGoogleNote =>
+      'আমরা শুধু আপনার নাম ও ইমেল ঠিকানা দেখি। আমরা কখনও কিছু পোস্ট করি না বা আপনার মেল পড়ি না।';
 
   @override
   String get unlockApp => 'ExamKit খুলুন';

@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/storage/app_files.dart';
 import '../../../core/storage/data_changes.dart';
+import '../../goals/data/goals.dart';
 import '../../tracker/data/application.dart';
 import '../../tracker/data/tracker_repository.dart';
 import 'notice.dart';
@@ -153,7 +154,7 @@ Set<String> effectiveFollowing(Set<String> explicit, List<Application> apps) => 
     };
 
 final followingProvider = Provider<Set<String>>((ref) => effectiveFollowing(
-      ref.watch(followProvider).value ?? const {},
+      {...?ref.watch(followProvider).value, ...goalExamIds(ref.watch(goalsProvider).value ?? const {})},
       ref.watch(trackerProvider).value ?? const [],
     ));
 

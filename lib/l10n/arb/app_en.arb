@@ -529,40 +529,15 @@
   "updFailed": "Update failed. Keeping the current exam sizes.",
   "account": "Account",
   "accountsOff": "Sign-in is not set up in this version of the app. Everything else works without an account.",
-  "signInTitle": "Sign in with your phone number",
+  "signInTitle": "Sign in with Google",
   "signInWhy": "Optional. Signing in lets you back up your profile and Vault to the cloud and restore them on a new phone. Everything else works without an account.",
-  "sendOtp": "Send OTP",
-  "invalidMobile": "Enter a valid 10-digit mobile number",
-  "otpSentTo": "Enter the 6-digit code sent to {phone}",
-  "@otpSentTo": {
-    "placeholders": {
-      "phone": {
-        "type": "String"
-      }
-    }
-  },
-  "otp": "OTP",
-  "verify": "Verify",
-  "resendOtp": "Resend OTP",
-  "resendIn": "Resend in {seconds} s",
-  "@resendIn": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "changeNumber": "Change number",
-  "loginInvalidPhone": "This phone number is not valid.",
-  "loginInvalidCode": "Wrong OTP. Check the SMS and try again.",
-  "loginCodeExpired": "This OTP has expired. Send a new one.",
   "loginTooMany": "Too many attempts. Try again after some time.",
   "noInternet": "Could not connect. Check your internet connection.",
   "somethingWrong": "Something went wrong. Try again.",
-  "signedInAs": "Signed in as {phone}",
+  "signedInAs": "Signed in as {name}",
   "@signedInAs": {
     "placeholders": {
-      "phone": {
+      "name": {
         "type": "String"
       }
     }
@@ -605,7 +580,7 @@
   "cloudNotFound": "No cloud backup found for this number.",
   "cloudNeedsLogin": "For safety, sign out and sign in again, then delete the account.",
   "accountCardSignedOut": "Back up to the cloud",
-  "accountCardSignedOutSub": "Sign in with your phone number so a lost phone does not mean lost data",
+  "accountCardSignedOutSub": "Sign in with Google so a lost phone does not mean lost data",
   "toolMyFiles": "My files",
   "toolMyFilesSub": "Everything you made, ready to share again",
   "toolAge": "Age eligibility",
@@ -1308,6 +1283,71 @@
       }
     }
   },
+  "loginNotSetUp": "Sign-in is not set up for this app yet ({code}). Try again later.",
+  "@loginNotSetUp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeTitle": "Welcome to ExamKit",
+  "welcomeSubtitle": "Sign in with your Google account to keep your profile, documents and applications safe.",
+  "welcomeSkipWarning": "You can skip and use everything without an account. But then your profile, documents and applications are kept only on this phone: if you uninstall the app, clear its data, or lose or change the phone, they are gone for good.",
+  "welcomeSkip": "Skip for now",
+  "goalsTitle": "What are you preparing for?",
+  "goalsHint": "Pick one or more. Jobs and official notices for these show first; you can change this any time.",
+  "goalsPickOne": "Pick at least one",
+  "goalsContinue": "Continue ({n} selected)",
+  "@goalsContinue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "goalsEdit": "Change my goals",
+  "goalsAsk": "Tell us what you are preparing for, to see matching jobs first",
+  "goalsMine": "My exam goals",
+  "jobsMyGoals": "My goals",
+  "goalGroupEntrance": "Entrance exams",
+  "goalGroupGovernment": "Government jobs",
+  "goalJee": "JEE (Engineering)",
+  "goalNeet": "NEET UG (Medical)",
+  "goalNeetPg": "NEET PG",
+  "goalCuet": "CUET (UG)",
+  "goalClat": "CLAT (Law)",
+  "goalCat": "CAT (MBA)",
+  "goalGate": "GATE",
+  "goalUpsc": "UPSC Civil Services",
+  "goalStatePsc": "State PSC / PCS",
+  "goalSsc": "SSC (CGL, CHSL, GD)",
+  "goalRailways": "Railways (RRB)",
+  "goalBanking": "Banking (IBPS, SBI, RBI)",
+  "goalPolice": "Police (Constable, SI)",
+  "goalDefence": "Defence (NDA, CDS, Agniveer)",
+  "goalTeaching": "Teaching (TET, CTET)",
+  "goalJudiciary": "Judiciary (PCS-J)",
+  "goalStateJobs": "Other state govt jobs",
+  "homeHello": "Hello, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHelloAnon": "Hello!",
+  "homeHeroSub": "Keep your details and documents ready for every form.",
+  "homeForYou": "For you",
+  "toolsGroupForms": "Forms and files",
+  "toolsGroupPhotos": "Photo, signature and ID",
+  "toolsGroupPdf": "PDF tools",
+  "profileDetails": "Your details",
+  "profileMore": "More",
+  "vaultCertificates": "Certificates and ID proofs",
+  "signInGoogle": "Continue with Google",
+  "signInGoogleNote": "We only see your name and email address. We never post anything or read your mail.",
   "unlockApp": "Unlock ExamKit",
   "enterPin": "Enter your PIN",
   "wrongPin": "Wrong PIN",

@@ -1046,49 +1046,11 @@ class AppLocalizationsTa extends AppLocalizations {
       'இந்தப் பதிப்பில் உள்நுழைவு அமைக்கப்படவில்லை. மற்ற அனைத்தும் கணக்கு இல்லாமல் செயல்படும்.';
 
   @override
-  String get signInTitle => 'உங்கள் தொலைபேசி எண்ணுடன் உள்நுழையவும்';
+  String get signInTitle => 'Google மூலம் உள்நுழையவும்';
 
   @override
   String get signInWhy =>
       'விருப்பத்தேர்வு. உள்நுழைந்தால் உங்கள் சுயவிவரத்தையும் வால்ட்டையும் கிளவுடில் பேக்கப் எடுத்து, புதிய தொலைபேசியில் மீட்டெடுக்கலாம். மற்ற அனைத்தும் கணக்கு இல்லாமல் செயல்படும்.';
-
-  @override
-  String get sendOtp => 'OTP அனுப்பு';
-
-  @override
-  String get invalidMobile => 'சரியான 10 இலக்கக் கைபேசி எண்ணை உள்ளிடவும்';
-
-  @override
-  String otpSentTo(String phone) {
-    return '$phone-க்கு அனுப்பிய 6 இலக்கக் குறியீட்டை உள்ளிடவும்';
-  }
-
-  @override
-  String get otp => 'OTP';
-
-  @override
-  String get verify => 'சரிபார்';
-
-  @override
-  String get resendOtp => 'OTP-ஐ மீண்டும் அனுப்பு';
-
-  @override
-  String resendIn(int seconds) {
-    return '$seconds வினாடியில் மீண்டும் அனுப்பலாம்';
-  }
-
-  @override
-  String get changeNumber => 'எண்ணை மாற்று';
-
-  @override
-  String get loginInvalidPhone => 'இந்தத் தொலைபேசி எண் சரியானது அல்ல.';
-
-  @override
-  String get loginInvalidCode =>
-      'தவறான OTP. SMS-ஐப் பார்த்து மீண்டும் முயலவும்.';
-
-  @override
-  String get loginCodeExpired => 'இந்த OTP காலாவதியானது. புதியதை அனுப்பவும்.';
 
   @override
   String get loginTooMany =>
@@ -1101,8 +1063,8 @@ class AppLocalizationsTa extends AppLocalizations {
   String get somethingWrong => 'ஏதோ தவறு நடந்தது. மீண்டும் முயலவும்.';
 
   @override
-  String signedInAs(String phone) {
-    return '$phone மூலம் உள்நுழைந்துள்ளீர்கள்';
+  String signedInAs(String name) {
+    return '$name மூலம் உள்நுழைந்துள்ளீர்கள்';
   }
 
   @override
@@ -1189,7 +1151,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get accountCardSignedOutSub =>
-      'தொலைபேசி எண்ணுடன் உள்நுழையுங்கள்; தொலைபேசி தொலைந்தாலும் தரவு தொலையாது';
+      'Google மூலம் உள்நுழையுங்கள்; தொலைபேசி தொலைந்தாலும் தரவு தொலையாது';
 
   @override
   String get toolMyFiles => 'என் கோப்புகள்';
@@ -2529,6 +2491,150 @@ class AppLocalizationsTa extends AppLocalizations {
   String homeJobsOpen(int n) {
     return 'இப்போது திறந்துள்ள வேலைகள்: $n';
   }
+
+  @override
+  String loginNotSetUp(String code) {
+    return 'இந்தச் செயலிக்கு உள்நுழைவு இன்னும் அமைக்கப்படவில்லை ($code). பிறகு முயற்சிக்கவும்.';
+  }
+
+  @override
+  String get welcomeTitle => 'ExamKit-க்கு வரவேற்கிறோம்';
+
+  @override
+  String get welcomeSubtitle =>
+      'உங்கள் சுயவிவரம், ஆவணங்கள் மற்றும் விண்ணப்பங்களைப் பாதுகாக்க Google கணக்குடன் உள்நுழையவும்.';
+
+  @override
+  String get welcomeSkipWarning =>
+      'கணக்கு இல்லாமலும் அனைத்தையும் பயன்படுத்தலாம். ஆனால் அப்போது உங்கள் சுயவிவரம், ஆவணங்கள், விண்ணப்பங்கள் இந்தத் தொலைபேசியில் மட்டுமே இருக்கும்: செயலியை நீக்கினால், அதன் தரவை அழித்தால், அல்லது தொலைபேசியை இழந்தால் அல்லது மாற்றினால் அவை நிரந்தரமாக அழிந்துவிடும்.';
+
+  @override
+  String get welcomeSkip => 'இப்போது தவிர்';
+
+  @override
+  String get goalsTitle => 'நீங்கள் எதற்குத் தயாராகிறீர்கள்?';
+
+  @override
+  String get goalsHint =>
+      'ஒன்று அல்லது அதற்கு மேல் தேர்வு செய்யவும். இவற்றுக்கான வேலைகளும் அதிகாரப்பூர்வ அறிவிப்புகளும் முதலில் காட்டப்படும்; எப்போது வேண்டுமானாலும் மாற்றலாம்.';
+
+  @override
+  String get goalsPickOne => 'குறைந்தது ஒன்றைத் தேர்வு செய்யவும்';
+
+  @override
+  String goalsContinue(int n) {
+    return 'தொடர் ($n தேர்வு)';
+  }
+
+  @override
+  String get goalsEdit => 'என் இலக்குகளை மாற்று';
+
+  @override
+  String get goalsAsk =>
+      'பொருந்தும் வேலைகளை முதலில் பார்க்க, நீங்கள் எதற்குத் தயாராகிறீர்கள் என்று சொல்லுங்கள்';
+
+  @override
+  String get goalsMine => 'என் தேர்வு இலக்குகள்';
+
+  @override
+  String get jobsMyGoals => 'என் இலக்குகள்';
+
+  @override
+  String get goalGroupEntrance => 'நுழைவுத் தேர்வுகள்';
+
+  @override
+  String get goalGroupGovernment => 'அரசு வேலைகள்';
+
+  @override
+  String get goalJee => 'JEE (பொறியியல்)';
+
+  @override
+  String get goalNeet => 'NEET UG (மருத்துவம்)';
+
+  @override
+  String get goalNeetPg => 'NEET PG';
+
+  @override
+  String get goalCuet => 'CUET (UG)';
+
+  @override
+  String get goalClat => 'CLAT (சட்டம்)';
+
+  @override
+  String get goalCat => 'CAT (MBA)';
+
+  @override
+  String get goalGate => 'GATE';
+
+  @override
+  String get goalUpsc => 'UPSC குடிமைப் பணிகள்';
+
+  @override
+  String get goalStatePsc => 'மாநில PSC / PCS';
+
+  @override
+  String get goalSsc => 'SSC (CGL, CHSL, GD)';
+
+  @override
+  String get goalRailways => 'ரயில்வே (RRB)';
+
+  @override
+  String get goalBanking => 'வங்கி (IBPS, SBI, RBI)';
+
+  @override
+  String get goalPolice => 'காவல்துறை (காவலர், SI)';
+
+  @override
+  String get goalDefence => 'பாதுகாப்புப் படை (NDA, CDS, அக்னிவீர்)';
+
+  @override
+  String get goalTeaching => 'ஆசிரியர் (TET, CTET)';
+
+  @override
+  String get goalJudiciary => 'நீதித்துறை (PCS-J)';
+
+  @override
+  String get goalStateJobs => 'பிற மாநில அரசு வேலைகள்';
+
+  @override
+  String homeHello(String name) {
+    return 'வணக்கம், $name';
+  }
+
+  @override
+  String get homeHelloAnon => 'வணக்கம்!';
+
+  @override
+  String get homeHeroSub =>
+      'ஒவ்வொரு படிவத்துக்கும் உங்கள் விவரங்களையும் ஆவணங்களையும் தயாராக வைத்திருங்கள்.';
+
+  @override
+  String get homeForYou => 'உங்களுக்காக';
+
+  @override
+  String get toolsGroupForms => 'படிவங்கள் மற்றும் கோப்புகள்';
+
+  @override
+  String get toolsGroupPhotos => 'புகைப்படம், கையொப்பம் மற்றும் ID';
+
+  @override
+  String get toolsGroupPdf => 'PDF கருவிகள்';
+
+  @override
+  String get profileDetails => 'உங்கள் விவரங்கள்';
+
+  @override
+  String get profileMore => 'மேலும்';
+
+  @override
+  String get vaultCertificates => 'சான்றிதழ்கள் மற்றும் அடையாளச் சான்றுகள்';
+
+  @override
+  String get signInGoogle => 'Google மூலம் தொடரவும்';
+
+  @override
+  String get signInGoogleNote =>
+      'உங்கள் பெயரையும் மின்னஞ்சல் முகவரியையும் மட்டுமே பார்க்கிறோம். எதையும் பதிவிடுவதில்லை, உங்கள் மின்னஞ்சல்களைப் படிப்பதில்லை.';
 
   @override
   String get unlockApp => 'ExamKit-ஐத் திற';

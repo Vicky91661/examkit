@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "updated": "2026-12-10",
   "notices": [
     {
@@ -22,7 +22,10 @@
         "applyUrl": "https://www.upprpb.in/",
         "fee": "General / EWS / OBC: Rs 500. SC / ST: Rs 400.",
         "state": "Uttar Pradesh",
-        "otr": true
+        "otr": true,
+        "goals": [
+          "police"
+        ]
       }
     },
     {
@@ -43,7 +46,10 @@
         "posts": 4,
         "applyFrom": "2026-12-23",
         "applyUrl": "https://bpsc.bihar.gov.in/",
-        "state": "Bihar"
+        "state": "Bihar",
+        "goals": [
+          "state-psc"
+        ]
       }
     },
     {
@@ -67,7 +73,10 @@
         "applyUrl": "https://www.upprpb.in/",
         "fee": "General / EWS / OBC: Rs 500. SC / ST: Rs 400.",
         "state": "Uttar Pradesh",
-        "otr": true
+        "otr": true,
+        "goals": [
+          "police"
+        ]
       }
     },
     {
@@ -86,7 +95,10 @@
       "job": {
         "org": "Reserve Bank of India",
         "applyFrom": "2026-12-04",
-        "applyUrl": "https://ibpsreg.ibps.in/rbiocsgaug26/"
+        "applyUrl": "https://ibpsreg.ibps.in/rbiocsgaug26/",
+        "goals": [
+          "banking"
+        ]
       }
     },
     {
@@ -110,7 +122,10 @@
         "posts": 186,
         "applyFrom": "2026-12-08",
         "applyUrl": "https://sssc.uk.gov.in/",
-        "state": "Uttarakhand"
+        "state": "Uttarakhand",
+        "goals": [
+          "state-jobs"
+        ]
       }
     },
     {
@@ -129,7 +144,10 @@
       "job": {
         "org": "State Bank of India",
         "applyFrom": "2026-11-30",
-        "applyUrl": "https://ibpsreg.ibps.in/sbirajmoct26/"
+        "applyUrl": "https://ibpsreg.ibps.in/sbirajmoct26/",
+        "goals": [
+          "banking"
+        ]
       }
     },
     {
@@ -150,7 +168,10 @@
         "posts": 6,
         "applyFrom": "2026-12-15",
         "applyUrl": "https://bpsc.bihar.gov.in/",
-        "state": "Bihar"
+        "state": "Bihar",
+        "goals": [
+          "state-psc"
+        ]
       }
     },
     {
@@ -171,7 +192,10 @@
         "posts": 147,
         "applyFrom": "2026-12-15",
         "applyUrl": "https://bpsc.bihar.gov.in/",
-        "state": "Bihar"
+        "state": "Bihar",
+        "goals": [
+          "state-psc"
+        ]
       }
     },
     {
@@ -192,7 +216,10 @@
         "posts": 935,
         "applyFrom": "2026-12-01",
         "applyUrl": "https://bpsc.bihar.gov.in/",
-        "state": "Bihar"
+        "state": "Bihar",
+        "goals": [
+          "state-psc"
+        ]
       }
     },
     {
@@ -217,7 +244,10 @@
         "posts": 200,
         "applyFrom": "2026-12-01",
         "applyUrl": "https://sssc.uk.gov.in/",
-        "state": "Uttarakhand"
+        "state": "Uttarakhand",
+        "goals": [
+          "police"
+        ]
       }
     },
     {
@@ -239,7 +269,10 @@
         "applyFrom": "2026-11-20",
         "applyUrl": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx",
         "state": "Uttar Pradesh",
-        "otr": true
+        "otr": true,
+        "goals": [
+          "judiciary"
+        ]
       }
     },
     {
@@ -264,7 +297,10 @@
         "posts": 1694,
         "applyFrom": "2026-11-25",
         "applyUrl": "https://sssc.uk.gov.in/",
-        "state": "Uttarakhand"
+        "state": "Uttarakhand",
+        "goals": [
+          "police"
+        ]
       }
     },
     {
@@ -287,7 +323,10 @@
         "posts": 1909,
         "applyFrom": "2026-11-18",
         "applyUrl": "https://rssb.rajasthan.gov.in/",
-        "state": "Rajasthan"
+        "state": "Rajasthan",
+        "goals": [
+          "state-jobs"
+        ]
       }
     },
     {
