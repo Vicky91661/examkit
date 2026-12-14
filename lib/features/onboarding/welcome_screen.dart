@@ -9,6 +9,7 @@ import '../../shared/widgets.dart';
 import '../account/data/account_service.dart';
 import '../account/presentation/account_screen.dart';
 import '../goals/data/goals.dart';
+import '../share_in/share_in_listener.dart';
 
 /// Shown on every app start while the student is not signed in: sign in with
 /// Google, or skip after reading what skipping means for their data.
@@ -105,7 +106,8 @@ class _StartupPromptState extends ConsumerState<StartupPrompt> {
       return;
     }
     final goals = await ref.read(goalsProvider.future);
-    if (!mounted) return;
+    // Opened to work on a shared file: ask next time instead.
+    if (await ShareInListener.launchedWithFiles || !mounted) return;
     if (user == null) {
       await context.push('/welcome');
     } else if (goals == null) {

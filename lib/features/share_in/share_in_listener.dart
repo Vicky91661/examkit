@@ -32,6 +32,14 @@ class ShareInListener extends ConsumerStatefulWidget {
   const ShareInListener({super.key, required this.child});
   final Widget child;
 
+  static final _launchedWithFiles = Completer<bool>();
+
+  /// Whether this run of the app was started by a file shared in or opened
+  /// with it. The start-up sign-in prompt stays away then, so the file's tool
+  /// isn't hidden under it.
+  static Future<bool> get launchedWithFiles async => Platform.isAndroid &&
+      await _launchedWithFiles.future.timeout(const Duration(seconds: 5), onTimeout: () => false);
+
   @override
   ConsumerState<ShareInListener> createState() => _ShareInListenerState();
 }
@@ -44,11 +52,21 @@ class _ShareInListenerState extends ConsumerState<ShareInListener> {
   @override
   void initState() {
     super.initState();
-    if (!Platform.isAndroid) return;
+    if (!Platform.isAndroid) {
+      _launch(false);
+      return;
+    }
     _channel.setMethodCallHandler((call) async {
       if (call.method == 'shared') await _handle(call.arguments as List?);
     });
-    _channel.invokeMethod<List>('ready').then(_handle, onError: (_) {});
+    _channel.invokeMethod<List>('ready').then((files) {
+      _launch(files != null && files.isNotEmpty);
+      return _handle(files);
+    }, onError: (_) => _launch(false));
+  }
+
+  void _launch(bool withFiles) {
+    if (!ShareInListener._launchedWithFiles.isCompleted) ShareInListener._launchedWithFiles.complete(withFiles);
   }
 
   @override
@@ -131,7 +149,12 @@ class _ShareInListenerState extends ConsumerState<ShareInListener> {
         ]),
       ),
     );
-    chosen?.call();
+    if (chosen == null || !mounted) return;
+    // Full-screen pages above the tabs (welcome, goals, the portal browser)
+    // would cover the tool, and go_router can't pop back through them, so
+    // close them first.
+    Navigator.of(context, rootNavigator: true).popUntil((r) => r.isFirst);
+    chosen();
   }
 
   Future<void> _saveToVault(Uint8List bytes, {bool pdf = false}) async {
