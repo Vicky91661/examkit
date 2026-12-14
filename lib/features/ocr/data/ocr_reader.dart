@@ -9,6 +9,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:pdfrx/pdfrx.dart' as rx;
 
+import '../../../core/imaging/aadhaar_mask.dart';
 import 'ocr_parse.dart';
 
 /// A PDF that needs a password the student didn't give.
@@ -92,6 +93,36 @@ class OcrReader {
       return rows;
     } finally {
       await doc.dispose();
+    }
+  }
+
+  /// Words with their boxes (image pixels), grouped by line, from JPEG or
+  /// PNG [bytes]. Used to find numbers to hide.
+  static Future<List<List<OcrWord>>> readWords(Uint8List bytes) async {
+    final f = await _temp('words_${DateTime.now().microsecondsSinceEpoch}.jpg');
+    await f.writeAsBytes(bytes, flush: true);
+    final recognizer = TextRecognizer(script: TextRecognitionScript.latin);
+    try {
+      final result = await recognizer.processImage(InputImage.fromFilePath(f.path));
+      return [
+        for (final b in result.blocks)
+          for (final l in b.lines)
+            [
+              for (final e in l.elements)
+                (
+                  text: e.text,
+                  box: (
+                    left: e.boundingBox.left,
+                    top: e.boundingBox.top,
+                    right: e.boundingBox.right,
+                    bottom: e.boundingBox.bottom,
+                  ),
+                ),
+            ],
+      ];
+    } finally {
+      await recognizer.close();
+      if (f.existsSync()) await f.delete();
     }
   }
 

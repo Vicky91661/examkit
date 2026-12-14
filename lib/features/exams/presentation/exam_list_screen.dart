@@ -205,7 +205,7 @@ class _BodyMark extends StatelessWidget {
           padding: const EdgeInsets.all(4),
           child: Text(
             short,
-            style: theme.textTheme.labelMedium?.copyWith(color: fg, fontWeight: FontWeight.w800),
+            style: theme.textTheme.labelMedium?.copyWith(color: fg, fontWeight: FontWeight.w700),
           ),
         ),
       ),

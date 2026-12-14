@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
 
 import '../core/imaging/image_pipeline.dart';
+import '../core/imaging/readable_image.dart';
 import '../core/storage/app_files.dart';
 import '../l10n/l10n.dart';
 import '../l10n/labels.dart';
@@ -43,8 +44,9 @@ Future<({Uint8List bytes, String ext})?> pickImage(BuildContext context) async {
   if (source == null) return null;
   final file = await ImagePicker().pickImage(source: source);
   if (file == null) return null;
+  final picked = await asReadableImage(await file.readAsBytes());
   final ext = p.extension(file.name).toLowerCase();
-  return (bytes: await file.readAsBytes(), ext: ext.isEmpty ? '.jpg' : ext);
+  return (bytes: picked.bytes, ext: picked.converted || ext.isEmpty ? '.jpg' : ext);
 }
 
 void showSnack(BuildContext context, String message) {

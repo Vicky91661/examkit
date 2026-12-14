@@ -81,6 +81,7 @@ class _ShareInListenerState extends ConsumerState<ShareInListener> {
       ],
       if (pdfs.length == 1) ...[
         (Icons.compress, l.toolCompress, () => context.push('/tools/compress', extra: pdfs.first)),
+        (Icons.draw_outlined, l.toolSignPdf, () => context.push('/tools/sign-pdf', extra: pdfs.first)),
         (Icons.auto_awesome_motion_outlined, l.removeOrReorderPages,
             () => context.push('/tools/organise', extra: pdfs.first)),
         (Icons.image_outlined, l.savePagesAsImages, () => context.push('/tools/pdf-to-images', extra: pdfs.first)),

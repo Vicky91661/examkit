@@ -157,7 +157,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get homeComplete => 'நிறைவு';
 
   @override
-  String get homeOriginalsAdded => 'மூல ஆவணங்கள் சேர்க்கப்பட்டன';
+  String get homeUploadsReady => 'புகைப்படம், கையொப்பம், கைரேகை, உறுதிமொழி';
 
   @override
   String get quickTools => 'விரைவு கருவிகள்';
@@ -1167,10 +1167,10 @@ class AppLocalizationsTa extends AppLocalizations {
   String get toolAgeSub => 'தளர்வுடன் வயது வரம்பைச் சரிபார்';
 
   @override
-  String get toolPhotoSheet => 'புகைப்பட அச்சுத் தாள்';
+  String get toolPhotoSheet => 'A4 இல் புகைப்படங்களை அச்சிடு';
 
   @override
-  String get toolPhotoSheetSub => 'அச்சிடத் தயாரான பாஸ்போர்ட் புகைப்படங்கள்';
+  String get toolPhotoSheetSub => 'தேவையான அளவு நகல்கள், உண்மை அளவில்';
 
   @override
   String get noFilesYet =>
@@ -1287,17 +1287,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get addNameDate => 'புகைப்படத்தின் கீழ் பெயரும் தேதியும் அச்சிடு';
-
-  @override
-  String photosPerSheet(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ஒரு தாளில் $count புகைப்படங்கள்',
-      one: 'ஒரு தாளில் 1 புகைப்படம்',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get createSheet => 'அச்சுத் தாளை உருவாக்கு';
@@ -2637,6 +2626,299 @@ class AppLocalizationsTa extends AppLocalizations {
       'உங்கள் பெயரையும் மின்னஞ்சல் முகவரியையும் மட்டுமே பார்க்கிறோம். எதையும் பதிவிடுவதில்லை, உங்கள் மின்னஞ்சல்களைப் படிப்பதில்லை.';
 
   @override
+  String get backupSetupTitle => 'உங்கள் தரவைப் பாதுகாப்பாக வையுங்கள்';
+
+  @override
+  String get backupSetupSub =>
+      'பேக்கப் கடவுச்சொற்றொடரை அமையுங்கள். பிறகு ExamKit உங்கள் சுயவிவரம், ஆவணங்கள், விண்ணப்பங்களைத் தானாகவே பேக்கப் எடுக்கும்; பதிவேற்றும் முன் இந்தத் தொலைபேசியிலேயே மறையாக்கப்படும்.';
+
+  @override
+  String backupSetupRestoreSub(String date) {
+    return 'உங்கள் கணக்கில் $date அன்றைய பேக்கப் உள்ளது. அனைத்தையும் இந்தத் தொலைபேசிக்குத் திரும்பக் கொண்டுவர அதன் கடவுச்சொற்றொடரை உள்ளிடவும்.';
+  }
+
+  @override
+  String get backupSkipTitle => 'பேக்கப்பைத் தவிர்க்கவா?';
+
+  @override
+  String get backupSkipBody =>
+      'பேக்கப் இல்லாமல், செயலியை நீக்கினால் அல்லது தொலைபேசி தொலைந்தால் உங்கள் சுயவிவரம், ஆவணங்கள், விண்ணப்பங்கள் அழிந்துவிடும். பிறகு சுயவிவரம், பின் கணக்கு என்பதில் இதை இயக்கலாம்.';
+
+  @override
+  String get backupSkipConfirm => 'இருந்தாலும் தவிர்';
+
+  @override
+  String get homeNotBackedUp =>
+      'நீங்கள் உள்நுழைந்துள்ளீர்கள், ஆனால் உங்கள் தரவுக்கு இன்னும் பேக்கப் இல்லை. செயலியை நீக்கினால் அல்லது தொலைபேசி தொலைந்தால் அது போய்விடும்.';
+
+  @override
+  String get sizeStampSmall => 'சிறிய ஸ்டாம்ப் (20×25 mm)';
+
+  @override
+  String get photoHowMany => 'எத்தனை புகைப்படங்கள்';
+
+  @override
+  String photoCountOf(int count, int max) {
+    return '$max இல் $count';
+  }
+
+  @override
+  String get createPhoto => 'புகைப்படத்தை உருவாக்கு';
+
+  @override
+  String get photoReady => 'புகைப்படம் தயார்';
+
+  @override
+  String get toolConvert => 'புகைப்பட வடிவத்தை மாற்று';
+
+  @override
+  String get toolConvertSub => 'JPG, PNG, WebP, PDF மற்றும் பல';
+
+  @override
+  String convertSource(String format, String size) {
+    return 'இப்போது: $format, $size';
+  }
+
+  @override
+  String get convertTo => 'எதற்கு மாற்ற';
+
+  @override
+  String convertQuality(int q) {
+    return 'தரம்: $q%';
+  }
+
+  @override
+  String get convertNoTransparency =>
+      'இந்த வடிவத்தில் ஒளிபுகும் பகுதிகள் இல்லை: அவை வெள்ளையாகும்.';
+
+  @override
+  String get convertButton => 'மாற்று';
+
+  @override
+  String get convertReady => 'மாற்றிய கோப்பு தயார்';
+
+  @override
+  String get toolSignature => 'மின் கையொப்பம்';
+
+  @override
+  String get toolSignatureSub =>
+      'விரலால் கையொப்பமிட்டு, தெளிவான கையொப்பம் பெறுங்கள்';
+
+  @override
+  String get sigHint =>
+      'பெட்டிக்குள் கையொப்பமிடுங்கள். அதிக இடத்திற்கு தொலைபேசியைப் பக்கவாட்டில் திருப்புங்கள்.';
+
+  @override
+  String get sigUndo => 'செயல்தவிர்';
+
+  @override
+  String get sigClear => 'அழி';
+
+  @override
+  String get sigInk => 'மை';
+
+  @override
+  String get sigInkBlack => 'கருப்பு';
+
+  @override
+  String get sigInkBlue => 'நீலம்';
+
+  @override
+  String get sigTransparent => 'ஒளிபுகும் பின்னணி (PNG)';
+
+  @override
+  String get sigEmpty => 'முதலில் பெட்டியில் கையொப்பமிடுங்கள்.';
+
+  @override
+  String get sigMake => 'கையொப்பக் கோப்பை உருவாக்கு';
+
+  @override
+  String get sigReady => 'கையொப்பம் தயார்';
+
+  @override
+  String get sigSaveVault => 'வால்ட்டில் என் கையொப்பமாக வை';
+
+  @override
+  String get sigResize => 'படிவத்துக்கு அளவை மாற்று';
+
+  @override
+  String get sigNote =>
+      'பல தேர்வுகள் காகிதத்தில் இட்ட கையொப்பத்தின் புகைப்படத்தைக் கேட்கின்றன. அறிவிப்பைப் பாருங்கள்; அவற்றுக்கு வால்ட்டில் ஸ்கேன் செய்த கையொப்பத்தைப் பயன்படுத்துங்கள்.';
+
+  @override
+  String get docReadingDates => 'சான்றிதழில் உள்ள தேதிகளைப் படிக்கிறது…';
+
+  @override
+  String get docDatesFound => 'சான்றிதழிலிருந்து படித்த தேதிகள்';
+
+  @override
+  String docFoundValidPrinted(String date) {
+    return '$date வரை செல்லும் (அதில் அச்சிடப்பட்டுள்ளது)';
+  }
+
+  @override
+  String get docDatesCheck => 'சான்றிதழுடன் ஒப்பிட்டுச் சரிபாருங்கள்.';
+
+  @override
+  String get docDatesOk => 'சரி';
+
+  @override
+  String get docDatesChange => 'தேதியை மாற்று';
+
+  @override
+  String get docIssueNotRead =>
+      'வழங்கிய தேதியைப் படிக்க முடியவில்லை. சான்றிதழில் அச்சிடப்பட்ட தேதியைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String docValidTillEstimate(String date) {
+    return '$date வரை செல்லும் (மதிப்பீடு)';
+  }
+
+  @override
+  String get docValidityEstimateNote =>
+      'செல்லுபடி அச்சிடப்படவில்லை, எனவே வழங்கிய நிதியாண்டு வரை என மதிப்பிடப்பட்டது. எந்தத் தேதிக்குப் பின் வழங்கியது ஏற்கப்படும் என ஒவ்வொரு தேர்வு அறிவிப்பும் சொல்லும்: அதைப் பாருங்கள்.';
+
+  @override
+  String get docReadDates => 'சான்றிதழிலிருந்து தேதிகளைப் படி';
+
+  @override
+  String get toolPhotoMaker => 'பாஸ்போர்ட் & ஸ்டாம்ப் புகைப்பட மேக்கர்';
+
+  @override
+  String get toolPhotoMakerSub =>
+      'செதுக்கு, வெள்ளைப் பின்னணி, திருத்து, கையொப்பம் சேர்';
+
+  @override
+  String get makerTabCrop => 'செதுக்கு';
+
+  @override
+  String get makerTabAdjust => 'சரிசெய்';
+
+  @override
+  String get makerTabBackground => 'பின்னணி';
+
+  @override
+  String get makerTabExtras => 'கூடுதல்';
+
+  @override
+  String get makerCropHint =>
+      'முகத்தைச் சட்டத்துக்குள் வைக்க புகைப்படத்தை இழுத்து பிஞ்ச் செய்யுங்கள்.';
+
+  @override
+  String get makerRotate => 'சுழற்று';
+
+  @override
+  String get makerFlip => 'கண்ணாடி';
+
+  @override
+  String get makerStraighten => 'நேராக்கு';
+
+  @override
+  String get makerReset => 'மீட்டமை';
+
+  @override
+  String get adjExposure => 'வெளிப்பாடு';
+
+  @override
+  String get adjBrilliance => 'ஒளிர்வு';
+
+  @override
+  String get adjBrightness => 'பிரகாசம்';
+
+  @override
+  String get adjContrast => 'மாறுபாடு';
+
+  @override
+  String get adjHighlights => 'ஒளிப் பகுதிகள்';
+
+  @override
+  String get adjShadows => 'நிழல்கள்';
+
+  @override
+  String get adjSaturation => 'நிறச் செறிவு';
+
+  @override
+  String get adjWarmth => 'வெப்பம்';
+
+  @override
+  String get bgOriginal => 'அசல்';
+
+  @override
+  String get bgWhite => 'வெள்ளை';
+
+  @override
+  String get bgOffWhite => 'மங்கிய வெள்ளை';
+
+  @override
+  String get bgLightBlue => 'வெளிர் நீலம்';
+
+  @override
+  String get bgLightGrey => 'வெளிர் சாம்பல்';
+
+  @override
+  String get bgFinding => 'புகைப்படத்தில் உங்களைக் கண்டறிகிறது…';
+
+  @override
+  String get bgNeedsDownload =>
+      'பின்னணிக் கருவி Google Play services மூலம் ஒருமுறை பதிவிறக்கமாகும். இணையத்தை இணைத்து, ஒரு நிமிடம் காத்திருந்து மீண்டும் முயலுங்கள்.';
+
+  @override
+  String get bgNoPerson =>
+      'இந்தப் புகைப்படத்தில் ஆள் கண்டறியப்படவில்லை. முகமும் தோள்களும் உள்ள புகைப்படத்தைப் பயன்படுத்துங்கள்.';
+
+  @override
+  String get bgHint =>
+      'இது உங்கள் தொலைபேசியிலேயே நடக்கிறது. முடியைச் சுற்றிய ஓரங்களைச் சரிபாருங்கள். பெரும்பாலான அறிவிப்புகள் வெள்ளை அல்லது வெளிர் பின்னணியைக் கேட்கின்றன.';
+
+  @override
+  String get borderLabel => 'கரை';
+
+  @override
+  String get borderNone => 'இல்லை';
+
+  @override
+  String get borderBlack => 'கருப்புக் கோடு';
+
+  @override
+  String get borderGrey => 'சாம்பல் கோடு';
+
+  @override
+  String get makerNameLabel => 'பெயர்';
+
+  @override
+  String get makerDateLabel => 'தேதி';
+
+  @override
+  String get makerSignature => 'புகைப்படத்தின் கீழ் என் கையொப்பத்தைச் சேர்';
+
+  @override
+  String get makerSigVault => 'வால்ட் கையொப்பம்';
+
+  @override
+  String get makerSigPick => 'படத்தைத் தேர்ந்தெடு';
+
+  @override
+  String get makerSigNone =>
+      'வால்ட்டில் இன்னும் கையொப்பம் இல்லை. படத்தைத் தேர்ந்தெடுங்கள், அல்லது மின் கையொப்பத்தில் உருவாக்குங்கள்.';
+
+  @override
+  String get makerUseVault => 'வால்ட்டில் என் புகைப்படமாக வை';
+
+  @override
+  String get makerPrint => 'A4 இல் அச்சிடு';
+
+  @override
+  String get printFromMade => 'ExamKit இல் உருவாக்கியவை';
+
+  @override
+  String get printNoneMade =>
+      'இன்னும் புகைப்படம் உருவாக்கவில்லை. முதலில் புகைப்பட மேக்கரைப் பயன்படுத்துங்கள்.';
+
+  @override
+  String get printReadyMade =>
+      'ஏற்கெனவே அளவுக்கு உருவாக்கப்பட்டது: வெட்டாமல் அப்படியே அச்சிடப்படும்.';
+
+  @override
   String get unlockApp => 'ExamKit-ஐத் திற';
 
   @override
@@ -2661,4 +2943,125 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get pinsDidNotMatch => 'PIN-கள் பொருந்தவில்லை. மீண்டும் தொடங்கவும்.';
+
+  @override
+  String get toolSignPdf => 'PDF-இல் கையொப்பமிடு';
+
+  @override
+  String get toolSignPdfSub =>
+      'படிவம் அல்லது உறுதிமொழியில் உங்கள் கையொப்பத்தை இடுங்கள்';
+
+  @override
+  String get signPdfHint =>
+      'PDF-ஐத் திறந்து, தேவையான பக்கங்களில் கையொப்பமிடுங்கள். எல்லாம் உங்கள் ஃபோனிலேயே இருக்கும்.';
+
+  @override
+  String get signPdfNoSignature =>
+      'இன்னும் கையொப்பம் இல்லை. ஒன்றை வரையுங்கள், அல்லது உங்கள் கையொப்பத்தின் புகைப்படத்தைப் பயன்படுத்துங்கள்.';
+
+  @override
+  String get signPdfUsingVault =>
+      'பெட்டகத்தில் சேமித்த கையொப்பம் பயன்படுத்தப்படுகிறது';
+
+  @override
+  String get signPdfUsingPicked =>
+      'நீங்கள் தேர்ந்தெடுத்த கையொப்பம் பயன்படுத்தப்படுகிறது';
+
+  @override
+  String get signPdfDraw => 'கையொப்பம் வரை';
+
+  @override
+  String get signPdfPickImage => 'புகைப்படம் பயன்படுத்து';
+
+  @override
+  String signPdfPageOf(int n, int total) {
+    return 'பக்கம் $n / $total';
+  }
+
+  @override
+  String get signPdfPlaceHere => 'இந்தப் பக்கத்தில் கையொப்பமிடு';
+
+  @override
+  String get signPdfRemove => 'இந்தப் பக்கத்திலிருந்து நீக்கு';
+
+  @override
+  String get signPdfDragHint =>
+      'கையொப்பத்தை இழுத்து சரியான இடத்தில் வையுங்கள். அளவை மாற்ற ஸ்லைடரைப் பயன்படுத்துங்கள்.';
+
+  @override
+  String get signPdfSize => 'அளவு';
+
+  @override
+  String signPdfSignedPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count பக்கங்களில் கையொப்பம்',
+      one: '1 பக்கத்தில் கையொப்பம்',
+      zero: 'இன்னும் எந்தப் பக்கத்திலும் கையொப்பம் இல்லை',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signPdfSave => 'கையொப்பமிட்ட PDF-ஐச் சேமி';
+
+  @override
+  String get signPdfNothingPlaced =>
+      'முதலில் குறைந்தது ஒரு பக்கத்திலாவது கையொப்பமிடுங்கள்.';
+
+  @override
+  String get signedPdf => 'கையொப்பமிட்ட PDF';
+
+  @override
+  String get signPdfNote =>
+      'கையொப்பமிட்ட பக்கங்கள் படங்களாகச் சேமிக்கப்படும்; மற்ற பக்கங்கள் அப்படியே இருக்கும்.';
+
+  @override
+  String get toolMaskAadhaar => 'மறைக்கப்பட்ட ஆதார்';
+
+  @override
+  String get toolMaskAadhaarSub => 'பகிரும் முன் முதல் 8 இலக்கங்களை மறையுங்கள்';
+
+  @override
+  String get maskHint =>
+      'ஆதார் புகைப்படம் அல்லது இ-ஆதார் PDF-ஐத் தேர்ந்தெடுங்கள். முதல் 8 இலக்கங்கள் உங்கள் ஃபோனிலேயே மறைக்கப்படும்; எதுவும் பதிவேற்றப்படாது.';
+
+  @override
+  String get maskPickPhoto => 'ஆதார் புகைப்படம்';
+
+  @override
+  String get maskPickPdf => 'இ-ஆதார் PDF';
+
+  @override
+  String get maskFromVault => 'பெட்டகத்திலிருந்து';
+
+  @override
+  String get maskFinding => 'ஆதார் எண்ணைக் கண்டறிகிறது…';
+
+  @override
+  String get maskFoundNone =>
+      'ஆதார் எண் கிடைக்கவில்லை. படத்தின் மீது இழுத்து நீங்களே மறையுங்கள்.';
+
+  @override
+  String maskFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count இடங்கள் மறைக்கப்பட்டன.',
+      one: '1 இடம் மறைக்கப்பட்டது.',
+    );
+    return '$_temp0 எண் எல்லா இடத்திலும் மறைந்துள்ளதா எனச் சரிபாருங்கள்.';
+  }
+
+  @override
+  String get maskEditHint =>
+      'கருப்புப் பெட்டி சேர்க்க படத்தின் மீது இழுங்கள். நீக்க பெட்டியைத் தட்டுங்கள்.';
+
+  @override
+  String get maskQrNote =>
+      'QR குறியீடு மறைக்கப்படவில்லை. பழைய ஆதார் அட்டைகளில் அதில் முழு எண் இருக்கும், சந்தேகம் இருந்தால் அதையும் மறையுங்கள்.';
+
+  @override
+  String get maskMake => 'மறைக்கப்பட்ட நகலை உருவாக்கு';
 }

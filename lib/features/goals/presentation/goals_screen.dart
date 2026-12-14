@@ -6,7 +6,6 @@ import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../../app/theme.dart';
 import '../../../shared/widgets.dart';
-import '../../account/data/cloud_backup.dart';
 import '../data/goals.dart';
 
 IconData goalIcon(Goal g) => switch (g) {
@@ -41,14 +40,8 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
   Future<void> _finish(Set<Goal> goals) async {
     await ref.read(goalsProvider.notifier).set(goals);
     if (!mounted) return;
-    // Signing in alone keeps nothing safe: next comes cloud backup (or the
-    // offer to restore one), unless it is already on.
-    final router = GoRouter.of(context);
-    if (widget.afterLogin && !ref.read(cloudBackupProvider).enabled) {
-      router.go('/profile/account');
-    } else {
-      router.pop();
-    }
+    // Backup was set up (or skipped) just before, on the backup screen.
+    GoRouter.of(context).pop();
   }
 
   @override

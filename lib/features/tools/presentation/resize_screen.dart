@@ -12,6 +12,19 @@ import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../../shared/widgets.dart';
 
+/// Width and height of a photo after EXIF rotation, or null if it can't be
+/// read. Top-level on purpose: a closure made inside a State method can
+/// capture the State, which can't be sent to another isolate, and the call
+/// then fails without showing anything.
+Future<(int, int)?> imageSizeInBackground(Uint8List bytes) => Isolate.run(() => _imageSize(bytes));
+
+(int, int)? _imageSize(Uint8List bytes) {
+  final i = img.decodeImage(bytes);
+  if (i == null) return null;
+  final o = img.bakeOrientation(i);
+  return (o.width, o.height);
+}
+
 /// Resize any photo to custom pixels or centimetres and a KB window, for
 /// exams that are not in the catalog or for everyday use.
 class ResizeScreen extends StatefulWidget {
@@ -51,18 +64,17 @@ class _ResizeScreenState extends State<ResizeScreen> {
   }
 
   Future<void> _pick() async {
-    final picked = await pickImage(context);
-    if (picked == null) return;
-    await _setSource(picked.bytes);
+    try {
+      final picked = await pickImage(context);
+      if (picked == null) return;
+      await _setSource(picked.bytes);
+    } catch (e) {
+      if (mounted) showSnack(context, context.l10n.error(e));
+    }
   }
 
   Future<void> _setSource(Uint8List bytes) async {
-    final dims = await Isolate.run(() {
-      final i = img.decodeImage(bytes);
-      if (i == null) return null;
-      final o = img.bakeOrientation(i);
-      return (o.width, o.height);
-    });
+    final dims = await imageSizeInBackground(bytes);
     if (dims == null) {
       if (mounted) showSnack(context, context.l10n.notAnImage);
       return;

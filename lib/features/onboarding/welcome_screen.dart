@@ -21,10 +21,11 @@ class WelcomeScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     ref.listen<AsyncValue<User?>>(authUserProvider, (_, next) async {
       if (next.value == null) return;
-      // Signed in: ask the goal next, unless it was set before.
-      final goals = await ref.read(goalsProvider.future);
+      // Signed in: backup next (or restoring the account's backup, which
+      // brings the goals back too); that screen then asks the goals if
+      // they are still unset.
       if (!context.mounted) return;
-      goals == null ? context.pushReplacement('/goals?after=login') : context.pop();
+      context.pushReplacement('/backup-setup');
     });
     final dark = theme.brightness == Brightness.dark;
     return Scaffold(

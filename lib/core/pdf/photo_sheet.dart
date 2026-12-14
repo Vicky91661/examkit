@@ -11,6 +11,7 @@ import '../imaging/image_pipeline.dart';
 /// Printed photo sizes, in millimetres.
 enum PhotoSize {
   passport(35, 45),
+  stampSmall(20, 25),
   stamp(25, 35),
   square2in(51, 51);
 
@@ -34,10 +35,15 @@ enum SheetPaper {
 const _gapMm = 3.0;
 
 /// How many photos fit, and whether the paper is turned to landscape for it.
-({int cols, int rows, bool landscape}) sheetGrid(SheetPaper paper, PhotoSize size) {
+({int cols, int rows, bool landscape}) sheetGrid(SheetPaper paper, PhotoSize size) =>
+    sheetGridMm(paper, size.widthMm, size.heightMm);
+
+/// [sheetGrid] for any photo of [wMm]×[hMm] (e.g. one with a signature
+/// panel underneath).
+({int cols, int rows, bool landscape}) sheetGridMm(SheetPaper paper, double wMm, double hMm) {
   ({int cols, int rows}) fit(double w, double h) => (
-        cols: ((w - 2 * paper.marginMm + _gapMm) / (size.widthMm + _gapMm)).floor(),
-        rows: ((h - 2 * paper.marginMm + _gapMm) / (size.heightMm + _gapMm)).floor(),
+        cols: ((w - 2 * paper.marginMm + _gapMm) / (wMm + _gapMm)).floor(),
+        rows: ((h - 2 * paper.marginMm + _gapMm) / (hMm + _gapMm)).floor(),
       );
   final p = fit(paper.widthMm, paper.heightMm);
   final l = fit(paper.heightMm, paper.widthMm);
@@ -72,15 +78,23 @@ Future<Uint8List> preparePrintPhoto(
 }
 
 /// One page of identical photos with thin cut lines, at true printed size.
-Future<Uint8List> photoSheetPdf(Uint8List photoJpg, PhotoSize size, SheetPaper paper) async {
-  final grid = sheetGrid(paper, size);
+/// [count] photos (default: as many as fit), filled row by row from the top
+/// left, so the rest of the paper stays blank for another print.
+Future<Uint8List> photoSheetPdf(Uint8List photoJpg, PhotoSize size, SheetPaper paper, {int? count}) =>
+    photoSheetPdfMm(photoJpg, size.widthMm, size.heightMm, paper, count: count);
+
+/// [photoSheetPdf] for a ready-made photo printed [wMm]×[hMm].
+Future<Uint8List> photoSheetPdfMm(Uint8List photoJpg, double wMm, double hMm, SheetPaper paper, {int? count}) async {
+  final grid = sheetGridMm(paper, wMm, hMm);
+  final total = (count ?? grid.cols * grid.rows).clamp(1, grid.cols * grid.rows);
+  final rows = (total / grid.cols).ceil();
   final mm = PdfPageFormat.mm;
   var format = PdfPageFormat(paper.widthMm * mm, paper.heightMm * mm, marginAll: paper.marginMm * mm);
   if (grid.landscape) format = format.landscape;
   final image = pw.MemoryImage(photoJpg);
   pw.Widget photo() => pw.Container(
-        width: size.widthMm * mm,
-        height: size.heightMm * mm,
+        width: wMm * mm,
+        height: hMm * mm,
         decoration: pw.BoxDecoration(border: pw.Border.all(color: PdfColors.grey400, width: 0.3)),
         child: pw.Image(image, fit: pw.BoxFit.fill),
       );
@@ -90,10 +104,10 @@ Future<Uint8List> photoSheetPdf(Uint8List photoJpg, PhotoSize size, SheetPaper p
       build: (_) => pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          for (var r = 0; r < grid.rows; r++) ...[
+          for (var r = 0; r < rows; r++) ...[
             if (r > 0) pw.SizedBox(height: _gapMm * mm),
             pw.Row(children: [
-              for (var c = 0; c < grid.cols; c++) ...[
+              for (var c = 0; c < grid.cols && r * grid.cols + c < total; c++) ...[
                 if (c > 0) pw.SizedBox(width: _gapMm * mm),
                 photo(),
               ],

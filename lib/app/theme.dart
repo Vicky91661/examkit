@@ -67,14 +67,26 @@ ThemeData appTheme(Brightness b) {
   final card = dark ? scheme.surfaceContainerLow : Colors.white;
   final radius = BorderRadius.circular(16);
   final typo = Typography.material2021(platform: TargetPlatform.android);
-  final text = (dark ? typo.white : typo.black).apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
+  // Inter, with the tracking Inter is drawn for: Material's letter spacing
+  // is tuned for Roboto and looks loose with it. Weights stay light; only
+  // screen titles go to semi-bold.
+  final text = (dark ? typo.white : typo.black)
+      .apply(fontFamily: 'Inter', bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
+  TextStyle? t(TextStyle? s, FontWeight w, double spacing, [Color? color]) =>
+      s?.copyWith(fontWeight: w, letterSpacing: spacing, color: color);
   final textTheme = text.copyWith(
-    titleLarge: text.titleLarge?.copyWith(fontWeight: FontWeight.w700, color: scheme.onSurface),
-    titleMedium: text.titleMedium?.copyWith(fontWeight: FontWeight.w600, color: scheme.onSurface),
-    titleSmall: text.titleSmall?.copyWith(fontWeight: FontWeight.w600, color: scheme.onSurface),
-    headlineSmall: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700, color: scheme.onSurface),
-    bodySmall: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-    labelLarge: text.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+    displaySmall: t(text.displaySmall, FontWeight.w600, -0.5),
+    headlineMedium: t(text.headlineMedium, FontWeight.w600, -0.4),
+    headlineSmall: t(text.headlineSmall, FontWeight.w600, -0.3, scheme.onSurface),
+    titleLarge: t(text.titleLarge, FontWeight.w600, -0.2, scheme.onSurface),
+    titleMedium: t(text.titleMedium, FontWeight.w500, -0.1, scheme.onSurface),
+    titleSmall: t(text.titleSmall, FontWeight.w500, 0, scheme.onSurface),
+    bodyLarge: t(text.bodyLarge, FontWeight.w400, 0),
+    bodyMedium: t(text.bodyMedium, FontWeight.w400, 0),
+    bodySmall: t(text.bodySmall, FontWeight.w400, 0, scheme.onSurfaceVariant),
+    labelLarge: t(text.labelLarge, FontWeight.w500, 0),
+    labelMedium: t(text.labelMedium, FontWeight.w500, 0),
+    labelSmall: t(text.labelSmall, FontWeight.w500, 0.1),
   );
 
   // Navy bars in light mode carry white text and amber accents.
@@ -86,6 +98,7 @@ ThemeData appTheme(Brightness b) {
     brightness: b,
     colorScheme: scheme,
     scaffoldBackgroundColor: scheme.surface,
+    fontFamily: 'Inter',
     textTheme: textTheme,
     visualDensity: VisualDensity.standard,
     appBarTheme: AppBarTheme(
@@ -198,7 +211,7 @@ ThemeData appTheme(Brightness b) {
             color: s.contains(WidgetState.selected) ? (dark ? AppColors.amber : AppColors.navy) : scheme.outline,
           )),
       labelTextStyle: WidgetStateProperty.resolveWith((s) => textTheme.labelMedium?.copyWith(
-            fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
+            fontWeight: s.contains(WidgetState.selected) ? FontWeight.w600 : FontWeight.w400,
             color: s.contains(WidgetState.selected) ? (dark ? AppColors.amber : AppColors.navy) : scheme.outline,
           )),
     ),

@@ -17,6 +17,7 @@ import '../profile/data/profile_repository.dart';
 import '../tools/presentation/tools_screen.dart';
 import '../tracker/data/application.dart';
 import '../tracker/data/tracker_repository.dart';
+import '../account/data/account_service.dart';
 import '../vault/data/vault_doc.dart';
 import '../vault/data/vault_repository.dart';
 
@@ -30,6 +31,13 @@ final _bannerDismissedProvider = FutureProvider<bool>((ref) async {
   return age.inDays < 30;
 });
 
+final _backupBannerDismissedProvider = FutureProvider<bool>((ref) async {
+  final prefs = await SharedPreferences.getInstance();
+  final at = prefs.getInt('backupBannerDismissedAt');
+  if (at == null) return false;
+  return DateTime.now().difference(DateTime.fromMillisecondsSinceEpoch(at)).inDays < 7;
+});
+
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -41,6 +49,8 @@ class HomeScreen extends ConsumerWidget {
     final dismissed = ref.watch(_bannerDismissedProvider).value ?? true;
     final hasData = profile.isNotEmpty || vault.isNotEmpty;
     final cloudOn = ref.watch(cloudBackupProvider).enabled;
+    final signedIn = ref.watch(currentUidProvider) != null;
+    final backupDismissed = ref.watch(_backupBannerDismissedProvider).value ?? true;
     final pct = profileCompleteness(profile);
     final uploads = DocType.inGroup(DocGroup.examUploads).toList();
     final now = DateTime.now();
@@ -86,9 +96,11 @@ class HomeScreen extends ConsumerWidget {
                   onTap: () => context.go('/profile'),
                 ),
                 _HeroStat(
-                  label: l.navVault,
+                  // Only the four exam-form originals; certificates are
+                  // optional and counted on the Vault screen.
+                  label: l.docGroupExamUploads,
                   value: '$vaultDone/${uploads.length}',
-                  caption: l.homeOriginalsAdded,
+                  caption: l.homeUploadsReady,
                   progress: uploads.isEmpty ? 0 : vaultDone / uploads.length,
                   onTap: () => context.go('/vault'),
                 ),
@@ -99,7 +111,27 @@ class HomeScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (hasData && !dismissed && !cloudOn)
+                  // Signed in without backup: signing in alone keeps
+                  // nothing, so this stays until backup is on (or is
+                  // dismissed for a week).
+                  if (signedIn && !cloudOn && !backupDismissed)
+                    _AlertCard(
+                      icon: Icons.cloud_off_outlined,
+                      text: l.homeNotBackedUp,
+                      tone: _Tone.warn,
+                      actions: [
+                        TextButton(
+                          onPressed: () async {
+                            final prefs = await SharedPreferences.getInstance();
+                            await prefs.setInt('backupBannerDismissedAt', DateTime.now().millisecondsSinceEpoch);
+                            ref.invalidate(_backupBannerDismissedProvider);
+                          },
+                          child: Text(l.notNow),
+                        ),
+                        FilledButton(onPressed: () => context.push('/backup-setup'), child: Text(l.turnOnCloudBackup)),
+                      ],
+                    )
+                  else if (!signedIn && hasData && !dismissed && !cloudOn)
                     _AlertCard(
                       icon: Icons.phone_android,
                       text: l.homeDataBanner,
@@ -247,10 +279,12 @@ class _HeroStat extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: theme.textTheme.labelLarge?.copyWith(color: Colors.white70)),
+              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelLarge?.copyWith(color: Colors.white70)),
               const SizedBox(height: 4),
               Text(value, style: theme.textTheme.headlineSmall?.copyWith(color: Colors.white)),
-              Text(caption, style: theme.textTheme.bodySmall?.copyWith(color: Colors.white70)),
+              Text(caption, maxLines: 2, overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(color: Colors.white70)),
               const SizedBox(height: 8),
               ClipRRect(
                 borderRadius: BorderRadius.circular(4),

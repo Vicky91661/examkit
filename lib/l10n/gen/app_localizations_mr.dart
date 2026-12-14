@@ -157,7 +157,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get homeComplete => 'पूर्ण';
 
   @override
-  String get homeOriginalsAdded => 'मूळ कागदपत्रे जोडली';
+  String get homeUploadsReady => 'फोटो, सही, अंगठा, घोषणा';
 
   @override
   String get quickTools => 'झटपट साधने';
@@ -1154,10 +1154,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get toolAgeSub => 'सवलतीसह वयोमर्यादा तपासा';
 
   @override
-  String get toolPhotoSheet => 'फोटो प्रिंट शीट';
+  String get toolPhotoSheet => 'A4 वर फोटो प्रिंट करा';
 
   @override
-  String get toolPhotoSheetSub => 'प्रिंटसाठी तयार पासपोर्ट फोटो';
+  String get toolPhotoSheetSub => 'हव्या तितक्या प्रती, खऱ्या आकारात';
 
   @override
   String get noFilesYet =>
@@ -1272,17 +1272,6 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get addNameDate => 'फोटोखाली नाव आणि तारीख छापा';
-
-  @override
-  String photosPerSheet(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'प्रत्येक शीटवर $count फोटो',
-      one: 'प्रत्येक शीटवर 1 फोटो',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get createSheet => 'प्रिंट शीट तयार करा';
@@ -2608,6 +2597,294 @@ class AppLocalizationsMr extends AppLocalizations {
       'आम्ही फक्त तुमचे नाव आणि ईमेल पत्ता पाहतो. आम्ही कधीही काही पोस्ट करत नाही किंवा तुमचे मेल वाचत नाही.';
 
   @override
+  String get backupSetupTitle => 'तुमचा डेटा सुरक्षित ठेवा';
+
+  @override
+  String get backupSetupSub =>
+      'बॅकअप पासफ्रेज सेट करा. मग ExamKit तुमची प्रोफाइल, कागदपत्रे आणि अर्जांचा बॅकअप आपोआप घेईल, अपलोडपूर्वी याच फोनवर एन्क्रिप्ट करून.';
+
+  @override
+  String backupSetupRestoreSub(String date) {
+    return 'तुमच्या खात्यात $date चा बॅकअप आहे. सर्व काही या फोनवर परत आणण्यासाठी त्याचा पासफ्रेज टाका.';
+  }
+
+  @override
+  String get backupSkipTitle => 'बॅकअप वगळायचा?';
+
+  @override
+  String get backupSkipBody =>
+      'बॅकअपशिवाय, ॲप काढल्यास किंवा फोन हरवल्यास तुमची प्रोफाइल, कागदपत्रे आणि अर्ज पुसले जातील. तुम्ही तो नंतर प्रोफाइल, मग खाते मधून सुरू करू शकता.';
+
+  @override
+  String get backupSkipConfirm => 'तरीही वगळा';
+
+  @override
+  String get homeNotBackedUp =>
+      'तुम्ही साइन इन आहात, पण तुमच्या डेटाचा अजून बॅकअप नाही. ॲप काढल्यास किंवा फोन हरवल्यास तो जाईल.';
+
+  @override
+  String get sizeStampSmall => 'लहान स्टॅम्प (20×25 mm)';
+
+  @override
+  String get photoHowMany => 'किती फोटो';
+
+  @override
+  String photoCountOf(int count, int max) {
+    return '$max पैकी $count';
+  }
+
+  @override
+  String get createPhoto => 'फोटो तयार करा';
+
+  @override
+  String get photoReady => 'फोटो तयार आहे';
+
+  @override
+  String get toolConvert => 'फोटोचा फॉरमॅट बदला';
+
+  @override
+  String get toolConvertSub => 'JPG, PNG, WebP, PDF आणि इतर';
+
+  @override
+  String convertSource(String format, String size) {
+    return 'सध्या: $format, $size';
+  }
+
+  @override
+  String get convertTo => 'कशात बदलायचे';
+
+  @override
+  String convertQuality(int q) {
+    return 'गुणवत्ता: $q%';
+  }
+
+  @override
+  String get convertNoTransparency =>
+      'या फॉरमॅटमध्ये पारदर्शक भाग नसतात: ते पांढरे होतील.';
+
+  @override
+  String get convertButton => 'बदला';
+
+  @override
+  String get convertReady => 'बदललेली फाइल तयार आहे';
+
+  @override
+  String get toolSignature => 'ई-सही';
+
+  @override
+  String get toolSignatureSub => 'बोटाने सही करा, स्वच्छ सही मिळवा';
+
+  @override
+  String get sigHint => 'चौकटीत सही करा. जास्त जागेसाठी फोन आडवा करा.';
+
+  @override
+  String get sigUndo => 'मागील काढा';
+
+  @override
+  String get sigClear => 'सर्व पुसा';
+
+  @override
+  String get sigInk => 'शाई';
+
+  @override
+  String get sigInkBlack => 'काळी';
+
+  @override
+  String get sigInkBlue => 'निळी';
+
+  @override
+  String get sigTransparent => 'पारदर्शक पार्श्वभूमी (PNG)';
+
+  @override
+  String get sigEmpty => 'आधी चौकटीत सही करा.';
+
+  @override
+  String get sigMake => 'सहीची फाइल तयार करा';
+
+  @override
+  String get sigReady => 'सही तयार आहे';
+
+  @override
+  String get sigSaveVault => 'वॉल्टमध्ये माझी सही म्हणून ठेवा';
+
+  @override
+  String get sigResize => 'फॉर्मसाठी आकार बदला';
+
+  @override
+  String get sigNote =>
+      'अनेक परीक्षा कागदावर केलेल्या सहीचा फोटो मागतात. सूचना तपासा; त्यांच्यासाठी वॉल्टमधील स्कॅन केलेली सही वापरा.';
+
+  @override
+  String get docReadingDates => 'प्रमाणपत्रावरील तारखा वाचत आहे…';
+
+  @override
+  String get docDatesFound => 'प्रमाणपत्रावरून वाचलेल्या तारखा';
+
+  @override
+  String docFoundValidPrinted(String date) {
+    return '$date पर्यंत वैध (त्यावर छापलेले)';
+  }
+
+  @override
+  String get docDatesCheck => 'प्रमाणपत्राशी ताडून पाहा.';
+
+  @override
+  String get docDatesOk => 'बरोबर';
+
+  @override
+  String get docDatesChange => 'तारीख बदला';
+
+  @override
+  String get docIssueNotRead =>
+      'दिल्याची तारीख वाचता आली नाही. प्रमाणपत्रावर छापलेली तारीख निवडा.';
+
+  @override
+  String docValidTillEstimate(String date) {
+    return '$date पर्यंत वैध (अंदाज)';
+  }
+
+  @override
+  String get docValidityEstimateNote =>
+      'वैधता छापलेली नाही, म्हणून दिल्याच्या आर्थिक वर्षापर्यंत धरली आहे. प्रत्येक परीक्षेची सूचना कोणत्या तारखेनंतरचे प्रमाणपत्र चालेल ते सांगते: ती तपासा.';
+
+  @override
+  String get docReadDates => 'प्रमाणपत्रावरून तारखा वाचा';
+
+  @override
+  String get toolPhotoMaker => 'पासपोर्ट आणि स्टॅम्प फोटो मेकर';
+
+  @override
+  String get toolPhotoMakerSub => 'क्रॉप, पांढरी पार्श्वभूमी, एडिट, सही जोडा';
+
+  @override
+  String get makerTabCrop => 'क्रॉप';
+
+  @override
+  String get makerTabAdjust => 'सुधारा';
+
+  @override
+  String get makerTabBackground => 'पार्श्वभूमी';
+
+  @override
+  String get makerTabExtras => 'अधिक';
+
+  @override
+  String get makerCropHint => 'चेहरा चौकटीत आणण्यासाठी फोटो ओढा आणि पिंच करा.';
+
+  @override
+  String get makerRotate => 'फिरवा';
+
+  @override
+  String get makerFlip => 'उलटा करा';
+
+  @override
+  String get makerStraighten => 'सरळ करा';
+
+  @override
+  String get makerReset => 'रीसेट';
+
+  @override
+  String get adjExposure => 'एक्सपोजर';
+
+  @override
+  String get adjBrilliance => 'ब्रिलियन्स';
+
+  @override
+  String get adjBrightness => 'प्रकाश';
+
+  @override
+  String get adjContrast => 'कॉन्ट्रास्ट';
+
+  @override
+  String get adjHighlights => 'हायलाइट्स';
+
+  @override
+  String get adjShadows => 'सावल्या';
+
+  @override
+  String get adjSaturation => 'रंग गडदपणा';
+
+  @override
+  String get adjWarmth => 'उबदारपणा';
+
+  @override
+  String get bgOriginal => 'जसे आहे';
+
+  @override
+  String get bgWhite => 'पांढरा';
+
+  @override
+  String get bgOffWhite => 'फिकट पांढरा';
+
+  @override
+  String get bgLightBlue => 'फिकट निळा';
+
+  @override
+  String get bgLightGrey => 'फिकट राखाडी';
+
+  @override
+  String get bgFinding => 'फोटोमध्ये तुम्हाला शोधत आहे…';
+
+  @override
+  String get bgNeedsDownload =>
+      'बॅकग्राउंड टूल एकदा Google Play services मधून डाउनलोड होते. इंटरनेट सुरू करा, एक मिनिट थांबा आणि पुन्हा प्रयत्न करा.';
+
+  @override
+  String get bgNoPerson =>
+      'या फोटोमध्ये व्यक्ती सापडली नाही. चेहरा आणि खांदे असलेला फोटो वापरा.';
+
+  @override
+  String get bgHint =>
+      'हे तुमच्या फोनवरच होते. केसांच्या कडा तपासा. बहुतेक सूचना साधी पांढरी किंवा फिकट पार्श्वभूमी मागतात.';
+
+  @override
+  String get borderLabel => 'बॉर्डर';
+
+  @override
+  String get borderNone => 'नाही';
+
+  @override
+  String get borderBlack => 'काळी रेषा';
+
+  @override
+  String get borderGrey => 'राखाडी रेषा';
+
+  @override
+  String get makerNameLabel => 'नाव';
+
+  @override
+  String get makerDateLabel => 'तारीख';
+
+  @override
+  String get makerSignature => 'फोटोखाली माझी सही जोडा';
+
+  @override
+  String get makerSigVault => 'वॉल्टमधील सही';
+
+  @override
+  String get makerSigPick => 'इमेज निवडा';
+
+  @override
+  String get makerSigNone =>
+      'वॉल्टमध्ये अजून सही नाही. इमेज निवडा, किंवा ई-सही वापरून तयार करा.';
+
+  @override
+  String get makerUseVault => 'वॉल्टमध्ये माझा फोटो म्हणून ठेवा';
+
+  @override
+  String get makerPrint => 'A4 वर प्रिंट करा';
+
+  @override
+  String get printFromMade => 'ExamKit मध्ये बनवलेले';
+
+  @override
+  String get printNoneMade => 'अजून फोटो बनवलेला नाही. आधी फोटो मेकर वापरा.';
+
+  @override
+  String get printReadyMade =>
+      'आधीच आकारात बनवलेला: न कापता जसा आहे तसा प्रिंट होईल.';
+
+  @override
   String get unlockApp => 'ExamKit उघडा';
 
   @override
@@ -2632,4 +2909,122 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get pinsDidNotMatch => 'PIN जुळले नाहीत. पुन्हा सुरू करा.';
+
+  @override
+  String get toolSignPdf => 'PDF वर सही करा';
+
+  @override
+  String get toolSignPdfSub => 'फॉर्म किंवा घोषणापत्रावर तुमची सही लावा';
+
+  @override
+  String get signPdfHint =>
+      'PDF उघडा, मग ज्या पानांवर गरज आहे तिथे सही लावा. सर्व काही तुमच्या फोनमध्येच राहते.';
+
+  @override
+  String get signPdfNoSignature =>
+      'अजून सही नाही. एक काढा, किंवा तुमच्या सहीचा फोटो वापरा.';
+
+  @override
+  String get signPdfUsingVault =>
+      'व्हॉल्टमध्ये सेव्ह केलेली सही वापरली जात आहे';
+
+  @override
+  String get signPdfUsingPicked => 'तुम्ही निवडलेली सही वापरली जात आहे';
+
+  @override
+  String get signPdfDraw => 'सही काढा';
+
+  @override
+  String get signPdfPickImage => 'फोटो वापरा';
+
+  @override
+  String signPdfPageOf(int n, int total) {
+    return 'पान $n / $total';
+  }
+
+  @override
+  String get signPdfPlaceHere => 'या पानावर सही करा';
+
+  @override
+  String get signPdfRemove => 'या पानावरून काढा';
+
+  @override
+  String get signPdfDragHint =>
+      'सही ओढून योग्य जागी ठेवा. आकार बदलण्यासाठी स्लायडर वापरा.';
+
+  @override
+  String get signPdfSize => 'आकार';
+
+  @override
+  String signPdfSignedPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पानांवर सही',
+      one: '1 पानावर सही',
+      zero: 'अजून कोणत्याही पानावर सही नाही',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signPdfSave => 'सही केलेली PDF सेव्ह करा';
+
+  @override
+  String get signPdfNothingPlaced => 'आधी किमान एका पानावर सही लावा.';
+
+  @override
+  String get signedPdf => 'सही केलेली PDF';
+
+  @override
+  String get signPdfNote =>
+      'सही केलेली पाने चित्र म्हणून सेव्ह होतात; बाकी पाने जशी होती तशीच राहतात.';
+
+  @override
+  String get toolMaskAadhaar => 'मास्क्ड आधार';
+
+  @override
+  String get toolMaskAadhaarSub => 'शेअर करण्यापूर्वी पहिले 8 अंक लपवा';
+
+  @override
+  String get maskHint =>
+      'आधारचा फोटो किंवा ई-आधार PDF निवडा. पहिले 8 अंक तुमच्या फोनवरच लपवले जातात; काहीही अपलोड होत नाही.';
+
+  @override
+  String get maskPickPhoto => 'आधारचा फोटो';
+
+  @override
+  String get maskPickPdf => 'ई-आधार PDF';
+
+  @override
+  String get maskFromVault => 'व्हॉल्टमधून';
+
+  @override
+  String get maskFinding => 'आधार क्रमांक शोधत आहे…';
+
+  @override
+  String get maskFoundNone =>
+      'आधार क्रमांक सापडला नाही. चित्रावर बोट ओढून स्वतः झाका.';
+
+  @override
+  String maskFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count जागा लपवल्या.',
+      one: '1 जागा लपवली.',
+    );
+    return '$_temp0 क्रमांक प्रत्येक ठिकाणी झाकला आहे का ते तपासा.';
+  }
+
+  @override
+  String get maskEditHint =>
+      'काळा बॉक्स जोडण्यासाठी चित्रावर बोट ओढा. काढण्यासाठी बॉक्सवर टॅप करा.';
+
+  @override
+  String get maskQrNote =>
+      'QR कोड लपवलेला नाही. जुन्या आधार कार्डमध्ये त्यात पूर्ण क्रमांक असतो, म्हणून शंका असल्यास तोही झाका.';
+
+  @override
+  String get maskMake => 'मास्क्ड प्रत बनवा';
 }

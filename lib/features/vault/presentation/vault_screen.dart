@@ -18,6 +18,8 @@ import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../../shared/page_editor.dart';
 import '../../../shared/widgets.dart';
+import '../../ocr/data/certificate_dates.dart';
+import '../../ocr/data/ocr_reader.dart';
 import '../../ocr/presentation/ocr_import_screen.dart';
 import '../data/vault_doc.dart';
 import '../data/vault_repository.dart';
@@ -187,10 +189,10 @@ class _SlotTile extends ConsumerWidget {
     await ref.read(vaultProvider.notifier).add(type, picked.bytes, picked.ext);
     if (!context.mounted) return;
     showSnack(context, context.l10n.docSaved(context.l10n.docLabel(type)));
-    // Category certificates go out of date, so ask for the date right away.
+    // Category certificates go out of date: read their dates right away.
     if (type.group == DocGroup.category) {
       final saved = ref.read(vaultProvider).value?[type]?.lastOrNull;
-      if (saved != null) await askIssueDate(context, ref, saved);
+      if (saved != null) await confirmCertificateDates(context, ref, saved, picked.bytes);
     }
   }
 
@@ -267,7 +269,7 @@ class _SlotTile extends ConsumerWidget {
   }
 }
 
-enum _Action { view, share, smaller, readDetails, issueDate, validUntil, clearValidUntil, moveUp, moveDown, delete }
+enum _Action { view, share, smaller, mask, readDetails, readDates, issueDate, validUntil, clearValidUntil, moveUp, moveDown, delete }
 
 class _FileRow extends ConsumerWidget {
   const _FileRow({super.key, required this.doc, required this.index, required this.count});
@@ -297,8 +299,14 @@ class _FileRow extends ConsumerWidget {
         } else {
           await context.push('/tools/resize', extra: bytes);
         }
+      case _Action.mask:
+        final bytes = await repo.read(d);
+        if (context.mounted) await context.push('/tools/mask-aadhaar', extra: (bytes: bytes, isPdf: d.isPdf));
       case _Action.readDetails:
         await context.push('/ocr', extra: OcrImportArgs(doc: d));
+      case _Action.readDates:
+        final bytes = await repo.read(d);
+        if (context.mounted) await confirmCertificateDates(context, ref, d, bytes);
       case _Action.issueDate:
         await askIssueDate(context, ref, d);
       case _Action.validUntil:
@@ -351,7 +359,8 @@ class _FileRow extends ConsumerWidget {
             Text('${l.docValidTill(fmt.format(e))} · ${l.docDaysLeft(e.difference(DateUtils.dateOnly(now)).inDays)}',
                 style: small?.copyWith(color: theme.colorScheme.error, fontWeight: FontWeight.w600))
           else
-            Text(l.docValidTill(fmt.format(e)), style: small),
+            Text(doc.validUntil != null ? l.docValidTill(fmt.format(e)) : l.docValidTillEstimate(fmt.format(e)),
+                style: small),
       ]),
       onTap: () => _run(context, ref, _Action.view),
       trailing: PopupMenuButton<_Action>(
@@ -360,8 +369,12 @@ class _FileRow extends ConsumerWidget {
           PopupMenuItem(value: _Action.view, child: Text(l.docView)),
           PopupMenuItem(value: _Action.share, child: Text(l.share)),
           PopupMenuItem(value: _Action.smaller, child: Text(l.docMakeSmaller)),
+          if (doc.type == DocType.aadhaar)
+            PopupMenuItem(value: _Action.mask, child: Text(l.toolMaskAadhaar)),
           if (ocrKindFor(doc.type) != null)
             PopupMenuItem(value: _Action.readDetails, child: Text(l.ocrReadIntoProfile)),
+          if (doc.type.group == DocGroup.category)
+            PopupMenuItem(value: _Action.readDates, child: Text(l.docReadDates)),
           if (!doc.type.imageOnly) PopupMenuItem(value: _Action.issueDate, child: Text(l.docSetIssueDate)),
           if (!doc.type.imageOnly) PopupMenuItem(value: _Action.validUntil, child: Text(l.docSetValidUntil)),
           if (doc.validUntil != null)
@@ -375,17 +388,99 @@ class _FileRow extends ConsumerWidget {
   }
 }
 
-Future<void> askIssueDate(BuildContext context, WidgetRef ref, VaultDoc doc) async {
+Future<void> askIssueDate(BuildContext context, WidgetRef ref, VaultDoc doc, {DateTime? suggested}) async {
   final today = DateUtils.dateOnly(DateTime.now());
   final date = await showDatePicker(
     context: context,
-    initialDate: doc.issuedOn ?? today,
+    initialDate: suggested ?? doc.issuedOn ?? today,
     firstDate: DateTime(1950),
     lastDate: today,
     helpText: context.l10n.docIssueDatePrompt,
   );
   if (date != null) await ref.read(vaultProvider.notifier).setIssuedOn(doc, date);
 }
+
+/// Dates from the certificate's text (OCR, or a PDF's text layer). Never
+/// throws: an unreadable or locked file gives no dates.
+Future<CertificateDates> readCertificateDates(Uint8List bytes, {required bool pdf}) async {
+  try {
+    final rows = pdf ? await OcrReader.readPdf(bytes) : await OcrReader.readImageBytes(bytes);
+    return certificateDates(rows, DateTime.now());
+  } catch (_) {
+    return const CertificateDates();
+  }
+}
+
+/// Reads the issue date (and any printed validity) from a newly added
+/// certificate and asks the student to confirm it. Falls back to the date
+/// picker, without guessing today, when nothing can be read.
+Future<void> confirmCertificateDates(BuildContext context, WidgetRef ref, VaultDoc doc, Uint8List bytes) async {
+  final l = context.l10n;
+  final reading = readCertificateDates(bytes, pdf: doc.isPdf);
+  showDialog<void>(
+    context: context,
+    barrierDismissible: false,
+    builder: (ctx) => PopScope(
+      canPop: false,
+      child: AlertDialog(
+        content: Row(children: [
+          const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5)),
+          const SizedBox(width: 16),
+          Expanded(child: Text(l.docReadingDates)),
+        ]),
+      ),
+    ),
+  );
+  final found = await reading;
+  if (!context.mounted) return;
+  Navigator.of(context, rootNavigator: true).pop();
+
+  final vault = ref.read(vaultProvider.notifier);
+  final issued = found.issuedOn;
+  if (issued == null) {
+    showSnack(context, l.docIssueNotRead);
+    await askIssueDate(context, ref, doc);
+    final current = _current(ref, doc);
+    if (found.validUntil != null && current != null) await vault.setValidUntil(current, found.validUntil);
+    return;
+  }
+  final fmt = DateFormat('d MMM yyyy', Localizations.localeOf(context).languageCode);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      icon: const Icon(Icons.event_available_outlined),
+      title: Text(l.docDatesFound),
+      content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(l.docIssuedOn(fmt.format(issued)), style: Theme.of(ctx).textTheme.titleMedium),
+        if (found.validUntil case final v?) ...[
+          const SizedBox(height: 4),
+          Text(l.docFoundValidPrinted(fmt.format(v))),
+        ] else if (doc.type.renewsYearly) ...[
+          const SizedBox(height: 8),
+          Text(l.docValidityEstimateNote, style: Theme.of(ctx).textTheme.bodySmall),
+        ],
+        const SizedBox(height: 12),
+        Text(l.docDatesCheck, style: Theme.of(ctx).textTheme.bodySmall),
+      ]),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.docDatesChange)),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.docDatesOk)),
+      ],
+    ),
+  );
+  if (!context.mounted) return;
+  if (ok == true) {
+    await vault.setIssuedOn(doc, issued);
+  } else {
+    await askIssueDate(context, ref, doc, suggested: issued);
+  }
+  final current = _current(ref, doc);
+  if (found.validUntil != null && current != null) await vault.setValidUntil(current, found.validUntil);
+}
+
+/// [doc] as it is in the Vault now (its dates may have just changed).
+VaultDoc? _current(WidgetRef ref, VaultDoc doc) =>
+    ref.read(vaultProvider).value?[doc.type]?.where((d) => d.path == doc.path).firstOrNull;
 
 Future<void> askValidUntil(BuildContext context, WidgetRef ref, VaultDoc doc) async {
   final today = DateUtils.dateOnly(DateTime.now());

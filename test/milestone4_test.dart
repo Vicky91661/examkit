@@ -142,6 +142,11 @@ void main() {
       final src = Uint8List.fromList(img.encodeJpg(img.Image(width: 413, height: 531)));
       final pdf = await photoSheetPdf(src, PhotoSize.passport, SheetPaper.a4);
       expect(String.fromCharCodes(pdf.sublist(0, 5)), '%PDF-');
+      // A few copies, or more than fit (clamped), still make one page.
+      for (final count in [1, 6, 99]) {
+        final few = await photoSheetPdf(src, PhotoSize.passport, SheetPaper.a4, count: count);
+        expect(String.fromCharCodes(few.sublist(0, 5)), '%PDF-');
+      }
     });
   });
 }

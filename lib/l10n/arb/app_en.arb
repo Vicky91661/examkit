@@ -84,7 +84,7 @@
   "homePrepareTitle": "Prepare an exam form",
   "homePrepareSubtitle": "Photo, signature and other files in the exact size, plus your details ready to copy",
   "homeComplete": "complete",
-  "homeOriginalsAdded": "originals added",
+  "homeUploadsReady": "photo, signature, thumb, declaration",
   "quickTools": "Quick tools",
   "couldNotLoadExams": "Could not load exams.",
   "searchExams": "Search exam or body (e.g. IBPS, NTA)",
@@ -585,8 +585,8 @@
   "toolMyFilesSub": "Everything you made, ready to share again",
   "toolAge": "Age eligibility",
   "toolAgeSub": "Check the age limit with relaxation",
-  "toolPhotoSheet": "Photo print sheet",
-  "toolPhotoSheetSub": "Passport photos ready to print",
+  "toolPhotoSheet": "Print photos on A4",
+  "toolPhotoSheetSub": "As many copies as you need, at the real size",
   "noFilesYet": "Files you create appear here: exam kits, PDFs and resized photos.",
   "filesKeptNote": "Files are kept on this phone for {days} days. Use Save to keep a copy longer.",
   "@filesKeptNote": {
@@ -664,14 +664,6 @@
   "paperA4": "A4",
   "paperPhoto": "4×6 inch photo print",
   "addNameDate": "Print name and date under the photo",
-  "photosPerSheet": "{count, plural, =1{1 photo per sheet} other{{count} photos per sheet}}",
-  "@photosPerSheet": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "createSheet": "Create print sheet",
   "sheetReady": "Print sheet ready",
   "ageFemale": "Female candidate",
@@ -1348,6 +1340,142 @@
   "vaultCertificates": "Certificates and ID proofs",
   "signInGoogle": "Continue with Google",
   "signInGoogleNote": "We only see your name and email address. We never post anything or read your mail.",
+  "backupSetupTitle": "Keep your data safe",
+  "backupSetupSub": "Set a backup passphrase. ExamKit then backs up your profile, documents and applications by itself, encrypted on this phone before upload.",
+  "backupSetupRestoreSub": "Your account has a backup from {date}. Enter its passphrase to bring everything back to this phone.",
+  "@backupSetupRestoreSub": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSkipTitle": "Skip backup?",
+  "backupSkipBody": "Without backup, uninstalling the app or losing this phone deletes your profile, documents and applications. You can turn it on later from Profile, then Account.",
+  "backupSkipConfirm": "Skip anyway",
+  "homeNotBackedUp": "You are signed in, but your data is not backed up yet. If you uninstall the app or lose this phone, it is gone.",
+  "sizeStampSmall": "Small stamp (20×25 mm)",
+  "photoHowMany": "How many photos",
+  "photoCountOf": "{count} of {max} that fit",
+  "@photoCountOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "createPhoto": "Make photo",
+  "photoReady": "Photo ready",
+  "toolConvert": "Change photo format",
+  "toolConvertSub": "JPG, PNG, WebP, PDF and more",
+  "convertSource": "Now: {format}, {size}",
+  "@convertSource": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "convertTo": "Convert to",
+  "convertQuality": "Quality: {q}%",
+  "@convertQuality": {
+    "placeholders": {
+      "q": {
+        "type": "int"
+      }
+    }
+  },
+  "convertNoTransparency": "This format has no see-through parts: they become white.",
+  "convertButton": "Convert",
+  "convertReady": "Converted file ready",
+  "toolSignature": "E-signature",
+  "toolSignatureSub": "Sign with your finger, get a clean signature",
+  "sigHint": "Sign inside the box. Turn the phone sideways for more room.",
+  "sigUndo": "Undo",
+  "sigClear": "Clear",
+  "sigInk": "Ink",
+  "sigInkBlack": "Black",
+  "sigInkBlue": "Blue",
+  "sigTransparent": "See-through background (PNG)",
+  "sigEmpty": "Sign in the box first.",
+  "sigMake": "Make signature file",
+  "sigReady": "Signature ready",
+  "sigSaveVault": "Use as my Vault signature",
+  "sigResize": "Resize for a form",
+  "sigNote": "Many exams want a signature on paper, photographed. Check the notice; for those, use the Vault signature scan instead.",
+  "docReadingDates": "Reading the dates on the certificate…",
+  "docDatesFound": "Dates read from the certificate",
+  "docFoundValidPrinted": "Valid till {date} (printed on it)",
+  "@docFoundValidPrinted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "docDatesCheck": "Check them against the certificate.",
+  "docDatesOk": "Correct",
+  "docDatesChange": "Change date",
+  "docIssueNotRead": "Could not read the issue date. Pick the date printed on the certificate.",
+  "docValidTillEstimate": "Valid till {date} (estimate)",
+  "@docValidTillEstimate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "docValidityEstimateNote": "No validity is printed, so it is estimated as the financial year it was issued in. Each exam notice says which issue dates it accepts: check it.",
+  "docReadDates": "Read dates from certificate",
+  "toolPhotoMaker": "Passport & stamp photo maker",
+  "toolPhotoMakerSub": "Crop, white background, edit, add signature",
+  "makerTabCrop": "Crop",
+  "makerTabAdjust": "Adjust",
+  "makerTabBackground": "Background",
+  "makerTabExtras": "Extras",
+  "makerCropHint": "Drag and pinch the photo to place your face in the frame.",
+  "makerRotate": "Rotate",
+  "makerFlip": "Mirror",
+  "makerStraighten": "Straighten",
+  "makerReset": "Reset",
+  "adjExposure": "Exposure",
+  "adjBrilliance": "Brilliance",
+  "adjBrightness": "Brightness",
+  "adjContrast": "Contrast",
+  "adjHighlights": "Highlights",
+  "adjShadows": "Shadows",
+  "adjSaturation": "Saturation",
+  "adjWarmth": "Warmth",
+  "bgOriginal": "Original",
+  "bgWhite": "White",
+  "bgOffWhite": "Off-white",
+  "bgLightBlue": "Light blue",
+  "bgLightGrey": "Light grey",
+  "bgFinding": "Finding you in the photo…",
+  "bgNeedsDownload": "The background tool downloads once through Google Play services. Connect to the internet, wait a minute and try again.",
+  "bgNoPerson": "Could not find a person in this photo. Use a photo of your face and shoulders.",
+  "bgHint": "Done on your phone. Check the edges around your hair. Most notices ask for a plain white or light background.",
+  "borderLabel": "Border",
+  "borderNone": "None",
+  "borderBlack": "Black line",
+  "borderGrey": "Grey line",
+  "makerNameLabel": "Name",
+  "makerDateLabel": "Date",
+  "makerSignature": "Add my signature below the photo",
+  "makerSigVault": "Vault signature",
+  "makerSigPick": "Choose image",
+  "makerSigNone": "No signature in the Vault yet. Choose an image, or make one with E-signature.",
+  "makerUseVault": "Use as my Vault photo",
+  "makerPrint": "Print on A4",
+  "printFromMade": "Made in ExamKit",
+  "printNoneMade": "No photos made yet. Use the photo maker first.",
+  "printReadyMade": "Already made to size: printed as it is, without cropping.",
   "unlockApp": "Unlock ExamKit",
   "enterPin": "Enter your PIN",
   "wrongPin": "Wrong PIN",
@@ -1362,5 +1490,59 @@
   "setPin": "Set PIN",
   "choosePin": "Choose a 4-digit PIN",
   "enterPinAgain": "Enter the PIN again",
-  "pinsDidNotMatch": "PINs did not match. Start again."
+  "pinsDidNotMatch": "PINs did not match. Start again.",
+  "toolSignPdf": "Sign a PDF",
+  "toolSignPdfSub": "Put your signature on a form or declaration",
+  "signPdfHint": "Open a PDF, then put your signature on the pages that need it. Everything stays on your phone.",
+  "signPdfNoSignature": "No signature yet. Draw one, or use a photo of your signature.",
+  "signPdfUsingVault": "Using the signature saved in your Vault",
+  "signPdfUsingPicked": "Using the signature you picked",
+  "signPdfDraw": "Draw signature",
+  "signPdfPickImage": "Use a photo",
+  "signPdfPageOf": "Page {n} of {total}",
+  "@signPdfPageOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "signPdfPlaceHere": "Sign this page",
+  "signPdfRemove": "Remove from this page",
+  "signPdfDragHint": "Drag the signature into place. Use the slider to change its size.",
+  "signPdfSize": "Size",
+  "signPdfSignedPages": "{count, plural, =0{Not signed on any page yet} =1{Signed on 1 page} other{Signed on {count} pages}}",
+  "@signPdfSignedPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signPdfSave": "Save signed PDF",
+  "signPdfNothingPlaced": "Put the signature on at least one page first.",
+  "signedPdf": "Signed PDF",
+  "signPdfNote": "Signed pages are saved as pictures; the other pages stay as they were.",
+  "toolMaskAadhaar": "Masked Aadhaar",
+  "toolMaskAadhaarSub": "Hide the first 8 digits before you share it",
+  "maskHint": "Pick a photo of your Aadhaar or the e-Aadhaar PDF. The first 8 digits are hidden on your phone; nothing is uploaded.",
+  "maskPickPhoto": "Aadhaar photo",
+  "maskPickPdf": "e-Aadhaar PDF",
+  "maskFromVault": "From Vault",
+  "maskFinding": "Finding the Aadhaar number…",
+  "maskFoundNone": "No Aadhaar number was found. Drag on the picture to cover it yourself.",
+  "maskFound": "{count, plural, =1{1 area hidden.} other{{count} areas hidden.}} Check that every copy of the number is covered.",
+  "@maskFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "maskEditHint": "Drag on the picture to add a black box. Tap a box to remove it.",
+  "maskQrNote": "The QR code is not hidden. On older Aadhaar cards it holds the full number, so cover it too if you are unsure.",
+  "maskMake": "Make masked copy"
 }

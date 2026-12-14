@@ -157,7 +157,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get homeComplete => 'పూర్తి';
 
   @override
-  String get homeOriginalsAdded => 'మూల పత్రాలు జోడించారు';
+  String get homeUploadsReady => 'ఫోటో, సంతకం, బొటనవేలు, డిక్లరేషన్';
 
   @override
   String get quickTools => 'త్వరిత టూల్స్';
@@ -1159,10 +1159,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get toolAgeSub => 'సడలింపుతో వయోపరిమితి చూడండి';
 
   @override
-  String get toolPhotoSheet => 'ఫోటో ప్రింట్ షీట్';
+  String get toolPhotoSheet => 'A4పై ఫోటోలు ప్రింట్ చేయండి';
 
   @override
-  String get toolPhotoSheetSub => 'ప్రింట్‌కు సిద్ధమైన పాస్‌పోర్ట్ ఫోటోలు';
+  String get toolPhotoSheetSub => 'కావలసినన్ని కాపీలు, అసలు సైజులో';
 
   @override
   String get noFilesYet =>
@@ -1277,17 +1277,6 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get addNameDate => 'ఫోటో కింద పేరు, తేదీ ప్రింట్ చేయండి';
-
-  @override
-  String photosPerSheet(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ఒక్కో షీట్‌లో $count ఫోటోలు',
-      one: 'ఒక్కో షీట్‌లో 1 ఫోటో',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get createSheet => 'ప్రింట్ షీట్ తయారు చేయండి';
@@ -2619,6 +2608,298 @@ class AppLocalizationsTe extends AppLocalizations {
       'మేము మీ పేరు, ఈమెయిల్ చిరునామా మాత్రమే చూస్తాము. ఎప్పుడూ ఏదీ పోస్ట్ చేయము, మీ మెయిల్ చదవము.';
 
   @override
+  String get backupSetupTitle => 'మీ డేటాను సురక్షితంగా ఉంచండి';
+
+  @override
+  String get backupSetupSub =>
+      'బ్యాకప్ పాస్‌ఫ్రేజ్ సెట్ చేయండి. తర్వాత ExamKit మీ ప్రొఫైల్, పత్రాలు, దరఖాస్తులను తనంతట తానే బ్యాకప్ చేస్తుంది, అప్‌లోడ్‌కు ముందు ఈ ఫోన్‌లోనే ఎన్‌క్రిప్ట్ చేసి.';
+
+  @override
+  String backupSetupRestoreSub(String date) {
+    return 'మీ ఖాతాలో $date నాటి బ్యాకప్ ఉంది. అన్నింటినీ ఈ ఫోన్‌కు తిరిగి తేవడానికి దాని పాస్‌ఫ్రేజ్ ఇవ్వండి.';
+  }
+
+  @override
+  String get backupSkipTitle => 'బ్యాకప్ దాటవేయాలా?';
+
+  @override
+  String get backupSkipBody =>
+      'బ్యాకప్ లేకుండా యాప్ తీసేస్తే లేదా ఫోన్ పోతే మీ ప్రొఫైల్, పత్రాలు, దరఖాస్తులు చెరిగిపోతాయి. తర్వాత ప్రొఫైల్, ఆపై ఖాతా నుండి దీన్ని ఆన్ చేయవచ్చు.';
+
+  @override
+  String get backupSkipConfirm => 'అయినా దాటవేయండి';
+
+  @override
+  String get homeNotBackedUp =>
+      'మీరు సైన్ ఇన్ అయ్యారు, కానీ మీ డేటాకు ఇంకా బ్యాకప్ లేదు. యాప్ తీసేస్తే లేదా ఫోన్ పోతే అది పోతుంది.';
+
+  @override
+  String get sizeStampSmall => 'చిన్న స్టాంప్ (20×25 mm)';
+
+  @override
+  String get photoHowMany => 'ఎన్ని ఫోటోలు';
+
+  @override
+  String photoCountOf(int count, int max) {
+    return '$maxలో $count';
+  }
+
+  @override
+  String get createPhoto => 'ఫోటో తయారు చేయండి';
+
+  @override
+  String get photoReady => 'ఫోటో సిద్ధం';
+
+  @override
+  String get toolConvert => 'ఫోటో ఫార్మాట్ మార్చండి';
+
+  @override
+  String get toolConvertSub => 'JPG, PNG, WebP, PDF ఇంకా మరిన్ని';
+
+  @override
+  String convertSource(String format, String size) {
+    return 'ఇప్పుడు: $format, $size';
+  }
+
+  @override
+  String get convertTo => 'దేనికి మార్చాలి';
+
+  @override
+  String convertQuality(int q) {
+    return 'నాణ్యత: $q%';
+  }
+
+  @override
+  String get convertNoTransparency =>
+      'ఈ ఫార్మాట్‌లో పారదర్శక భాగాలు ఉండవు: అవి తెల్లగా మారతాయి.';
+
+  @override
+  String get convertButton => 'మార్చండి';
+
+  @override
+  String get convertReady => 'మార్చిన ఫైల్ సిద్ధం';
+
+  @override
+  String get toolSignature => 'ఇ-సంతకం';
+
+  @override
+  String get toolSignatureSub => 'వేలితో సంతకం చేసి, స్పష్టమైన సంతకం పొందండి';
+
+  @override
+  String get sigHint =>
+      'బాక్స్ లోపల సంతకం చేయండి. ఎక్కువ స్థలం కోసం ఫోన్‌ను అడ్డంగా తిప్పండి.';
+
+  @override
+  String get sigUndo => 'అన్‌డూ';
+
+  @override
+  String get sigClear => 'అంతా తుడిచివేయండి';
+
+  @override
+  String get sigInk => 'ఇంకు';
+
+  @override
+  String get sigInkBlack => 'నలుపు';
+
+  @override
+  String get sigInkBlue => 'నీలం';
+
+  @override
+  String get sigTransparent => 'పారదర్శక బ్యాక్‌గ్రౌండ్ (PNG)';
+
+  @override
+  String get sigEmpty => 'ముందు బాక్స్‌లో సంతకం చేయండి.';
+
+  @override
+  String get sigMake => 'సంతకం ఫైల్ తయారు చేయండి';
+
+  @override
+  String get sigReady => 'సంతకం సిద్ధం';
+
+  @override
+  String get sigSaveVault => 'వాల్ట్‌లో నా సంతకంగా ఉంచండి';
+
+  @override
+  String get sigResize => 'ఫారం కోసం సైజు మార్చండి';
+
+  @override
+  String get sigNote =>
+      'చాలా పరీక్షలు కాగితంపై చేసిన సంతకం ఫోటోను అడుగుతాయి. నోటీసు చూడండి; వాటి కోసం వాల్ట్‌లో స్కాన్ చేసిన సంతకాన్ని వాడండి.';
+
+  @override
+  String get docReadingDates => 'సర్టిఫికెట్‌పై తేదీలు చదువుతోంది…';
+
+  @override
+  String get docDatesFound => 'సర్టిఫికెట్ నుండి చదివిన తేదీలు';
+
+  @override
+  String docFoundValidPrinted(String date) {
+    return '$date వరకు చెల్లుతుంది (దానిపై ముద్రించింది)';
+  }
+
+  @override
+  String get docDatesCheck => 'సర్టిఫికెట్‌తో సరిచూసుకోండి.';
+
+  @override
+  String get docDatesOk => 'సరైనది';
+
+  @override
+  String get docDatesChange => 'తేదీ మార్చండి';
+
+  @override
+  String get docIssueNotRead =>
+      'జారీ తేదీ చదవలేకపోయింది. సర్టిఫికెట్‌పై ముద్రించిన తేదీని ఎంచుకోండి.';
+
+  @override
+  String docValidTillEstimate(String date) {
+    return '$date వరకు చెల్లుతుంది (అంచనా)';
+  }
+
+  @override
+  String get docValidityEstimateNote =>
+      'చెల్లుబాటు ముద్రించలేదు, కాబట్టి జారీ చేసిన ఆర్థిక సంవత్సరం వరకు అంచనా వేశాం. ఏ తేదీ తర్వాత జారీ అయినది చెల్లుతుందో ప్రతి పరీక్ష నోటీసు చెబుతుంది: దాన్ని చూడండి.';
+
+  @override
+  String get docReadDates => 'సర్టిఫికెట్ నుండి తేదీలు చదవండి';
+
+  @override
+  String get toolPhotoMaker => 'పాస్‌పోర్ట్ & స్టాంప్ ఫోటో మేకర్';
+
+  @override
+  String get toolPhotoMakerSub =>
+      'క్రాప్, తెల్ల బ్యాక్‌గ్రౌండ్, ఎడిట్, సంతకం జోడించండి';
+
+  @override
+  String get makerTabCrop => 'క్రాప్';
+
+  @override
+  String get makerTabAdjust => 'సర్దుబాటు';
+
+  @override
+  String get makerTabBackground => 'బ్యాక్‌గ్రౌండ్';
+
+  @override
+  String get makerTabExtras => 'అదనపు';
+
+  @override
+  String get makerCropHint =>
+      'ముఖాన్ని ఫ్రేమ్‌లోకి తేవడానికి ఫోటోను లాగి, పించ్ చేయండి.';
+
+  @override
+  String get makerRotate => 'తిప్పండి';
+
+  @override
+  String get makerFlip => 'అద్దం';
+
+  @override
+  String get makerStraighten => 'నిటారుగా చేయండి';
+
+  @override
+  String get makerReset => 'రీసెట్';
+
+  @override
+  String get adjExposure => 'ఎక్స్‌పోజర్';
+
+  @override
+  String get adjBrilliance => 'బ్రిలియన్స్';
+
+  @override
+  String get adjBrightness => 'ప్రకాశం';
+
+  @override
+  String get adjContrast => 'కాంట్రాస్ట్';
+
+  @override
+  String get adjHighlights => 'హైలైట్స్';
+
+  @override
+  String get adjShadows => 'నీడలు';
+
+  @override
+  String get adjSaturation => 'రంగు గాఢత';
+
+  @override
+  String get adjWarmth => 'వెచ్చదనం';
+
+  @override
+  String get bgOriginal => 'అసలు';
+
+  @override
+  String get bgWhite => 'తెలుపు';
+
+  @override
+  String get bgOffWhite => 'లేత తెలుపు';
+
+  @override
+  String get bgLightBlue => 'లేత నీలం';
+
+  @override
+  String get bgLightGrey => 'లేత బూడిద';
+
+  @override
+  String get bgFinding => 'ఫోటోలో మిమ్మల్ని వెతుకుతోంది…';
+
+  @override
+  String get bgNeedsDownload =>
+      'బ్యాక్‌గ్రౌండ్ టూల్ ఒకసారి Google Play services ద్వారా డౌన్‌లోడ్ అవుతుంది. ఇంటర్నెట్ ఆన్ చేసి, ఒక నిమిషం ఆగి మళ్ళీ ప్రయత్నించండి.';
+
+  @override
+  String get bgNoPerson =>
+      'ఈ ఫోటోలో వ్యక్తి కనబడలేదు. ముఖం, భుజాలు ఉన్న ఫోటో వాడండి.';
+
+  @override
+  String get bgHint =>
+      'ఇది మీ ఫోన్‌లోనే జరుగుతుంది. జుట్టు అంచులు చూసుకోండి. చాలా నోటీసులు తెల్లని లేదా లేత బ్యాక్‌గ్రౌండ్ అడుగుతాయి.';
+
+  @override
+  String get borderLabel => 'బార్డర్';
+
+  @override
+  String get borderNone => 'లేదు';
+
+  @override
+  String get borderBlack => 'నల్ల గీత';
+
+  @override
+  String get borderGrey => 'బూడిద గీత';
+
+  @override
+  String get makerNameLabel => 'పేరు';
+
+  @override
+  String get makerDateLabel => 'తేదీ';
+
+  @override
+  String get makerSignature => 'ఫోటో కింద నా సంతకం జోడించండి';
+
+  @override
+  String get makerSigVault => 'వాల్ట్ సంతకం';
+
+  @override
+  String get makerSigPick => 'చిత్రం ఎంచుకోండి';
+
+  @override
+  String get makerSigNone =>
+      'వాల్ట్‌లో ఇంకా సంతకం లేదు. చిత్రం ఎంచుకోండి, లేదా ఇ-సంతకంతో తయారు చేయండి.';
+
+  @override
+  String get makerUseVault => 'వాల్ట్‌లో నా ఫోటోగా ఉంచండి';
+
+  @override
+  String get makerPrint => 'A4పై ప్రింట్ చేయండి';
+
+  @override
+  String get printFromMade => 'ExamKitలో తయారైనవి';
+
+  @override
+  String get printNoneMade =>
+      'ఇంకా ఫోటో తయారు చేయలేదు. ముందు ఫోటో మేకర్ వాడండి.';
+
+  @override
+  String get printReadyMade =>
+      'ఇప్పటికే సైజులో తయారైంది: కత్తిరించకుండా ఉన్నది ఉన్నట్టు ప్రింట్ అవుతుంది.';
+
+  @override
   String get unlockApp => 'ExamKit తెరవండి';
 
   @override
@@ -2643,4 +2924,121 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get pinsDidNotMatch => 'PINలు సరిపోలలేదు. మళ్ళీ మొదలుపెట్టండి.';
+
+  @override
+  String get toolSignPdf => 'PDF పై సంతకం చేయండి';
+
+  @override
+  String get toolSignPdfSub => 'ఫారం లేదా డిక్లరేషన్‌పై మీ సంతకం పెట్టండి';
+
+  @override
+  String get signPdfHint =>
+      'PDF తెరిచి, అవసరమైన పేజీలపై సంతకం పెట్టండి. అంతా మీ ఫోన్‌లోనే ఉంటుంది.';
+
+  @override
+  String get signPdfNoSignature =>
+      'ఇంకా సంతకం లేదు. ఒకటి గీయండి, లేదా మీ సంతకం ఫోటో వాడండి.';
+
+  @override
+  String get signPdfUsingVault => 'వాల్ట్‌లో సేవ్ చేసిన సంతకం వాడుతున్నాం';
+
+  @override
+  String get signPdfUsingPicked => 'మీరు ఎంచుకున్న సంతకం వాడుతున్నాం';
+
+  @override
+  String get signPdfDraw => 'సంతకం గీయండి';
+
+  @override
+  String get signPdfPickImage => 'ఫోటో వాడండి';
+
+  @override
+  String signPdfPageOf(int n, int total) {
+    return 'పేజీ $n / $total';
+  }
+
+  @override
+  String get signPdfPlaceHere => 'ఈ పేజీపై సంతకం చేయండి';
+
+  @override
+  String get signPdfRemove => 'ఈ పేజీ నుండి తీసేయండి';
+
+  @override
+  String get signPdfDragHint =>
+      'సంతకాన్ని లాగి సరైన చోట పెట్టండి. సైజు మార్చడానికి స్లైడర్ వాడండి.';
+
+  @override
+  String get signPdfSize => 'సైజు';
+
+  @override
+  String signPdfSignedPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count పేజీలపై సంతకం',
+      one: '1 పేజీపై సంతకం',
+      zero: 'ఇంకా ఏ పేజీపైనా సంతకం లేదు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signPdfSave => 'సంతకం చేసిన PDF సేవ్ చేయండి';
+
+  @override
+  String get signPdfNothingPlaced => 'ముందు కనీసం ఒక పేజీపై సంతకం పెట్టండి.';
+
+  @override
+  String get signedPdf => 'సంతకం చేసిన PDF';
+
+  @override
+  String get signPdfNote =>
+      'సంతకం చేసిన పేజీలు చిత్రాలుగా సేవ్ అవుతాయి; మిగతా పేజీలు అలాగే ఉంటాయి.';
+
+  @override
+  String get toolMaskAadhaar => 'మాస్క్డ్ ఆధార్';
+
+  @override
+  String get toolMaskAadhaarSub => 'షేర్ చేసే ముందు మొదటి 8 అంకెలు దాచండి';
+
+  @override
+  String get maskHint =>
+      'ఆధార్ ఫోటో లేదా ఇ-ఆధార్ PDF ఎంచుకోండి. మొదటి 8 అంకెలు మీ ఫోన్‌లోనే దాచబడతాయి; ఏదీ అప్‌లోడ్ కాదు.';
+
+  @override
+  String get maskPickPhoto => 'ఆధార్ ఫోటో';
+
+  @override
+  String get maskPickPdf => 'ఇ-ఆధార్ PDF';
+
+  @override
+  String get maskFromVault => 'వాల్ట్ నుండి';
+
+  @override
+  String get maskFinding => 'ఆధార్ నంబర్ వెతుకుతున్నాం…';
+
+  @override
+  String get maskFoundNone =>
+      'ఆధార్ నంబర్ కనబడలేదు. చిత్రంపై లాగి మీరే కప్పండి.';
+
+  @override
+  String maskFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count చోట్ల దాచాం.',
+      one: '1 చోట దాచాం.',
+    );
+    return '$_temp0 నంబర్ ప్రతిచోటా కప్పబడిందో చూసుకోండి.';
+  }
+
+  @override
+  String get maskEditHint =>
+      'నల్ల బాక్స్ జోడించడానికి చిత్రంపై లాగండి. తీసేయడానికి బాక్స్‌పై ట్యాప్ చేయండి.';
+
+  @override
+  String get maskQrNote =>
+      'QR కోడ్ దాచలేదు. పాత ఆధార్ కార్డుల్లో అందులో పూర్తి నంబర్ ఉంటుంది, అనుమానం ఉంటే దాన్నీ కప్పండి.';
+
+  @override
+  String get maskMake => 'మాస్క్డ్ కాపీ చేయండి';
 }

@@ -10,12 +10,18 @@ import '../features/eligibility/age_check_screen.dart';
 import '../features/exams/presentation/exam_detail_screen.dart';
 import '../features/feed/presentation/jobs_screen.dart';
 import '../features/goals/presentation/goals_screen.dart';
+import '../features/onboarding/backup_setup_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/feed/presentation/notices_screen.dart';
 import '../features/ocr/presentation/ocr_import_screen.dart';
 import '../features/files/file_viewer_screen.dart';
 import '../features/files/my_files_screen.dart';
+import '../features/tools/presentation/convert_screen.dart';
+import '../features/tools/presentation/photo_maker_screen.dart';
 import '../features/tools/presentation/photo_sheet_screen.dart';
+import '../features/tools/presentation/signature_screen.dart';
+import '../features/tools/presentation/sign_pdf_screen.dart';
+import '../features/tools/presentation/mask_aadhaar_screen.dart';
 import '../features/exams/presentation/exam_list_screen.dart';
 import '../features/exams/presentation/kit_builder_screen.dart';
 import '../features/home/home_screen.dart';
@@ -54,6 +60,7 @@ final appRouter = GoRouter(
       ),
     ),
     GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
+    GoRoute(path: '/backup-setup', builder: (_, _) => const BackupSetupScreen()),
     GoRoute(
       path: '/goals',
       builder: (_, s) => GoalsScreen(afterLogin: s.uri.queryParameters['after'] == 'login'),
@@ -110,7 +117,12 @@ final appRouter = GoRouter(
                   path: 'images-to-pdf',
                   builder: (_, s) => ImagesToPdfScreen(initial: (s.extra as List<Uint8List>?) ?? const [])),
               GoRoute(path: 'id-copy', builder: (_, _) => const IdCopyScreen()),
-              GoRoute(path: 'photo-sheet', builder: (_, _) => const PhotoSheetScreen()),
+              GoRoute(path: 'photo-maker', builder: (_, _) => const PhotoMakerScreen()),
+              GoRoute(path: 'photo-sheet', builder: (_, s) => PhotoSheetScreen(args: s.extra as PhotoPrintArgs?)),
+              GoRoute(path: 'convert', builder: (_, _) => const ConvertScreen()),
+              GoRoute(path: 'signature', builder: (_, _) => const SignatureScreen()),
+              GoRoute(path: 'sign-pdf', builder: (_, s) => SignPdfScreen(initial: s.extra as InputFile?)),
+              GoRoute(path: 'mask-aadhaar', builder: (_, s) => MaskAadhaarScreen(initial: s.extra as MaskInput?)),
               GoRoute(path: 'age', builder: (_, _) => const AgeCheckScreen()),
               GoRoute(path: 'fill', builder: (_, _) => const PortalListScreen()),
               GoRoute(

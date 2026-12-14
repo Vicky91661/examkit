@@ -157,7 +157,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeComplete => 'complete';
 
   @override
-  String get homeOriginalsAdded => 'originals added';
+  String get homeUploadsReady => 'photo, signature, thumb, declaration';
 
   @override
   String get quickTools => 'Quick tools';
@@ -1152,10 +1152,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolAgeSub => 'Check the age limit with relaxation';
 
   @override
-  String get toolPhotoSheet => 'Photo print sheet';
+  String get toolPhotoSheet => 'Print photos on A4';
 
   @override
-  String get toolPhotoSheetSub => 'Passport photos ready to print';
+  String get toolPhotoSheetSub =>
+      'As many copies as you need, at the real size';
 
   @override
   String get noFilesYet =>
@@ -1270,17 +1271,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addNameDate => 'Print name and date under the photo';
-
-  @override
-  String photosPerSheet(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count photos per sheet',
-      one: '1 photo per sheet',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get createSheet => 'Create print sheet';
@@ -2614,6 +2604,296 @@ class AppLocalizationsEn extends AppLocalizations {
       'We only see your name and email address. We never post anything or read your mail.';
 
   @override
+  String get backupSetupTitle => 'Keep your data safe';
+
+  @override
+  String get backupSetupSub =>
+      'Set a backup passphrase. ExamKit then backs up your profile, documents and applications by itself, encrypted on this phone before upload.';
+
+  @override
+  String backupSetupRestoreSub(String date) {
+    return 'Your account has a backup from $date. Enter its passphrase to bring everything back to this phone.';
+  }
+
+  @override
+  String get backupSkipTitle => 'Skip backup?';
+
+  @override
+  String get backupSkipBody =>
+      'Without backup, uninstalling the app or losing this phone deletes your profile, documents and applications. You can turn it on later from Profile, then Account.';
+
+  @override
+  String get backupSkipConfirm => 'Skip anyway';
+
+  @override
+  String get homeNotBackedUp =>
+      'You are signed in, but your data is not backed up yet. If you uninstall the app or lose this phone, it is gone.';
+
+  @override
+  String get sizeStampSmall => 'Small stamp (20×25 mm)';
+
+  @override
+  String get photoHowMany => 'How many photos';
+
+  @override
+  String photoCountOf(int count, int max) {
+    return '$count of $max that fit';
+  }
+
+  @override
+  String get createPhoto => 'Make photo';
+
+  @override
+  String get photoReady => 'Photo ready';
+
+  @override
+  String get toolConvert => 'Change photo format';
+
+  @override
+  String get toolConvertSub => 'JPG, PNG, WebP, PDF and more';
+
+  @override
+  String convertSource(String format, String size) {
+    return 'Now: $format, $size';
+  }
+
+  @override
+  String get convertTo => 'Convert to';
+
+  @override
+  String convertQuality(int q) {
+    return 'Quality: $q%';
+  }
+
+  @override
+  String get convertNoTransparency =>
+      'This format has no see-through parts: they become white.';
+
+  @override
+  String get convertButton => 'Convert';
+
+  @override
+  String get convertReady => 'Converted file ready';
+
+  @override
+  String get toolSignature => 'E-signature';
+
+  @override
+  String get toolSignatureSub => 'Sign with your finger, get a clean signature';
+
+  @override
+  String get sigHint =>
+      'Sign inside the box. Turn the phone sideways for more room.';
+
+  @override
+  String get sigUndo => 'Undo';
+
+  @override
+  String get sigClear => 'Clear';
+
+  @override
+  String get sigInk => 'Ink';
+
+  @override
+  String get sigInkBlack => 'Black';
+
+  @override
+  String get sigInkBlue => 'Blue';
+
+  @override
+  String get sigTransparent => 'See-through background (PNG)';
+
+  @override
+  String get sigEmpty => 'Sign in the box first.';
+
+  @override
+  String get sigMake => 'Make signature file';
+
+  @override
+  String get sigReady => 'Signature ready';
+
+  @override
+  String get sigSaveVault => 'Use as my Vault signature';
+
+  @override
+  String get sigResize => 'Resize for a form';
+
+  @override
+  String get sigNote =>
+      'Many exams want a signature on paper, photographed. Check the notice; for those, use the Vault signature scan instead.';
+
+  @override
+  String get docReadingDates => 'Reading the dates on the certificate…';
+
+  @override
+  String get docDatesFound => 'Dates read from the certificate';
+
+  @override
+  String docFoundValidPrinted(String date) {
+    return 'Valid till $date (printed on it)';
+  }
+
+  @override
+  String get docDatesCheck => 'Check them against the certificate.';
+
+  @override
+  String get docDatesOk => 'Correct';
+
+  @override
+  String get docDatesChange => 'Change date';
+
+  @override
+  String get docIssueNotRead =>
+      'Could not read the issue date. Pick the date printed on the certificate.';
+
+  @override
+  String docValidTillEstimate(String date) {
+    return 'Valid till $date (estimate)';
+  }
+
+  @override
+  String get docValidityEstimateNote =>
+      'No validity is printed, so it is estimated as the financial year it was issued in. Each exam notice says which issue dates it accepts: check it.';
+
+  @override
+  String get docReadDates => 'Read dates from certificate';
+
+  @override
+  String get toolPhotoMaker => 'Passport & stamp photo maker';
+
+  @override
+  String get toolPhotoMakerSub => 'Crop, white background, edit, add signature';
+
+  @override
+  String get makerTabCrop => 'Crop';
+
+  @override
+  String get makerTabAdjust => 'Adjust';
+
+  @override
+  String get makerTabBackground => 'Background';
+
+  @override
+  String get makerTabExtras => 'Extras';
+
+  @override
+  String get makerCropHint =>
+      'Drag and pinch the photo to place your face in the frame.';
+
+  @override
+  String get makerRotate => 'Rotate';
+
+  @override
+  String get makerFlip => 'Mirror';
+
+  @override
+  String get makerStraighten => 'Straighten';
+
+  @override
+  String get makerReset => 'Reset';
+
+  @override
+  String get adjExposure => 'Exposure';
+
+  @override
+  String get adjBrilliance => 'Brilliance';
+
+  @override
+  String get adjBrightness => 'Brightness';
+
+  @override
+  String get adjContrast => 'Contrast';
+
+  @override
+  String get adjHighlights => 'Highlights';
+
+  @override
+  String get adjShadows => 'Shadows';
+
+  @override
+  String get adjSaturation => 'Saturation';
+
+  @override
+  String get adjWarmth => 'Warmth';
+
+  @override
+  String get bgOriginal => 'Original';
+
+  @override
+  String get bgWhite => 'White';
+
+  @override
+  String get bgOffWhite => 'Off-white';
+
+  @override
+  String get bgLightBlue => 'Light blue';
+
+  @override
+  String get bgLightGrey => 'Light grey';
+
+  @override
+  String get bgFinding => 'Finding you in the photo…';
+
+  @override
+  String get bgNeedsDownload =>
+      'The background tool downloads once through Google Play services. Connect to the internet, wait a minute and try again.';
+
+  @override
+  String get bgNoPerson =>
+      'Could not find a person in this photo. Use a photo of your face and shoulders.';
+
+  @override
+  String get bgHint =>
+      'Done on your phone. Check the edges around your hair. Most notices ask for a plain white or light background.';
+
+  @override
+  String get borderLabel => 'Border';
+
+  @override
+  String get borderNone => 'None';
+
+  @override
+  String get borderBlack => 'Black line';
+
+  @override
+  String get borderGrey => 'Grey line';
+
+  @override
+  String get makerNameLabel => 'Name';
+
+  @override
+  String get makerDateLabel => 'Date';
+
+  @override
+  String get makerSignature => 'Add my signature below the photo';
+
+  @override
+  String get makerSigVault => 'Vault signature';
+
+  @override
+  String get makerSigPick => 'Choose image';
+
+  @override
+  String get makerSigNone =>
+      'No signature in the Vault yet. Choose an image, or make one with E-signature.';
+
+  @override
+  String get makerUseVault => 'Use as my Vault photo';
+
+  @override
+  String get makerPrint => 'Print on A4';
+
+  @override
+  String get printFromMade => 'Made in ExamKit';
+
+  @override
+  String get printNoneMade => 'No photos made yet. Use the photo maker first.';
+
+  @override
+  String get printReadyMade =>
+      'Already made to size: printed as it is, without cropping.';
+
+  @override
   String get unlockApp => 'Unlock ExamKit';
 
   @override
@@ -2638,4 +2918,123 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pinsDidNotMatch => 'PINs did not match. Start again.';
+
+  @override
+  String get toolSignPdf => 'Sign a PDF';
+
+  @override
+  String get toolSignPdfSub => 'Put your signature on a form or declaration';
+
+  @override
+  String get signPdfHint =>
+      'Open a PDF, then put your signature on the pages that need it. Everything stays on your phone.';
+
+  @override
+  String get signPdfNoSignature =>
+      'No signature yet. Draw one, or use a photo of your signature.';
+
+  @override
+  String get signPdfUsingVault => 'Using the signature saved in your Vault';
+
+  @override
+  String get signPdfUsingPicked => 'Using the signature you picked';
+
+  @override
+  String get signPdfDraw => 'Draw signature';
+
+  @override
+  String get signPdfPickImage => 'Use a photo';
+
+  @override
+  String signPdfPageOf(int n, int total) {
+    return 'Page $n of $total';
+  }
+
+  @override
+  String get signPdfPlaceHere => 'Sign this page';
+
+  @override
+  String get signPdfRemove => 'Remove from this page';
+
+  @override
+  String get signPdfDragHint =>
+      'Drag the signature into place. Use the slider to change its size.';
+
+  @override
+  String get signPdfSize => 'Size';
+
+  @override
+  String signPdfSignedPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Signed on $count pages',
+      one: 'Signed on 1 page',
+      zero: 'Not signed on any page yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signPdfSave => 'Save signed PDF';
+
+  @override
+  String get signPdfNothingPlaced =>
+      'Put the signature on at least one page first.';
+
+  @override
+  String get signedPdf => 'Signed PDF';
+
+  @override
+  String get signPdfNote =>
+      'Signed pages are saved as pictures; the other pages stay as they were.';
+
+  @override
+  String get toolMaskAadhaar => 'Masked Aadhaar';
+
+  @override
+  String get toolMaskAadhaarSub =>
+      'Hide the first 8 digits before you share it';
+
+  @override
+  String get maskHint =>
+      'Pick a photo of your Aadhaar or the e-Aadhaar PDF. The first 8 digits are hidden on your phone; nothing is uploaded.';
+
+  @override
+  String get maskPickPhoto => 'Aadhaar photo';
+
+  @override
+  String get maskPickPdf => 'e-Aadhaar PDF';
+
+  @override
+  String get maskFromVault => 'From Vault';
+
+  @override
+  String get maskFinding => 'Finding the Aadhaar number…';
+
+  @override
+  String get maskFoundNone =>
+      'No Aadhaar number was found. Drag on the picture to cover it yourself.';
+
+  @override
+  String maskFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count areas hidden.',
+      one: '1 area hidden.',
+    );
+    return '$_temp0 Check that every copy of the number is covered.';
+  }
+
+  @override
+  String get maskEditHint =>
+      'Drag on the picture to add a black box. Tap a box to remove it.';
+
+  @override
+  String get maskQrNote =>
+      'The QR code is not hidden. On older Aadhaar cards it holds the full number, so cover it too if you are unsure.';
+
+  @override
+  String get maskMake => 'Make masked copy';
 }

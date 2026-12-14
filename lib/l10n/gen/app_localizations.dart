@@ -364,11 +364,11 @@ abstract class AppLocalizations {
   /// **'complete'**
   String get homeComplete;
 
-  /// No description provided for @homeOriginalsAdded.
+  /// No description provided for @homeUploadsReady.
   ///
   /// In en, this message translates to:
-  /// **'originals added'**
-  String get homeOriginalsAdded;
+  /// **'photo, signature, thumb, declaration'**
+  String get homeUploadsReady;
 
   /// No description provided for @quickTools.
   ///
@@ -2101,13 +2101,13 @@ abstract class AppLocalizations {
   /// No description provided for @toolPhotoSheet.
   ///
   /// In en, this message translates to:
-  /// **'Photo print sheet'**
+  /// **'Print photos on A4'**
   String get toolPhotoSheet;
 
   /// No description provided for @toolPhotoSheetSub.
   ///
   /// In en, this message translates to:
-  /// **'Passport photos ready to print'**
+  /// **'As many copies as you need, at the real size'**
   String get toolPhotoSheetSub;
 
   /// No description provided for @noFilesYet.
@@ -2307,12 +2307,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Print name and date under the photo'**
   String get addNameDate;
-
-  /// No description provided for @photosPerSheet.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 photo per sheet} other{{count} photos per sheet}}'**
-  String photosPerSheet(int count);
 
   /// No description provided for @createSheet.
   ///
@@ -4552,6 +4546,534 @@ abstract class AppLocalizations {
   /// **'We only see your name and email address. We never post anything or read your mail.'**
   String get signInGoogleNote;
 
+  /// No description provided for @backupSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your data safe'**
+  String get backupSetupTitle;
+
+  /// No description provided for @backupSetupSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a backup passphrase. ExamKit then backs up your profile, documents and applications by itself, encrypted on this phone before upload.'**
+  String get backupSetupSub;
+
+  /// No description provided for @backupSetupRestoreSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has a backup from {date}. Enter its passphrase to bring everything back to this phone.'**
+  String backupSetupRestoreSub(String date);
+
+  /// No description provided for @backupSkipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip backup?'**
+  String get backupSkipTitle;
+
+  /// No description provided for @backupSkipBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Without backup, uninstalling the app or losing this phone deletes your profile, documents and applications. You can turn it on later from Profile, then Account.'**
+  String get backupSkipBody;
+
+  /// No description provided for @backupSkipConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip anyway'**
+  String get backupSkipConfirm;
+
+  /// No description provided for @homeNotBackedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed in, but your data is not backed up yet. If you uninstall the app or lose this phone, it is gone.'**
+  String get homeNotBackedUp;
+
+  /// No description provided for @sizeStampSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small stamp (20×25 mm)'**
+  String get sizeStampSmall;
+
+  /// No description provided for @photoHowMany.
+  ///
+  /// In en, this message translates to:
+  /// **'How many photos'**
+  String get photoHowMany;
+
+  /// No description provided for @photoCountOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} that fit'**
+  String photoCountOf(int count, int max);
+
+  /// No description provided for @createPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Make photo'**
+  String get createPhoto;
+
+  /// No description provided for @photoReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo ready'**
+  String get photoReady;
+
+  /// No description provided for @toolConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo format'**
+  String get toolConvert;
+
+  /// No description provided for @toolConvertSub.
+  ///
+  /// In en, this message translates to:
+  /// **'JPG, PNG, WebP, PDF and more'**
+  String get toolConvertSub;
+
+  /// No description provided for @convertSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Now: {format}, {size}'**
+  String convertSource(String format, String size);
+
+  /// No description provided for @convertTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert to'**
+  String get convertTo;
+
+  /// No description provided for @convertQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality: {q}%'**
+  String convertQuality(int q);
+
+  /// No description provided for @convertNoTransparency.
+  ///
+  /// In en, this message translates to:
+  /// **'This format has no see-through parts: they become white.'**
+  String get convertNoTransparency;
+
+  /// No description provided for @convertButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert'**
+  String get convertButton;
+
+  /// No description provided for @convertReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Converted file ready'**
+  String get convertReady;
+
+  /// No description provided for @toolSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'E-signature'**
+  String get toolSignature;
+
+  /// No description provided for @toolSignatureSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign with your finger, get a clean signature'**
+  String get toolSignatureSub;
+
+  /// No description provided for @sigHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign inside the box. Turn the phone sideways for more room.'**
+  String get sigHint;
+
+  /// No description provided for @sigUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get sigUndo;
+
+  /// No description provided for @sigClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get sigClear;
+
+  /// No description provided for @sigInk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ink'**
+  String get sigInk;
+
+  /// No description provided for @sigInkBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get sigInkBlack;
+
+  /// No description provided for @sigInkBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get sigInkBlue;
+
+  /// No description provided for @sigTransparent.
+  ///
+  /// In en, this message translates to:
+  /// **'See-through background (PNG)'**
+  String get sigTransparent;
+
+  /// No description provided for @sigEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in the box first.'**
+  String get sigEmpty;
+
+  /// No description provided for @sigMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make signature file'**
+  String get sigMake;
+
+  /// No description provided for @sigReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature ready'**
+  String get sigReady;
+
+  /// No description provided for @sigSaveVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as my Vault signature'**
+  String get sigSaveVault;
+
+  /// No description provided for @sigResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize for a form'**
+  String get sigResize;
+
+  /// No description provided for @sigNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Many exams want a signature on paper, photographed. Check the notice; for those, use the Vault signature scan instead.'**
+  String get sigNote;
+
+  /// No description provided for @docReadingDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the dates on the certificate…'**
+  String get docReadingDates;
+
+  /// No description provided for @docDatesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates read from the certificate'**
+  String get docDatesFound;
+
+  /// No description provided for @docFoundValidPrinted.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid till {date} (printed on it)'**
+  String docFoundValidPrinted(String date);
+
+  /// No description provided for @docDatesCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check them against the certificate.'**
+  String get docDatesCheck;
+
+  /// No description provided for @docDatesOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get docDatesOk;
+
+  /// No description provided for @docDatesChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change date'**
+  String get docDatesChange;
+
+  /// No description provided for @docIssueNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the issue date. Pick the date printed on the certificate.'**
+  String get docIssueNotRead;
+
+  /// No description provided for @docValidTillEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid till {date} (estimate)'**
+  String docValidTillEstimate(String date);
+
+  /// No description provided for @docValidityEstimateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No validity is printed, so it is estimated as the financial year it was issued in. Each exam notice says which issue dates it accepts: check it.'**
+  String get docValidityEstimateNote;
+
+  /// No description provided for @docReadDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Read dates from certificate'**
+  String get docReadDates;
+
+  /// No description provided for @toolPhotoMaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport & stamp photo maker'**
+  String get toolPhotoMaker;
+
+  /// No description provided for @toolPhotoMakerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop, white background, edit, add signature'**
+  String get toolPhotoMakerSub;
+
+  /// No description provided for @makerTabCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get makerTabCrop;
+
+  /// No description provided for @makerTabAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust'**
+  String get makerTabAdjust;
+
+  /// No description provided for @makerTabBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get makerTabBackground;
+
+  /// No description provided for @makerTabExtras.
+  ///
+  /// In en, this message translates to:
+  /// **'Extras'**
+  String get makerTabExtras;
+
+  /// No description provided for @makerCropHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag and pinch the photo to place your face in the frame.'**
+  String get makerCropHint;
+
+  /// No description provided for @makerRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate'**
+  String get makerRotate;
+
+  /// No description provided for @makerFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirror'**
+  String get makerFlip;
+
+  /// No description provided for @makerStraighten.
+  ///
+  /// In en, this message translates to:
+  /// **'Straighten'**
+  String get makerStraighten;
+
+  /// No description provided for @makerReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get makerReset;
+
+  /// No description provided for @adjExposure.
+  ///
+  /// In en, this message translates to:
+  /// **'Exposure'**
+  String get adjExposure;
+
+  /// No description provided for @adjBrilliance.
+  ///
+  /// In en, this message translates to:
+  /// **'Brilliance'**
+  String get adjBrilliance;
+
+  /// No description provided for @adjBrightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Brightness'**
+  String get adjBrightness;
+
+  /// No description provided for @adjContrast.
+  ///
+  /// In en, this message translates to:
+  /// **'Contrast'**
+  String get adjContrast;
+
+  /// No description provided for @adjHighlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlights'**
+  String get adjHighlights;
+
+  /// No description provided for @adjShadows.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadows'**
+  String get adjShadows;
+
+  /// No description provided for @adjSaturation.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturation'**
+  String get adjSaturation;
+
+  /// No description provided for @adjWarmth.
+  ///
+  /// In en, this message translates to:
+  /// **'Warmth'**
+  String get adjWarmth;
+
+  /// No description provided for @bgOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get bgOriginal;
+
+  /// No description provided for @bgWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get bgWhite;
+
+  /// No description provided for @bgOffWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-white'**
+  String get bgOffWhite;
+
+  /// No description provided for @bgLightBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Light blue'**
+  String get bgLightBlue;
+
+  /// No description provided for @bgLightGrey.
+  ///
+  /// In en, this message translates to:
+  /// **'Light grey'**
+  String get bgLightGrey;
+
+  /// No description provided for @bgFinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding you in the photo…'**
+  String get bgFinding;
+
+  /// No description provided for @bgNeedsDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'The background tool downloads once through Google Play services. Connect to the internet, wait a minute and try again.'**
+  String get bgNeedsDownload;
+
+  /// No description provided for @bgNoPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not find a person in this photo. Use a photo of your face and shoulders.'**
+  String get bgNoPerson;
+
+  /// No description provided for @bgHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Done on your phone. Check the edges around your hair. Most notices ask for a plain white or light background.'**
+  String get bgHint;
+
+  /// No description provided for @borderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Border'**
+  String get borderLabel;
+
+  /// No description provided for @borderNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get borderNone;
+
+  /// No description provided for @borderBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black line'**
+  String get borderBlack;
+
+  /// No description provided for @borderGrey.
+  ///
+  /// In en, this message translates to:
+  /// **'Grey line'**
+  String get borderGrey;
+
+  /// No description provided for @makerNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get makerNameLabel;
+
+  /// No description provided for @makerDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get makerDateLabel;
+
+  /// No description provided for @makerSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Add my signature below the photo'**
+  String get makerSignature;
+
+  /// No description provided for @makerSigVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Vault signature'**
+  String get makerSigVault;
+
+  /// No description provided for @makerSigPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose image'**
+  String get makerSigPick;
+
+  /// No description provided for @makerSigNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No signature in the Vault yet. Choose an image, or make one with E-signature.'**
+  String get makerSigNone;
+
+  /// No description provided for @makerUseVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as my Vault photo'**
+  String get makerUseVault;
+
+  /// No description provided for @makerPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print on A4'**
+  String get makerPrint;
+
+  /// No description provided for @printFromMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Made in ExamKit'**
+  String get printFromMade;
+
+  /// No description provided for @printNoneMade.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos made yet. Use the photo maker first.'**
+  String get printNoneMade;
+
+  /// No description provided for @printReadyMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Already made to size: printed as it is, without cropping.'**
+  String get printReadyMade;
+
   /// No description provided for @unlockApp.
   ///
   /// In en, this message translates to:
@@ -4599,6 +5121,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PINs did not match. Start again.'**
   String get pinsDidNotMatch;
+
+  /// No description provided for @toolSignPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign a PDF'**
+  String get toolSignPdf;
+
+  /// No description provided for @toolSignPdfSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Put your signature on a form or declaration'**
+  String get toolSignPdfSub;
+
+  /// No description provided for @signPdfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a PDF, then put your signature on the pages that need it. Everything stays on your phone.'**
+  String get signPdfHint;
+
+  /// No description provided for @signPdfNoSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'No signature yet. Draw one, or use a photo of your signature.'**
+  String get signPdfNoSignature;
+
+  /// No description provided for @signPdfUsingVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Using the signature saved in your Vault'**
+  String get signPdfUsingVault;
+
+  /// No description provided for @signPdfUsingPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'Using the signature you picked'**
+  String get signPdfUsingPicked;
+
+  /// No description provided for @signPdfDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw signature'**
+  String get signPdfDraw;
+
+  /// No description provided for @signPdfPickImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a photo'**
+  String get signPdfPickImage;
+
+  /// No description provided for @signPdfPageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {n} of {total}'**
+  String signPdfPageOf(int n, int total);
+
+  /// No description provided for @signPdfPlaceHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign this page'**
+  String get signPdfPlaceHere;
+
+  /// No description provided for @signPdfRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from this page'**
+  String get signPdfRemove;
+
+  /// No description provided for @signPdfDragHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the signature into place. Use the slider to change its size.'**
+  String get signPdfDragHint;
+
+  /// No description provided for @signPdfSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get signPdfSize;
+
+  /// No description provided for @signPdfSignedPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Not signed on any page yet} =1{Signed on 1 page} other{Signed on {count} pages}}'**
+  String signPdfSignedPages(int count);
+
+  /// No description provided for @signPdfSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save signed PDF'**
+  String get signPdfSave;
+
+  /// No description provided for @signPdfNothingPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the signature on at least one page first.'**
+  String get signPdfNothingPlaced;
+
+  /// No description provided for @signedPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed PDF'**
+  String get signedPdf;
+
+  /// No description provided for @signPdfNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed pages are saved as pictures; the other pages stay as they were.'**
+  String get signPdfNote;
+
+  /// No description provided for @toolMaskAadhaar.
+  ///
+  /// In en, this message translates to:
+  /// **'Masked Aadhaar'**
+  String get toolMaskAadhaar;
+
+  /// No description provided for @toolMaskAadhaarSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the first 8 digits before you share it'**
+  String get toolMaskAadhaarSub;
+
+  /// No description provided for @maskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a photo of your Aadhaar or the e-Aadhaar PDF. The first 8 digits are hidden on your phone; nothing is uploaded.'**
+  String get maskHint;
+
+  /// No description provided for @maskPickPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Aadhaar photo'**
+  String get maskPickPhoto;
+
+  /// No description provided for @maskPickPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'e-Aadhaar PDF'**
+  String get maskPickPdf;
+
+  /// No description provided for @maskFromVault.
+  ///
+  /// In en, this message translates to:
+  /// **'From Vault'**
+  String get maskFromVault;
+
+  /// No description provided for @maskFinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the Aadhaar number…'**
+  String get maskFinding;
+
+  /// No description provided for @maskFoundNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No Aadhaar number was found. Drag on the picture to cover it yourself.'**
+  String get maskFoundNone;
+
+  /// No description provided for @maskFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 area hidden.} other{{count} areas hidden.}} Check that every copy of the number is covered.'**
+  String maskFound(int count);
+
+  /// No description provided for @maskEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag on the picture to add a black box. Tap a box to remove it.'**
+  String get maskEditHint;
+
+  /// No description provided for @maskQrNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The QR code is not hidden. On older Aadhaar cards it holds the full number, so cover it too if you are unsure.'**
+  String get maskQrNote;
+
+  /// No description provided for @maskMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make masked copy'**
+  String get maskMake;
 }
 
 class _AppLocalizationsDelegate
