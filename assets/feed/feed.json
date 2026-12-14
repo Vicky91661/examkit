@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "updated": "2026-12-14",
   "notices": [
     {
@@ -26,7 +26,8 @@
         "goals": [
           "police"
         ],
-        "type": "permanent"
+        "type": "permanent",
+        "applyUrlChecked": true
       }
     },
     {
