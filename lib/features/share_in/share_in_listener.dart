@@ -1,19 +1,17 @@
 import '../../core/storage/file_kind.dart';
 import 'dart:async';
+
+import 'file_actions.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:path/path.dart' as p;
 import 'package:flutter/services.dart';
 
 import '../../core/imaging/readable_image.dart';
 import '../../l10n/l10n.dart';
-import '../../l10n/labels.dart';
 import '../../shared/widgets.dart';
-import '../vault/data/vault_doc.dart';
-import '../vault/data/vault_repository.dart';
 
 enum SharedKind { pdf, image, other }
 
@@ -79,6 +77,7 @@ class _ShareInListenerState extends ConsumerState<ShareInListener> {
     if (raw == null || raw.isEmpty || !mounted) return;
     final pdfs = <InputFile>[];
     final images = <Uint8List>[];
+    String? imageName;
     var failed = 0;
     for (final item in raw.whereType<Map>()) {
       final path = item['path'] as String?;
@@ -101,6 +100,7 @@ class _ShareInListenerState extends ConsumerState<ShareInListener> {
           pdfs.add((name: name, bytes: bytes));
         } else if (kind == SharedKind.image) {
           images.add((await asReadableImage(bytes)).bytes);
+          imageName ??= name;
         }
       } catch (e, st) {
         debugPrint('Shared file unreadable: $e\n$st');
@@ -112,73 +112,7 @@ class _ShareInListenerState extends ConsumerState<ShareInListener> {
       showSnack(context, failed > 0 ? context.l10n.sharedFileUnreadable : context.l10n.onlyPhotosAndPdfs);
       return;
     }
-    await _askAction(pdfs, images);
-  }
-
-  Future<void> _askAction(List<InputFile> pdfs, List<Uint8List> images) async {
-    final l = context.l10n;
-    final actions = <(IconData, String, VoidCallback)>[
-      if (images.isNotEmpty) ...[
-        (Icons.picture_as_pdf_outlined, l.makePdfOfPhotos(images.length),
-            () => context.go('/tools/images-to-pdf', extra: images)),
-        if (images.length == 1) ...[
-          (Icons.photo_size_select_large, l.toolResize, () => context.go('/tools/resize', extra: images.first)),
-          (Icons.folder_outlined, l.saveToVault, () => _saveToVault(images.first)),
-        ],
-      ],
-      if (pdfs.length == 1) ...[
-        (Icons.compress, l.toolCompress, () => context.go('/tools/compress', extra: pdfs.first)),
-        (Icons.draw_outlined, l.toolSignPdf, () => context.go('/tools/sign-pdf', extra: pdfs.first)),
-        (Icons.auto_awesome_motion_outlined, l.removeOrReorderPages,
-            () => context.go('/tools/organise', extra: pdfs.first)),
-        (Icons.image_outlined, l.savePagesAsImages, () => context.go('/tools/pdf-to-images', extra: pdfs.first)),
-        (Icons.merge_type, l.mergeWithOthers, () => context.go('/tools/merge', extra: pdfs)),
-        (Icons.folder_outlined, l.saveToVault, () => _saveToVault(pdfs.first.bytes, pdf: true)),
-      ],
-      if (pdfs.length > 1)
-        (Icons.merge_type, l.mergeNPdfs(pdfs.length), () => context.go('/tools/merge', extra: pdfs)),
-    ];
-    final chosen = await showModalBottomSheet<VoidCallback>(
-      useRootNavigator: true,
-      context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          ListTile(title: Text(l.whatToDo)),
-          for (final a in actions)
-            ListTile(leading: Icon(a.$1), title: Text(a.$2), onTap: () => Navigator.pop(ctx, a.$3)),
-        ]),
-      ),
-    );
-    if (chosen == null || !mounted) return;
-    // Full-screen pages above the tabs (welcome, goals, the portal browser)
-    // would cover the tool, and go_router can't pop back through them, so
-    // close them first. The tools open with `go`, inside the Tools tab, so
-    // the tab bar shows Tools and Back leads to the tools list.
-    Navigator.of(context, rootNavigator: true).popUntil((r) => r.isFirst);
-    chosen();
-  }
-
-  Future<void> _saveToVault(Uint8List bytes, {bool pdf = false}) async {
-    // Exam upload sources must be images, so a PDF can only be a certificate.
-    final types = DocType.values.where((t) => !pdf || !t.imageOnly);
-    final type = await showModalBottomSheet<DocType>(
-      useRootNavigator: true,
-      context: context,
-      isScrollControlled: true,
-      builder: (ctx) => SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(ctx).height * 0.8),
-          child: ListView(shrinkWrap: true, children: [
-            ListTile(title: Text(pdf ? ctx.l10n.saveThisFileAs : ctx.l10n.saveThisPhotoAs)),
-            for (final t in types)
-              ListTile(title: Text(ctx.l10n.docLabel(t)), onTap: () => Navigator.pop(ctx, t)),
-          ]),
-        ),
-      ),
-    );
-    if (type == null) return;
-    await ref.read(vaultProvider.notifier).add(type, bytes, pdf ? '.pdf' : '.jpg');
-    if (mounted) showSnack(context, context.l10n.savedToVault(context.l10n.docLabel(type)));
+    await showFileActions(context, ref, pdfs: pdfs, images: images, imageName: imageName ?? 'photo.jpg');
   }
 
   @override

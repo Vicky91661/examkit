@@ -3212,4 +3212,13 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get convertPickHint =>
       'फोनमधून कोणतीही इमेज निवडा आणि इंटरनेटशिवाय बदला.';
+
+  @override
+  String get viewPdf => 'PDF पहा';
+
+  @override
+  String get viewPhoto => 'फोटो पहा';
+
+  @override
+  String get fileUseActions => 'ही फाइल एडिट करा किंवा वापरा';
 }

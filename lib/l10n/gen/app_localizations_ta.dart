@@ -3252,4 +3252,13 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get convertPickHint =>
       'போனிலிருந்து எந்தப் படத்தையும் தேர்ந்தெடுத்து, இணையம் இல்லாமல் மாற்றுங்கள்.';
+
+  @override
+  String get viewPdf => 'PDF-ஐப் பார்';
+
+  @override
+  String get viewPhoto => 'புகைப்படத்தைப் பார்';
+
+  @override
+  String get fileUseActions => 'இந்தக் கோப்பைத் திருத்து அல்லது பயன்படுத்து';
 }

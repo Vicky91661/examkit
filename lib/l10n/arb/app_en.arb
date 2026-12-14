@@ -1670,5 +1670,8 @@
   "fileDeleteNote": "The original in your Vault is not changed.",
   "preview": "Preview",
   "sheetPreview": "Sheet preview",
-  "convertPickHint": "Pick any image from your phone to convert it, offline."
+  "convertPickHint": "Pick any image from your phone to convert it, offline.",
+  "viewPdf": "View PDF",
+  "viewPhoto": "View photo",
+  "fileUseActions": "Edit or use this file"
 }

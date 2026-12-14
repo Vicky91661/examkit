@@ -3223,4 +3223,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get convertPickHint =>
       'Pick any image from your phone to convert it, offline.';
+
+  @override
+  String get viewPdf => 'View PDF';
+
+  @override
+  String get viewPhoto => 'View photo';
+
+  @override
+  String get fileUseActions => 'Edit or use this file';
 }

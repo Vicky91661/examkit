@@ -65,6 +65,8 @@ final appRouter = GoRouter(
         ),
       ),
     ),
+    // A file shared in or opened with the app, full screen.
+    GoRoute(path: '/view', builder: (_, s) => FileViewerScreen(path: s.extra! as String)),
     GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
     GoRoute(path: '/backup-setup', builder: (_, _) => const BackupSetupScreen()),
     GoRoute(

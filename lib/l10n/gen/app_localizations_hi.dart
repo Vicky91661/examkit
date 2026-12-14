@@ -3220,4 +3220,13 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get convertPickHint =>
       'फ़ोन से कोई भी इमेज चुनें और बिना इंटरनेट बदलें।';
+
+  @override
+  String get viewPdf => 'PDF देखें';
+
+  @override
+  String get viewPhoto => 'फ़ोटो देखें';
+
+  @override
+  String get fileUseActions => 'इस फ़ाइल को एडिट करें या इस्तेमाल करें';
 }

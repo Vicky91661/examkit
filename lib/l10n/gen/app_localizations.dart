@@ -5607,6 +5607,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick any image from your phone to convert it, offline.'**
   String get convertPickHint;
+
+  /// No description provided for @viewPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'View PDF'**
+  String get viewPdf;
+
+  /// No description provided for @viewPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'View photo'**
+  String get viewPhoto;
+
+  /// No description provided for @fileUseActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit or use this file'**
+  String get fileUseActions;
 }
 
 class _AppLocalizationsDelegate

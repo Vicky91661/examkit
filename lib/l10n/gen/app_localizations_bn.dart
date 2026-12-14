@@ -3204,4 +3204,13 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get convertPickHint =>
       'ফোন থেকে যেকোনো ছবি বেছে নিন, ইন্টারনেট ছাড়াই বদলান।';
+
+  @override
+  String get viewPdf => 'PDF দেখুন';
+
+  @override
+  String get viewPhoto => 'ছবি দেখুন';
+
+  @override
+  String get fileUseActions => 'এই ফাইল এডিট বা ব্যবহার করুন';
 }

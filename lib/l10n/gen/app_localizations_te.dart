@@ -3226,4 +3226,13 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get convertPickHint =>
       'ఫోన్ నుండి ఏ ఇమేజ్‌నైనా ఎంచుకుని, ఇంటర్నెట్ లేకుండా మార్చండి.';
+
+  @override
+  String get viewPdf => 'PDF చూడండి';
+
+  @override
+  String get viewPhoto => 'ఫోటో చూడండి';
+
+  @override
+  String get fileUseActions => 'ఈ ఫైల్‌ను ఎడిట్ చేయండి లేదా ఉపయోగించండి';
 }

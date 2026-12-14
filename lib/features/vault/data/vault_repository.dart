@@ -183,6 +183,9 @@ class VaultRepository {
 
   static const _tmp = 'vault_tmp';
 
+  /// Whether [path] is a Vault document opened for viewing or sharing.
+  static bool isTempFile(String path) => p.basename(p.dirname(path)) == _tmp;
+
   static Future<void> clearTemp() async {
     final d = await AppFiles.dir(_tmp);
     await for (final e in d.list()) {
