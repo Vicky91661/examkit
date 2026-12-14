@@ -3190,4 +3190,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get encryptedOnPhone => 'Encrypted on phone';
+
+  @override
+  String filesSummary(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saved files',
+      one: '1 saved file',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get searchFiles => 'Search saved files';
+
+  @override
+  String get filterPhotos => 'Photos';
+
+  @override
+  String get filterPdfs => 'PDFs';
+
+  @override
+  String get fileDeleteNote => 'The original in your Vault is not changed.';
+
+  @override
+  String get preview => 'Preview';
+
+  @override
+  String get sheetPreview => 'Sheet preview';
+
+  @override
+  String get convertPickHint =>
+      'Pick any image from your phone to convert it, offline.';
 }

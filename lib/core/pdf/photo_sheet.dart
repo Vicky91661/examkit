@@ -32,7 +32,7 @@ enum SheetPaper {
   final double marginMm;
 }
 
-const _gapMm = 3.0;
+const sheetGapMm = 3.0;
 
 /// How many photos fit, and whether the paper is turned to landscape for it.
 ({int cols, int rows, bool landscape}) sheetGrid(SheetPaper paper, PhotoSize size) =>
@@ -42,8 +42,8 @@ const _gapMm = 3.0;
 /// panel underneath).
 ({int cols, int rows, bool landscape}) sheetGridMm(SheetPaper paper, double wMm, double hMm) {
   ({int cols, int rows}) fit(double w, double h) => (
-        cols: ((w - 2 * paper.marginMm + _gapMm) / (wMm + _gapMm)).floor(),
-        rows: ((h - 2 * paper.marginMm + _gapMm) / (hMm + _gapMm)).floor(),
+        cols: ((w - 2 * paper.marginMm + sheetGapMm) / (wMm + sheetGapMm)).floor(),
+        rows: ((h - 2 * paper.marginMm + sheetGapMm) / (hMm + sheetGapMm)).floor(),
       );
   final p = fit(paper.widthMm, paper.heightMm);
   final l = fit(paper.heightMm, paper.widthMm);
@@ -105,10 +105,10 @@ Future<Uint8List> photoSheetPdfMm(Uint8List photoJpg, double wMm, double hMm, Sh
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
           for (var r = 0; r < rows; r++) ...[
-            if (r > 0) pw.SizedBox(height: _gapMm * mm),
+            if (r > 0) pw.SizedBox(height: sheetGapMm * mm),
             pw.Row(children: [
               for (var c = 0; c < grid.cols && r * grid.cols + c < total; c++) ...[
-                if (c > 0) pw.SizedBox(width: _gapMm * mm),
+                if (c > 0) pw.SizedBox(width: sheetGapMm * mm),
                 photo(),
               ],
             ]),

@@ -1652,5 +1652,23 @@
   "featRemindersTitle": "Deadline reminders",
   "featRemindersSub": "Last dates for the exams you apply to.",
   "showPassphrase": "Show or hide passphrase",
-  "encryptedOnPhone": "Encrypted on phone"
+  "encryptedOnPhone": "Encrypted on phone",
+  "filesSummary": "{count, plural, =1{1 saved file} other{{count} saved files}} · {size}",
+  "@filesSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "searchFiles": "Search saved files",
+  "filterPhotos": "Photos",
+  "filterPdfs": "PDFs",
+  "fileDeleteNote": "The original in your Vault is not changed.",
+  "preview": "Preview",
+  "sheetPreview": "Sheet preview",
+  "convertPickHint": "Pick any image from your phone to convert it, offline."
 }

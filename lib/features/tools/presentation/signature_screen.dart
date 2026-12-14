@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/theme.dart';
 import '../../../core/imaging/signature.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
@@ -67,8 +68,12 @@ class _SignatureScreenState extends ConsumerState<SignatureScreen> {
     return Scaffold(
       appBar: AppBar(title: TitleWithSubtitle(l.toolSignature, l.toolSignatureSub)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
-        Text(l.sigHint, style: theme.textTheme.bodyMedium),
+        Text(l.sigHint, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
         const SizedBox(height: 12),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         AspectRatio(
           aspectRatio: 2.4,
           child: LayoutBuilder(builder: (context, box) {
@@ -76,7 +81,7 @@ class _SignatureScreenState extends ConsumerState<SignatureScreen> {
             return DecoratedBox(
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 border: Border.all(color: theme.colorScheme.outlineVariant, width: 1.5),
               ),
               child: ClipRRect(
@@ -105,17 +110,18 @@ class _SignatureScreenState extends ConsumerState<SignatureScreen> {
             );
           }),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         Row(children: [
-          TextButton.icon(
+          SmallPillButton(
+            icon: Icons.undo,
+            label: l.sigUndo,
             onPressed: _strokes.isEmpty ? null : () { _strokes.removeLast(); _changed(); },
-            icon: const Icon(Icons.undo),
-            label: Text(l.sigUndo),
           ),
-          TextButton.icon(
+          const SizedBox(width: 8),
+          SmallPillButton(
+            icon: Icons.delete_outline,
+            label: l.sigClear,
             onPressed: _strokes.isEmpty ? null : () { _strokes.clear(); _changed(); },
-            icon: const Icon(Icons.delete_outline),
-            label: Text(l.sigClear),
           ),
           const Spacer(),
           Text(l.sigInk, style: theme.textTheme.labelLarge),
@@ -147,16 +153,21 @@ class _SignatureScreenState extends ConsumerState<SignatureScreen> {
               ),
             ),
         ]),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(l.sigTransparent),
-          value: _transparent,
-          onChanged: (v) { _transparent = v; _changed(); },
+            ]),
+          ),
         ),
-        const SizedBox(height: 4),
-        BusyButton(label: l.sigMake, busy: _busy, icon: Icons.draw_outlined, onPressed: _make),
         const SizedBox(height: 8),
-        Text(l.sigNote, style: theme.textTheme.bodySmall),
+        Card(
+          child: SwitchListTile(
+            title: Text(l.sigTransparent),
+            value: _transparent,
+            onChanged: (v) { _transparent = v; _changed(); },
+          ),
+        ),
+        const SizedBox(height: 16),
+        BusyButton(label: l.sigMake, busy: _busy, icon: Icons.draw_outlined, onPressed: _make),
+        const SizedBox(height: 16),
+        NoteBox(icon: Icons.info_outline, text: l.sigNote),
         if (_out != null && _bytes != null) ...[
           const SizedBox(height: 16),
           OutputCard(file: _out!, title: l.sigReady, preview: _bytes),

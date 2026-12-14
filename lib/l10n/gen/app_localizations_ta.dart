@@ -3219,4 +3219,37 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get encryptedOnPhone => 'போனில் குறியாக்கப்பட்டது';
+
+  @override
+  String filesSummary(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count சேமித்த கோப்புகள்',
+      one: '1 சேமித்த கோப்பு',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get searchFiles => 'சேமித்த கோப்புகளைத் தேடு';
+
+  @override
+  String get filterPhotos => 'புகைப்படங்கள்';
+
+  @override
+  String get filterPdfs => 'PDFகள்';
+
+  @override
+  String get fileDeleteNote => 'உங்கள் வால்ட்டில் உள்ள அசல் மாறாது.';
+
+  @override
+  String get preview => 'முன்னோட்டம்';
+
+  @override
+  String get sheetPreview => 'தாள் முன்னோட்டம்';
+
+  @override
+  String get convertPickHint =>
+      'போனிலிருந்து எந்தப் படத்தையும் தேர்ந்தெடுத்து, இணையம் இல்லாமல் மாற்றுங்கள்.';
 }

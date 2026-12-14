@@ -307,6 +307,13 @@ ThemeData appTheme(Brightness b) {
         textStyle: WidgetStatePropertyAll(textTheme.labelLarge),
       ),
     ),
+    sliderTheme: SliderThemeData(
+      activeTrackColor: dark ? scheme.primary : AppColors.navy,
+      thumbColor: dark ? scheme.primary : AppColors.navy,
+      inactiveTrackColor: scheme.surfaceContainerHighest,
+      overlayColor: AppColors.navy.withValues(alpha: 0.1),
+      valueIndicatorColor: AppColors.navyDeep,
+    ),
     chipTheme: ChipThemeData(
       backgroundColor: card,
       selectedColor: dark ? scheme.primary : AppColors.navy,

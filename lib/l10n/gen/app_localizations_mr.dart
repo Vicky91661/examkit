@@ -3179,4 +3179,37 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get encryptedOnPhone => 'फोनवर एन्क्रिप्टेड';
+
+  @override
+  String filesSummary(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सेव्ह फाइल्स',
+      one: '1 सेव्ह फाइल',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get searchFiles => 'सेव्ह फाइल्स शोधा';
+
+  @override
+  String get filterPhotos => 'फोटो';
+
+  @override
+  String get filterPdfs => 'PDF';
+
+  @override
+  String get fileDeleteNote => 'तुमच्या वॉल्टमधील मूळ कागदपत्र बदलणार नाही.';
+
+  @override
+  String get preview => 'पहा';
+
+  @override
+  String get sheetPreview => 'शीटचे पूर्वावलोकन';
+
+  @override
+  String get convertPickHint =>
+      'फोनमधून कोणतीही इमेज निवडा आणि इंटरनेटशिवाय बदला.';
 }

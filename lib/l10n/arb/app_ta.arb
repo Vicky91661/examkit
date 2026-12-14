@@ -908,5 +908,13 @@
   "featRemindersTitle": "கடைசி தேதி நினைவூட்டல்கள்",
   "featRemindersSub": "நீங்கள் விண்ணப்பிக்கும் தேர்வுகளின் கடைசி தேதிகள்.",
   "showPassphrase": "கடவுச்சொற்றொடரைக் காட்டு அல்லது மறை",
-  "encryptedOnPhone": "போனில் குறியாக்கப்பட்டது"
+  "encryptedOnPhone": "போனில் குறியாக்கப்பட்டது",
+  "filesSummary": "{count, plural, =1{1 சேமித்த கோப்பு} other{{count} சேமித்த கோப்புகள்}} · {size}",
+  "searchFiles": "சேமித்த கோப்புகளைத் தேடு",
+  "filterPhotos": "புகைப்படங்கள்",
+  "filterPdfs": "PDFகள்",
+  "fileDeleteNote": "உங்கள் வால்ட்டில் உள்ள அசல் மாறாது.",
+  "preview": "முன்னோட்டம்",
+  "sheetPreview": "தாள் முன்னோட்டம்",
+  "convertPickHint": "போனிலிருந்து எந்தப் படத்தையும் தேர்ந்தெடுத்து, இணையம் இல்லாமல் மாற்றுங்கள்."
 }

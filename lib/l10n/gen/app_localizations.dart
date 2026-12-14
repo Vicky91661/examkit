@@ -5559,6 +5559,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Encrypted on phone'**
   String get encryptedOnPhone;
+
+  /// No description provided for @filesSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 saved file} other{{count} saved files}} · {size}'**
+  String filesSummary(int count, String size);
+
+  /// No description provided for @searchFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Search saved files'**
+  String get searchFiles;
+
+  /// No description provided for @filterPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get filterPhotos;
+
+  /// No description provided for @filterPdfs.
+  ///
+  /// In en, this message translates to:
+  /// **'PDFs'**
+  String get filterPdfs;
+
+  /// No description provided for @fileDeleteNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The original in your Vault is not changed.'**
+  String get fileDeleteNote;
+
+  /// No description provided for @preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get preview;
+
+  /// No description provided for @sheetPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheet preview'**
+  String get sheetPreview;
+
+  /// No description provided for @convertPickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick any image from your phone to convert it, offline.'**
+  String get convertPickHint;
 }
 
 class _AppLocalizationsDelegate

@@ -908,5 +908,13 @@
   "featRemindersTitle": "শেষ তারিখের রিমাইন্ডার",
   "featRemindersSub": "যেসব পরীক্ষায় আবেদন করেন, তাদের শেষ তারিখ।",
   "showPassphrase": "পাসফ্রেজ দেখান বা লুকান",
-  "encryptedOnPhone": "ফোনে এনক্রিপ্ট করা"
+  "encryptedOnPhone": "ফোনে এনক্রিপ্ট করা",
+  "filesSummary": "{count, plural, =1{1টি সেভ করা ফাইল} other{{count}টি সেভ করা ফাইল}} · {size}",
+  "searchFiles": "সেভ করা ফাইল খুঁজুন",
+  "filterPhotos": "ছবি",
+  "filterPdfs": "PDF",
+  "fileDeleteNote": "আপনার ভল্টের মূল নথি বদলাবে না।",
+  "preview": "দেখুন",
+  "sheetPreview": "শিটের প্রিভিউ",
+  "convertPickHint": "ফোন থেকে যেকোনো ছবি বেছে নিন, ইন্টারনেট ছাড়াই বদলান।"
 }

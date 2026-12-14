@@ -13,6 +13,7 @@ import '../core/storage/file_kind.dart';
 import '../l10n/l10n.dart';
 import '../l10n/labels.dart';
 import '../app/theme.dart';
+import 'design.dart';
 
 /// A file handed to a tool screen (picked, or shared in from another app).
 typedef InputFile = ({String name, Uint8List bytes});
@@ -142,6 +143,7 @@ class OutputCard extends StatelessWidget {
     this.checks = const [],
     this.preview,
     this.note,
+    this.warn = false,
   });
 
   final File file;
@@ -151,86 +153,122 @@ class OutputCard extends StatelessWidget {
   final Uint8List? preview;
   final String? note;
 
+  /// The file was made but missed what was asked (e.g. a size target):
+  /// amber edge, no "Ready" pill, and the [note] says why.
+  final bool warn;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l = context.l10n;
     final ok = checks.every((c) => c.ok);
+    final edge = !ok ? theme.colorScheme.error : (warn ? AppColors.amber : AppColors.success);
     return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        side: BorderSide(color: edge.withValues(alpha: 0.45)),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        padding: const EdgeInsets.all(14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(8),
+                color: theme.colorScheme.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               clipBehavior: Clip.antiAlias,
               child: preview != null
                   ? Image.memory(preview!, fit: BoxFit.contain)
-                  : Icon(file.path.endsWith('.pdf')
-                      ? Icons.picture_as_pdf_outlined
-                      : Icons.image_outlined),
+                  : Icon(
+                      file.path.endsWith('.pdf') ? Icons.picture_as_pdf_outlined : Icons.image_outlined,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, style: theme.textTheme.titleSmall),
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
+                  const SizedBox(width: 6),
+                  if (ok && warn)
+                    const Icon(Icons.info_outline, size: 20, color: AppColors.amber)
+                  else
+                    _StatusPill(
+                    ok ? l.statReady : l.doesNotMeetSpec,
+                    color: ok ? AppColors.success : theme.colorScheme.error,
+                  ),
+                ]),
                 const SizedBox(height: 2),
                 Text(
-                  subtitle ??
-                      '${p.basename(file.path)} · ${AppFiles.sizeLabel(file.lengthSync())}',
-                  style: theme.textTheme.bodySmall,
+                  subtitle ?? '${p.basename(file.path)} · ${AppFiles.sizeLabel(file.lengthSync())}',
+                  style: monoText(context),
                 ),
                 if (checks.isNotEmpty) ...[
                   const SizedBox(height: 6),
                   for (final c in checks)
-                    Row(children: [
-                      Icon(c.ok ? Icons.check_circle : Icons.error,
-                          size: 16,
-                          color: c.ok ? AppColors.success : theme.colorScheme.error),
-                      const SizedBox(width: 4),
-                      Expanded(
-                          child: Text('${l.checkLabel(c.kind)}: ${l.checkDetail(c)}',
-                              style: theme.textTheme.bodySmall)),
-                    ]),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Icon(c.ok ? Icons.check_circle : Icons.error,
+                            size: 16, color: c.ok ? AppColors.success : theme.colorScheme.error),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text('${l.checkLabel(c.kind)}: ${l.checkDetail(c)}', style: theme.textTheme.bodySmall),
+                        ),
+                      ]),
+                    ),
                 ],
               ]),
             ),
           ]),
           if (note != null) ...[
-            const SizedBox(height: 8),
-            Text(note!, style: theme.textTheme.bodySmall),
+            const SizedBox(height: 10),
+            if (warn)
+              NoteBox(icon: Icons.info_outline, text: note!)
+            else
+              Text(note!, style: theme.textTheme.bodySmall),
           ],
-          const SizedBox(height: 8),
-          Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-            if (checks.isNotEmpty && !ok)
-              Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: Text(l.doesNotMeetSpec,
-                    style: TextStyle(color: theme.colorScheme.error)),
-              ),
-            TextButton.icon(
+          const SizedBox(height: 12),
+          Row(children: [
+            OutlinedButton.icon(
               onPressed: () async {
                 final saved = await AppFiles.saveToDevice(file);
                 if (context.mounted && saved) showSnack(context, l.saved);
               },
-              icon: const Icon(Icons.download_outlined),
+              icon: const Icon(Icons.download_outlined, size: 18),
               label: Text(l.save),
             ),
-            FilledButton.tonalIcon(
-              onPressed: () => AppFiles.share([file]),
-              icon: const Icon(Icons.share_outlined),
-              label: Text(l.share),
+            const SizedBox(width: 8),
+            Expanded(
+              child: FilledButton.icon(
+                onPressed: () => AppFiles.share([file]),
+                icon: const Icon(Icons.share_outlined, size: 18),
+                label: Text(l.share),
+              ),
             ),
           ]),
         ]),
       ),
     );
   }
+}
+
+/// A small coloured pill (kept here so widgets.dart has no design.dart import).
+class _StatusPill extends StatelessWidget {
+  const _StatusPill(this.label, {required this.color});
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(999)),
+        child: Text(label,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color, fontWeight: FontWeight.w600)),
+      );
 }
 
 /// Full-width primary button that shows a spinner while [busy].
@@ -452,11 +490,14 @@ class IconBadge extends StatelessWidget {
 /// paints that colour behind the top edge so no hairline shows where the
 /// list meets the app bar on screens with fractional pixel ratios.
 class SeamlessTop extends StatelessWidget {
-  const SeamlessTop({super.key, required this.child});
+  const SeamlessTop({super.key, required this.child, this.enabled = true});
   final Widget child;
 
+  /// Off while the app bar keeps its curved bottom (nothing continues below).
+  final bool enabled;
+
   @override
-  Widget build(BuildContext context) => Stack(children: [
+  Widget build(BuildContext context) => !enabled ? child : Stack(children: [
         Positioned(
           top: 0,
           left: 0,

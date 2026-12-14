@@ -908,5 +908,13 @@
   "featRemindersTitle": "చివరి తేదీ రిమైండర్‌లు",
   "featRemindersSub": "మీరు దరఖాస్తు చేసే పరీక్షల చివరి తేదీలు.",
   "showPassphrase": "పాస్‌ఫ్రేజ్ చూపించు లేదా దాచు",
-  "encryptedOnPhone": "ఫోన్‌లో ఎన్‌క్రిప్ట్ చేయబడింది"
+  "encryptedOnPhone": "ఫోన్‌లో ఎన్‌క్రిప్ట్ చేయబడింది",
+  "filesSummary": "{count, plural, =1{1 సేవ్ చేసిన ఫైల్} other{{count} సేవ్ చేసిన ఫైల్‌లు}} · {size}",
+  "searchFiles": "సేవ్ చేసిన ఫైల్‌లు వెతకండి",
+  "filterPhotos": "ఫోటోలు",
+  "filterPdfs": "PDFలు",
+  "fileDeleteNote": "మీ వాల్ట్‌లోని అసలు పత్రం మారదు.",
+  "preview": "చూడండి",
+  "sheetPreview": "షీట్ ప్రివ్యూ",
+  "convertPickHint": "ఫోన్ నుండి ఏ ఇమేజ్‌నైనా ఎంచుకుని, ఇంటర్నెట్ లేకుండా మార్చండి."
 }

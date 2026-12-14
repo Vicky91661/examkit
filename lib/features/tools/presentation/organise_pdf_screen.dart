@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import 'package:pdfrx/pdfrx.dart';
 
+import '../../../app/theme.dart';
 import '../../../core/pdf/pdf_tools.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
@@ -96,76 +97,127 @@ class _OrganisePdfScreenState extends State<OrganisePdfScreen> {
     final doc = _doc;
     final removed = doc == null ? 0 : doc.pages.length - _pages.length;
     final l = context.l10n;
+    final theme = Theme.of(context);
+    final hasDoc = doc != null;
     return Scaffold(
-      appBar: AppBar(title: TitleWithSubtitle(l.toolOrganise, l.toolOrganiseSub)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          OutlinedButton.icon(
-            onPressed: _busy ? null : _open,
-            icon: const Icon(Icons.folder_open_outlined),
-            label: Text(doc == null ? l.openAPdf : l.openAnotherPdf),
-          ),
-          const SizedBox(height: 12),
-          if (doc == null)
-            EmptyHint(icon: Icons.auto_awesome_motion_outlined, text: l.organiseHint)
-          else ...[
-            Text('${l.pagesKept(_pages.length)}'
-                '${removed > 0 ? ' · ${l.pagesRemoved(removed)}' : ''} · ${l.dragToReorder}'),
-            const SizedBox(height: 8),
-            ReorderableListView(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              onReorderItem: (a, b) => setState(() {
-                _pages.insert(b, _pages.removeAt(a));
-                _out = null;
-              }),
-              children: [
-                for (var i = 0; i < _pages.length; i++)
-                  Card(
-                    key: ObjectKey(_pages[i]),
-                    child: Padding(
-                      padding: const EdgeInsets.all(8),
-                      child: Row(children: [
-                        SizedBox(
-                          width: 90,
-                          height: 120,
-                          child: RotatedBox(
-                            quarterTurns: _pages[i].quarterTurns,
-                            child: PdfPageView(document: doc, pageNumber: _pages[i].index + 1,
-                                maximumDpi: 40),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(child: Text(l.pageN(_pages[i].index + 1))),
-                        IconButton(
-                          tooltip: l.rotate,
-                          icon: const Icon(Icons.rotate_right),
-                          onPressed: () => setState(() {
-                            _pages[i].quarterTurns = (_pages[i].quarterTurns + 1) % 4;
-                            _out = null;
-                          }),
-                        ),
-                        IconButton(
-                          tooltip: l.removePage,
-                          icon: const Icon(Icons.delete_outline),
-                          onPressed: _pages.length <= 1
-                              ? null
-                              : () => setState(() { _pages.removeAt(i); _out = null; }),
-                        ),
-                      ]),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            BusyButton(label: l.saveNewPdf, busy: _busy, onPressed: _save,
-                icon: Icons.save_outlined),
-          ],
-          const SizedBox(height: 16),
-          if (_out != null) OutputCard(file: _out!, title: l.editedPdf),
+      appBar: AppBar(
+        // Square while the navy summary continues below it.
+        shape: hasDoc ? const RoundedRectangleBorder() : null,
+        title: TitleWithSubtitle(l.toolOrganise, l.toolOrganiseSub),
+        actions: [
+          HeaderPillButton(icon: Icons.upload_file_outlined, label: l.openAPdf, amber: true, onPressed: _busy ? () {} : _open),
+          const SizedBox(width: 8),
         ],
       ),
+      body: SeamlessTop(
+        enabled: hasDoc,
+        child: ListView(
+          padding: const EdgeInsets.only(bottom: 24),
+          children: [
+            if (hasDoc)
+              HeaderBand(children: [
+                HeaderSummary(
+                  '$_name.pdf · ${l.pagesCount(doc.pages.length)} · ${AppFiles.sizeLabel(_bytes!.length)}',
+                ),
+              ]),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                if (!hasDoc) ...[
+                  const SizedBox(height: 16),
+                  EmptyHint(icon: Icons.auto_awesome_motion_outlined, text: l.organiseHint),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: _busy ? null : _open,
+                    icon: const Icon(Icons.upload_file_outlined),
+                    label: Text(l.openAPdf),
+                  ),
+                ] else ...[
+                  SectionHeader(
+                    '${l.pagesKept(_pages.length)}${removed > 0 ? ' · ${l.pagesRemoved(removed)}' : ''}',
+                    trailing: Text(l.dragToReorder, style: theme.textTheme.labelMedium),
+                  ),
+                  ReorderableListView(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    buildDefaultDragHandles: false,
+                    onReorderItem: (a, b) => setState(() {
+                      _pages.insert(b, _pages.removeAt(a));
+                      _out = null;
+                    }),
+                    children: [
+                      for (var i = 0; i < _pages.length; i++)
+                        Card(
+                          key: ObjectKey(_pages[i]),
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(4, 10, 4, 10),
+                            child: Row(children: [
+                              ReorderableDragStartListener(
+                                index: i,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8),
+                                  child: Icon(Icons.drag_indicator, color: theme.colorScheme.onSurfaceVariant),
+                                ),
+                              ),
+                              Container(
+                                width: 72,
+                                height: 96,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                                  border: Border.all(color: theme.colorScheme.outlineVariant),
+                                ),
+                                clipBehavior: Clip.antiAlias,
+                                child: RotatedBox(
+                                  quarterTurns: _pages[i].quarterTurns,
+                                  child: PdfPageView(document: doc, pageNumber: _pages[i].index + 1, maximumDpi: 40),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                  Text(l.pageN(_pages[i].index + 1), style: theme.textTheme.titleSmall),
+                                  const SizedBox(height: 4),
+                                  Text('${i + 1} / ${_pages.length}', style: monoText(context)),
+                                ]),
+                              ),
+                              IconButton(
+                                tooltip: l.rotate,
+                                icon: const Icon(Icons.rotate_right),
+                                onPressed: () => setState(() {
+                                  _pages[i].quarterTurns = (_pages[i].quarterTurns + 1) % 4;
+                                  _out = null;
+                                }),
+                              ),
+                              IconButton(
+                                tooltip: l.removePage,
+                                icon: const Icon(Icons.delete_outline),
+                                color: theme.colorScheme.error,
+                                onPressed: _pages.length <= 1
+                                    ? null
+                                    : () => setState(() {
+                                          _pages.removeAt(i);
+                                          _out = null;
+                                        }),
+                              ),
+                            ]),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 16),
+                if (_out != null) OutputCard(file: _out!, title: l.editedPdf),
+              ]),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: hasDoc
+          ? BottomBar(
+              child: BusyButton(label: l.saveNewPdf, busy: _busy, onPressed: _save, icon: Icons.save_outlined),
+            )
+          : null,
     );
   }
 }

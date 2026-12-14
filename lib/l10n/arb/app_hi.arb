@@ -908,5 +908,13 @@
   "featRemindersTitle": "अंतिम तिथि के रिमाइंडर",
   "featRemindersSub": "जिन परीक्षाओं में आवेदन करें, उनकी अंतिम तिथियाँ।",
   "showPassphrase": "पासफ़्रेज़ दिखाएँ या छिपाएँ",
-  "encryptedOnPhone": "फ़ोन पर एन्क्रिप्टेड"
+  "encryptedOnPhone": "फ़ोन पर एन्क्रिप्टेड",
+  "filesSummary": "{count, plural, =1{1 सेव फ़ाइल} other{{count} सेव फ़ाइलें}} · {size}",
+  "searchFiles": "सेव फ़ाइलें खोजें",
+  "filterPhotos": "फ़ोटो",
+  "filterPdfs": "PDF",
+  "fileDeleteNote": "आपके वॉल्ट में मूल दस्तावेज़ नहीं बदलेगा।",
+  "preview": "देखें",
+  "sheetPreview": "शीट का प्रीव्यू",
+  "convertPickHint": "फ़ोन से कोई भी इमेज चुनें और बिना इंटरनेट बदलें।"
 }

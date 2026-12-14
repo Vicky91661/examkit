@@ -412,22 +412,28 @@ class StatusChip extends StatelessWidget {
 
 /// A compact outlined pill button, e.g. "Add" at the end of a row.
 class SmallPillButton extends StatelessWidget {
-  const SmallPillButton({super.key, required this.label, required this.onPressed});
+  const SmallPillButton({super.key, required this.label, required this.onPressed, this.icon});
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
+  final IconData? icon;
 
   @override
-  Widget build(BuildContext context) => OutlinedButton(
-        onPressed: onPressed,
-        style: OutlinedButton.styleFrom(
-          minimumSize: const Size(0, 32),
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          shape: const StadiumBorder(),
-          visualDensity: VisualDensity.compact,
-          textStyle: Theme.of(context).textTheme.labelMedium,
-        ),
-        child: Text(label),
-      );
+  Widget build(BuildContext context) {
+    final style = OutlinedButton.styleFrom(
+      minimumSize: const Size(0, 32),
+      padding: EdgeInsets.symmetric(horizontal: icon == null ? 14 : 12),
+      shape: const StadiumBorder(),
+      visualDensity: VisualDensity.compact,
+      textStyle: Theme.of(context).textTheme.labelMedium,
+    );
+    if (icon == null) return OutlinedButton(onPressed: onPressed, style: style, child: Text(label));
+    return OutlinedButton.icon(
+      onPressed: onPressed,
+      style: style,
+      icon: Icon(icon, size: 16),
+      label: Text(label),
+    );
+  }
 }
 
 /// A search field for the navy header.
@@ -576,4 +582,24 @@ class NoteBox extends StatelessWidget {
       ]),
     );
   }
+}
+
+/// One line of figures on the navy header, e.g. "3 files · 7 pages · 620 KB".
+class HeaderSummary extends StatelessWidget {
+  const HeaderSummary(this.text, {super.key, this.badge});
+  final String text;
+
+  /// A short amber word on the right, e.g. "Ready".
+  final String? badge;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(color: AppColors.navyCard, borderRadius: BorderRadius.circular(AppRadius.md)),
+        child: Row(children: [
+          Expanded(child: Text(text, style: monoText(context, color: Colors.white.withValues(alpha: 0.9)))),
+          if (badge != null)
+            Text(badge!, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.amber)),
+        ]),
+      );
 }

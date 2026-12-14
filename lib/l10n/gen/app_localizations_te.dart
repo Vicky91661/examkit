@@ -3193,4 +3193,37 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get encryptedOnPhone => 'ఫోన్‌లో ఎన్‌క్రిప్ట్ చేయబడింది';
+
+  @override
+  String filesSummary(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count సేవ్ చేసిన ఫైల్‌లు',
+      one: '1 సేవ్ చేసిన ఫైల్',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get searchFiles => 'సేవ్ చేసిన ఫైల్‌లు వెతకండి';
+
+  @override
+  String get filterPhotos => 'ఫోటోలు';
+
+  @override
+  String get filterPdfs => 'PDFలు';
+
+  @override
+  String get fileDeleteNote => 'మీ వాల్ట్‌లోని అసలు పత్రం మారదు.';
+
+  @override
+  String get preview => 'చూడండి';
+
+  @override
+  String get sheetPreview => 'షీట్ ప్రివ్యూ';
+
+  @override
+  String get convertPickHint =>
+      'ఫోన్ నుండి ఏ ఇమేజ్‌నైనా ఎంచుకుని, ఇంటర్నెట్ లేకుండా మార్చండి.';
 }

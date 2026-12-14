@@ -53,11 +53,15 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(const Duration(seconds: 2)));
     await tester.pump();
     expect(tester.takeException(), isNull);
-    expect(find.text('Already made to size: printed as it is, without cropping.'), findsOneWidget);
     // A plain passport photo fits 30 on A4; the taller one fits fewer.
     final tall = sheetGridMm(SheetPaper.a4, 35, 35 * 698 / 413);
     final fit = tall.cols * tall.rows;
     expect(fit, lessThan(30));
+    final list = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(find.textContaining('of $fit'), 200, scrollable: list);
     expect(find.textContaining('of $fit'), findsOneWidget);
+    const note = 'Already made to size: printed as it is, without cropping.';
+    await tester.scrollUntilVisible(find.text(note), 200, scrollable: list);
+    expect(find.text(note), findsOneWidget);
   });
 }

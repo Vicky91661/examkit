@@ -9,6 +9,7 @@ import 'package:path/path.dart' as p;
 
 import '../../../core/imaging/face_check.dart';
 import '../../../core/pdf/photo_sheet.dart';
+import '../../../app/theme.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
@@ -218,123 +219,239 @@ class _PhotoSheetScreenState extends ConsumerState<PhotoSheetScreen> {
     final grid = sheetGridMm(_paper, cw, ch);
     final fit = grid.cols * grid.rows;
     final count = (_count ?? fit).clamp(1, fit);
+    void setCount(int v) => setState(() {
+          _count = v;
+          _out = null;
+        });
     return Scaffold(
       appBar: AppBar(title: TitleWithSubtitle(l.toolPhotoSheet, l.toolPhotoSheetSub)),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
-        Text(l.photoSheetIntro),
-        const SizedBox(height: 16),
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Container(
-            width: 72,
-            height: 90,
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: source == null
-                ? const Icon(Icons.portrait_outlined)
-                : Image.memory(source, fit: ready ? BoxFit.contain : BoxFit.cover, cacheWidth: 200),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              if (_picked == null && vaultPhoto != null) Text(l.vaultPhoto),
-              Wrap(spacing: 8, runSpacing: 4, children: [
-                OutlinedButton.icon(
-                  onPressed: _busy ? null : _pickMade,
-                  icon: const Icon(Icons.auto_awesome_outlined),
-                  label: Text(l.printFromMade),
+      body: ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 24), children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Container(
+                width: 72,
+                height: 90,
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
-                OutlinedButton.icon(
-                  onPressed: _busy ? null : _pick,
-                  icon: const Icon(Icons.photo_library_outlined),
-                  label: Text(source == null ? l.pickPhoto : l.changePhoto),
-                ),
-              ]),
-              TextButton.icon(
-                onPressed: () => context.push('/tools/photo-maker'),
-                icon: const Icon(Icons.edit_outlined, size: 18),
-                label: Text(l.toolPhotoMaker),
+                clipBehavior: Clip.antiAlias,
+                child: source == null
+                    ? Icon(Icons.portrait_outlined, color: theme.colorScheme.onSurfaceVariant)
+                    : Image.memory(source, fit: ready ? BoxFit.contain : BoxFit.cover, cacheWidth: 200),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(
+                    _picked == null && vaultPhoto != null ? l.vaultPhoto : l.photoSheetIntro,
+                    style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(spacing: 8, runSpacing: 8, children: [
+                    SmallPillButton(
+                      icon: Icons.photo_library_outlined,
+                      label: source == null ? l.pickPhoto : l.changePhoto,
+                      onPressed: _busy ? null : _pick,
+                    ),
+                    SmallPillButton(
+                      icon: Icons.auto_awesome_outlined,
+                      label: l.printFromMade,
+                      onPressed: _busy ? null : _pickMade,
+                    ),
+                    SmallPillButton(
+                      icon: Icons.edit_outlined,
+                      label: l.toolPhotoMaker,
+                      onPressed: () => context.push('/tools/photo-maker'),
+                    ),
+                  ]),
+                ]),
               ),
             ]),
           ),
+        ),
+        SectionHeader(l.paper, trailing: Text('300 DPI', style: monoText(context))),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final (paper, label) in [(SheetPaper.a4, l.paperA4), (SheetPaper.photo4x6, l.paperPhoto)])
+            ChoiceChip(
+              label: Text(label),
+              selected: _paper == paper,
+              onSelected: (_) => setState(() {
+                _paper = paper;
+                _out = null;
+                _count = null;
+              }),
+            ),
+        ]),
+        SectionHeader(l.photoSizeLabel),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final (size, label) in [
+            (PhotoSize.passport, l.sizePassport),
+            (PhotoSize.stampSmall, l.sizeStampSmall),
+            (PhotoSize.stamp, l.sizeStamp),
+            (PhotoSize.square2in, l.sizeSquare),
+          ])
+            ChoiceChip(
+              label: Text(label),
+              selected: _size == size,
+              onSelected: (_) => setState(() {
+                _size = size;
+                final a = _pickedAspect;
+                _ready = _size == _madeSize || (a != null && _fitsSize(a, _size));
+                _out = null;
+                _count = null;
+              }),
+            ),
         ]),
         const SizedBox(height: 16),
-        DropdownButtonFormField<PhotoSize>(
-          key: ValueKey(_size),
-          initialValue: _size,
-          decoration: InputDecoration(labelText: l.photoSizeLabel, border: const OutlineInputBorder()),
-          items: [
-            DropdownMenuItem(value: PhotoSize.passport, child: Text(l.sizePassport)),
-            DropdownMenuItem(value: PhotoSize.stampSmall, child: Text(l.sizeStampSmall)),
-            DropdownMenuItem(value: PhotoSize.stamp, child: Text(l.sizeStamp)),
-            DropdownMenuItem(value: PhotoSize.square2in, child: Text(l.sizeSquare)),
-          ],
-          onChanged: (v) => setState(() {
-            _size = v ?? PhotoSize.passport;
-            final a = _pickedAspect;
-            _ready = _size == _madeSize || (a != null && _fitsSize(a, _size));
-            _out = null;
-            _count = null;
-          }),
-        ),
-        const SizedBox(height: 12),
-        DropdownButtonFormField<SheetPaper>(
-          initialValue: _paper,
-          decoration: InputDecoration(labelText: l.paper, border: const OutlineInputBorder()),
-          items: [
-            DropdownMenuItem(value: SheetPaper.a4, child: Text(l.paperA4)),
-            DropdownMenuItem(value: SheetPaper.photo4x6, child: Text(l.paperPhoto)),
-          ],
-          onChanged: (v) => setState(() { _paper = v ?? SheetPaper.a4; _out = null; _count = null; }),
-        ),
-        const SizedBox(height: 12),
-        Text(l.photoHowMany, style: theme.textTheme.titleSmall),
-        Row(children: [
-          IconButton.outlined(
-            onPressed: count > 1 ? () => setState(() { _count = count - 1; _out = null; }) : null,
-            icon: const Icon(Icons.remove),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Row(children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(l.sheetPreview, style: theme.textTheme.titleMedium),
+                    Text('$count × ${_mm(cw)}×${_mm(ch)} mm', style: monoText(context)),
+                  ]),
+                ),
+                if (source != null) StatusChip(l.statReady),
+              ]),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                ),
+                child: Center(
+                  child: SizedBox(
+                    width: grid.landscape ? 280 : 210,
+                    child: _SheetPreview(
+                      paper: _paper,
+                      landscape: grid.landscape,
+                      cols: grid.cols,
+                      count: count,
+                      cellMm: (cw, ch),
+                      photo: source,
+                      fit: ready ? BoxFit.fill : BoxFit.cover,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(l.photoHowMany, style: theme.textTheme.titleSmall),
+              Row(children: [
+                IconButton.outlined(
+                  onPressed: count > 1 ? () => setCount(count - 1) : null,
+                  icon: const Icon(Icons.remove),
+                ),
+                Expanded(
+                  child: Slider(
+                    value: count.toDouble(),
+                    min: 1,
+                    max: fit.toDouble(),
+                    divisions: fit > 1 ? fit - 1 : null,
+                    label: '$count',
+                    onChanged: fit > 1 ? (v) => setCount(v.round()) : null,
+                  ),
+                ),
+                IconButton.outlined(
+                  onPressed: count < fit ? () => setCount(count + 1) : null,
+                  icon: const Icon(Icons.add),
+                ),
+              ]),
+              Text(l.photoCountOf(count, fit),
+                  textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
+            ]),
           ),
-          Expanded(
-            child: Slider(
-              value: count.toDouble(),
-              min: 1,
-              max: fit.toDouble(),
-              divisions: fit > 1 ? fit - 1 : null,
-              label: '$count',
-              onChanged: fit > 1 ? (v) => setState(() { _count = v.round(); _out = null; }) : null,
+        ),
+        const SizedBox(height: 12),
+        if (ready)
+          NoteBox(icon: Icons.check_circle_outline, text: l.printReadyMade, tint: Tint.green)
+        else
+          Card(
+            child: SwitchListTile(
+              title: Text(l.addNameDate),
+              value: _strip,
+              onChanged: (v) => setState(() {
+                _strip = v;
+                _out = null;
+              }),
             ),
           ),
-          IconButton.outlined(
-            onPressed: count < fit ? () => setState(() { _count = count + 1; _out = null; }) : null,
-            icon: const Icon(Icons.add),
-          ),
-        ]),
-        Padding(
-          padding: const EdgeInsets.only(left: 4),
-          child: Text(l.photoCountOf(count, fit), style: theme.textTheme.bodySmall),
-        ),
-        const SizedBox(height: 8),
-        if (ready)
-          Text(l.printReadyMade, style: theme.textTheme.bodySmall)
-        else
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.addNameDate),
-            value: _strip,
-            onChanged: (v) => setState(() { _strip = v; _out = null; }),
-          ),
-        const SizedBox(height: 8),
-        BusyButton(
+        if (_out != null) ...[const SizedBox(height: 16), OutputCard(file: _out!, title: l.sheetReady)],
+      ]),
+      bottomNavigationBar: BottomBar(
+        child: BusyButton(
           label: l.createSheet,
           busy: _busy,
           icon: Icons.grid_view,
           onPressed: source == null ? null : () => _create(source, ready),
         ),
-        const SizedBox(height: 16),
-        if (_out != null) OutputCard(file: _out!, title: l.sheetReady),
-      ]),
+      ),
+    );
+  }
+}
+
+String _mm(double v) => v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(1);
+
+/// The paper drawn to scale with the photos where they will print.
+class _SheetPreview extends StatelessWidget {
+  const _SheetPreview({
+    required this.paper,
+    required this.landscape,
+    required this.cols,
+    required this.count,
+    required this.cellMm,
+    required this.photo,
+    required this.fit,
+  });
+
+  final SheetPaper paper;
+  final bool landscape;
+  final int cols;
+  final int count;
+  final (double, double) cellMm;
+  final Uint8List? photo;
+  final BoxFit fit;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final pw = landscape ? paper.heightMm : paper.widthMm;
+    final ph = landscape ? paper.widthMm : paper.heightMm;
+    return AspectRatio(
+      aspectRatio: pw / ph,
+      child: LayoutBuilder(builder: (context, box) {
+        final k = box.maxWidth / pw;
+        final (cw, ch) = cellMm;
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(2),
+            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 6, offset: const Offset(0, 2))],
+          ),
+          child: Stack(children: [
+            for (var i = 0; i < count; i++)
+              Positioned(
+                left: (paper.marginMm + (i % cols) * (cw + sheetGapMm)) * k,
+                top: (paper.marginMm + (i ~/ cols) * (ch + sheetGapMm)) * k,
+                width: cw * k,
+                height: ch * k,
+                child: DecoratedBox(
+                  position: DecorationPosition.foreground,
+                  decoration: BoxDecoration(border: Border.all(color: theme.colorScheme.outlineVariant, width: 0.5)),
+                  child: photo == null
+                      ? const ColoredBox(color: Color(0xFFEFF1F6))
+                      : Image.memory(photo!, fit: fit, cacheWidth: 120, gaplessPlayback: true),
+                ),
+              ),
+          ]),
+        );
+      }),
     );
   }
 }

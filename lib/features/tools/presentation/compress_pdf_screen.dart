@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 
+import '../../../app/theme.dart';
 import '../../../core/pdf/pdf_tools.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
@@ -94,81 +95,121 @@ class _CompressPdfScreenState extends State<CompressPdfScreen> {
   Widget build(BuildContext context) {
     final input = _in;
     final l = context.l10n;
+    final theme = Theme.of(context);
+    final out = _out;
     return Scaffold(
       appBar: AppBar(title: TitleWithSubtitle(l.toolCompress, l.toolCompressSub)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
+          if (input == null) ...[
+            EmptyHint(icon: Icons.compress, text: l.compressHint),
+            const SizedBox(height: 16),
+          ] else ...[
+            Card(
+              child: RowTile(
+                leading: const TintTile(Icons.picture_as_pdf_outlined, tint: Tint.rose),
+                title: input.name,
+                extra: Text(
+                  out == null
+                      ? '${AppFiles.sizeLabel(input.bytes.length)} · ${l.pagesCount(_pages)}'
+                      : '${AppFiles.sizeLabel(input.bytes.length)} → ${AppFiles.sizeLabel(out.lengthSync())}'
+                          ' · ${l.pagesCount(_pages)}',
+                  style: monoText(context),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           OutlinedButton.icon(
             onPressed: _busy ? null : () async {
               final f = await pickPdf(context);
               if (f != null) await _load(f);
             },
-            icon: const Icon(Icons.folder_open_outlined),
+            icon: const Icon(Icons.upload_file_outlined),
             label: Text(input == null ? l.chooseAPdf : l.chooseAnotherPdf),
           ),
-          const SizedBox(height: 12),
-          if (input == null)
-            EmptyHint(icon: Icons.compress, text: l.compressHint)
-          else ...[
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.picture_as_pdf_outlined),
-              title: Text(input.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-              subtitle: Text('${l.pagesCount(_pages)} · ${AppFiles.sizeLabel(input.bytes.length)}'),
-            ),
-            SegmentedButton<bool>(
-              segments: [
-                ButtonSegment(value: true, label: Text(l.targetSize)),
-                ButtonSegment(value: false, label: Text(l.level)),
-              ],
-              selected: {_toTarget},
-              onSelectionChanged: (s) => setState(() => _toTarget = s.first),
-            ),
-            const SizedBox(height: 12),
-            if (_toTarget)
-              Row(children: [
-                Expanded(
-                  child: TextField(
-                    controller: _target,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
-                    decoration: InputDecoration(labelText: l.under, border: const OutlineInputBorder()),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                SegmentedButton<bool>(
-                  segments: const [
-                    ButtonSegment(value: false, label: Text('KB')),
-                    ButtonSegment(value: true, label: Text('MB')),
-                  ],
-                  selected: {_mb},
-                  onSelectionChanged: (s) => setState(() => _mb = s.first),
-                ),
-              ])
-            else
-              DropdownButtonFormField<CompressLevel>(
-                initialValue: _level,
-                decoration: InputDecoration(labelText: l.compression, border: const OutlineInputBorder()),
-                items: [for (final c in CompressLevel.values) DropdownMenuItem(value: c, child: Text(l.compressLevel(c)))],
-                onChanged: (v) => setState(() => _level = v ?? CompressLevel.medium),
-              ),
-            const SizedBox(height: 8),
-            Text(l.compressNote,
-                style: Theme.of(context).textTheme.bodySmall),
+          if (input != null) ...[
             const SizedBox(height: 16),
-            BusyButton(label: _status ?? l.compressButton, busy: _busy, onPressed: _run, icon: Icons.compress),
-          ],
-          const SizedBox(height: 16),
-          if (_out != null && input != null)
-            OutputCard(
-              file: _out!,
-              title: l.compressedPdf,
-              subtitle: '${AppFiles.sizeLabel(input.bytes.length)} → ${AppFiles.sizeLabel(_out!.lengthSync())}',
-              note: _note,
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  SegmentedButton<bool>(
+                    segments: [
+                      ButtonSegment(value: true, label: Text(l.targetSize)),
+                      ButtonSegment(value: false, label: Text(l.level)),
+                    ],
+                    selected: {_toTarget},
+                    onSelectionChanged: (s) => setState(() => _toTarget = s.first),
+                  ),
+                  const SizedBox(height: 14),
+                  if (_toTarget) ...[
+                    Wrap(spacing: 8, runSpacing: 8, children: [
+                      for (final (v, mb) in const [('100', false), ('200', false), ('300', false), ('500', false), ('1', true)])
+                        ChoiceChip(
+                          label: Text('$v ${mb ? 'MB' : 'KB'}'),
+                          selected: _target.text == v && _mb == mb,
+                          onSelected: (_) => setState(() {
+                            _target.text = v;
+                            _mb = mb;
+                          }),
+                        ),
+                    ]),
+                    const SizedBox(height: 14),
+                    Row(children: [
+                      Expanded(
+                        child: TextField(
+                          controller: _target,
+                          keyboardType: TextInputType.number,
+                          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
+                          onChanged: (_) => setState(() {}),
+                          decoration: InputDecoration(labelText: l.under, border: const OutlineInputBorder()),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      SegmentedButton<bool>(
+                        segments: const [
+                          ButtonSegment(value: false, label: Text('KB')),
+                          ButtonSegment(value: true, label: Text('MB')),
+                        ],
+                        selected: {_mb},
+                        onSelectionChanged: (s) => setState(() => _mb = s.first),
+                      ),
+                    ]),
+                  ] else
+                    DropdownButtonFormField<CompressLevel>(
+                      initialValue: _level,
+                      decoration: InputDecoration(labelText: l.compression, border: const OutlineInputBorder()),
+                      items: [
+                        for (final c in CompressLevel.values) DropdownMenuItem(value: c, child: Text(l.compressLevel(c))),
+                      ],
+                      onChanged: (v) => setState(() => _level = v ?? CompressLevel.medium),
+                    ),
+                  const SizedBox(height: 10),
+                  Text(l.compressNote,
+                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                ]),
+              ),
             ),
+          ],
+          if (out != null && input != null) ...[
+            const SizedBox(height: 16),
+            OutputCard(
+              file: out,
+              title: l.compressedPdf,
+              subtitle: '${AppFiles.sizeLabel(input.bytes.length)} → ${AppFiles.sizeLabel(out.lengthSync())}',
+              note: _note,
+              warn: _note != null,
+            ),
+          ],
         ],
       ),
+      bottomNavigationBar: input == null
+          ? null
+          : BottomBar(
+              child: BusyButton(label: _status ?? l.compressButton, busy: _busy, onPressed: _run, icon: Icons.compress),
+            ),
     );
   }
 }

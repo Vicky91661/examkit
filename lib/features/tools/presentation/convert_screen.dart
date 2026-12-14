@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 
+import '../../../app/theme.dart';
 import '../../../core/imaging/convert.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
@@ -64,27 +65,39 @@ class _ConvertScreenState extends State<ConvertScreen> {
     final src = _src;
     return Scaffold(
       appBar: AppBar(title: TitleWithSubtitle(l.toolConvert, l.toolConvertSub)),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
-        if (src == null)
-          EmptyHint(icon: Icons.transform, text: l.toolConvertSub)
-        else
-          Row(children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.memory(src, width: 72, height: 72, fit: BoxFit.cover, cacheWidth: 200),
-            ),
-            const SizedBox(width: 12),
-            Expanded(child: Text(l.convertSource(imageFormatName(src) ?? '?', AppFiles.sizeLabel(src.length)))),
-          ]),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          onPressed: _busy ? null : _pick,
-          icon: const Icon(Icons.photo_library_outlined),
-          label: Text(src == null ? l.pickPhoto : l.changePhoto),
+      body: ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 24), children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(children: [
+              if (src == null)
+                const TintTile(Icons.transform, tint: Tint.teal, size: 56)
+              else
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                  child: Image.memory(src, width: 56, height: 56, fit: BoxFit.cover, cacheWidth: 200),
+                ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  if (src == null)
+                    Text(l.convertPickHint,
+                        style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant))
+                  else
+                    Text(l.convertSource(imageFormatName(src) ?? '?', AppFiles.sizeLabel(src.length)),
+                        style: theme.textTheme.titleSmall),
+                  const SizedBox(height: 8),
+                  SmallPillButton(
+                    icon: Icons.add_photo_alternate_outlined,
+                    label: src == null ? l.pickPhoto : l.changePhoto,
+                    onPressed: _busy ? null : _pick,
+                  ),
+                ]),
+              ),
+            ]),
+          ),
         ),
-        const SizedBox(height: 20),
-        Text(l.convertTo, style: theme.textTheme.titleSmall),
-        const SizedBox(height: 8),
+        SectionHeader(l.convertTo),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final f in ImageFormat.values)
             ChoiceChip(
@@ -94,36 +107,45 @@ class _ConvertScreenState extends State<ConvertScreen> {
             ),
         ]),
         if (!_to.keepsTransparency) ...[
-          const SizedBox(height: 8),
-          Text(l.convertNoTransparency, style: theme.textTheme.bodySmall),
+          const SizedBox(height: 12),
+          NoteBox(icon: Icons.info_outline, text: l.convertNoTransparency),
         ],
         if (_to.lossy || _to == ImageFormat.pdf) ...[
           const SizedBox(height: 12),
-          Text(l.convertQuality(_quality), style: theme.textTheme.titleSmall),
-          Slider(
-            value: _quality.toDouble(),
-            min: 30,
-            max: 100,
-            divisions: 14,
-            label: '$_quality',
-            onChanged: (v) => setState(() { _quality = v.round(); _out = null; }),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text(l.convertQuality(_quality), style: theme.textTheme.titleSmall),
+                Slider(
+                  value: _quality.toDouble(),
+                  min: 30,
+                  max: 100,
+                  divisions: 14,
+                  label: '$_quality',
+                  onChanged: (v) => setState(() { _quality = v.round(); _out = null; }),
+                ),
+              ]),
+            ),
           ),
         ],
-        const SizedBox(height: 12),
-        BusyButton(
-          label: l.convertButton,
-          busy: _busy,
-          icon: Icons.transform,
-          onPressed: src == null ? null : _convert,
-        ),
-        const SizedBox(height: 16),
-        if (_out != null)
+        if (_out != null) ...[
+          const SizedBox(height: 16),
           OutputCard(
             file: _out!,
             title: l.convertReady,
             subtitle: '${_to.label} · ${AppFiles.sizeLabel(_out!.lengthSync())}',
           ),
+        ],
       ]),
+      bottomNavigationBar: BottomBar(
+        child: BusyButton(
+          label: l.convertButton,
+          busy: _busy,
+          icon: Icons.transform,
+          onPressed: src == null ? null : _convert,
+        ),
+      ),
     );
   }
 }
