@@ -3232,4 +3232,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fileUseActions => 'Edit or use this file';
+
+  @override
+  String get fillUndoKeptDropdowns =>
+      'Undone. Drop-down choices were kept: change them yourself if needed.';
 }

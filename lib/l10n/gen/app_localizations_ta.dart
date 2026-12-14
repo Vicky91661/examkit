@@ -3261,4 +3261,8 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get fileUseActions => 'இந்தக் கோப்பைத் திருத்து அல்லது பயன்படுத்து';
+
+  @override
+  String get fillUndoKeptDropdowns =>
+      'செயல்தவிர்க்கப்பட்டது. கீழ்தோன்றும் பட்டியல் தேர்வுகள் மாறவில்லை: தேவைப்பட்டால் நீங்களே மாற்றுங்கள்.';
 }

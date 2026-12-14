@@ -3221,4 +3221,8 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get fileUseActions => 'ही फाइल एडिट करा किंवा वापरा';
+
+  @override
+  String get fillUndoKeptDropdowns =>
+      'पूर्ववत केले. ड्रॉप-डाउनमधील निवडी तशाच आहेत: गरज असल्यास स्वतः बदला.';
 }

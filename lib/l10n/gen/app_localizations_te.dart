@@ -3235,4 +3235,8 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get fileUseActions => 'ఈ ఫైల్‌ను ఎడిట్ చేయండి లేదా ఉపయోగించండి';
+
+  @override
+  String get fillUndoKeptDropdowns =>
+      'రద్దు చేయబడింది. డ్రాప్-డౌన్ ఎంపికలు అలాగే ఉన్నాయి: అవసరమైతే మీరే మార్చండి.';
 }

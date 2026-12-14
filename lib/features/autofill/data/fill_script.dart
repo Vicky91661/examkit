@@ -473,6 +473,8 @@ $_helpers
       o.click();
       await settle();
       if (w.options().length && el.querySelector('.drop-list, .ng-dropdown-panel')) w.close();
+      // Undo can't put a custom dropdown back; it says so instead.
+      el.dataset.ekKept = '1';
       mark(el.querySelector('.value-area, .mat-mdc-select-trigger, .mat-select-trigger, .ng-select-container') || el); done++;
     }
     await sleep(0);
@@ -570,11 +572,14 @@ $_frames
 })(${jsonEncode(ref)}, ${jsonEncode(fileName)}, ${jsonEncode(base64Data)})''';
 
 /// Puts back what was in each field before ExamKit filled it. Custom
-/// dropdowns keep their choice (only the outline goes).
+/// dropdowns keep their choice (only the outline goes). Returns
+/// {"undone": n, "kept": custom dropdowns left as chosen}.
 const undoScript = '''(function () {
 $_frames
-  var n = 0;
+  var n = 0, kept = 0;
   ekDocs().forEach(function (doc) {
+    var held = doc.querySelectorAll('[data-ek-kept]');
+    for (var h = 0; h < held.length; h++) { delete held[h].dataset.ekKept; kept++; }
     var els = doc.querySelectorAll('[data-ek-prev]');
     for (var i = 0; i < els.length; i++) {
       var el = els[i], prev = el.dataset.ekPrev;
@@ -597,7 +602,7 @@ $_frames
     var marked = doc.querySelectorAll('app-dropdown .value-area, .mat-mdc-select-trigger, .mat-select-trigger, .ng-select-container, [role=combobox]');
     for (var k = 0; k < marked.length; k++) marked[k].style.outline = '';
   });
-  return n;
+  return JSON.stringify({ undone: n, kept: kept });
 })()''';
 
 /// WebView results arrive JSON-encoded, sometimes twice (Android wraps

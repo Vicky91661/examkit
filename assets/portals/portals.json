@@ -3,7 +3,7 @@
   "trustedHostSuffixes": [".gov.in", ".nic.in", "ibps.in", "sbi.bank.in", "slprbassam.in", "ukssscrecruitment.in", "upprpb.in"],
   "portals": [
     {"id": "ssc", "name": "SSC (Staff Selection Commission)", "url": "https://ssc.gov.in/", "exams": ["ssc-cgl", "ssc-cpo-si"]},
-    {"id": "upsc", "name": "UPSC Online", "url": "https://upsconline.gov.in/", "exams": ["upsc-cse"]},
+    {"id": "upsc", "name": "UPSC Online", "url": "https://upsconline.nic.in/", "exams": ["upsc-cse"]},
     {"id": "jee-main", "name": "NTA – JEE (Main)", "url": "https://jeemain.nta.nic.in/", "exams": ["nta-jee-main"]},
     {"id": "neet-ug", "name": "NTA – NEET (UG)", "url": "https://neet.nta.nic.in/", "exams": ["nta-neet-ug"]},
     {"id": "nta", "name": "NTA – all exams", "url": "https://exams.nta.nic.in/", "exams": []},

@@ -3213,4 +3213,8 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get fileUseActions => 'এই ফাইল এডিট বা ব্যবহার করুন';
+
+  @override
+  String get fillUndoKeptDropdowns =>
+      'আগের মতো করা হয়েছে। ড্রপ-ডাউনের বাছাই একই আছে: দরকার হলে নিজে বদলান।';
 }

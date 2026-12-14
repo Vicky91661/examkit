@@ -184,12 +184,19 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
     if (_autoBusy || _filling || !_trusted || !mounted) return;
     _autoBusy = true;
     try {
-      final fields = await _collect();
       final profile = await ref.read(profileProvider.future);
-      final plan = planFill(fields, profile, examFields: _exam?.fields ?? const []);
-      final actions = [for (final a in plan.actions) if (!_touched.contains(a.ref)) a];
-      _touched.addAll(actions.map((a) => a.ref));
-      final done = await _apply(actions);
+      var done = 0;
+      // A choice can show or load other fields (email domain "Others" →
+      // its box; state → district): fill again, at most 3 rounds.
+      for (var round = 0; round < 3; round++) {
+        if (round > 0) await Future<void>.delayed(const Duration(milliseconds: 900));
+        final plan = planFill(await _collect(), profile, examFields: _exam?.fields ?? const []);
+        final actions = [for (final a in plan.actions) if (!_touched.contains(a.ref)) a];
+        if (actions.isEmpty) break;
+        _touched.addAll(actions.map((a) => a.ref));
+        done += await _apply(actions);
+        if (!actions.any((a) => a.option != null)) break;
+      }
       if (!mounted || done == 0) return;
       setState(() => _canUndo = true);
       final l = context.l10n;
@@ -198,6 +205,10 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
         ..showSnackBar(SnackBar(
           content: Text('${l.fillDone(done)}. ${l.fillCheckBeforeSubmit}'),
           action: SnackBarAction(label: l.undo, onPressed: _undo),
+          // With an action a snack bar stays until dismissed, covering the
+          // form; Undo also stays next to "Fill this page".
+          persist: false,
+          duration: const Duration(seconds: 6),
         ));
     } catch (_) {
       // The page changed mid-way; the next page or step tries again.
@@ -452,7 +463,11 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
 
   Future<void> _undo() async {
     try {
-      await _web.runJavaScript(undoScript);
+      final r = decodeJsResult(await _web.runJavaScriptReturningResult(undoScript));
+      final kept = r is Map ? (r['kept'] as num?)?.toInt() ?? 0 : 0;
+      if (kept > 0 && mounted) showSnack(context, context.l10n.fillUndoKeptDropdowns);
+    } catch (_) {
+      // The page went away; nothing to put back.
     } finally {
       if (mounted) setState(() => _canUndo = false);
     }
@@ -593,11 +608,15 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
           title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(widget.target.title, maxLines: 1, overflow: TextOverflow.ellipsis),
             Row(children: [
+              // Light colours: the bar is navy.
               Icon(trusted ? Icons.verified_user : Icons.public, size: 14,
-                  color: trusted ? AppColors.success : theme.colorScheme.outline),
+                  color: trusted ? AppColors.successSoft : Colors.white70),
               const SizedBox(width: 4),
               Expanded(
-                child: Text(_url?.host ?? '', style: theme.textTheme.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                child: Text(_url?.host ?? '',
+                    style: theme.textTheme.bodySmall?.copyWith(color: Colors.white70),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis),
               ),
             ]),
           ]),

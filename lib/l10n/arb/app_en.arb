@@ -1673,5 +1673,6 @@
   "convertPickHint": "Pick any image from your phone to convert it, offline.",
   "viewPdf": "View PDF",
   "viewPhoto": "View photo",
-  "fileUseActions": "Edit or use this file"
+  "fileUseActions": "Edit or use this file",
+  "fillUndoKeptDropdowns": "Undone. Drop-down choices were kept: change them yourself if needed."
 }

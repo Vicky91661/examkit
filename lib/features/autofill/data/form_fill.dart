@@ -472,6 +472,48 @@ String profileValue(Map<String, String> p, String key) {
   };
 }
 
+final _domainPattern = RegExp(r'^[a-z0-9-]+(\.[a-z0-9-]+)+$');
+
+bool _isDomainList(FormFieldInfo f) =>
+    f.isChoice && f.options.where((o) => _domainPattern.hasMatch(o.$2.trim().toLowerCase())).length >= 2;
+
+/// Email asked in parts (IBPS): a box for the name before "@", a list of
+/// domains, and an "Others" box shown when the domain isn't listed. The
+/// whole address in the name box would be cut at "@" and the list's
+/// default domain taken instead. Returns, by field ref, the text for a
+/// box or the option index for the list (-1: no option fits).
+Map<String, Object> _emailParts(List<FormFieldInfo> fields, String email) {
+  final at = email.lastIndexOf('@');
+  if (at <= 0 || at == email.length - 1) return const {};
+  final local = email.substring(0, at), domain = email.substring(at + 1).toLowerCase();
+  bool isBox(FormFieldInfo f) => !f.isChoice && !f.isFile;
+  final out = <String, Object>{};
+  for (var i = 0; i < fields.length; i++) {
+    final list = fields[i];
+    if (!_isDomainList(list)) continue;
+    final box = [for (var j = i - 1; j >= 0 && j >= i - 2; j--) fields[j]].where(isBox).firstOrNull;
+    if (box == null || matchProfileKey(box) != 'email') continue;
+    out[box.ref] = local;
+    final listed = list.options.indexWhere((o) => o.$2.trim().toLowerCase() == domain || o.$1.trim().toLowerCase() == domain);
+    if (listed >= 0) {
+      out[list.ref] = listed;
+      continue;
+    }
+    out[list.ref] = matchOption(list.options, 'Other') ?? -1;
+    // The "Others" box appears once that option is picked (next round).
+    for (var j = i + 1; j < fields.length && j <= i + 2; j++) {
+      final o = fields[j];
+      final words = '${o.label} ${o.name}'.toLowerCase();
+      if (isBox(o) && (words.contains('domain') || _hasPhrase(normalize(o.label), 'other')) &&
+          matchProfileKey(o) != 'email') {
+        out[o.ref] = domain;
+        break;
+      }
+    }
+  }
+  return out;
+}
+
 /// Decides what to put in each field. Pure, so it is unit-tested; the
 /// WebView only collects fields and applies the plan.
 ///
@@ -483,6 +525,7 @@ FillPlan planFill(List<FormFieldInfo> fields, Map<String, String> profile,
   final unsure = <String>[];
   final examByLabel = {for (final f in examFields) normalize(f.portalLabel): f};
   final answers = savedAnswers(profile);
+  final emailParts = _emailParts(fields, profileValue(profile, 'email'));
   String? lastLevel;
 
   for (final f in fields) {
@@ -494,6 +537,20 @@ FillPlan planFill(List<FormFieldInfo> fields, Map<String, String> profile,
     if (!overwrite && f.value.trim().isNotEmpty && !f.isChoice) continue;
     if (!overwrite && f.isChoice && f.selectedIndex >= 0 && f.selectedIndex < f.options.length &&
         !_isPlaceholder(f.options[f.selectedIndex])) {
+      continue;
+    }
+    final part = emailParts[f.ref];
+    if (part != null) {
+      final shown = f.label.isNotEmpty ? f.label : f.name;
+      if (part is int) {
+        if (part < 0) {
+          unsure.add(shown);
+        } else if (part != f.selectedIndex || overwrite) {
+          actions.add(FillAction(f.ref, 'email', shown, option: part));
+        }
+      } else if (part != f.value) {
+        actions.add(FillAction(f.ref, 'email', shown, text: '$part'));
+      }
       continue;
     }
     final exam = examByLabel[normalize(f.label)];

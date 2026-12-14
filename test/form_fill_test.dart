@@ -191,4 +191,26 @@ void main() {
       expect(planFill([field('Height')], profile).actions, isEmpty);
     });
   });
+
+  group('email in parts (IBPS)', () {
+    const domains = [('', 'Domain Names'), ('gmail.com', 'gmail.com'), ('yahoo.com', 'yahoo.com'), ('Others', 'Others')];
+    const name = FormFieldInfo(ref: 'e1', tag: 'input', type: 'text', label: 'Email ID *', name: 'txtemail', maxLength: 29);
+    const list = FormFieldInfo(ref: 'e2', tag: 'select', name: 'seldomain', options: domains, selectedIndex: 0);
+    const other = FormFieldInfo(ref: 'e3', tag: 'input', type: 'text', label: 'Others *', name: 'txtothdomain', maxLength: 30);
+    const confirm = FormFieldInfo(ref: 'e4', tag: 'input', type: 'text', label: 'Confirm Email ID *', name: 'txtcemail', maxLength: 60);
+    Map<String, Object?> plan(List<FormFieldInfo> fields, String email) => {
+          for (final a in planFill(fields, {...profile, 'email': email}).actions) a.ref: a.text ?? a.option,
+        };
+
+    test('a listed domain is picked', () {
+      expect(plan([name, list, confirm], 'asha.v@gmail.com'), {'e1': 'asha.v', 'e2': 1, 'e4': 'asha.v@gmail.com'});
+    });
+    test('another domain picks Others, then fills its box', () {
+      expect(plan([name, list, confirm], 'asha@example.com'), {'e1': 'asha', 'e2': 3, 'e4': 'asha@example.com'});
+      expect(plan([name, list, other, confirm], 'asha@example.com'), {'e1': 'asha', 'e2': 3, 'e3': 'example.com', 'e4': 'asha@example.com'});
+    });
+    test('a single email box still gets the whole address', () {
+      expect(plan([confirm], 'asha@example.com'), {'e4': 'asha@example.com'});
+    });
+  });
 }

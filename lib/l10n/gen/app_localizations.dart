@@ -5625,6 +5625,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit or use this file'**
   String get fileUseActions;
+
+  /// No description provided for @fillUndoKeptDropdowns.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone. Drop-down choices were kept: change them yourself if needed.'**
+  String get fillUndoKeptDropdowns;
 }
 
 class _AppLocalizationsDelegate
