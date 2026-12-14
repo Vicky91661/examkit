@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "updated": "2026-12-14",
   "notices": [
     {
@@ -195,7 +195,7 @@
         "org": "Bihar Public Service Commission",
         "posts": 147,
         "applyFrom": "2026-12-15",
-        "applyUrl": "https://bpsc.bihar.gov.in/",
+        "applyUrl": "https://bpsconline.bihar.gov.in/candidate/login",
         "state": "Bihar",
         "goals": [
           "state-psc"
