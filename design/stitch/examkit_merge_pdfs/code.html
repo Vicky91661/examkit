@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamKit — Merge PDFs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-soft': '#FEF3C7',
+        'on-amber-soft': '#92400E',
+        'blue-soft': '#EAF1FF',
+        'on-blue-soft': '#0A2658',
+        'teal-soft': '#CCFBF1',
+        'on-teal-soft': '#115E59',
+        'violet-soft': '#EDE9FE',
+        'on-violet-soft': '#5B21B6',
+        'rose-soft': '#FFE4E6',
+        'on-rose-soft': '#9F1239',
+        'indigo-soft': '#E0E7FF',
+        'on-indigo-soft': '#3730A3',
+        'navy-card': '#152E60',
+        'on-navy-card': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#0A2658',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0A2658',
+        'light-on-primary-container': '#FFFFFF',
+        'light-on-primary-muted': '#D9E2FF',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA619',
+        'light-on-secondary-container': '#0B1C30',
+        'light-tertiary': '#280B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E1E2ED',
+        'light-on-surface-variant': '#44464F',
+        'light-outline': '#757780',
+        'light-outline-variant': '#C5C6D1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'dark-primary': '#B0C6FF',
+        'dark-on-primary': '#152E60',
+        'dark-primary-container': '#0A2658',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-on-primary-muted': '#B0C6FF',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#472A00',
+        'dark-secondary-container': '#EE9800',
+        'dark-on-secondary-container': '#0B1C30',
+        'dark-tertiary': '#FFB692',
+        'dark-on-tertiary': '#532204',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#44464F',
+        'dark-on-surface-variant': '#C5C6D1',
+        'dark-outline': '#8E909A',
+        'dark-outline-variant': '#44464F',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div>
+      <!-- Contextual Deep Navy Header -->
+      <header class="bg-light-primary-container text-light-on-primary-container rounded-b-xl px-page-margin pt-gutter-lg pb-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <!-- COMPONENT: button-icon-navy -->
+            <a href="#tools" data-component-id="button-icon-navy" data-component-type="button" data-component-variant="icon-navy" aria-label="Back to Tools" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-navy-card text-on-navy-card shrink-0 transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-95">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+            </a>
+            <h1 class="font-headline text-headline-md text-light-on-primary-container truncate" data-design-text-token="headline-md">Merge PDFs</h1>
+          </div>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md shrink-0 transition-transform duration-state-change ease-state-change active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Add PDF</span>
+          </button>
+        </div>
+
+        <p class="font-body text-body-md text-light-on-primary-muted text-pretty mb-gutter-md" data-design-text-token="body-md">
+          Join PDFs in any order · Works offline on your phone
+        </p>
+
+        <!-- Output Summary Strip -->
+        <div class="bg-navy-card border border-white/10 rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-on-navy-card tabular-nums" data-design-text-token="mono-sm">3 files · 7 pages · 620 KB</span>
+          <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-primary-container font-label text-label-sm text-light-secondary-container" data-design-text-token="label-sm">Ready</span>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="px-page-margin pt-gutter-xl flex flex-col gap-section">
+        <!-- Reorderable PDF Queue -->
+        <section aria-labelledby="queue-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-1 h-5 rounded-full bg-light-secondary-container" aria-hidden="true"></span>
+              <h2 id="queue-heading" class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">Files to merge (3)</h2>
+            </div>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Drag to reorder</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- File 1 -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-light-primary/30">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0 cursor-grab" aria-hidden="true">drag_indicator</span>
+                <div class="w-10 h-10 rounded-md bg-amber-soft text-on-amber-soft flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">picture_as_pdf</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">1. Aadhaar_Card.pdf</h3>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1 page · 240 KB</p>
+                </div>
+              </div>
+              <button type="button" aria-label="Remove Aadhaar_Card.pdf" class="w-8 h-8 rounded-full text-light-on-surface-variant inline-flex items-center justify-center hover:bg-light-surface-container-low shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+            </article>
+
+            <!-- File 2 -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-light-primary/30">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0 cursor-grab" aria-hidden="true">drag_indicator</span>
+                <div class="w-10 h-10 rounded-md bg-blue-soft text-on-blue-soft flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">picture_as_pdf</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">2. 10th_Marksheet.pdf</h3>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2 pages · 200 KB</p>
+                </div>
+              </div>
+              <button type="button" aria-label="Remove 10th_Marksheet.pdf" class="w-8 h-8 rounded-full text-light-on-surface-variant inline-flex items-center justify-center hover:bg-light-surface-container-low shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+            </article>
+
+            <!-- File 3 -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-light-primary/30">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0 cursor-grab" aria-hidden="true">drag_indicator</span>
+                <div class="w-10 h-10 rounded-md bg-violet-soft text-on-violet-soft flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">picture_as_pdf</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">3. Degree_Certificate.pdf</h3>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 pages · 180 KB</p>
+                </div>
+              </div>
+              <button type="button" aria-label="Remove Degree_Certificate.pdf" class="w-8 h-8 rounded-full text-light-on-surface-variant inline-flex items-center justify-center hover:bg-light-surface-container-low shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+            </article>
+
+            <!-- Add more dashed slot -->
+            <button type="button" class="w-full border border-dashed border-light-outline rounded-lg p-gutter-md flex items-center justify-center gap-gutter-sm text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:border-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle_outline</span>
+              <span data-design-text-token="label-md">Add PDF from phone or Vault</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Output Settings -->
+        <section aria-labelledby="output-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-1 h-5 rounded-full bg-light-secondary-container" aria-hidden="true"></span>
+            <h2 id="output-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Output settings</h2>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Merged file name</span>
+            <input type="text" value="Vicky_Combined_Documents.pdf" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+          </label>
+
+          <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs border-t border-light-surface-variant">
+            <div class="min-w-0">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Compress after merge</span>
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-amber-soft text-on-amber-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">200 KB</span>
+              </div>
+              <span class="block font-body text-body-md text-light-on-surface-variant mt-0.5 tabular-nums" data-design-text-token="body-md">Shrink under 200 KB for portal upload</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Compress after merge" class="w-12 h-7 rounded-full bg-light-primary p-1 flex items-center justify-end shrink-0 transition-colors duration-state-change ease-state-change">
+              <span class="w-5 h-5 rounded-full bg-light-on-primary shadow-sm"></span>
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface-container-lowest border-t border-light-outline-variant shadow-lg px-page-margin py-gutter-md flex items-center gap-gutter-sm">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-xl rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-95 active:scale-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">call_merge</span>
+        <span data-design-text-token="label-lg">Merge 3 PDFs</span>
+      </button>
+    </footer>
+  </div>
+
+
+</body></html>

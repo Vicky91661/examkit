@@ -72,7 +72,10 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ExamKit'),
+        // Square: the navy header continues below and curves there.
+        shape: const RoundedRectangleBorder(),
+        titleSpacing: 16,
+        title: const BrandTitle(),
         actions: [
           IconButton(
             tooltip: l.language,
@@ -228,12 +231,11 @@ class _Hero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final dark = theme.brightness == Brightness.dark;
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
       decoration: BoxDecoration(
-        color: dark ? theme.colorScheme.surfaceContainer : AppColors.navy,
-        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
+        color: AppColors.navy,
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(AppRadius.xl)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

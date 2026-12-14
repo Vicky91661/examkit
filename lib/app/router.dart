@@ -34,6 +34,7 @@ import '../features/tracker/presentation/applications_screen.dart';
 import '../features/share_in/share_in_listener.dart';
 import '../features/tools/presentation/compress_pdf_screen.dart';
 import '../features/tools/presentation/pdf_to_images_screen.dart';
+import '../shared/nav_dock.dart';
 import '../shared/widgets.dart';
 import '../features/tools/presentation/id_copy_screen.dart';
 import '../features/tools/presentation/images_to_pdf_screen.dart';
@@ -184,25 +185,15 @@ class _Shell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: StartupPrompt(child: ShareInListener(child: shell)),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) =>
-            shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        destinations: [
-          NavigationDestination(
-              icon: const Icon(Icons.home_outlined), selectedIcon: const Icon(Icons.home), label: context.l10n.navHome),
-          NavigationDestination(
-              icon: const Icon(Icons.school_outlined), selectedIcon: const Icon(Icons.school), label: context.l10n.navExams),
-          NavigationDestination(
-              icon: const Icon(Icons.handyman_outlined),
-              selectedIcon: const Icon(Icons.handyman),
-              label: context.l10n.navTools),
-          NavigationDestination(
-              icon: const Icon(Icons.folder_outlined), selectedIcon: const Icon(Icons.folder), label: context.l10n.navVault),
-          NavigationDestination(
-              icon: const Icon(Icons.person_outline),
-              selectedIcon: const Icon(Icons.person),
-              label: context.l10n.navProfile),
+      bottomNavigationBar: NavDock(
+        selected: shell.currentIndex,
+        onSelect: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        items: [
+          DockItem(icon: Icons.home_outlined, selectedIcon: Icons.home, label: context.l10n.navHome),
+          DockItem(icon: Icons.school_outlined, selectedIcon: Icons.school, label: context.l10n.navExams),
+          DockItem(icon: Icons.handyman_outlined, selectedIcon: Icons.handyman, label: context.l10n.navTools),
+          DockItem(icon: Icons.folder_outlined, selectedIcon: Icons.folder, label: context.l10n.navVault),
+          DockItem(icon: Icons.person_outline, selectedIcon: Icons.person, label: context.l10n.navProfile),
         ],
       ),
     );

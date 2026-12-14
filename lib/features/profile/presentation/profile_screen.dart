@@ -22,6 +22,8 @@ class ProfileScreen extends ConsumerWidget {
     final l = context.l10n;
     return Scaffold(
       appBar: AppBar(
+        // Square: the navy header continues below and curves there.
+        shape: const RoundedRectangleBorder(),
         title: Text(l.myProfile),
         actions: [
           IconButton(
@@ -37,7 +39,6 @@ class ProfileScreen extends ConsumerWidget {
         data: (values) {
           final pct = profileCompleteness(values);
           final theme = Theme.of(context);
-          final dark = theme.brightness == Brightness.dark;
           final signedIn = ref.watch(authUserProvider).value;
           final cloudOn = ref.watch(cloudBackupProvider).enabled;
           final goals = ref.watch(goalsProvider).value ?? const <Goal>{};
@@ -55,8 +56,8 @@ class ProfileScreen extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
                   decoration: BoxDecoration(
-                    color: dark ? theme.colorScheme.surfaceContainer : AppColors.navy,
-                    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
+                    color: AppColors.navy,
+                    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(AppRadius.xl)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

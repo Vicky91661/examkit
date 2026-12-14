@@ -93,25 +93,40 @@ flutter:
     - assets/specs/
     - assets/portals/
     - assets/feed/
+    - assets/brand/
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
 
-  # Inter (SIL Open Font License, assets/fonts/Inter-OFL.txt): the same
-  # clean look on every phone, whatever font its maker ships. Indian scripts
-  # fall back to the phone's own Noto fonts.
+  # The design system's fonts, bundled so every phone shows the same look
+  # offline (all SIL Open Font License, see assets/fonts/*-OFL.txt). Mulish
+  # for headings and numbers, Instrument Sans for body text and labels,
+  # Source Code Pro for sizes and codes. Static weights cut from Google's
+  # variable fonts. Indian scripts fall back to the phone's own Noto fonts.
   fonts:
-    - family: Inter
+    - family: Mulish
       fonts:
-        - asset: assets/fonts/Inter-Regular.ttf
-        - asset: assets/fonts/Inter-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/Inter-SemiBold.ttf
+        - asset: assets/fonts/Mulish-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Inter-Bold.ttf
+        - asset: assets/fonts/Mulish-Bold.ttf
           weight: 700
+        - asset: assets/fonts/Mulish-ExtraBold.ttf
+          weight: 800
+    - family: InstrumentSans
+      fonts:
+        - asset: assets/fonts/InstrumentSans-Regular.ttf
+        - asset: assets/fonts/InstrumentSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/InstrumentSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/InstrumentSans-Bold.ttf
+          weight: 700
+    - family: SourceCodePro
+      fonts:
+        - asset: assets/fonts/SourceCodePro-Medium.ttf
+          weight: 500
 
   # To add assets to your application, add an assets section, like this:
   # assets:

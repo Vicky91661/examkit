@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamKit — Photos to PDF Scanner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-soft': '#FEF3C7',
+        'on-amber-soft': '#92400E',
+        'blue-soft': '#EAF1FF',
+        'on-blue-soft': '#0A2658',
+        'teal-soft': '#CCFBF1',
+        'on-teal-soft': '#115E59',
+        'violet-soft': '#EDE9FE',
+        'on-violet-soft': '#5B21B6',
+        'rose-soft': '#FFE4E6',
+        'on-rose-soft': '#9F1239',
+        'indigo-soft': '#E0E7FF',
+        'on-indigo-soft': '#3730A3',
+        'navy-card': '#152E60',
+        'on-navy-card': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#0A2658',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0A2658',
+        'light-on-primary-container': '#FFFFFF',
+        'light-on-primary-muted': '#D9E2FF',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA619',
+        'light-on-secondary-container': '#0B1C30',
+        'light-tertiary': '#280B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E1E2ED',
+        'light-on-surface-variant': '#44464F',
+        'light-outline': '#757780',
+        'light-outline-variant': '#C5C6D1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'dark-primary': '#B0C6FF',
+        'dark-on-primary': '#152E60',
+        'dark-primary-container': '#0A2658',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-on-primary-muted': '#B0C6FF',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#472A00',
+        'dark-secondary-container': '#EE9800',
+        'dark-on-secondary-container': '#0B1C30',
+        'dark-tertiary': '#FFB692',
+        'dark-on-tertiary': '#532204',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#44464F',
+        'dark-on-surface-variant': '#C5C6D1',
+        'dark-outline': '#8E909A',
+        'dark-outline-variant': '#44464F',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div>
+      <!-- Contextual Deep Navy Header -->
+      <header class="bg-light-primary-container text-light-on-primary-container rounded-b-xl px-page-margin pt-gutter-lg pb-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <!-- COMPONENT: button-icon-navy -->
+            <a href="#tools" data-component-id="button-icon-navy" data-component-type="button" data-component-variant="icon-navy" aria-label="Back to Tools" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-navy-card text-on-navy-card shrink-0 transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-95">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+            </a>
+            <h1 class="font-headline text-headline-md text-light-on-primary-container truncate" data-design-text-token="headline-md">Photos to PDF</h1>
+          </div>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md shrink-0 transition-transform duration-state-change ease-state-change active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="label-md">Scan page</span>
+          </button>
+        </div>
+
+        <p class="font-body text-body-md text-light-on-primary-muted text-pretty mb-gutter-md" data-design-text-token="body-md">
+          Scan pages or pick photos · Auto-straighten &amp; clean offline
+        </p>
+
+        <!-- Output Summary Strip -->
+        <div class="bg-navy-card border border-white/10 rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-on-navy-card tabular-nums" data-design-text-token="mono-sm">3 pages · A4 Portrait · 310 KB</span>
+          <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-primary-container font-label text-label-sm text-light-secondary-container shrink-0" data-design-text-token="label-sm">Auto-cropped</span>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="px-page-margin pt-gutter-xl flex flex-col gap-section">
+        <!-- Section 1: Active Page Preview & Enhancement -->
+        <section aria-labelledby="preview-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-1 h-5 rounded-full bg-light-secondary-container" aria-hidden="true"></span>
+              <h2 id="preview-heading" class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">Page 1 preview</h2>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md">Edges aligned</span>
+            </span>
+          </div>
+
+          <!-- Simulated Scanned Document Frame -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+            <div id="scan-canvas" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="preview-doc-tag" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-md bg-blue-soft text-on-blue-soft font-mono text-mono-sm" data-design-text-token="mono-sm">PAGE 1 OF 3</span>
+                <span id="preview-filter-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-md bg-amber-soft text-on-amber-soft font-label text-label-sm" data-design-text-token="label-sm">Document B&amp;W</span>
+              </div>
+
+              <!-- Document Sheet Mock -->
+              <div id="doc-sheet" class="bg-light-surface-container-lowest border-2 border-light-secondary-container rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-sm transition-transform duration-state-change ease-state-change">
+                <div class="flex items-center justify-between gap-gutter-sm border-b border-light-surface-variant pb-gutter-sm">
+                  <div>
+                    <p id="doc-title" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">10th Marksheet — CBSE</p>
+                    <p id="doc-subtitle" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Roll No: 16248912 · Year 2019</p>
+                  </div>
+                  <span class="material-symbols-outlined text-headline-md text-light-primary shrink-0" aria-hidden="true">verified</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+                  <div class="bg-light-surface-container-low rounded-md p-gutter-sm">
+                    <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Candidate</span>
+                    <span class="block font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Vicky Kumar</span>
+                  </div>
+                  <div class="bg-light-surface-container-low rounded-md p-gutter-sm">
+                    <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Aggregate</span>
+                    <span class="block font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">88.4%</span>
+                  </div>
+                  <div class="bg-light-surface-container-low rounded-md p-gutter-sm">
+                    <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Result</span>
+                    <span class="block font-label text-label-md text-success" data-design-text-token="label-md">PASS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter Presets -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scan enhancement</span>
+              <div class="grid grid-cols-3 gap-gutter-sm" role="group" aria-label="Scan filter presets">
+                <button type="button" data-filter="Document B&amp;W" aria-pressed="true" class="filter-btn py-gutter-sm px-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">Document B&amp;W</span>
+                </button>
+                <button type="button" data-filter="Clean Color" aria-pressed="false" class="filter-btn py-gutter-sm px-gutter-sm rounded-md bg-light-surface-container-low text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+                  <span data-design-text-token="label-md">Clean Color</span>
+                </button>
+                <button type="button" data-filter="Original" aria-pressed="false" class="filter-btn py-gutter-sm px-gutter-sm rounded-md bg-light-surface-container-low text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+                  <span data-design-text-token="label-md">Original</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Page Adjustments -->
+            <div class="grid grid-cols-3 gap-gutter-sm border-t border-light-surface-variant pt-gutter-md">
+              <button type="button" id="rotate-btn" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">rotate_right</span>
+                <span data-design-text-token="label-md">Rotate</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">crop</span>
+                <span data-design-text-token="label-md">Crop</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
+                <span data-design-text-token="label-md">Retake</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Scanned Pages Queue -->
+        <section aria-labelledby="pages-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-1 h-5 rounded-full bg-light-secondary-container" aria-hidden="true"></span>
+              <h2 id="pages-heading" class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">Scanned pages (3)</h2>
+            </div>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Tap to edit</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Page 1 Card -->
+            <button type="button" data-page="1" data-title="10th Marksheet — CBSE" data-subtitle="Roll No: 16248912 · Year 2019" class="page-card h-full text-left bg-light-surface-container-low border-2 border-light-primary rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Page 1</span>
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">10th Marksheet</h3>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">110 KB · A4</p>
+              </div>
+            </button>
+
+            <!-- Page 2 Card -->
+            <button type="button" data-page="2" data-title="12th Marksheet — CBSE" data-subtitle="Roll No: 22910445 · Year 2021" class="page-card h-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-md bg-blue-soft text-on-blue-soft font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Page 2</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">drag_indicator</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">12th Marksheet</h3>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">105 KB · A4</p>
+              </div>
+            </button>
+
+            <!-- Page 3 Card -->
+            <button type="button" data-page="3" data-title="OBC-NCL Certificate" data-subtitle="Issued: 26 Dec 2025 · Bihar" class="page-card h-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-md bg-blue-soft text-on-blue-soft font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Page 3</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">drag_indicator</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">OBC Certificate</h3>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">95 KB · A4</p>
+              </div>
+            </button>
+
+            <!-- Add Page Dashed Slot -->
+            <button type="button" class="h-full border border-dashed border-light-outline rounded-lg p-gutter-md flex flex-col items-center justify-center gap-gutter-xs text-light-primary hover:bg-light-surface-container-low hover:border-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_a_photo</span>
+              <span class="font-label text-label-md text-center" data-design-text-token="label-md">Add page or photo</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Section 3: PDF Output Settings -->
+        <section aria-labelledby="pdf-settings-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-1 h-5 rounded-full bg-light-secondary-container" aria-hidden="true"></span>
+            <h2 id="pdf-settings-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">PDF output settings</h2>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Output file name</span>
+            <input type="text" value="Vicky_Scanned_Certificates.pdf" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+          </label>
+
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t border-light-surface-variant">
+            <div>
+              <span class="block font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">A4 Portrait · Portal limit</span>
+              <span class="block font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Keep final PDF under 500 KB</span>
+            </div>
+            <span class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums shrink-0" data-design-text-token="label-md">310 KB · OK</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface-container-lowest border-t border-light-outline-variant shadow-lg px-page-margin py-gutter-md flex items-center gap-gutter-sm">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-xl rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-95 active:scale-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+        <span data-design-text-token="label-lg">Create PDF (3 pages)</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var filterBadge = document.getElementById('preview-filter-badge');
+      var pageCards = document.querySelectorAll('.page-card');
+      var previewHeading = document.getElementById('preview-heading');
+      var previewDocTag = document.getElementById('preview-doc-tag');
+      var docTitle = document.getElementById('doc-title');
+      var docSubtitle = document.getElementById('doc-subtitle');
+      var docSheet = document.getElementById('doc-sheet');
+      var rotateBtn = document.getElementById('rotate-btn');
+      var rotation = 0;
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'filter-btn py-gutter-sm px-gutter-sm rounded-md bg-light-surface-container-low text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'filter-btn py-gutter-sm px-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change';
+          if (filterBadge) {
+            filterBadge.textContent = btn.getAttribute('data-filter');
+          }
+        });
+      });
+
+      pageCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var page = card.getAttribute('data-page');
+          if (previewHeading) previewHeading.textContent = 'Page ' + page + ' preview';
+          if (previewDocTag) previewDocTag.textContent = 'PAGE ' + page + ' OF 3';
+          if (docTitle) docTitle.textContent = card.getAttribute('data-title');
+          if (docSubtitle) docSubtitle.textContent = card.getAttribute('data-subtitle');
+
+          pageCards.forEach(function (c) {
+            c.className = 'page-card h-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low';
+          });
+          card.className = 'page-card h-full text-left bg-light-surface-container-low border-2 border-light-primary rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change';
+        });
+      });
+
+      if (rotateBtn && docSheet) {
+        rotateBtn.addEventListener('click', function () {
+          rotation = (rotation + 90) % 360;
+          docSheet.style.transform = 'rotate(' + rotation + 'deg)';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

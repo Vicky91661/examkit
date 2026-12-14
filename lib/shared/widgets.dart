@@ -395,6 +395,30 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
+/// The app's logo in a small rounded badge.
+class BrandLogo extends StatelessWidget {
+  const BrandLogo({super.key, this.size = 32});
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+        borderRadius: BorderRadius.circular(size * 0.25),
+        child: Image.asset('assets/brand/logo.png', width: size, height: size, filterQuality: FilterQuality.medium),
+      );
+}
+
+/// Logo and name, for the title of the home screen's header.
+class BrandTitle extends StatelessWidget {
+  const BrandTitle({super.key});
+
+  @override
+  Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
+        const BrandLogo(),
+        const SizedBox(width: 10),
+        Text('ExamKit', style: Theme.of(context).appBarTheme.titleTextStyle),
+      ]);
+}
+
 /// A rounded, tinted square holding an icon: the leading mark of a card.
 class IconBadge extends StatelessWidget {
   const IconBadge(this.icon, {super.key, this.color, this.background, this.size = 44});
