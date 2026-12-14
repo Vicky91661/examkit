@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "updated": "2026-12-14",
   "notices": [
     {
@@ -78,7 +78,8 @@
         "otr": true,
         "goals": [
           "police"
-        ]
+        ],
+        "applyUrlChecked": true
       }
     },
     {
