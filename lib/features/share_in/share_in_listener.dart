@@ -120,23 +120,23 @@ class _ShareInListenerState extends ConsumerState<ShareInListener> {
     final actions = <(IconData, String, VoidCallback)>[
       if (images.isNotEmpty) ...[
         (Icons.picture_as_pdf_outlined, l.makePdfOfPhotos(images.length),
-            () => context.push('/tools/images-to-pdf', extra: images)),
+            () => context.go('/tools/images-to-pdf', extra: images)),
         if (images.length == 1) ...[
-          (Icons.photo_size_select_large, l.toolResize, () => context.push('/tools/resize', extra: images.first)),
+          (Icons.photo_size_select_large, l.toolResize, () => context.go('/tools/resize', extra: images.first)),
           (Icons.folder_outlined, l.saveToVault, () => _saveToVault(images.first)),
         ],
       ],
       if (pdfs.length == 1) ...[
-        (Icons.compress, l.toolCompress, () => context.push('/tools/compress', extra: pdfs.first)),
-        (Icons.draw_outlined, l.toolSignPdf, () => context.push('/tools/sign-pdf', extra: pdfs.first)),
+        (Icons.compress, l.toolCompress, () => context.go('/tools/compress', extra: pdfs.first)),
+        (Icons.draw_outlined, l.toolSignPdf, () => context.go('/tools/sign-pdf', extra: pdfs.first)),
         (Icons.auto_awesome_motion_outlined, l.removeOrReorderPages,
-            () => context.push('/tools/organise', extra: pdfs.first)),
-        (Icons.image_outlined, l.savePagesAsImages, () => context.push('/tools/pdf-to-images', extra: pdfs.first)),
-        (Icons.merge_type, l.mergeWithOthers, () => context.push('/tools/merge', extra: pdfs)),
+            () => context.go('/tools/organise', extra: pdfs.first)),
+        (Icons.image_outlined, l.savePagesAsImages, () => context.go('/tools/pdf-to-images', extra: pdfs.first)),
+        (Icons.merge_type, l.mergeWithOthers, () => context.go('/tools/merge', extra: pdfs)),
         (Icons.folder_outlined, l.saveToVault, () => _saveToVault(pdfs.first.bytes, pdf: true)),
       ],
       if (pdfs.length > 1)
-        (Icons.merge_type, l.mergeNPdfs(pdfs.length), () => context.push('/tools/merge', extra: pdfs)),
+        (Icons.merge_type, l.mergeNPdfs(pdfs.length), () => context.go('/tools/merge', extra: pdfs)),
     ];
     final chosen = await showModalBottomSheet<VoidCallback>(
       useRootNavigator: true,
@@ -152,7 +152,8 @@ class _ShareInListenerState extends ConsumerState<ShareInListener> {
     if (chosen == null || !mounted) return;
     // Full-screen pages above the tabs (welcome, goals, the portal browser)
     // would cover the tool, and go_router can't pop back through them, so
-    // close them first.
+    // close them first. The tools open with `go`, inside the Tools tab, so
+    // the tab bar shows Tools and Back leads to the tools list.
     Navigator.of(context, rootNavigator: true).popUntil((r) => r.isFirst);
     chosen();
   }
