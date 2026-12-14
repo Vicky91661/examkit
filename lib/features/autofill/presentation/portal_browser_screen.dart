@@ -149,10 +149,10 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
 
   /// Starts an async page script and waits for its result (opening custom
   /// dropdowns takes a moment). Throws if the page navigates away.
-  Future<Object?> _runAsync(String Function(String id) script) async {
+  Future<Object?> _runAsync(String Function(String id) script, {Duration timeout = const Duration(seconds: 15)}) async {
     final id = 'r${++_runs}';
     await _web.runJavaScript(script(id));
-    for (var i = 0; i < 150; i++) {
+    for (var i = 0; i < timeout.inMilliseconds ~/ 100; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 100));
       final raw = decodeJsResult(await _web.runJavaScriptReturningResult(resultScript(id)));
       final r = raw is String ? decodeJsResult(raw) : raw;
@@ -171,7 +171,10 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
 
   Future<int> _apply(List<FillAction> actions) async {
     if (actions.isEmpty) return 0;
-    final n = await _runAsync((id) => applyScript(id, [for (final a in actions) a.toJson()]));
+    // Fields are filled one by one, waiting for the page's own checks on
+    // the server between them, so a long form takes a while.
+    final n = await _runAsync((id) => applyScript(id, [for (final a in actions) a.toJson()]),
+        timeout: Duration(seconds: 20 + actions.length * 6));
     return n is num ? n.toInt() : 0;
   }
 

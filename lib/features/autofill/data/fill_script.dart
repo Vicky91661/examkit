@@ -260,6 +260,51 @@ const _helpers = r'''
   }
   // Mutations ExamKit causes itself are not "new content".
   function busy(on) { window.__ekBusyAt = Date.now(); window.__ekBusy = on; }
+  // Requests the page has in flight (XHR, jQuery and fetch). Some portals
+  // validate each field on the server and hand back a fresh security token
+  // with every answer (IBPS: the hidden "ps" field); if fields are filled
+  // all at once, the answers race and an old token wins, and the final
+  // submit is refused ("Unauthorized Access"). So fills wait for quiet.
+  (function hookNet() {
+    var w = window;
+    if (w.__ekNetHooked) return;
+    w.__ekNetHooked = true;
+    w.__ekNet = 0;
+    function done() { w.__ekNet = Math.max(0, w.__ekNet - 1); }
+    try {
+      var send = XMLHttpRequest.prototype.send;
+      XMLHttpRequest.prototype.send = function () {
+        w.__ekNet++;
+        var counted = true;
+        this.addEventListener('loadend', function () { if (counted) { counted = false; done(); } });
+        try { return send.apply(this, arguments); } catch (e) { if (counted) { counted = false; done(); } throw e; }
+      };
+    } catch (e) {}
+    try {
+      if (w.fetch) {
+        var f = w.fetch;
+        w.fetch = function () {
+          w.__ekNet++;
+          var p;
+          try { p = f.apply(this, arguments); } catch (e) { done(); throw e; }
+          return p.then(function (r) { done(); return r; }, function (e) { done(); throw e; });
+        };
+      }
+    } catch (e) {}
+  })();
+  function netIdle() {
+    return (window.__ekNet || 0) === 0 && !(window.jQuery && window.jQuery.active > 0);
+  }
+  /// Waits until the page has had no request in flight for a moment
+  /// (at most [maxMs]).
+  async function settle(maxMs) {
+    var start = Date.now(), quiet = 0;
+    await sleep(40);
+    while (Date.now() - start < (maxMs || 5000)) {
+      if (netIdle()) { quiet += 40; if (quiet >= 120) return; } else quiet = 0;
+      await sleep(40);
+    }
+  }
 ''';
 
 /// Wraps an async JavaScript body so its result can be read with
@@ -365,6 +410,13 @@ $_helpers
     el.style.outline = '2px solid #2e7d32';
     el.style.outlineOffset = '1px';
   }
+  /// One blur, as when a person leaves the field (a real one when the
+  /// field has focus, else a dispatched one), never both.
+  function leave(el) {
+    var doc = el.ownerDocument;
+    if (doc.activeElement === el && el.blur) el.blur();
+    else fire(el, ['blur']);
+  }
   function jq(el, events) {
     try { if (window.jQuery) events.forEach(function (e) { window.jQuery(el).trigger(e); }); } catch (e) {}
   }
@@ -385,13 +437,18 @@ $_helpers
       var setter = Object.getOwnPropertyDescriptor(proto, 'value').set;
       el.focus && el.focus();
       setter.call(el, a.text);
-      fire(el, ['input', 'change', 'blur']);
-      el.blur && el.blur();
+      fire(el, ['input', 'change']);
+      await settle();
+      leave(el);
+      await settle();
       mark(el); done++;
     } else if (el.tagName === 'SELECT') {
       if (el.dataset.ekPrev === undefined) el.dataset.ekPrev = String(el.selectedIndex);
       el.selectedIndex = a.option;
-      fire(el, ['input', 'change', 'blur']);
+      fire(el, ['input', 'change']);
+      await settle();
+      leave(el);
+      await settle();
       jq(el, ['chosen:updated']);
       try { if (window.jQuery && window.jQuery(el).selectpicker) window.jQuery(el).selectpicker('refresh'); } catch (e) {}
       mark(el.nextElementSibling && enhancedSelect(el) ? el.nextElementSibling : el); done++;
@@ -404,6 +461,7 @@ $_helpers
       if (!r.checked) r.click();
       r.checked = true;
       fire(r, ['change']);
+      await settle();
       mark(r.closest('label') || r.parentElement || r); done++;
     } else {
       // Custom dropdown: open it and click the option.
@@ -413,12 +471,15 @@ $_helpers
       o.scrollIntoView && o.scrollIntoView({ block: 'nearest' });
       ['mousedown', 'mouseup'].forEach(function (t) { o.dispatchEvent(new MouseEvent(t, { bubbles: true })); });
       o.click();
-      await sleep(80);
+      await settle();
       if (w.options().length && el.querySelector('.drop-list, .ng-dropdown-panel')) w.close();
       mark(el.querySelector('.value-area, .mat-mdc-select-trigger, .mat-select-trigger, .ng-select-container') || el); done++;
     }
     await sleep(0);
   }
+  // The last answers (and the token they carry) are in before the student
+  // can press the page's own Save / Next.
+  await settle(8000);
   return done;
   } finally { busy(false); }
 ''');
