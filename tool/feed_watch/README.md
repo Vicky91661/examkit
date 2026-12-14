@@ -15,6 +15,18 @@ official pages ──(every 6 h)──> watch.py ──> GitHub issue "New offic
 
 Nothing goes from a website to phones without a person reading the official document. The watcher only finds links.
 
+## Admin page (the usual way to review and add)
+
+`pages/admin.html` is published with the feed at `https://<owner>.github.io/<repo>/admin.html`. It works on a phone or a computer and does everything below without editing JSON by hand:
+
+- **Review queue**: the open "New official notices" issues, link by link. **Add to feed** opens the form with the document link filled in; **Not needed** ticks the link off; close the issue when all are done. Below it, the sites that must be checked by hand (`manual_checks`).
+- **All notices**: search, check and correct any notice, or remove it.
+- **Add a notice**: for anything the watcher missed.
+
+Saving checks the same rules as `check_feed.py` and the app's parser (plus: the apply link must be on a trusted host, dates in order, no duplicate id or document), raises `version`, sets `updated`, and commits `feed.json` to `main` under the admin's GitHub name. That push runs **Publish feed** as usual; the status bar shows when phones have the new version, or links to the run if it failed.
+
+**Who is an admin**: anyone with write access to the repository (Settings → Collaborators). Each admin signs in with their own fine-grained personal access token limited to this repository, with Contents: read and write, Issues: read and write, Actions: read. The token stays in that browser. To remove an admin, remove their access or they revoke the token. Every change is a normal commit, so a mistake can be found in the history and reverted.
+
 ## One-time setup
 
 1. Put the project in a GitHub repository (`git init`, then add the remote and push to `main`). It can be private, but on a free plan GitHub Pages needs a public repository; on paid plans Pages works for private repositories too.
@@ -26,7 +38,7 @@ Nothing goes from a website to phones without a person reading the official docu
    flutter build apk --release --dart-define=FEED_URL=https://<owner>.github.io/<repo>/feed.json
    ```
 
-## When an issue arrives
+## When an issue arrives (by hand, without the admin page)
 
 For each link in the issue:
 

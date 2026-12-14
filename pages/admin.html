@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com https://*.github.io; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ExamKit feed admin</title>
+<style>
+  :root { --navy: #001f54; --amber: #ffb703; --bg: #f4f6f9; --line: #d8dde6; --ink: #1c2333; --quiet: #5b6577; --bad: #b3261e; --good: #1b7f3b; }
+  * { box-sizing: border-box; }
+  body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); margin: 0; }
+  header { background: var(--navy); color: #fff; padding: 14px 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 19px; flex: 1; }
+  header .who { color: var(--amber); font-size: 13px; }
+  nav { display: flex; gap: 4px; padding: 8px 12px 0; background: #e8edf5; flex-wrap: wrap; }
+  nav button { border: 0; background: none; padding: 10px 14px; font: inherit; cursor: pointer; border-bottom: 3px solid transparent; }
+  nav button.on { border-color: var(--navy); font-weight: 600; }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .grow { flex: 1; min-width: 0; }
+  .muted { color: var(--quiet); font-size: 13px; }
+  .bad { color: var(--bad); }
+  .good { color: var(--good); }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; background: #e8edf5; }
+  .pill.open { background: #dcf3e3; } .pill.upcoming { background: #fff4d6; } .pill.closed { background: #eee; color: #777; }
+  button, .btn { font: inherit; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); text-decoration: none; display: inline-block; }
+  button.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  button.danger { color: var(--bad); }
+  button:disabled { opacity: .5; cursor: default; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 3px; }
+  label .muted { font-weight: 400; }
+  input, select, textarea { font: inherit; width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+  input[type=checkbox] { width: auto; margin-right: 6px; }
+  textarea { min-height: 64px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 14px; }
+  .checks label { display: inline-flex; align-items: center; font-weight: 400; margin: 4px 14px 4px 0; }
+  fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 14px 0; padding: 4px 14px 14px; }
+  legend { font-weight: 600; padding: 0 6px; }
+  .errors { background: #fde7e5; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  .errors li { color: var(--bad); }
+  .note { background: #fff4d6; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  .hidden { display: none !important; }
+  ul.links { padding-left: 18px; margin: 6px 0; }
+  ul.links li { margin: 6px 0; }
+  pre { background: #f0f2f6; padding: 10px; border-radius: 8px; overflow: auto; font-size: 12px; max-height: 320px; }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 8px; max-width: 90%; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ExamKit feed admin</h1>
+  <span class="who" id="who"></span>
+  <button id="signout" class="hidden">Sign out</button>
+</header>
+
+<!-- Sign in -->
+<main id="login">
+  <div class="card">
+    <h2 style="margin-top:0">Sign in</h2>
+    <p>Admins are the people with <b>write access</b> to the GitHub repository. Sign in with a GitHub fine-grained personal access token:</p>
+    <ol class="muted">
+      <li>GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.</li>
+      <li>Repository access: <b>Only select repositories</b> → this repository.</li>
+      <li>Permissions: <b>Contents: Read and write</b>, <b>Issues: Read and write</b>, <b>Actions: Read-only</b>. Nothing else.</li>
+      <li>Set an expiry (90 days is sensible) and paste the token here.</li>
+    </ol>
+    <label>Repository <span class="muted">(owner/name)</span></label>
+    <input id="repo" autocomplete="off" spellcheck="false">
+    <label>Token</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false">
+    <label style="font-weight:400"><input type="checkbox" id="remember"> Remember on this device <span class="muted">(only on your own phone or computer)</span></label>
+    <p><button class="primary" id="signin">Sign in</button> <span id="loginMsg" class="bad"></span></p>
+    <p class="muted">The token stays in this browser and is sent only to api.github.com. Every change is a commit in the repository under your GitHub name, so it can be seen and undone.</p>
+  </div>
+</main>
+
+<!-- Signed in -->
+<div id="app" class="hidden">
+  <nav>
+    <button data-tab="queue" class="on">Review queue</button>
+    <button data-tab="notices">All notices</button>
+    <button data-tab="edit" id="tabEdit">Add a notice</button>
+  </nav>
+  <main>
+    <div class="card row" id="status"></div>
+
+    <section id="queue">
+      <div class="card">
+        <h2 style="margin-top:0">New links from official pages</h2>
+        <p class="muted">The watcher checks official pages every 6 hours and lists new documents here. It only finds links: open each document, and add it only if it starts or changes an application. Values must come from the document itself.</p>
+        <div id="issues">Loading…</div>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0">Check these by hand</h2>
+        <p class="muted">These sites can't be read automatically, so new notices there are not in the queue. Check them every few days and use <b>Add a notice</b> for anything new.</p>
+        <ul class="links" id="manual"></ul>
+      </div>
+    </section>
+
+    <section id="notices" class="hidden">
+      <div class="card row">
+        <input id="search" class="grow" placeholder="Search by exam, title, organisation or id">
+        <select id="filter" style="width:auto">
+          <option value="">All</option><option value="jobs">Jobs only</option>
+          <option value="open">Open or upcoming jobs</option><option value="closed">Closed jobs</option>
+        </select>
+        <button class="primary" id="addNew">Add a notice</button>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <section id="edit" class="hidden">
+      <div class="card">
+        <h2 style="margin-top:0" id="formTitle">Add a notice</h2>
+        <div id="fromIssue" class="note hidden"></div>
+        <ul class="errors hidden" id="errors"></ul>
+
+        <fieldset><legend>Notice</legend>
+          <label>Official document link <span class="muted">(https, the PDF or page the details come from)</span></label>
+          <input id="f_sourceUrl" spellcheck="false">
+          <p class="muted" style="margin:4px 0"><a id="openSource" target="_blank" rel="noopener noreferrer">Open the document</a></p>
+          <div class="grid">
+            <div><label>Exam name <span class="muted">e.g. SSC CGL 2027</span></label><input id="f_exam"></div>
+            <div><label>Exam year</label><input id="f_year" type="number" min="2020" max="2100"></div>
+            <div><label>Kind</label>
+              <select id="f_kind">
+                <option value="notification">Notification (applications open)</option>
+                <option value="dates">Dates changed</option>
+                <option value="correction">Correction window</option>
+                <option value="admitCard">Admit card</option>
+                <option value="answerKey">Answer key</option>
+                <option value="result">Result</option>
+                <option value="calendar">Annual calendar</option>
+                <option value="other">Other</option>
+              </select></div>
+            <div><label>Exam preset <span class="muted">(optional)</span></label><select id="f_examId"><option value="">None</option></select></div>
+            <div><label>Published on</label><input id="f_published" type="date"></div>
+            <div><label>Id <span class="muted">(stable, a-z 0-9 -)</span></label><input id="f_id" spellcheck="false"></div>
+          </div>
+          <label>Title <span class="muted">what changed, in one line</span></label><input id="f_title">
+          <label>Note <span class="muted">(optional) advertisement number and anything a student must know</span></label><textarea id="f_note"></textarea>
+          <div class="checks">
+            <label><input type="checkbox" id="f_tentative"> Dates are tentative (from an annual calendar)</label>
+            <label><input type="checkbox" id="f_noTracker"> Don't use these dates in the student's tracker (e.g. a second session)</label>
+          </div>
+        </fieldset>
+
+        <fieldset><legend>Dates <span class="muted">(only the ones the document states)</span></legend>
+          <div class="grid" id="dates"></div>
+        </fieldset>
+
+        <fieldset><legend><label style="display:inline;margin:0"><input type="checkbox" id="f_isJob"> This notice opens applications (show under Latest jobs)</label></legend>
+          <div id="jobFields">
+            <label>Recruiting body <span class="muted">full name</span></label><input id="f_org">
+            <div class="grid">
+              <div><label>Total posts</label><input id="f_posts" type="number" min="1"></div>
+              <div><label>Applications open from</label><input id="f_applyFrom" type="date"></div>
+              <div><label>Minimum qualification</label>
+                <select id="f_qualification"><option value="">Not stated / appearing allowed</option>
+                  <option value="c10">Class 10</option><option value="c12">Class 12</option>
+                  <option value="ug">Graduation</option><option value="pg">Post-graduation</option></select></div>
+              <div><label>State <span class="muted">(empty = all-India)</span></label><input id="f_state"></div>
+            </div>
+            <label>Apply link <span class="muted">(official site the notice names; must be a trusted government host)</span></label>
+            <input id="f_applyUrl" spellcheck="false">
+            <label>Fee <span class="muted">one line, by category</span></label><input id="f_fee">
+            <div class="checks"><label><input type="checkbox" id="f_otr"> One Time Registration needed before applying</label></div>
+            <label>Who it is for <span class="muted">(at least one)</span></label>
+            <div class="checks" id="goals"></div>
+            <label>Age limits <span class="muted">(optional, JSON, only for exams without a preset; e.g. {"cutoff":"2027-01-01","bornNotBefore":"2000-01-02","bornNotAfter":"2009-01-01"})</span></label>
+            <textarea id="f_age" spellcheck="false"></textarea>
+          </div>
+        </fieldset>
+
+        <label style="font-weight:400"><input type="checkbox" id="f_checked"> I checked every value above against the official document.</label>
+        <p class="row">
+          <button class="primary" id="save">Save and publish</button>
+          <button id="cancel">Cancel</button>
+          <span class="grow"></span>
+          <button class="danger hidden" id="remove">Remove this notice</button>
+        </p>
+        <details><summary class="muted">Preview the JSON</summary><pre id="preview"></pre></details>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" class="hidden"></div>
+
+<script>
+'use strict';
+// ---------------------------------------------------------------- settings
+const FEED = 'assets/feed/feed.json';
+const GOALS = ['jee', 'neet', 'neet-pg', 'cuet', 'clat', 'cat', 'gate', 'upsc', 'state-psc', 'ssc', 'railways',
+  'banking', 'police', 'defence', 'teaching', 'judiciary', 'state-jobs']; // lib/features/goals/data/goals.dart
+const DATE_KEYS = [['lastDate', 'Last date to apply'], ['feeLastDate', 'Last date for fee'],
+  ['correctionFrom', 'Correction from'], ['correctionTill', 'Correction till'], ['admitCard', 'Admit card'],
+  ['examDate', 'Exam date'], ['answerKey', 'Answer key'], ['result', 'Result']]; // KeyDate in application.dart
+const $ = id => document.getElementById(id);
+const store = () => localStorage.getItem('ek_remember') === '1' ? localStorage : sessionStorage;
+
+let repo = '', token = '';
+let feed = null, feedSha = null;          // the repository copy
+let trusted = [], examIds = [], manualChecks = [];
+let editing = null;                       // id of the notice being edited, or null for a new one
+let fromIssue = null;                     // {number, url} when adding from the queue
+
+function guessRepo() {
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  const name = location.pathname.split('/').filter(Boolean)[0];
+  return m && name ? `${m[1]}/${name}` : '';
+}
+
+function toast(msg, ms = 6000) {
+  const t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add('hidden'), ms);
+}
+
+// ---------------------------------------------------------------- GitHub API
+async function gh(path, opts = {}) {
+  const res = await fetch(`https://api.github.com${path}`, {
+    ...opts,
+    headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) },
+  });
+  if (!res.ok) {
+    let detail = '';
+    try { detail = (await res.json()).message || ''; } catch (_) {}
+    const e = new Error(`GitHub ${res.status}${detail ? ': ' + detail : ''}`); e.status = res.status; throw e;
+  }
+  return res.status === 204 ? null : res.json();
+}
+
+const utf8Decode = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
+function utf8Encode(text) {
+  const bytes = new TextEncoder().encode(text);
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+async function getFile(path) {
+  const f = await gh(`/repos/${repo}/contents/${path}?ref=main`);
+  return { text: utf8Decode(f.content), sha: f.sha };
+}
+
+async function loadFeed() {
+  const f = await getFile(FEED);
+  feed = JSON.parse(f.text); feedSha = f.sha;
+}
+
+/** Applies [change] to the latest feed, raises the version and commits.
+ *  Retries once if someone else saved in between. */
+async function commitFeed(change, message) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await loadFeed();
+    const next = JSON.parse(JSON.stringify(feed));
+    change(next);
+    next.version = (feed.version || 0) + 1;
+    next.updated = today();
+    const errs = feedProblems(next);
+    if (errs.length) throw new Error(errs.join('\n'));
+    try {
+      const r = await gh(`/repos/${repo}/contents/${FEED}`, { method: 'PUT', body: JSON.stringify({
+        message: `Feed v${next.version}: ${message}`, content: utf8Encode(JSON.stringify(next, null, 2) + '\n'),
+        sha: feedSha, branch: 'main' }) });
+      feed = next; feedSha = r.content.sha;
+      return next.version;
+    } catch (e) {
+      if (e.status !== 409 && e.status !== 422) throw e; // changed meanwhile: try again on the latest copy
+    }
+  }
+  throw new Error('Someone else saved at the same time. Please try again.');
+}
+
+// ---------------------------------------------------------------- rules
+const today = () => new Date().toISOString().slice(0, 10);
+const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s));
+function httpsHost(u) { try { const x = new URL(u); return x.protocol === 'https:' ? x.hostname.toLowerCase() : null; } catch (_) { return null; } }
+function isTrusted(u) {
+  const host = httpsHost(u);
+  return !!host && trusted.some(s => { const bare = s.replace(/^\./, ''); return host === bare || host.endsWith('.' + bare); });
+}
+
+/** The same rules as check_feed.py and the app's parser (Feed.parse). */
+function noticeProblems(n) {
+  const out = [], id = n.id || '?';
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(n.id || '')) out.push(`${id}: the id may use only a-z, 0-9 and -`);
+  if (!n.exam) out.push(`${id}: exam name is required`);
+  if (!Number.isInteger(n.year)) out.push(`${id}: exam year is required`);
+  if (!n.title) out.push(`${id}: title is required`);
+  if (!isDate(n.published || '')) out.push(`${id}: published date is required`);
+  if (!httpsHost(n.sourceUrl || '')) out.push(`${id}: the official document link must start with https://`);
+  for (const [k, v] of Object.entries(n.dates || {})) if (!isDate(v)) out.push(`${id}: ${k} is not a date`);
+  const d = n.dates || {};
+  if (d.feeLastDate && d.lastDate && d.feeLastDate > addDays(d.lastDate, 7)) out.push(`${id}: fee last date is long after the last date; check both`);
+  if (d.correctionFrom && d.correctionTill && d.correctionFrom > d.correctionTill) out.push(`${id}: correction window ends before it starts`);
+  const j = n.job;
+  if (j) {
+    if (!j.org) out.push(`${id}: recruiting body is required for a job`);
+    if (!Array.isArray(j.goals) || !j.goals.length) out.push(`${id}: pick at least one "who it is for"`);
+    if (!d.lastDate) out.push(`${id}: a job needs the last date to apply`);
+    if (j.applyUrl !== undefined && !isTrusted(j.applyUrl))
+      out.push(`${id}: the apply link must be https on a trusted official host (${trusted.join(', ')}); otherwise leave it empty`);
+    if (j.applyFrom && !isDate(j.applyFrom)) out.push(`${id}: applications-open date is not a date`);
+    if (j.applyFrom && d.lastDate && j.applyFrom > d.lastDate) out.push(`${id}: applications open after the last date`);
+    if (j.qualification && !['c10', 'c12', 'ug', 'pg'].includes(j.qualification)) out.push(`${id}: unknown qualification`);
+    if (j.posts !== undefined && !(Number.isInteger(j.posts) && j.posts > 0)) out.push(`${id}: posts must be a whole number`);
+    if (j.age !== undefined && (typeof j.age !== 'object' || !isDate(j.age.cutoff || ''))) out.push(`${id}: age needs at least a "cutoff" date`);
+  }
+  return out;
+}
+function feedProblems(f) {
+  const out = [], seen = new Set();
+  for (const n of f.notices || []) {
+    if (seen.has(n.id)) out.push(`${n.id}: two notices have this id`);
+    seen.add(n.id);
+    out.push(...noticeProblems(n));
+  }
+  return out;
+}
+function addDays(s, n) { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function jobStatus(n) {
+  const t = today(), from = n.job?.applyFrom, last = n.dates?.lastDate;
+  if (from && t < from) return 'upcoming';
+  if (last && t > last) return 'closed';
+  return 'open';
+}
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
+
+// ---------------------------------------------------------------- status bar
+async function renderStatus() {
+  const box = $('status'); box.replaceChildren();
+  const left = el('div', 'grow');
+  left.append(el('div', null, `Feed version ${feed.version} · updated ${feed.updated} · ${feed.notices.length} notices`));
+  const live = el('div', 'muted', 'Checking the published copy…'); left.append(live);
+  box.append(left);
+  const reload = el('button', null, 'Reload'); reload.onclick = () => start().catch(showErr); box.append(reload);
+  try {
+    const [owner, name] = repo.split('/');
+    const res = await fetch(`https://${owner.toLowerCase()}.github.io/${name}/feed.json?t=${Date.now()}`, { cache: 'no-store' });
+    const pub = res.ok ? await res.json() : null;
+    let run = null;
+    try { run = (await gh(`/repos/${repo}/actions/workflows/feed-publish.yml/runs?per_page=1`)).workflow_runs[0]; } catch (_) {}
+    live.replaceChildren();
+    if (pub && pub.version === feed.version) live.append(el('span', 'good', `Published: phones get version ${pub.version} (within 6 hours, or on pull to refresh).`));
+    else if (run && run.status !== 'completed') live.append(el('span', null, `Publishing version ${feed.version}… (about 3–5 minutes) `), link(run.html_url, 'progress'));
+    else if (run && run.conclusion === 'failure') live.append(el('span', 'bad', `Publishing failed; phones still have version ${pub?.version ?? '?'}. `), link(run.html_url, 'See why'));
+    else live.append(el('span', null, `Published copy: version ${pub?.version ?? 'none'}. `), run ? link(run.html_url, 'last publish') : '');
+  } catch (_) { live.textContent = 'Could not check the published copy.'; }
+}
+
+// ---------------------------------------------------------------- review queue
+const ITEM = /^- \[( |x)\] \[(.*)\]\((https?:\/\/[^\s)]+)\)(?: \(exams: ([^)]*)\))?\s*$/;
+
+async function renderQueue() {
+  const box = $('issues'); box.textContent = 'Loading…';
+  const issues = await gh(`/repos/${repo}/issues?labels=feed-watch&state=open&per_page=50`);
+  box.replaceChildren();
+  if (!issues.length) { box.append(el('p', 'good', 'Nothing to review.')); return; }
+  const known = new Set(feed.notices.map(n => n.sourceUrl));
+  for (const issue of issues) {
+    const card = el('div', 'card');
+    const head = el('div', 'row');
+    head.append(el('b', 'grow', issue.title), link(issue.html_url, 'on GitHub'));
+    card.append(head);
+    const lines = (issue.body || '').split('\n');
+    let section = '', open = 0;
+    const ul = el('ul', 'links');
+    lines.forEach(line => {
+      if (line.startsWith('## ')) { section = line.slice(3); if (section !== 'Pages that could not be checked') ul.append(el('li', 'muted', section)); return; }
+      const m = line.match(ITEM);
+      if (m) {
+        const done = m[1] === 'x';
+        if (!done) open++;
+        const li = el('li'); li.style.listStyle = 'none';
+        const a = link(m[3], m[2] || m[3]); if (done) a.style.textDecoration = 'line-through';
+        li.append(a);
+        if (known.has(m[3])) li.append(el('span', 'pill', ' already in the feed'));
+        if (!done) {
+          const add = el('button', null, 'Add to feed');
+          add.onclick = () => openForm(null, { sourceUrl: m[3], examIds: (m[4] || '').split(',').map(s => s.trim()).filter(Boolean),
+            title: m[2], issue: issue.number, issueUrl: issue.html_url, source: section });
+          const skip = el('button', null, 'Not needed');
+          skip.onclick = () => tick(issue.number, m[3]).then(renderQueue).catch(showErr);
+          li.append(' ', add, ' ', skip);
+        }
+        ul.append(li);
+      } else if (section === 'Pages that could not be checked' && line.startsWith('- ')) {
+        ul.append(el('li', 'bad', 'Could not check: ' + line.slice(2)));
+      }
+    });
+    card.append(ul);
+    const close = el('button', open ? null : 'primary', open ? `Close issue (${open} left to review)` : 'All reviewed: close issue');
+    close.onclick = async () => {
+      if (open && !confirm(`${open} links are not reviewed yet. Close anyway?`)) return;
+      await gh(`/repos/${repo}/issues/${issue.number}`, { method: 'PATCH', body: JSON.stringify({ state: 'closed' }) });
+      toast('Issue closed.'); renderQueue().catch(showErr);
+    };
+    card.append(close);
+    box.append(card);
+  }
+}
+
+/** Ticks the "- [ ]" line for [url] in the issue, re-reading it first so
+ *  nothing someone else changed is lost. */
+async function tick(number, url) {
+  const issue = await gh(`/repos/${repo}/issues/${number}`);
+  const lines = (issue.body || '').split('\n');
+  const i = lines.findIndex(l => l.startsWith('- [ ]') && l.includes(`](${url})`));
+  if (i < 0) return;
+  lines[i] = lines[i].replace('- [ ]', '- [x]');
+  await gh(`/repos/${repo}/issues/${number}`, { method: 'PATCH', body: JSON.stringify({ body: lines.join('\n') }) });
+}
+
+function renderManual() {
+  const ul = $('manual'); ul.replaceChildren();
+  for (const m of manualChecks) {
+    const li = el('li'); li.append(link(m.url, m.name), el('span', 'muted', ` (${m.why})`)); ul.append(li);
+  }
+}
+
+// ---------------------------------------------------------------- notice list
+function renderList() {
+  const q = $('search').value.trim().toLowerCase(), f = $('filter').value;
+  const box = $('list'); box.replaceChildren();
+  const items = feed.notices.filter(n => {
+    if (f === 'jobs' && !n.job) return false;
+    if (f === 'open' && !(n.job && jobStatus(n) !== 'closed')) return false;
+    if (f === 'closed' && !(n.job && jobStatus(n) === 'closed')) return false;
+    return !q || [n.id, n.exam, n.title, n.job?.org].some(s => (s || '').toLowerCase().includes(q));
+  });
+  if (!items.length) box.append(el('p', 'muted', 'No notices match.'));
+  for (const n of items) {
+    const card = el('div', 'card row');
+    const body = el('div', 'grow');
+    const top = el('div'); top.append(el('b', null, n.exam), ' ');
+    if (n.job) { const s = jobStatus(n); top.append(el('span', `pill ${s}`, s)); }
+    else top.append(el('span', 'pill', n.kind));
+    body.append(top, el('div', null, n.title));
+    const facts = [`id ${n.id}`, `published ${n.published}`];
+    if (n.dates?.lastDate) facts.push(`last date ${n.dates.lastDate}`);
+    if (n.job?.posts) facts.push(`${n.job.posts} posts`);
+    body.append(el('div', 'muted', facts.join(' · ')));
+    const edit = el('button', null, 'Check / edit'); edit.onclick = () => openForm(n.id);
+    card.append(body, link(n.sourceUrl, 'Document'), edit);
+    box.append(card);
+  }
+}
+
+// ---------------------------------------------------------------- form
+function buildFormChrome() {
+  const dates = $('dates');
+  for (const [k, label] of DATE_KEYS) {
+    const d = el('div'); d.append(el('label', null, label));
+    const i = el('input'); i.type = 'date'; i.id = 'd_' + k; d.append(i); dates.append(d);
+  }
+  const goals = $('goals');
+  for (const g of GOALS) {
+    const l = el('label'); const c = el('input'); c.type = 'checkbox'; c.value = g; c.className = 'goal';
+    l.append(c, g); goals.append(l);
+  }
+  $('f_isJob').onchange = () => $('jobFields').classList.toggle('hidden', !$('f_isJob').checked);
+  for (const id of ['f_exam', 'f_kind', 'f_year']) $(id).addEventListener('input', suggestId);
+  $('f_sourceUrl').addEventListener('input', () => { $('openSource').href = $('f_sourceUrl').value; });
+  document.querySelectorAll('#edit input, #edit select, #edit textarea').forEach(x => x.addEventListener('input', () => {
+    try { $('preview').textContent = JSON.stringify(readForm(), null, 2); } catch (e) { $('preview').textContent = e.message; }
+  }));
+}
+
+function suggestId() {
+  if (editing || $('f_id').dataset.touched) return;
+  $('f_id').value = slug(`${$('f_exam').value} ${$('f_kind').value === 'notification' ? 'application' : $('f_kind').value}`);
+}
+
+function fillExamIds() {
+  const s = $('f_examId');
+  for (const id of examIds) { const o = el('option', null, id); o.value = id; s.append(o); }
+}
+
+function openForm(id, seed = null) {
+  editing = id; fromIssue = seed?.issue ? seed : null;
+  const n = id ? feed.notices.find(x => x.id === id) : null;
+  $('formTitle').textContent = n ? `Check / edit: ${n.exam}` : 'Add a notice';
+  $('remove').classList.toggle('hidden', !n);
+  $('errors').classList.add('hidden');
+  $('f_checked').checked = false;
+  const v = (k, x) => { $(k).value = x ?? ''; };
+  v('f_sourceUrl', n?.sourceUrl ?? seed?.sourceUrl); $('openSource').href = $('f_sourceUrl').value;
+  v('f_exam', n?.exam); v('f_year', n?.year ?? new Date().getFullYear()); v('f_kind', n?.kind ?? 'notification');
+  v('f_examId', n?.examId ?? (seed?.examIds?.length === 1 ? seed.examIds[0] : ''));
+  v('f_published', n?.published ?? today()); v('f_id', n?.id); $('f_id').disabled = !!n; delete $('f_id').dataset.touched;
+  v('f_title', n?.title); v('f_note', n?.note);
+  $('f_tentative').checked = !!n?.tentative; $('f_noTracker').checked = n?.applyToTracker === false;
+  for (const [k] of DATE_KEYS) v('d_' + k, n?.dates?.[k]);
+  const j = n?.job;
+  $('f_isJob').checked = n ? !!j : true; $('jobFields').classList.toggle('hidden', !$('f_isJob').checked);
+  v('f_org', j?.org); v('f_posts', j?.posts); v('f_applyFrom', j?.applyFrom); v('f_applyUrl', j?.applyUrl);
+  v('f_fee', j?.fee); v('f_qualification', j?.qualification); v('f_state', j?.state); $('f_otr').checked = !!j?.otr;
+  document.querySelectorAll('.goal').forEach(c => { c.checked = (j?.goals || []).includes(c.value); });
+  v('f_age', j?.age ? JSON.stringify(j.age) : '');
+  const fi = $('fromIssue');
+  if (fromIssue) {
+    fi.replaceChildren(el('span', null, `From the review queue (${fromIssue.source || 'official page'}): `), link(fromIssue.sourceUrl, fromIssue.title || 'document'),
+      el('span', null, '. Read it, fill in only what it states. Saving ticks it off in the issue.'));
+    fi.classList.remove('hidden');
+  } else fi.classList.add('hidden');
+  $('preview').textContent = '';
+  show('edit');
+  window.scrollTo(0, 0);
+}
+
+/** The notice as it will be saved. Keeps fields this page doesn't edit. */
+function readForm() {
+  const old = editing ? feed.notices.find(x => x.id === editing) : null;
+  const n = old ? JSON.parse(JSON.stringify(old)) : {};
+  const put = (o, k, val) => { if (val === '' || val === undefined || val === null || val === false) delete o[k]; else o[k] = val; };
+  const t = id => $(id).value.trim();
+  put(n, 'id', editing || t('f_id'));
+  put(n, 'examId', t('f_examId'));
+  put(n, 'exam', t('f_exam'));
+  put(n, 'year', t('f_year') ? parseInt(t('f_year'), 10) : '');
+  put(n, 'kind', t('f_kind'));
+  put(n, 'title', t('f_title'));
+  put(n, 'published', t('f_published'));
+  put(n, 'tentative', $('f_tentative').checked);
+  if ($('f_noTracker').checked) n.applyToTracker = false; else delete n.applyToTracker;
+  const dates = { ...(n.dates || {}) };
+  for (const [k] of DATE_KEYS) put(dates, k, t('d_' + k));
+  put(n, 'dates', Object.keys(dates).length ? dates : '');
+  put(n, 'sourceUrl', t('f_sourceUrl'));
+  put(n, 'note', t('f_note'));
+  if ($('f_isJob').checked) {
+    const j = { ...(n.job || {}) };
+    put(j, 'org', t('f_org'));
+    put(j, 'posts', t('f_posts') ? Number(t('f_posts')) : '');
+    put(j, 'applyFrom', t('f_applyFrom'));
+    put(j, 'applyUrl', t('f_applyUrl'));
+    put(j, 'fee', t('f_fee'));
+    put(j, 'qualification', t('f_qualification'));
+    if (t('f_age')) {
+      try { j.age = JSON.parse(t('f_age')); } catch (_) { throw new Error('Age limits: not valid JSON'); }
+    } else delete j.age;
+    put(j, 'state', t('f_state'));
+    put(j, 'otr', $('f_otr').checked);
+    j.goals = [...document.querySelectorAll('.goal:checked')].map(c => c.value);
+    n.job = j;
+  } else delete n.job;
+  return n;
+}
+
+async function save() {
+  const errBox = $('errors');
+  let n;
+  try { n = readForm(); } catch (e) { return showErrors([e.message]); }
+  const errs = noticeProblems(n);
+  if (!editing && feed.notices.some(x => x.id === n.id)) errs.push(`${n.id}: a notice with this id already exists; change the id`);
+  if (!editing) {
+    const dup = feed.notices.find(x => x.sourceUrl === n.sourceUrl);
+    if (dup) errs.push(`This document is already in the feed as "${dup.id}". Edit that notice instead.`);
+  }
+  if (!$('f_checked').checked) errs.push('Tick "I checked every value against the official document" first.');
+  if (errs.length) return showErrors(errs);
+  errBox.classList.add('hidden');
+  $('save').disabled = true;
+  try {
+    const version = await commitFeed(f => {
+      const i = f.notices.findIndex(x => x.id === n.id);
+      if (editing) { if (i < 0) throw new Error('This notice was removed by someone else.'); f.notices[i] = n; }
+      else f.notices.unshift(n);
+    }, `${editing ? 'edit' : 'add'} ${n.id}`);
+    if (fromIssue) { try { await tick(fromIssue.issue, fromIssue.sourceUrl); } catch (_) {} }
+    toast(`Saved as version ${version}. Publishing starts now and takes about 3–5 minutes.`);
+    const back = fromIssue ? 'queue' : 'notices';
+    editing = null; fromIssue = null;
+    show(back);
+    refreshViews();
+  } catch (e) { showErrors(String(e.message).split('\n')); }
+  finally { $('save').disabled = false; }
+}
+
+async function removeNotice() {
+  const id = editing;
+  if (!id || !confirm(`Remove "${id}" from the feed? Phones stop showing it after the next refresh.`)) return;
+  try {
+    const version = await commitFeed(f => { f.notices = f.notices.filter(x => x.id !== id); }, `remove ${id}`);
+    toast(`Removed. Saved as version ${version}.`);
+    editing = null; show('notices'); refreshViews();
+  } catch (e) { showErrors([e.message]); }
+}
+
+function showErrors(list) {
+  const box = $('errors'); box.replaceChildren(...list.map(t => el('li', null, t)));
+  box.classList.remove('hidden'); box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function showErr(e) { toast(e.message || String(e), 9000); }
+
+// ---------------------------------------------------------------- shell
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function link(href, text) {
+  const a = el('a', null, text); a.target = '_blank'; a.rel = 'noopener noreferrer';
+  if (/^https?:\/\//.test(href || '')) a.href = href; // never javascript: or other schemes
+  return a;
+}
+function show(tab) {
+  for (const s of ['queue', 'notices', 'edit']) $(s).classList.toggle('hidden', s !== tab);
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+}
+function refreshViews() { renderStatus(); renderList(); renderQueue().catch(showErr); }
+
+async function start() {
+  await loadFeed();
+  const [portals, specs, sources] = await Promise.all([
+    getFile('assets/portals/portals.json').then(f => JSON.parse(f.text)),
+    gh(`/repos/${repo}/contents/assets/specs?ref=main`),
+    getFile('tool/feed_watch/sources.json').then(f => JSON.parse(f.text)).catch(() => ({})),
+  ]);
+  trusted = portals.trustedHostSuffixes || [];
+  examIds = specs.filter(f => f.name.endsWith('.json')).map(f => f.name.replace(/\.json$/, '')).sort();
+  manualChecks = sources.manual_checks || [];
+  if ($('f_examId').options.length === 1) fillExamIds();
+  renderManual();
+  refreshViews();
+}
+
+async function signIn() {
+  repo = $('repo').value.trim(); token = $('token').value.trim();
+  $('loginMsg').textContent = '';
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) { $('loginMsg').textContent = 'Enter the repository and a token.'; return; }
+  try {
+    const [user, r] = await Promise.all([gh('/user'), gh(`/repos/${repo}`)]);
+    if (!r.permissions?.push) throw new Error('This GitHub account has no write access to the repository.');
+    localStorage.setItem('ek_remember', $('remember').checked ? '1' : '0');
+    store().setItem('ek_repo', repo); store().setItem('ek_token', token);
+    $('who').textContent = `Signed in as ${user.login}`;
+    $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('signout').classList.remove('hidden');
+    await start();
+  } catch (e) {
+    token = '';
+    $('loginMsg').textContent = e.status === 401 ? 'The token is not valid or has expired.' : e.message;
+  }
+}
+
+function signOut() {
+  for (const s of [localStorage, sessionStorage]) { s.removeItem('ek_token'); }
+  location.reload();
+}
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  if (b.dataset.tab === 'edit') openForm(null); else show(b.dataset.tab);
+});
+$('signin').onclick = signIn;
+$('token').addEventListener('keydown', e => { if (e.key === 'Enter') signIn(); });
+$('signout').onclick = signOut;
+$('addNew').onclick = () => openForm(null);
+$('save').onclick = save;
+$('cancel').onclick = () => show(editing ? 'notices' : 'queue');
+$('remove').onclick = removeNotice;
+$('search').oninput = renderList;
+$('filter').onchange = renderList;
+$('f_id').addEventListener('input', () => { $('f_id').dataset.touched = '1'; });
+buildFormChrome();
+
+$('repo').value = store().getItem('ek_repo') || localStorage.getItem('ek_repo') || guessRepo() || 'Vicky91661/examkit';
+$('remember').checked = localStorage.getItem('ek_remember') === '1';
+const saved = store().getItem('ek_token');
+if (saved) { $('token').value = saved; signIn(); }
+</script>
+</body>
+</html>
