@@ -7,53 +7,78 @@
 <meta http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com https://*.github.io; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>ExamKit feed admin</title>
+<title>ExamKit job checker</title>
 <style>
-  :root { --navy: #001f54; --amber: #ffb703; --bg: #f4f6f9; --line: #d8dde6; --ink: #1c2333; --quiet: #5b6577; --bad: #b3261e; --good: #1b7f3b; }
+  :root { --navy: #001f54; --amber: #ffb703; --bg: #f4f6f9; --line: #d8dde6; --ink: #1c2333; --quiet: #5b6577;
+          --bad: #b3261e; --badbg: #fde7e5; --good: #1b7f3b; --goodbg: #dcf3e3; --warn: #8a5a00; --warnbg: #fff4d6; }
   * { box-sizing: border-box; }
-  body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); margin: 0; }
-  header { background: var(--navy); color: #fff; padding: 14px 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  header h1 { margin: 0; font-size: 19px; flex: 1; }
-  header .who { color: var(--amber); font-size: 13px; }
-  nav { display: flex; gap: 4px; padding: 8px 12px 0; background: #e8edf5; flex-wrap: wrap; }
-  nav button { border: 0; background: none; padding: 10px 14px; font: inherit; cursor: pointer; border-bottom: 3px solid transparent; }
-  nav button.on { border-color: var(--navy); font-weight: 600; }
-  main { max-width: 980px; margin: 0 auto; padding: 16px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
-  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); margin: 0; }
+  header { background: var(--navy); color: #fff; padding: 12px 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 20px; flex: 1; }
+  header .who { color: var(--amber); font-size: 14px; }
+  header button { background: transparent; color: #fff; border-color: #ffffff66; }
+  nav { display: flex; gap: 6px; padding: 10px 12px; background: #e8edf5; flex-wrap: wrap; justify-content: center; }
+  nav button { border: 1px solid var(--line); background: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+  nav button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  nav .count { display: inline-block; min-width: 22px; padding: 0 6px; margin-left: 4px; border-radius: 99px; background: var(--amber); color: #000; font-size: 13px; }
+  nav .count:empty { display: none; }
+  main { max-width: 860px; margin: 0 auto; padding: 14px; }
+  h2 { font-size: 20px; margin: 0 0 6px; }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .grow { flex: 1; min-width: 0; }
-  .muted { color: var(--quiet); font-size: 13px; }
-  .bad { color: var(--bad); }
-  .good { color: var(--good); }
-  .pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; background: #e8edf5; }
-  .pill.bad-pill { background: #fde7e5; color: var(--bad); }
-  .pill.open { background: #dcf3e3; } .pill.upcoming { background: #fff4d6; } .pill.closed { background: #eee; color: #777; }
-  button, .btn { font: inherit; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); text-decoration: none; display: inline-block; }
-  button.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .muted { color: var(--quiet); font-size: 14px; }
+  .small { font-size: 13px; }
+  .bad { color: var(--bad); } .good { color: var(--good); }
+  .tag { display: inline-block; padding: 1px 9px; border-radius: 99px; font-size: 13px; background: #e8edf5; white-space: nowrap; }
+  .tag.ok { background: var(--goodbg); color: var(--good); } .tag.warn { background: var(--warnbg); color: var(--warn); }
+  .tag.bad { background: var(--badbg); color: var(--bad); } .tag.off { background: #eee; color: #777; }
+  button, .btn { font: inherit; font-size: 15px; padding: 9px 16px; border-radius: 9px; border: 1px solid var(--line); background: #fff;
+                 cursor: pointer; color: var(--ink); text-decoration: none; display: inline-block; }
+  button.primary, .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  button.big { font-size: 17px; padding: 12px 22px; }
   button.danger { color: var(--bad); }
+  button.link { border: 0; background: none; color: #0b57d0; padding: 4px; text-decoration: underline; }
   button:disabled { opacity: .5; cursor: default; }
-  label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 3px; }
-  label .muted { font-weight: 400; }
-  input, select, textarea { font: inherit; width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
-  input[type=checkbox] { width: auto; margin-right: 6px; }
+  label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  label .muted, label .small { font-weight: 400; }
+  input, select, textarea { font: inherit; width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #0b57d055; border-color: #0b57d0; }
+  input.invalid, select.invalid { border-color: var(--bad); background: #fff8f7; }
+  input[type=checkbox], input[type=radio] { width: auto; margin: 0 8px 0 0; transform: scale(1.2); }
   textarea { min-height: 64px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 14px; }
-  .checks label { display: inline-flex; align-items: center; font-weight: 400; margin: 4px 14px 4px 0; }
-  fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 14px 0; padding: 4px 14px 14px; }
-  legend { font-weight: 600; padding: 0 6px; }
-  .errors { background: #fde7e5; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
-  .errors li { color: var(--bad); }
-  .note { background: #fff4d6; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 14px; }
+  .checks label { display: inline-flex; align-items: center; font-weight: 400; margin: 6px 16px 6px 0; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 6px; }
+  .choices label { display: flex; align-items: flex-start; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-weight: 400; cursor: pointer; }
+  .choices label:has(input:checked) { border-color: var(--navy); background: #eef2fa; font-weight: 600; }
+  .choices input { margin-top: 4px; }
+  .step { border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px 16px; margin: 14px 0; background: #fff; }
+  .step > h3 { display: flex; gap: 10px; align-items: center; margin: 12px 0 2px; }
+  .step > h3 .n { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; align-items: center; justify-content: center; font-size: 15px; flex: none; }
+  .help { background: #f0f4fb; border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 15px; }
+  .help ol { margin: 4px 0; padding-left: 22px; } .help li { margin: 3px 0; }
+  .check { border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 15px; }
+  .check.ok { background: var(--goodbg); color: var(--good); } .check.warn { background: var(--warnbg); color: var(--warn); }
+  .check.bad, .check.missing { background: var(--badbg); color: var(--bad); }
+  .errors { background: var(--badbg); border-radius: 10px; padding: 10px 14px 10px 34px; margin: 10px 0; }
+  .errors li { color: var(--bad); margin: 3px 0; }
+  .note { background: var(--warnbg); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
   .hidden { display: none !important; }
-  ul.links { padding-left: 18px; margin: 6px 0; }
-  ul.links li { margin: 6px 0; }
-  pre { background: #f0f2f6; padding: 10px; border-radius: 8px; overflow: auto; font-size: 12px; max-height: 320px; }
-  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 8px; max-width: 90%; }
+  details > summary { cursor: pointer; color: var(--quiet); margin: 10px 0; }
+  pre { background: #f0f2f6; padding: 10px; border-radius: 8px; overflow: auto; font-size: 13px; max-height: 360px; white-space: pre-wrap; }
+  .item { border-top: 1px solid var(--line); padding: 12px 0; }
+  .item:first-child { border-top: 0; }
+  .item .title { font-weight: 600; word-break: break-word; }
+  .done .title { text-decoration: line-through; color: var(--quiet); }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 12px 20px; border-radius: 10px; max-width: 92%; z-index: 9; }
+  #status { font-size: 15px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>ExamKit feed admin</h1>
+  <h1>ExamKit job checker</h1>
   <span class="who" id="who"></span>
   <button id="signout" class="hidden">Sign out</button>
 </header>
@@ -61,199 +86,249 @@
 <!-- Sign in -->
 <main id="login">
   <div class="card">
-    <h2 style="margin-top:0">Sign in</h2>
-    <p>Admins are the people with <b>write access</b> to the GitHub repository. Sign in with a GitHub fine-grained personal access token:</p>
-    <ol class="muted">
-      <li>GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.</li>
-      <li>Repository access: <b>Only select repositories</b> → this repository.</li>
-      <li>Permissions: <b>Contents: Read and write</b>, <b>Issues: Read and write</b>, <b>Actions: Read and write</b> (to read publish runs and to try a source). Nothing else.</li>
-      <li>Set an expiry (90 days is sensible) and paste the token here.</li>
-    </ol>
-    <label>Repository <span class="muted">(owner/name)</span></label>
-    <input id="repo" autocomplete="off" spellcheck="false">
-    <label>Token</label>
-    <input id="token" type="password" autocomplete="off" spellcheck="false">
-    <label style="font-weight:400"><input type="checkbox" id="remember"> Remember on this device <span class="muted">(only on your own phone or computer)</span></label>
-    <p><button class="primary" id="signin">Sign in</button> <span id="loginMsg" class="bad"></span></p>
-    <p class="muted">The token stays in this browser and is sent only to api.github.com. Every change is a commit in the repository under your GitHub name, so it can be seen and undone.</p>
+    <h2>Sign in</h2>
+    <p>You need a <b>GitHub account</b> that the app owner has added to the project, and a <b>key</b> (GitHub calls it a "token"). You make the key once:</p>
+    <div class="help">
+      <ol>
+        <li>On github.com, open your picture (top right) → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+        <li>Name: <i>ExamKit checker</i>. Expiration: <i>90 days</i>.</li>
+        <li>Repository access: <b>Only select repositories</b> → pick the ExamKit project.</li>
+        <li>Permissions → Repository permissions: <b>Contents</b>, <b>Issues</b> and <b>Actions</b>, each set to <b>Read and write</b>. Leave the rest.</li>
+        <li>Click <b>Generate token</b>, copy it and paste it below. GitHub shows it only once.</li>
+      </ol>
+    </div>
+    <label>Your key</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    <label class="checks" style="font-weight:400"><input type="checkbox" id="remember"> <span>Keep me signed in on this device <span class="muted">(only on your own phone or computer)</span></span></label>
+    <p class="row"><button class="primary big" id="signin">Sign in</button> <span id="loginMsg" class="bad"></span></p>
+    <details><summary>Project (change only if the app owner tells you)</summary>
+      <input id="repo" autocomplete="off" spellcheck="false">
+    </details>
+    <p class="muted">Your key stays in this browser. Every change you save is recorded under your GitHub name, so mistakes can be found and undone.</p>
   </div>
 </main>
 
 <!-- Signed in -->
 <div id="app" class="hidden">
   <nav>
-    <button data-tab="queue" class="on">Review queue</button>
-    <button data-tab="notices">All notices</button>
-    <button data-tab="edit" id="tabEdit">Add a notice</button>
-    <button data-tab="sources">Sources</button>
+    <button data-tab="queue" class="on">New to check <span class="count" id="countQueue"></span></button>
+    <button data-tab="fix">Fix apply links <span class="count" id="countFix"></span></button>
+    <button data-tab="notices">All jobs &amp; notices</button>
+    <button data-tab="edit">Add new</button>
+    <button data-tab="sources">Websites we watch <span class="count" id="countSources"></span></button>
   </nav>
   <main>
     <div class="card row" id="status"></div>
 
+    <!-- New to check -->
     <section id="queue">
       <div class="card">
-        <h2 style="margin-top:0">New links from official pages</h2>
-        <p class="muted">The watcher checks official pages every 6 hours and lists new documents here. It only finds links: open each document, and add it only if it starts or changes an application. Values must come from the document itself.</p>
+        <h2>New documents found on official websites</h2>
+        <p class="muted">The computer checks official websites every 6 hours and lists new documents here. For each one: <b>open it</b> and read it. If it is about a job, a date change, an admit card, answer key or result that students need, click <b>Add to app</b>. If not (tenders, transfers, old results…), click <b>Not needed</b>.</p>
         <div id="issues">Loading…</div>
       </div>
       <div class="card">
-        <h2 style="margin-top:0">Check these by hand</h2>
-        <p class="muted">These sites can't be read automatically, so new notices there are not in the queue. Check them every few days and use <b>Add a notice</b> for anything new.</p>
-        <ul class="links" id="manual"></ul>
+        <h2>Websites to check yourself</h2>
+        <p class="muted">The computer can't read these websites. Open them every 2–3 days and use <b>Add new</b> for anything new.</p>
+        <div id="manual"></div>
       </div>
     </section>
 
+    <!-- Fix apply links -->
+    <section id="fix" class="hidden">
+      <div class="card">
+        <h2>Fix apply links</h2>
+        <p class="muted">When a student taps <b>Apply</b> in the app, this link opens. It should open the page where they <b>register or apply</b>, not the website's home page. These open jobs need a better link.</p>
+      </div>
+      <div id="fixList"></div>
+    </section>
+
+    <!-- All -->
     <section id="notices" class="hidden">
       <div class="card row">
-        <input id="search" class="grow" placeholder="Search by exam, title, organisation or id">
+        <input id="search" class="grow" placeholder="Search: exam, organisation, title…">
         <select id="filter" style="width:auto">
-          <option value="">All</option><option value="jobs">Jobs only</option>
-          <option value="open">Open or upcoming jobs</option><option value="closed">Closed jobs</option>
+          <option value="">Everything</option><option value="open">Jobs open now</option>
+          <option value="jobs">All jobs</option><option value="closed">Closed jobs</option><option value="other">Other notices</option>
         </select>
-        <button class="primary" id="addNew">Add a notice</button>
       </div>
       <div id="list"></div>
     </section>
 
-    <section id="sources" class="hidden">
-      <div class="card">
-        <h2 style="margin-top:0">Official pages the watcher reads</h2>
-        <p class="muted">Each page is checked every 6 hours. <b>Health</b> shows the last successful check; a page that fails several times in a row has probably moved or changed its layout: open it, fix the address or pattern, and use <b>Try</b> to see what the watcher finds before saving. A new or changed page starts with a baseline: links already on it are not reported, only ones added later.</p>
-        <div class="row">
-          <input id="srcSearch" class="grow" placeholder="Search by name, id or state">
-          <select id="srcFilter" style="width:auto">
-            <option value="">All</option><option value="problems">Failing</option><option value="paused">Paused</option>
-            <option value="central">Central</option><option value="state">State</option>
-          </select>
-          <button class="primary" id="srcAdd">Add a page</button>
-        </div>
-        <p class="muted" id="srcSummary"></p>
-      </div>
-      <div id="srcList"></div>
-      <div class="card hidden" id="srcForm">
-        <h2 style="margin-top:0" id="srcFormTitle">Add a page</h2>
-        <ul class="errors hidden" id="srcErrors"></ul>
-        <div class="grid">
-          <div><label>Id <span class="muted">(a-z 0-9 -, never change it later)</span></label><input id="s_id" spellcheck="false"></div>
-          <div><label>Name</label><input id="s_name"></div>
-          <div><label>Level</label><select id="s_group"><option value="central">Central</option><option value="state">State</option></select></div>
-          <div><label>State <span class="muted">(state pages)</span></label><input id="s_state"></div>
-        </div>
-        <label>Address <span class="muted">(https; the page that lists notices, or its data address)</span></label>
-        <input id="s_url" spellcheck="false">
-        <div class="grid">
-          <div><label>Read as</label><select id="s_kind"><option value="links">Links on the page</option><option value="json">Data address (JSON)</option></select></div>
-          <div><label>Exam presets <span class="muted">(comma-separated ids)</span></label><input id="s_examIds" spellcheck="false"></div>
-        </div>
-        <label>Keep links matching <span class="muted">(regular expression on the link or its text; empty = PDF links, or every item for JSON)</span></label>
-        <input id="s_include" spellcheck="false">
-        <label>Skip links matching <span class="muted">(optional regular expression)</span></label>
-        <input id="s_exclude" spellcheck="false">
-        <label>Who it is for <span class="muted">(pre-ticked when adding a notice from this page)</span></label>
-        <div class="checks" id="s_goals"></div>
-        <div id="s_jsonBox">
-          <label>JSON reading <span class="muted">{"items": path to the list, "title": "{field}", "link": "https://…/{field.path}"}</span></label>
-          <textarea id="s_json" spellcheck="false"></textarea>
-        </div>
-        <label>Extra request headers <span class="muted">(optional JSON; only Origin, Referer, Accept, Accept-Language, X-Requested-With)</span></label>
-        <textarea id="s_headers" spellcheck="false" style="min-height:40px"></textarea>
-        <div class="checks">
-          <label><input type="checkbox" id="s_active"> Check this page</label>
-          <label><input type="checkbox" id="s_insecure"> The site's certificate is broken: read it anyway <span class="muted">&nbsp;(official sites only; links are marked)</span></label>
-        </div>
-        <p class="row">
-          <button id="s_try">Try</button>
-          <button class="primary" id="s_save">Save</button>
-          <button id="s_cancel">Cancel</button>
-          <span class="grow"></span>
-          <button class="danger hidden" id="s_remove">Remove this page</button>
-        </p>
-        <div id="s_tryOut" class="hidden"><pre id="s_tryText"></pre></div>
-      </div>
-    </section>
-
+    <!-- Add / edit -->
     <section id="edit" class="hidden">
       <div class="card">
-        <h2 style="margin-top:0" id="formTitle">Add a notice</h2>
+        <h2 id="formTitle">Add a job or notice</h2>
         <div id="fromIssue" class="note hidden"></div>
         <ul class="errors hidden" id="errors"></ul>
 
-        <fieldset><legend>Notice</legend>
-          <label>Official document link <span class="muted">(https, the PDF or page the details come from)</span></label>
-          <input id="f_sourceUrl" spellcheck="false">
-          <p class="muted" style="margin:4px 0"><a id="openSource" target="_blank" rel="noopener noreferrer">Open the document</a></p>
+        <div class="step">
+          <h3><span class="n">1</span> The official document</h3>
+          <p class="muted">Paste the link of the official notice (usually a PDF on the government website). Every detail below must come from this document.</p>
+          <input id="f_sourceUrl" spellcheck="false" placeholder="https://…/notice.pdf">
+          <p class="row"><a class="btn" id="openSource" target="_blank" rel="noopener noreferrer">Open the document ↗</a></p>
+        </div>
+
+        <div class="step">
+          <h3><span class="n">2</span> What is this notice about?</h3>
+          <div class="choices" id="kinds"></div>
+          <div id="updatesBox" class="hidden">
+            <label>Which earlier notice does it change?</label>
+            <select id="f_updates"><option value="">Not in the app / not sure</option></select>
+            <p class="muted small">Pick the original job notice. The app will then show the new dates on that job.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <h3><span class="n">3</span> Exam and title</h3>
           <div class="grid">
-            <div><label>Exam name <span class="muted">e.g. SSC CGL 2027</span></label><input id="f_exam"></div>
-            <div><label>Exam year</label><input id="f_year" type="number" min="2020" max="2100"></div>
-            <div><label>Kind</label>
-              <select id="f_kind">
-                <option value="notification">Notification (applications open)</option>
-                <option value="dates">Dates changed</option>
-                <option value="correction">Correction window</option>
-                <option value="admitCard">Admit card</option>
-                <option value="answerKey">Answer key</option>
-                <option value="result">Result</option>
-                <option value="calendar">Annual calendar</option>
-                <option value="other">Other</option>
-              </select></div>
-            <div><label>Exam preset <span class="muted">(optional)</span></label><select id="f_examId"><option value="">None</option></select></div>
-            <div><label>Published on</label><input id="f_published" type="date"></div>
-            <div><label>Id <span class="muted">(stable, a-z 0-9 -)</span></label><input id="f_id" spellcheck="false"></div>
-            <div><label>Changes an earlier notice <span class="muted">(corrigendum, extension)</span></label><select id="f_updates"><option value="">No</option></select></div>
+            <div><label>Exam name <span class="small muted">e.g. UP Police Constable 2026</span></label><input id="f_exam"></div>
+            <div><label>Year of the exam</label><input id="f_year" type="number" min="2020" max="2100" inputmode="numeric"></div>
+            <div><label>Date printed on the notice</label><input id="f_published" type="date"></div>
           </div>
-          <label>Title <span class="muted">what changed, in one line</span></label><input id="f_title">
-          <label>Note <span class="muted">(optional) anything a student must know, in one or two lines</span></label><textarea id="f_note"></textarea>
-          <div class="checks">
-            <label><input type="checkbox" id="f_tentative"> Dates are tentative (from an annual calendar)</label>
-            <label><input type="checkbox" id="f_noTracker"> Don't use these dates in the student's tracker (e.g. a second session)</label>
-          </div>
-        </fieldset>
+          <label>Title <span class="small muted">one short line students will read</span></label>
+          <input id="f_title">
+          <p class="row small"><button class="link" id="suggestTitle" type="button">Suggest a title</button></p>
+          <label>Extra note <span class="small muted">(optional) anything students must know, in one or two lines</span></label>
+          <textarea id="f_note"></textarea>
+        </div>
 
-        <fieldset><legend>Dates <span class="muted">(only the ones the document states)</span></legend>
+        <div class="step">
+          <h3><span class="n">4</span> <span>Dates <span class="muted small">(fill only the dates the document gives)</span></span></h3>
           <div class="grid" id="dates"></div>
-        </fieldset>
+          <div class="checks" id="tentativeBox"><label><input type="checkbox" id="f_tentative"> These dates are only planned and may change</label></div>
+        </div>
 
-        <fieldset><legend><label style="display:inline;margin:0"><input type="checkbox" id="f_isJob"> This notice opens applications (show under Latest jobs)</label></legend>
-          <div id="jobFields">
-            <label>Recruiting body <span class="muted">full name</span></label><input id="f_org">
-            <div class="grid">
-              <div><label>Total posts</label><input id="f_posts" type="number" min="1"></div>
-              <div><label>Applications open from</label><input id="f_applyFrom" type="date"></div>
-              <div><label>Minimum qualification</label>
-                <select id="f_qualification"><option value="">Not stated / appearing allowed</option>
-                  <option value="c10">Class 10</option><option value="c12">Class 12</option>
-                  <option value="ug">Graduation</option><option value="pg">Post-graduation</option></select></div>
-              <div><label>State <span class="muted">(empty = all-India)</span></label><input id="f_state"></div>
-              <div><label>Advertisement number <span class="muted">as printed</span></label><input id="f_advtNo"></div>
-              <div><label>Type of job</label>
-                <select id="f_type"><option value="">Not stated</option><option value="permanent">Permanent</option>
-                  <option value="contract">Contract</option><option value="apprentice">Apprenticeship</option></select></div>
+        <div id="jobBox">
+          <div class="step">
+            <h3><span class="n">5</span> Job details</h3>
+            <div class="checks"><label><input type="checkbox" id="f_isJob"> <span>Show it under <b>Latest jobs</b> in the app (applications are open or opening soon)</span></label></div>
+            <div id="jobFields">
+              <label>Recruiting organisation <span class="small muted">full name, e.g. Uttar Pradesh Police Recruitment and Promotion Board</span></label><input id="f_org">
+              <div class="grid">
+                <div><label>Total posts</label><input id="f_posts" type="number" min="1" inputmode="numeric"></div>
+                <div><label>Applications start on</label><input id="f_applyFrom" type="date"></div>
+                <div><label>Advertisement number</label><input id="f_advtNo" placeholder="e.g. 05/2026"></div>
+                <div><label>Minimum education</label>
+                  <select id="f_qualification"><option value="">Not stated / final-year students may apply</option>
+                    <option value="c10">10th pass</option><option value="c12">12th pass</option>
+                    <option value="ug">Graduate</option><option value="pg">Post-graduate</option></select></div>
+                <div><label>Type of job</label>
+                  <select id="f_type"><option value="">Not stated</option><option value="permanent">Permanent</option>
+                    <option value="contract">Contract</option><option value="apprentice">Apprenticeship</option></select></div>
+                <div><label>State <span class="small muted">(leave empty if all-India)</span></label><input id="f_state" list="stateNames"></div>
+              </div>
+              <label>Fee <span class="small muted">as in the notice, e.g. General/OBC: Rs 400. SC/ST: Rs 400.</span></label><input id="f_fee">
+              <label>Pay <span class="small muted">e.g. Level 3 (Rs 21,700–69,100)</span></label><input id="f_pay">
+              <label>Who should see this job? <span class="small muted">(tick at least one)</span></label>
+              <div class="checks" id="goals"></div>
+              <div class="checks"><label><input type="checkbox" id="f_otr"> Students must do a One Time Registration (OTR) first</label></div>
+              <label>Age limit for General category <span class="small muted">(optional)</span></label>
+              <div class="grid">
+                <div><label class="small">Minimum age</label><input id="f_ageMin" type="number" min="14" max="70" inputmode="numeric"></div>
+                <div><label class="small">Maximum age</label><input id="f_ageMax" type="number" min="14" max="70" inputmode="numeric"></div>
+                <div><label class="small">Age counted on (date)</label><input id="f_ageOn" type="date"></div>
+              </div>
+              <p class="muted small" id="ageExtra"></p>
             </div>
-            <label>Pay <span class="muted">one line, e.g. Level 6 (Rs 35,400–1,12,400)</span></label><input id="f_pay">
-            <label>Apply link <span class="muted">(official site the notice names; must be a trusted government host)</span></label>
-            <input id="f_applyUrl" spellcheck="false">
-            <label>Fee <span class="muted">one line, by category</span></label><input id="f_fee">
-            <div class="checks"><label><input type="checkbox" id="f_otr"> One Time Registration needed before applying</label></div>
-            <label>Who it is for <span class="muted">(at least one)</span></label>
-            <div class="checks" id="goals"></div>
-            <label>Age limits <span class="muted">(optional, JSON, only for exams without a preset; e.g. {"cutoff":"2027-01-01","bornNotBefore":"2000-01-02","bornNotAfter":"2009-01-01"})</span></label>
-            <textarea id="f_age" spellcheck="false"></textarea>
           </div>
-        </fieldset>
 
-        <label style="font-weight:400"><input type="checkbox" id="f_checked"> I checked every value above against the official document.</label>
-        <p class="row">
-          <button class="primary" id="save">Save and publish</button>
-          <button id="cancel">Cancel</button>
-          <span class="grow"></span>
-          <button class="danger hidden" id="remove">Remove this notice</button>
-        </p>
-        <details><summary class="muted">Preview the JSON</summary><pre id="preview"></pre></details>
+          <div class="step" id="applyStep">
+            <h3><span class="n">6</span> Apply link</h3>
+            <p class="muted">This opens when a student taps <b>Apply</b>. It must be the page where they <b>register or apply</b>, not the home page.</p>
+            <div class="help">
+              <b>How to find it</b>
+              <ol>
+                <li>Look in the notice: it usually says <i>"Apply online at …"</i>.</li>
+                <li>Open the official website: <a id="openSite" target="_blank" rel="noopener noreferrer">website ↗</a></li>
+                <li>Find the button for this post: <i>Apply Online</i>, <i>New Registration</i>, <i>Register</i> or <i>Candidate Login</i>. Click it.</li>
+                <li>On the page that opens, copy the address from the top of the browser and paste it here.</li>
+              </ol>
+            </div>
+            <input id="f_applyUrl" spellcheck="false" placeholder="https://…/registration">
+            <div id="applyCheck" class="check hidden"></div>
+            <div class="checks hidden" id="applyConfirmBox"><label><input type="checkbox" id="f_applyConfirm"> I checked: students really start on this page</label></div>
+            <p class="row"><button id="testApply" type="button">Test the link ↗</button></p>
+          </div>
+        </div>
+
+        <details id="more"><summary>More options (usually not needed)</summary>
+          <div class="grid">
+            <div><label>Short name in the system <span class="small muted">(made for you)</span></label><input id="f_id" spellcheck="false"></div>
+            <div><label>Link to an exam page in the app</label><select id="f_examId"><option value="">None</option></select></div>
+          </div>
+          <div class="checks"><label><input type="checkbox" id="f_noTracker"> Don't copy these dates into the student's application tracker (e.g. a second session)</label></div>
+        </details>
+
+        <div class="step" style="background:#fafbfd">
+          <h3><span class="n">✓</span> Check and publish</h3>
+          <div class="checks"><label><input type="checkbox" id="f_checked"> I compared every detail above with the official document.</label></div>
+          <p class="row">
+            <button class="primary big" id="save">Publish to the app</button>
+            <button id="cancel">Cancel</button>
+            <span class="grow"></span>
+            <button class="danger hidden" id="remove">Remove from the app</button>
+          </p>
+          <details><summary>Show the technical data</summary><pre id="preview"></pre></details>
+        </div>
       </div>
+    </section>
+
+    <!-- Websites we watch -->
+    <section id="sources" class="hidden">
+      <div class="card">
+        <h2>Websites we watch</h2>
+        <p class="muted">The computer checks these official websites every 6 hours. If one shows <span class="tag bad">not working</span> for several checks, the website has probably changed: tell the app owner, or open <b>Change</b> and <b>Test</b> a new address.</p>
+        <div class="row">
+          <input id="srcSearch" class="grow" placeholder="Search by name or state">
+          <select id="srcFilter" style="width:auto">
+            <option value="">All</option><option value="problems">Not working</option><option value="paused">Paused</option>
+            <option value="central">Central govt</option><option value="state">State govt</option>
+          </select>
+          <button class="primary" id="srcAdd">Add a website</button>
+        </div>
+        <p class="muted" id="srcSummary"></p>
+      </div>
+      <div class="card hidden" id="srcForm">
+        <h2 id="srcFormTitle">Add a website</h2>
+        <ul class="errors hidden" id="srcErrors"></ul>
+        <label>Name <span class="small muted">e.g. BPSC (Bihar)</span></label><input id="s_name">
+        <label>Address of the page that lists notices <span class="small muted">(open the website, go to "Notices", "Advertisements" or "Recruitment", and copy that page's address)</span></label>
+        <input id="s_url" spellcheck="false" placeholder="https://…">
+        <div class="grid">
+          <div><label>Government</label><select id="s_group"><option value="state">State</option><option value="central">Central</option></select></div>
+          <div><label>State</label><input id="s_state" list="stateNames"></div>
+        </div>
+        <label>Who are its jobs for?</label>
+        <div class="checks" id="s_goals"></div>
+        <div class="checks"><label><input type="checkbox" id="s_active"> Check this website</label></div>
+        <details><summary>Technical settings (only if you know what they mean)</summary>
+          <div class="grid">
+            <div><label>Id</label><input id="s_id" spellcheck="false"></div>
+            <div><label>Read as</label><select id="s_kind"><option value="links">Links on the page</option><option value="json">Data address (JSON)</option></select></div>
+            <div><label>Exam presets <span class="small muted">(comma-separated)</span></label><input id="s_examIds" spellcheck="false"></div>
+          </div>
+          <label>Keep links matching <span class="small muted">(regular expression; empty = PDF links)</span></label><input id="s_include" spellcheck="false">
+          <label>Skip links matching <span class="small muted">(regular expression)</span></label><input id="s_exclude" spellcheck="false">
+          <div id="s_jsonBox"><label>JSON reading <span class="small muted">{"items": …, "title": "{field}", "link": "https://…/{field}"}</span></label><textarea id="s_json" spellcheck="false"></textarea></div>
+          <label>Extra request headers <span class="small muted">(JSON; Origin, Referer, Accept, Accept-Language, X-Requested-With)</span></label><textarea id="s_headers" spellcheck="false" style="min-height:40px"></textarea>
+          <div class="checks"><label><input type="checkbox" id="s_insecure"> The website's security certificate is broken: read it anyway (official websites only)</label></div>
+        </details>
+        <p class="row">
+          <button id="s_try">Test this website</button>
+          <button class="primary" id="s_save">Save</button>
+          <button id="s_cancel">Cancel</button>
+          <span class="grow"></span>
+          <button class="danger hidden" id="s_remove">Stop watching</button>
+        </p>
+        <div id="s_tryOut" class="hidden"><pre id="s_tryText"></pre></div>
+      </div>
+      <div id="srcList"></div>
     </section>
   </main>
 </div>
 <div id="toast" class="hidden"></div>
+<datalist id="stateNames"></datalist>
 
 <script>
 'use strict';
@@ -261,23 +336,35 @@
 const FEED = 'assets/feed/feed.json';
 const SOURCES = 'tool/feed_watch/sources.json';
 const HEALTH = 'tool/feed_watch/health.json';
-const JOB_TYPES = ['permanent', 'contract', 'apprentice'];      // JobType in job.dart
-const HEADER_OK = ['origin', 'referer', 'accept', 'accept-language', 'x-requested-with']; // watch.py ALLOWED_HEADERS
 const GOALS = ['jee', 'neet', 'neet-pg', 'cuet', 'clat', 'cat', 'gate', 'upsc', 'state-psc', 'ssc', 'railways',
   'banking', 'police', 'defence', 'teaching', 'judiciary', 'state-jobs']; // lib/features/goals/data/goals.dart
-const DATE_KEYS = [['lastDate', 'Last date to apply'], ['feeLastDate', 'Last date for fee'],
-  ['correctionFrom', 'Correction from'], ['correctionTill', 'Correction till'], ['admitCard', 'Admit card'],
+const GOAL_NAMES = { 'jee': 'JEE (Engineering)', 'neet': 'NEET UG (Medical)', 'neet-pg': 'NEET PG', 'cuet': 'CUET (UG)',
+  'clat': 'CLAT (Law)', 'cat': 'CAT (MBA)', 'gate': 'GATE', 'upsc': 'UPSC Civil Services', 'state-psc': 'State PSC / PCS',
+  'ssc': 'SSC', 'railways': 'Railways', 'banking': 'Banking', 'police': 'Police', 'defence': 'Defence / Army',
+  'teaching': 'Teaching', 'judiciary': 'Judiciary', 'state-jobs': 'Other state govt jobs' };
+const DATE_KEYS = [['lastDate', 'Last date to apply'], ['feeLastDate', 'Last date to pay fee'],
+  ['correctionFrom', 'Form correction from'], ['correctionTill', 'Form correction till'], ['admitCard', 'Admit card'],
   ['examDate', 'Exam date'], ['answerKey', 'Answer key'], ['result', 'Result']]; // KeyDate in application.dart
+const KINDS = [['notification', 'Applications open / new recruitment'], ['dates', 'Dates changed (extension, new exam date)'],
+  ['correction', 'Corrigendum / form correction window'], ['admitCard', 'Admit card'], ['answerKey', 'Answer key'],
+  ['result', 'Result'], ['calendar', 'Exam calendar (planned dates for the year)'], ['other', 'Something else']];
+const JOB_TYPES = ['permanent', 'contract', 'apprentice'];      // JobType in job.dart
+const HEADER_OK = ['origin', 'referer', 'accept', 'accept-language', 'x-requested-with']; // watch.py ALLOWED_HEADERS
+const STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Delhi', 'Goa', 'Gujarat', 'Haryana',
+  'Himachal Pradesh', 'Jammu and Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Ladakh', 'Madhya Pradesh', 'Maharashtra',
+  'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu',
+  'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'];
 const $ = id => document.getElementById(id);
 const store = () => localStorage.getItem('ek_remember') === '1' ? localStorage : sessionStorage;
 
 let repo = '', token = '';
 let feed = null, feedSha = null;          // the repository copy
 let trusted = [], examIds = [], manualChecks = [];
-let editing = null;                       // id of the notice being edited, or null for a new one
-let fromIssue = null;                     // {number, url} when adding from the queue
 let sources = { sources: [], manual_checks: [] }, health = {};
-let editingSource = null;                 // id of the source being edited, or null for a new one
+let editing = null;                       // id of the notice being edited, or null for a new one
+let fromIssue = null;                     // {issue, sourceUrl, …} when adding from the queue
+let editingSource = null;                 // id of the website being edited, or null for a new one
+let oldAge = null;                        // age rule of the notice being edited (keeps fields the form doesn't show)
 
 function guessRepo() {
   const m = location.hostname.match(/^([^.]+)\.github\.io$/);
@@ -285,7 +372,7 @@ function guessRepo() {
   return m && name ? `${m[1]}/${name}` : '';
 }
 
-function toast(msg, ms = 6000) {
+function toast(msg, ms = 7000) {
   const t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add('hidden'), ms);
 }
@@ -340,7 +427,7 @@ async function commitJson(path, change, message, format, check) {
       if (e.status !== 409 && e.status !== 422) throw e;
     }
   }
-  throw new Error('Someone else saved at the same time. Please try again.');
+  throw new Error('Someone else saved at the same moment. Please try again.');
 }
 
 /** Applies [change] to the latest feed, raises the version and commits.
@@ -364,7 +451,7 @@ async function commitFeed(change, message) {
       if (e.status !== 409 && e.status !== 422) throw e; // changed meanwhile: try again on the latest copy
     }
   }
-  throw new Error('Someone else saved at the same time. Please try again.');
+  throw new Error('Someone else saved at the same moment. Please try again.');
 }
 
 // ---------------------------------------------------------------- rules
@@ -375,65 +462,89 @@ function isTrusted(u) {
   const host = httpsHost(u);
   return !!host && trusted.some(s => { const bare = s.replace(/^\./, ''); return host === bare || host.endsWith('.' + bare); });
 }
+const HOME_PATHS = ['', '/index.html', '/index.htm', '/index.php', '/index.aspx', '/index.jsp', '/default.aspx', '/home',
+  '/home.aspx', '/en', '/hi', '/en/home', '/hi/home', '/english', '/hindi'];
 
-/** The same rules as check_feed.py and the app's parser (Feed.parse). */
+/** How good an apply link is: ok, warn (home page or a PDF), bad, missing. */
+function applyLinkCheck(u) {
+  if (!u) return { level: 'missing', text: 'No apply link yet: students will not see an Apply button.' };
+  const host = httpsHost(u);
+  if (!host) return { level: 'bad', text: 'The link must start with https://' };
+  if (!isTrusted(u)) return { level: 'bad', text: `"${host}" is not on the list of official websites the app trusts, so the app would hide the Apply button. Ask the app owner to add this website, or leave the link empty.` };
+  const x = new URL(u), path = x.pathname.toLowerCase().replace(/\/+$/, '');
+  if (/\.pdf$/.test(path)) return { level: 'warn', text: 'This is a document (PDF), not the page where students apply.' };
+  if (!x.search && HOME_PATHS.includes(path)) return { level: 'warn', text: 'This is the website\'s home page. Students would have to search for the apply button. Please paste the registration / apply page instead.' };
+  return { level: 'ok', text: 'Looks good. Tap "Test the link" to make sure it opens the registration / apply page.' };
+}
+const needsApplyFix = n => n.job && jobStatus(n) !== 'closed' && !n.job.applyUrlChecked && applyLinkCheck(n.job.applyUrl).level !== 'ok';
+
+/** The same rules as check_feed.py and the app's parser (Feed.parse), in plain words. */
 function noticeProblems(n) {
-  const out = [], id = n.id || '?';
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(n.id || '')) out.push(`${id}: the id may use only a-z, 0-9 and -`);
-  if (!n.exam) out.push(`${id}: exam name is required`);
-  if (!Number.isInteger(n.year)) out.push(`${id}: exam year is required`);
-  if (!n.title) out.push(`${id}: title is required`);
-  if (!isDate(n.published || '')) out.push(`${id}: published date is required`);
-  if (!httpsHost(n.sourceUrl || '')) out.push(`${id}: the official document link must start with https://`);
-  for (const [k, v] of Object.entries(n.dates || {})) if (!isDate(v)) out.push(`${id}: ${k} is not a date`);
+  const out = [], name = n.exam || n.id || 'This notice';
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(n.id || '')) out.push(`${name}: the short name (More options) may use only small letters, numbers and -`);
+  if (!n.exam) out.push('Step 3: write the exam name.');
+  if (!Number.isInteger(n.year)) out.push('Step 3: write the year of the exam.');
+  if (!n.title) out.push('Step 3: write a title.');
+  if (!isDate(n.published || '')) out.push('Step 3: give the date printed on the notice.');
+  if (!httpsHost(n.sourceUrl || '')) out.push('Step 1: paste the link of the official document (starting with https://).');
+  for (const [k, v] of Object.entries(n.dates || {})) if (!isDate(v)) out.push(`Step 4: "${k}" is not a date.`);
   const d = n.dates || {};
-  if (d.feeLastDate && d.lastDate && d.feeLastDate > addDays(d.lastDate, 7)) out.push(`${id}: fee last date is long after the last date; check both`);
-  if (d.correctionFrom && d.correctionTill && d.correctionFrom > d.correctionTill) out.push(`${id}: correction window ends before it starts`);
+  if (d.feeLastDate && d.lastDate && d.feeLastDate > addDays(d.lastDate, 7)) out.push('Step 4: the last date to pay the fee is long after the last date to apply. Please check both.');
+  if (d.correctionFrom && d.correctionTill && d.correctionFrom > d.correctionTill) out.push('Step 4: the correction window ends before it starts.');
   const j = n.job;
   if (j) {
-    if (!j.org) out.push(`${id}: recruiting body is required for a job`);
-    if (!Array.isArray(j.goals) || !j.goals.length) out.push(`${id}: pick at least one "who it is for"`);
-    if (!d.lastDate) out.push(`${id}: a job needs the last date to apply`);
+    if (!j.org) out.push('Step 5: write the recruiting organisation.');
+    if (!Array.isArray(j.goals) || !j.goals.length) out.push('Step 5: tick at least one box under "Who should see this job?".');
+    if (!d.lastDate) out.push('Step 4: a job needs the last date to apply.');
     if (j.applyUrl !== undefined && !isTrusted(j.applyUrl))
-      out.push(`${id}: the apply link must be https on a trusted official host (${trusted.join(', ')}); otherwise leave it empty`);
-    if (j.applyFrom && !isDate(j.applyFrom)) out.push(`${id}: applications-open date is not a date`);
-    if (j.applyFrom && d.lastDate && j.applyFrom > d.lastDate) out.push(`${id}: applications open after the last date`);
-    if (j.qualification && !['c10', 'c12', 'ug', 'pg'].includes(j.qualification)) out.push(`${id}: unknown qualification`);
-    if (j.posts !== undefined && !(Number.isInteger(j.posts) && j.posts > 0)) out.push(`${id}: posts must be a whole number`);
-    if (j.age !== undefined && (typeof j.age !== 'object' || !isDate(j.age.cutoff || ''))) out.push(`${id}: age needs at least a "cutoff" date`);
-    if (j.type !== undefined && !JOB_TYPES.includes(j.type)) out.push(`${id}: unknown type of job`);
-    for (const k of ['advtNo', 'pay']) if (j[k] !== undefined && !String(j[k]).trim()) out.push(`${id}: ${k} is empty`);
+      out.push(`Step 6: ${applyLinkCheck(j.applyUrl).text}`);
+    if (j.applyFrom && !isDate(j.applyFrom)) out.push('Step 5: "Applications start on" is not a date.');
+    if (j.applyFrom && d.lastDate && j.applyFrom > d.lastDate) out.push('Step 5: applications start after the last date to apply.');
+    if (j.qualification && !['c10', 'c12', 'ug', 'pg'].includes(j.qualification)) out.push('Step 5: unknown education level.');
+    if (j.posts !== undefined && !(Number.isInteger(j.posts) && j.posts > 0)) out.push('Step 5: total posts must be a whole number.');
+    if (j.age !== undefined && (typeof j.age !== 'object' || !isDate(j.age.cutoff || ''))) out.push('Step 5: for the age limit, give the date on which age is counted.');
+    if (j.type !== undefined && !JOB_TYPES.includes(j.type)) out.push('Step 5: unknown type of job.');
+    for (const k of ['advtNo', 'pay']) if (j[k] !== undefined && !String(j[k]).trim()) out.push(`Step 5: ${k} is empty.`);
   }
   return out;
 }
 function feedProblems(f) {
   const out = [], seen = new Set(), ids = new Set((f.notices || []).map(n => n.id));
   for (const n of f.notices || []) {
-    if (seen.has(n.id)) out.push(`${n.id}: two notices have this id`);
+    if (seen.has(n.id)) out.push(`${n.id}: two notices have this short name`);
     seen.add(n.id);
     if (n.updates !== undefined && (n.updates === n.id || !ids.has(n.updates)))
-      out.push(`${n.id}: it changes "${n.updates}", which is not in the feed (a notice that others change can't be removed)`);
+      out.push(`"${n.exam}" changes a notice that is not in the app any more. (A notice that other notices change can't be removed.)`);
     out.push(...noticeProblems(n));
   }
   return out;
 }
 function addDays(s, n) { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function addYears(s, y) { const d = new Date(s + 'T00:00:00Z'); d.setUTCFullYear(d.getUTCFullYear() + y); return d.toISOString().slice(0, 10); }
+function yearsBetween(from, to) { // completed years
+  const a = new Date(from + 'T00:00:00Z'), b = new Date(to + 'T00:00:00Z');
+  let y = b.getUTCFullYear() - a.getUTCFullYear();
+  if (b.getUTCMonth() < a.getUTCMonth() || (b.getUTCMonth() === a.getUTCMonth() && b.getUTCDate() < a.getUTCDate())) y--;
+  return y;
+}
 function jobStatus(n) {
   const t = today(), from = n.job?.applyFrom, last = n.dates?.lastDate;
   if (from && t < from) return 'upcoming';
   if (last && t > last) return 'closed';
   return 'open';
 }
+const STATUS_TEXT = { open: 'open now', upcoming: 'opens soon', closed: 'closed' };
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
+const fmtDate = s => s ? new Date(s + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
 
 // ---------------------------------------------------------------- status bar
 async function renderStatus() {
   const box = $('status'); box.replaceChildren();
   const left = el('div', 'grow');
-  left.append(el('div', null, `Feed version ${feed.version} · updated ${feed.updated} · ${feed.notices.length} notices`));
-  const live = el('div', 'muted', 'Checking the published copy…'); left.append(live);
+  const live = el('div', null, 'Checking what the app has…'); left.append(live);
+  left.append(el('div', 'muted small', `${feed.notices.length} jobs and notices · last change ${fmtDate(feed.updated)}`));
   box.append(left);
-  const reload = el('button', null, 'Reload'); reload.onclick = () => start().catch(showErr); box.append(reload);
+  const reload = el('button', null, 'Refresh'); reload.onclick = () => start().catch(showErr); box.append(reload);
   try {
     const [owner, name] = repo.split('/');
     const res = await fetch(`https://${owner.toLowerCase()}.github.io/${name}/feed.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -441,86 +552,152 @@ async function renderStatus() {
     let run = null;
     try { run = (await gh(`/repos/${repo}/actions/workflows/feed-publish.yml/runs?per_page=1`)).workflow_runs[0]; } catch (_) {}
     live.replaceChildren();
-    if (pub && pub.version === feed.version) live.append(el('span', 'good', `Published: phones get version ${pub.version} (within 6 hours, or on pull to refresh).`));
-    else if (run && run.status !== 'completed') live.append(el('span', null, `Publishing version ${feed.version}… (about 3–5 minutes) `), link(run.html_url, 'progress'));
-    else if (run && run.conclusion === 'failure') live.append(el('span', 'bad', `Publishing failed; phones still have version ${pub?.version ?? '?'}. `), link(run.html_url, 'See why'));
-    else live.append(el('span', null, `Published copy: version ${pub?.version ?? 'none'}. `), run ? link(run.html_url, 'last publish') : '');
-  } catch (_) { live.textContent = 'Could not check the published copy.'; }
+    if (pub && pub.version === feed.version) live.append(el('span', 'good', '✓ The app has all your changes. Students see them within 6 hours, or straight away when they pull down to refresh.'));
+    else if (run && run.status !== 'completed') live.append(el('span', null, '⏳ Sending your last change to the app… This takes about 5 minutes. '), link(run.html_url, 'details'));
+    else if (run && run.conclusion === 'failure') live.append(el('span', 'bad', '⚠ Your last change could not be sent to the app. Please tell the app owner. '), link(run.html_url, 'details'));
+    else live.append(el('span', null, '⏳ Your last change is waiting to be sent to the app. Tap Refresh in a few minutes.'));
+  } catch (_) { live.textContent = 'Could not check what the app has right now.'; }
 }
 
-// ---------------------------------------------------------------- review queue
+// ---------------------------------------------------------------- new to check
 const ITEM = /^- \[( |x)\] \[(.*)\]\((https?:\/\/[^\s)]+)\)(?: \(exams: ([^)]*)\))?\s*$/;
+const NOT_CHECKED = 'Pages that could not be checked';
 
 async function renderQueue() {
   const box = $('issues'); box.textContent = 'Loading…';
   const issues = await gh(`/repos/${repo}/issues?labels=feed-watch&state=open&per_page=50`);
   box.replaceChildren();
-  if (!issues.length) { box.append(el('p', 'good', 'Nothing to review.')); return; }
   const known = new Set(feed.notices.map(n => n.sourceUrl));
+  let left = 0;
   for (const issue of issues) {
-    const card = el('div', 'card');
-    const head = el('div', 'row');
-    head.append(el('b', 'grow', issue.title), link(issue.html_url, 'on GitHub'));
-    card.append(head);
     const lines = (issue.body || '').split('\n');
-    let section = '', open = 0;
-    const ul = el('ul', 'links');
+    let section = '';
+    const group = el('div');
+    group.append(el('p', 'muted small', `Found on ${fmtDate(issue.created_at.slice(0, 10))}`));
     lines.forEach(line => {
-      if (line.startsWith('## ')) { section = line.slice(3); if (section !== 'Pages that could not be checked') ul.append(el('li', 'muted', section)); return; }
+      if (line.startsWith('## ')) { section = line.slice(3); return; }
       const m = line.match(ITEM);
-      if (m) {
-        const done = m[1] === 'x';
-        if (!done) open++;
-        const li = el('li'); li.style.listStyle = 'none';
-        const a = link(m[3], m[2] || m[3]); if (done) a.style.textDecoration = 'line-through';
-        li.append(a);
-        if (known.has(m[3])) li.append(el('span', 'pill', ' already in the feed'));
-        if (!done) {
-          const add = el('button', null, 'Add to feed');
-          const page = sources.sources.find(x => x.name === section);
-          add.onclick = () => openForm(null, { sourceUrl: m[3], examIds: (m[4] || '').split(',').map(s => s.trim()).filter(Boolean),
-            title: m[2], issue: issue.number, issueUrl: issue.html_url, source: section, goals: page?.goals,
-            state: page?.group === 'state' ? page.state : undefined });
-          const skip = el('button', null, 'Not needed');
-          skip.onclick = () => tick(issue.number, m[3]).then(renderQueue).catch(showErr);
-          li.append(' ', add, ' ', skip);
-        }
-        ul.append(li);
-      } else if (section === 'Pages that could not be checked' && line.startsWith('- ')) {
-        ul.append(el('li', 'bad', 'Could not check: ' + line.slice(2)));
-      }
+      if (!m || section === NOT_CHECKED) return;
+      const [, mark, text, url, exams] = m;
+      const done = mark === 'x', inApp = known.has(url);
+      if (!done) left++;
+      const item = el('div', 'item' + (done ? ' done' : ''));
+      item.append(el('div', 'title', text || url));
+      const page = sources.sources.find(x => x.name === section);
+      item.append(el('div', 'muted small', `From: ${section}${page?.state ? ' · ' + page.state : ''}`));
+      const row = el('div', 'row');
+      row.style.marginTop = '6px';
+      const open = link(url, 'Open the document ↗'); open.className = 'btn';
+      row.append(open);
+      if (inApp) row.append(el('span', 'tag ok', 'already in the app'));
+      if (!done) {
+        const add = el('button', 'primary', 'Add to app');
+        add.onclick = () => openForm(null, { sourceUrl: url, examIds: (exams || '').split(',').map(s => s.trim()).filter(Boolean),
+          title: text, issue: issue.number, source: section, goals: page?.goals,
+          state: page?.group === 'state' ? page.state : undefined });
+        const skip = el('button', null, inApp ? 'Mark as done' : 'Not needed');
+        skip.onclick = () => { skip.disabled = true; tick(issue.number, url).then(() => { renderQueue().catch(showErr); }).catch(showErr); };
+        row.append(add, skip);
+      } else row.append(el('span', 'tag', 'done'));
+      item.append(row);
+      group.append(item);
     });
-    card.append(ul);
-    const close = el('button', open ? null : 'primary', open ? `Close issue (${open} left to review)` : 'All reviewed: close issue');
-    close.onclick = async () => {
-      if (open && !confirm(`${open} links are not reviewed yet. Close anyway?`)) return;
-      await gh(`/repos/${repo}/issues/${issue.number}`, { method: 'PATCH', body: JSON.stringify({ state: 'closed' }) });
-      toast('Issue closed.'); renderQueue().catch(showErr);
-    };
-    card.append(close);
-    box.append(card);
+    box.append(group);
   }
+  $('countQueue').textContent = left || '';
+  if (!left) box.replaceChildren(el('p', 'good', '✓ Nothing new to check. Well done!'));
 }
 
-/** Ticks the "- [ ]" line for [url] in the issue, re-reading it first so
- *  nothing someone else changed is lost. */
+/** Ticks the "- [ ]" line for [url] in the issue (re-reading it first so
+ *  nothing someone else changed is lost), and closes the issue when every
+ *  line is done. */
 async function tick(number, url) {
   const issue = await gh(`/repos/${repo}/issues/${number}`);
   const lines = (issue.body || '').split('\n');
   const i = lines.findIndex(l => l.startsWith('- [ ]') && l.includes(`](${url})`));
-  if (i < 0) return;
-  lines[i] = lines[i].replace('- [ ]', '- [x]');
-  await gh(`/repos/${repo}/issues/${number}`, { method: 'PATCH', body: JSON.stringify({ body: lines.join('\n') }) });
-}
-
-function renderManual() {
-  const ul = $('manual'); ul.replaceChildren();
-  for (const m of manualChecks) {
-    const li = el('li'); li.append(link(m.url, m.name), el('span', 'muted', ` (${m.why})`)); ul.append(li);
+  if (i >= 0) {
+    lines[i] = lines[i].replace('- [ ]', '- [x]');
+    await gh(`/repos/${repo}/issues/${number}`, { method: 'PATCH', body: JSON.stringify({ body: lines.join('\n') }) });
+  }
+  if (!lines.some(l => l.startsWith('- [ ]'))) {
+    await gh(`/repos/${repo}/issues/${number}`, { method: 'PATCH', body: JSON.stringify({ state: 'closed' }) });
   }
 }
 
-// ---------------------------------------------------------------- notice list
+function renderManual() {
+  const box = $('manual'); box.replaceChildren();
+  for (const m of manualChecks) {
+    const row = el('div', 'item row');
+    const a = link(m.url, m.name + ' ↗'); a.className = 'grow';
+    row.append(a, el('span', 'muted small', m.why));
+    box.append(row);
+  }
+}
+
+// ---------------------------------------------------------------- fix apply links
+function renderFix() {
+  const box = $('fixList'); box.replaceChildren();
+  const items = feed.notices.filter(needsApplyFix);
+  $('countFix').textContent = items.length || '';
+  if (!items.length) { box.append(el('div', 'card good', '✓ Every open job has a good apply link.')); return; }
+  for (const n of items) {
+    const card = el('div', 'card');
+    card.append(el('h3', null, n.exam));
+    card.append(el('div', 'muted small', `${n.job.org} · last date ${fmtDate(n.dates?.lastDate)} · ${STATUS_TEXT[jobStatus(n)]}`));
+    const check = applyLinkCheck(n.job.applyUrl);
+    const now = el('div', `check ${check.level}`);
+    now.append(el('div', null, check.text));
+    if (n.job.applyUrl) { const a = link(n.job.applyUrl, 'Now: ' + n.job.applyUrl); a.className = 'small'; now.append(a); }
+    card.append(now);
+    const help = el('div', 'help');
+    help.append(el('b', null, 'Find the right page'));
+    const ol = el('ol');
+    const li1 = el('li'); li1.append('Open the notice and look for "Apply online at …": ', link(n.sourceUrl, 'notice ↗')); ol.append(li1);
+    const site = siteOf(n.job.applyUrl || n.sourceUrl);
+    const li2 = el('li'); li2.append('Or open the website: ', link(site, site + ' ↗')); ol.append(li2);
+    ol.append(el('li', null, 'Click Apply Online / New Registration / Register / Candidate Login for this post.'));
+    ol.append(el('li', null, 'Copy the address of the page that opens and paste it below.'));
+    help.append(ol); card.append(help);
+    const input = el('input'); input.placeholder = 'https://…/registration'; input.value = n.job.applyUrl || ''; input.spellcheck = false;
+    const live = el('div', 'check hidden');
+    const confirmBox = el('div', 'checks hidden'); const cl = el('label'); const cc = el('input'); cc.type = 'checkbox';
+    cl.append(cc, 'I checked: students really start on this page'); confirmBox.append(cl);
+    const test = el('button', null, 'Test the link ↗');
+    const save = el('button', 'primary', 'Save');
+    const update = () => {
+      const c = applyLinkCheck(input.value.trim());
+      live.className = `check ${c.level}`; live.textContent = c.text;
+      live.classList.toggle('hidden', !input.value.trim() || input.value.trim() === (n.job.applyUrl || ''));
+      confirmBox.classList.toggle('hidden', c.level !== 'warn');
+      save.disabled = !(c.level === 'ok' || (c.level === 'warn' && cc.checked));
+    };
+    input.oninput = update; cc.onchange = update;
+    test.onclick = () => { const u = input.value.trim(); if (httpsHost(u)) window.open(u, '_blank', 'noopener,noreferrer'); };
+    save.onclick = async () => {
+      const url = input.value.trim(), c = applyLinkCheck(url);
+      save.disabled = true;
+      try {
+        const v = await commitFeed(f => {
+          const x = f.notices.find(y => y.id === n.id);
+          if (!x?.job) throw new Error('This job was changed or removed by someone else. Tap Refresh.');
+          x.job.applyUrl = url;
+          if (c.level === 'warn') x.job.applyUrlChecked = true; else delete x.job.applyUrlChecked;
+        }, `apply link for ${n.id}`);
+        toast(`Saved. The app gets it in about 5 minutes (version ${v}).`);
+        refreshViews();
+      } catch (e) { showErr(e); save.disabled = false; }
+    };
+    card.append(input, live, confirmBox);
+    const row = el('div', 'row'); row.style.marginTop = '8px'; row.append(test, save);
+    const edit = el('button', 'link', 'Open the full form'); edit.onclick = () => openForm(n.id); row.append(edit);
+    card.append(row);
+    update();
+    box.append(card);
+  }
+}
+function siteOf(u) { try { return new URL(u).origin + '/'; } catch (_) { return ''; } }
+
+// ---------------------------------------------------------------- all notices
 function renderList() {
   const q = $('search').value.trim().toLowerCase(), f = $('filter').value;
   const box = $('list'); box.replaceChildren();
@@ -528,49 +705,107 @@ function renderList() {
     if (f === 'jobs' && !n.job) return false;
     if (f === 'open' && !(n.job && jobStatus(n) !== 'closed')) return false;
     if (f === 'closed' && !(n.job && jobStatus(n) === 'closed')) return false;
-    return !q || [n.id, n.exam, n.title, n.job?.org].some(s => (s || '').toLowerCase().includes(q));
+    if (f === 'other' && n.job) return false;
+    return !q || [n.id, n.exam, n.title, n.job?.org, n.job?.state].some(s => (s || '').toLowerCase().includes(q));
   });
-  if (!items.length) box.append(el('p', 'muted', 'No notices match.'));
+  if (!items.length) box.append(el('p', 'muted', 'Nothing matches.'));
   for (const n of items) {
-    const card = el('div', 'card row');
-    const body = el('div', 'grow');
-    const top = el('div'); top.append(el('b', null, n.exam), ' ');
-    if (n.job) { const s = jobStatus(n); top.append(el('span', `pill ${s}`, s)); }
-    else top.append(el('span', 'pill', n.kind));
-    body.append(top, el('div', null, n.title));
-    const facts = [`id ${n.id}`, `published ${n.published}`];
-    if (n.dates?.lastDate) facts.push(`last date ${n.dates.lastDate}`);
+    const card = el('div', 'card');
+    const top = el('div', 'row');
+    top.append(el('h3', 'grow', n.exam));
+    if (n.job) { const s = jobStatus(n); top.append(el('span', `tag ${s === 'open' ? 'ok' : s === 'upcoming' ? 'warn' : 'off'}`, STATUS_TEXT[s])); }
+    else top.append(el('span', 'tag', (KINDS.find(k => k[0] === n.kind) || [, n.kind])[1]));
+    if (needsApplyFix(n)) top.append(el('span', 'tag bad', 'apply link needs fixing'));
+    card.append(top, el('div', null, n.title));
+    const facts = [`notice of ${fmtDate(n.published)}`];
+    if (n.dates?.lastDate) facts.push(`last date ${fmtDate(n.dates.lastDate)}`);
     if (n.job?.posts) facts.push(`${n.job.posts} posts`);
-    body.append(el('div', 'muted', facts.join(' · ')));
-    const edit = el('button', null, 'Check / edit'); edit.onclick = () => openForm(n.id);
-    card.append(body, link(n.sourceUrl, 'Document'), edit);
+    if (n.job?.state) facts.push(n.job.state);
+    card.append(el('div', 'muted small', facts.join(' · ')));
+    const row = el('div', 'row'); row.style.marginTop = '8px';
+    const edit = el('button', null, 'Check / change'); edit.onclick = () => openForm(n.id);
+    const doc = link(n.sourceUrl, 'Document ↗'); doc.className = 'btn';
+    row.append(edit, doc);
+    card.append(row);
     box.append(card);
   }
 }
 
 // ---------------------------------------------------------------- form
 function buildFormChrome() {
+  const kinds = $('kinds');
+  for (const [k, label] of KINDS) {
+    const l = el('label'); const r = el('input'); r.type = 'radio'; r.name = 'kind'; r.value = k;
+    r.onchange = kindChanged; l.append(r, label); kinds.append(l);
+  }
   const dates = $('dates');
   for (const [k, label] of DATE_KEYS) {
     const d = el('div'); d.append(el('label', null, label));
     const i = el('input'); i.type = 'date'; i.id = 'd_' + k; d.append(i); dates.append(d);
   }
-  const goals = $('goals');
+  const goals = $('goals'), sgoals = $('s_goals');
   for (const g of GOALS) {
-    const l = el('label'); const c = el('input'); c.type = 'checkbox'; c.value = g; c.className = 'goal';
-    l.append(c, g); goals.append(l);
+    for (const [box, cls] of [[goals, 'goal'], [sgoals, 'sgoal']]) {
+      const l = el('label'); const c = el('input'); c.type = 'checkbox'; c.value = g; c.className = cls;
+      l.append(c, GOAL_NAMES[g] || g); box.append(l);
+    }
   }
-  $('f_isJob').onchange = () => $('jobFields').classList.toggle('hidden', !$('f_isJob').checked);
-  for (const id of ['f_exam', 'f_kind', 'f_year']) $(id).addEventListener('input', suggestId);
-  $('f_sourceUrl').addEventListener('input', () => { $('openSource').href = $('f_sourceUrl').value; });
-  document.querySelectorAll('#edit input, #edit select, #edit textarea').forEach(x => x.addEventListener('input', () => {
-    try { $('preview').textContent = JSON.stringify(readForm(), null, 2); } catch (e) { $('preview').textContent = e.message; }
-  }));
+  const dl = $('stateNames'); for (const s of STATES) { const o = el('option'); o.value = s; dl.append(o); }
+  $('f_isJob').onchange = () => {
+    $('jobFields').classList.toggle('hidden', !$('f_isJob').checked);
+    $('applyStep').classList.toggle('hidden', !$('f_isJob').checked);
+  };
+  for (const id of ['f_exam', 'f_year']) $(id).addEventListener('input', suggestId);
+  $('f_sourceUrl').addEventListener('input', () => { setHref($('openSource'), $('f_sourceUrl').value.trim()); updateSiteLink(); });
+  $('f_applyUrl').addEventListener('input', () => { $('f_applyConfirm').checked = false; applyCheckUpdate(); updateSiteLink(); });
+  $('testApply').onclick = () => { const u = $('f_applyUrl').value.trim(); if (httpsHost(u)) window.open(u, '_blank', 'noopener,noreferrer'); else toast('Paste a link starting with https:// first.'); };
+  $('suggestTitle').onclick = () => { $('f_title').value = suggestTitle(); preview(); };
+  document.querySelectorAll('#edit input, #edit select, #edit textarea').forEach(x => {
+    x.addEventListener('input', preview); x.addEventListener('change', preview);
+  });
 }
-
+function preview() {
+  try { $('preview').textContent = JSON.stringify(readForm(), null, 2); } catch (e) { $('preview').textContent = e.message; }
+}
+function setHref(a, u) { if (/^https?:\/\//.test(u || '')) a.href = u; else a.removeAttribute('href'); }
+function updateSiteLink() {
+  const site = siteOf($('f_applyUrl').value.trim()) || siteOf($('f_sourceUrl').value.trim());
+  const a = $('openSite'); a.textContent = site ? site + ' ↗' : '(paste the document link in step 1 first)'; setHref(a, site);
+}
+function applyCheckUpdate() {
+  const c = applyLinkCheck($('f_applyUrl').value.trim());
+  const box = $('applyCheck'); box.className = `check ${c.level}`; box.textContent = c.text;
+  $('applyConfirmBox').classList.toggle('hidden', c.level !== 'warn');
+}
+const kind = () => document.querySelector('input[name=kind]:checked')?.value || '';
+function kindChanged() {
+  const k = kind();
+  $('updatesBox').classList.toggle('hidden', !(k === 'dates' || k === 'correction' || $('f_updates').value));
+  const old = editing ? feed.notices.find(x => x.id === editing) : null;
+  $('jobBox').classList.toggle('hidden', !(k === 'notification' || old?.job));
+  if (!editing && k === 'calendar') $('f_tentative').checked = true;
+  suggestId();
+}
+function suggestTitle() {
+  const k = kind(), posts = $('f_posts').value.trim(), exam = $('f_exam').value.trim();
+  const up = feed.notices.find(x => x.id === $('f_updates').value);
+  switch (k) {
+    case 'notification': return `Applications open${posts ? ` (${Number(posts).toLocaleString('en-IN')} posts)` : ''}`;
+    case 'dates': return $('d_lastDate').value ? `Last date extended to ${fmtDate($('d_lastDate').value)}` : 'Dates changed';
+    case 'correction': return $('d_correctionFrom').value ? `Form correction window: ${fmtDate($('d_correctionFrom').value)} to ${fmtDate($('d_correctionTill').value)}` : 'Corrigendum';
+    case 'admitCard': return 'Admit card released';
+    case 'answerKey': return 'Answer key released';
+    case 'result': return 'Result declared';
+    case 'calendar': return `${exam || 'Exam'} calendar`;
+    default: return up ? `Update to: ${up.title}` : '';
+  }
+}
 function suggestId() {
   if (editing || $('f_id').dataset.touched) return;
-  $('f_id').value = slug(`${$('f_exam').value} ${$('f_kind').value === 'notification' ? 'application' : $('f_kind').value}`);
+  const k = kind();
+  let base = slug(`${$('f_exam').value} ${k === 'notification' ? 'application' : k}`) || 'notice', id = base, i = 2;
+  while (feed.notices.some(x => x.id === id)) id = `${base}-${i++}`;
+  $('f_id').value = id;
 }
 
 function fillExamIds() {
@@ -581,38 +816,52 @@ function fillExamIds() {
 function openForm(id, seed = null) {
   editing = id; fromIssue = seed?.issue ? seed : null;
   const n = id ? feed.notices.find(x => x.id === id) : null;
-  $('formTitle').textContent = n ? `Check / edit: ${n.exam}` : 'Add a notice';
+  $('formTitle').textContent = n ? `Check / change: ${n.exam}` : 'Add a job or notice';
   $('remove').classList.toggle('hidden', !n);
   $('errors').classList.add('hidden');
+  document.querySelectorAll('.invalid').forEach(x => x.classList.remove('invalid'));
   $('f_checked').checked = false;
   const v = (k, x) => { $(k).value = x ?? ''; };
-  v('f_sourceUrl', n?.sourceUrl ?? seed?.sourceUrl); $('openSource').href = $('f_sourceUrl').value;
-  v('f_exam', n?.exam); v('f_year', n?.year ?? new Date().getFullYear()); v('f_kind', n?.kind ?? 'notification');
+  v('f_sourceUrl', n?.sourceUrl ?? seed?.sourceUrl); setHref($('openSource'), $('f_sourceUrl').value);
+  document.querySelectorAll('input[name=kind]').forEach(r => { r.checked = r.value === (n?.kind ?? 'notification'); });
+  const up = $('f_updates'); up.replaceChildren(el('option', null, 'Not in the app / not sure')); up.options[0].value = '';
+  for (const x of feed.notices) {
+    if (x.id === n?.id || x.updates) continue;
+    const o = el('option', null, `${x.exam} — ${x.title} (${fmtDate(x.published)})`); o.value = x.id; up.append(o);
+  }
+  v('f_updates', n?.updates);
+  v('f_exam', n?.exam); v('f_year', n?.year ?? new Date().getFullYear());
   v('f_examId', n?.examId ?? (seed?.examIds?.length === 1 ? seed.examIds[0] : ''));
   v('f_published', n?.published ?? today()); v('f_id', n?.id); $('f_id').disabled = !!n; delete $('f_id').dataset.touched;
   v('f_title', n?.title); v('f_note', n?.note);
-  const up = $('f_updates'); up.replaceChildren(el('option', null, 'No')); up.options[0].value = '';
-  for (const x of feed.notices) {
-    if (x.id === n?.id) continue;
-    const o = el('option', null, `${x.exam}: ${x.title} (${x.published})`); o.value = x.id; up.append(o);
-  }
-  v('f_updates', n?.updates);
   $('f_tentative').checked = !!n?.tentative; $('f_noTracker').checked = n?.applyToTracker === false;
+  $('more').open = false;
   for (const [k] of DATE_KEYS) v('d_' + k, n?.dates?.[k]);
   const j = n?.job;
-  $('f_isJob').checked = n ? !!j : true; $('jobFields').classList.toggle('hidden', !$('f_isJob').checked);
-  v('f_org', j?.org); v('f_posts', j?.posts); v('f_applyFrom', j?.applyFrom); v('f_applyUrl', j?.applyUrl);
+  $('f_isJob').checked = n ? !!j : true;
+  $('jobFields').classList.toggle('hidden', !$('f_isJob').checked);
+  $('applyStep').classList.toggle('hidden', !$('f_isJob').checked);
+  v('f_org', j?.org); v('f_posts', j?.posts); v('f_applyFrom', j?.applyFrom);
   v('f_fee', j?.fee); v('f_qualification', j?.qualification); v('f_state', j?.state ?? seed?.state); $('f_otr').checked = !!j?.otr;
   v('f_advtNo', j?.advtNo); v('f_type', j?.type); v('f_pay', j?.pay);
+  // A document found on a registration page (e.g. IBPS) is itself the apply link.
+  const seedApply = seed?.sourceUrl && !/\.pdf($|\?)/i.test(seed.sourceUrl) && isTrusted(seed.sourceUrl) ? seed.sourceUrl : '';
+  v('f_applyUrl', j?.applyUrl ?? seedApply); $('f_applyConfirm').checked = !!j?.applyUrlChecked;
   const pageGoals = seed?.goals || [];
   document.querySelectorAll('.goal').forEach(c => { c.checked = (j?.goals || pageGoals).includes(c.value); });
-  v('f_age', j?.age ? JSON.stringify(j.age) : '');
+  oldAge = j?.age ? JSON.parse(JSON.stringify(j.age)) : null;
+  v('f_ageOn', oldAge?.cutoff);
+  v('f_ageMin', oldAge?.bornNotAfter ? yearsBetween(oldAge.bornNotAfter, oldAge.cutoff) : '');
+  v('f_ageMax', oldAge?.bornNotBefore ? yearsBetween(addDays(oldAge.bornNotBefore, -1), oldAge.cutoff) - 1 : '');
+  const extra = oldAge && Object.keys(oldAge).some(k => !['cutoff', 'bornNotBefore', 'bornNotAfter'].includes(k));
+  $('ageExtra').textContent = extra ? 'This job also has special age rules (category relaxations and others). They are kept as they are.' : '';
   const fi = $('fromIssue');
   if (fromIssue) {
-    fi.replaceChildren(el('span', null, `From the review queue (${fromIssue.source || 'official page'}): `), link(fromIssue.sourceUrl, fromIssue.title || 'document'),
-      el('span', null, '. Read it, fill in only what it states. Saving ticks it off in the issue.'));
+    fi.replaceChildren(el('div', null, `Found on: ${fromIssue.source || 'an official website'}`), el('div', 'small', `Link text: "${fromIssue.title || ''}"`),
+      el('div', 'small', 'Open the document in step 1, then fill in only what it says.'));
     fi.classList.remove('hidden');
   } else fi.classList.add('hidden');
+  kindChanged(); applyCheckUpdate(); updateSiteLink();
   $('preview').textContent = '';
   show('edit');
   window.scrollTo(0, 0);
@@ -628,7 +877,7 @@ function readForm() {
   put(n, 'examId', t('f_examId'));
   put(n, 'exam', t('f_exam'));
   put(n, 'year', t('f_year') ? parseInt(t('f_year'), 10) : '');
-  put(n, 'kind', t('f_kind'));
+  put(n, 'kind', kind());
   put(n, 'title', t('f_title'));
   put(n, 'published', t('f_published'));
   put(n, 'tentative', $('f_tentative').checked);
@@ -638,51 +887,69 @@ function readForm() {
   put(n, 'dates', Object.keys(dates).length ? dates : '');
   put(n, 'sourceUrl', t('f_sourceUrl'));
   put(n, 'note', t('f_note'));
-  put(n, 'updates', t('f_updates'));
-  if ($('f_isJob').checked) {
+  put(n, 'updates', $('updatesBox').classList.contains('hidden') ? '' : t('f_updates'));
+  if ($('f_isJob').checked && !$('jobBox').classList.contains('hidden')) {
     const j = { ...(n.job || {}) };
     put(j, 'org', t('f_org'));
     put(j, 'posts', t('f_posts') ? Number(t('f_posts')) : '');
     put(j, 'applyFrom', t('f_applyFrom'));
     put(j, 'applyUrl', t('f_applyUrl'));
+    put(j, 'applyUrlChecked', applyLinkCheck(t('f_applyUrl')).level === 'warn' && $('f_applyConfirm').checked);
     put(j, 'fee', t('f_fee'));
     put(j, 'qualification', t('f_qualification'));
-    if (t('f_age')) {
-      try { j.age = JSON.parse(t('f_age')); } catch (_) { throw new Error('Age limits: not valid JSON'); }
-    } else delete j.age;
     put(j, 'state', t('f_state'));
     put(j, 'otr', $('f_otr').checked);
     put(j, 'advtNo', t('f_advtNo'));
     put(j, 'type', t('f_type'));
     put(j, 'pay', t('f_pay'));
     j.goals = [...document.querySelectorAll('.goal:checked')].map(c => c.value);
+    const on = t('f_ageOn'), min = t('f_ageMin'), max = t('f_ageMax');
+    if (on || min || max) {
+      if (!isDate(on)) throw new Error('Step 5: for the age limit, give the date on which age is counted.');
+      if (!min && !max) throw new Error('Step 5: give the minimum or maximum age (or clear the age date).');
+      if (min && max && Number(min) > Number(max)) throw new Error('Step 5: the minimum age is more than the maximum age.');
+      const age = { ...(oldAge || {}), cutoff: on };
+      // Born on or before (date − min years); born after (date − (max+1) years).
+      if (min) age.bornNotAfter = addYears(on, -Number(min)); else delete age.bornNotAfter;
+      if (max) age.bornNotBefore = addDays(addYears(on, -(Number(max) + 1)), 1); else delete age.bornNotBefore;
+      j.age = age;
+    } else delete j.age;
     n.job = j;
   } else delete n.job;
   return n;
 }
 
+const FIELD_FOR = [[/Step 1/, 'f_sourceUrl'], [/exam name/, 'f_exam'], [/year of/, 'f_year'], [/a title/, 'f_title'],
+  [/printed on/, 'f_published'], [/last date to apply/, 'd_lastDate'], [/organisation/, 'f_org'], [/Step 6/, 'f_applyUrl'],
+  [/age limit|minimum age/, 'f_ageOn'], [/posts/, 'f_posts']];
+
 async function save() {
-  const errBox = $('errors');
+  document.querySelectorAll('.invalid').forEach(x => x.classList.remove('invalid'));
   let n;
   try { n = readForm(); } catch (e) { return showErrors([e.message]); }
   const errs = noticeProblems(n);
-  if (!editing && feed.notices.some(x => x.id === n.id)) errs.push(`${n.id}: a notice with this id already exists; change the id`);
+  if (!kind()) errs.unshift('Step 2: choose what the notice is about.');
+  if (!editing && feed.notices.some(x => x.id === n.id)) errs.push('A notice with this short name already exists: change it under More options.');
   if (!editing) {
     const dup = feed.notices.find(x => x.sourceUrl === n.sourceUrl);
-    if (dup) errs.push(`This document is already in the feed as "${dup.id}". Edit that notice instead.`);
+    if (dup) errs.push(`This document is already in the app as "${dup.exam}". Open it from "All jobs & notices" instead.`);
   }
-  if (!$('f_checked').checked) errs.push('Tick "I checked every value against the official document" first.');
+  if (n.job) {
+    const c = applyLinkCheck(n.job.applyUrl);
+    if (c.level === 'warn' && !n.job.applyUrlChecked) errs.push(`Step 6: ${c.text} If students really start there, tick "I checked".`);
+  }
+  if (!$('f_checked').checked) errs.push('Tick "I compared every detail above with the official document".');
   if (errs.length) return showErrors(errs);
-  errBox.classList.add('hidden');
+  $('errors').classList.add('hidden');
   $('save').disabled = true;
   try {
     const version = await commitFeed(f => {
       const i = f.notices.findIndex(x => x.id === n.id);
-      if (editing) { if (i < 0) throw new Error('This notice was removed by someone else.'); f.notices[i] = n; }
+      if (editing) { if (i < 0) throw new Error('Someone else removed this notice. Tap Refresh.'); f.notices[i] = n; }
       else f.notices.unshift(n);
     }, `${editing ? 'edit' : 'add'} ${n.id}`);
     if (fromIssue) { try { await tick(fromIssue.issue, fromIssue.sourceUrl); } catch (_) {} }
-    toast(`Saved as version ${version}. Publishing starts now and takes about 3–5 minutes.`);
+    toast(`Published. The app gets it in about 5 minutes (version ${version}).`);
     const back = fromIssue ? 'queue' : 'notices';
     editing = null; fromIssue = null;
     show(back);
@@ -693,21 +960,23 @@ async function save() {
 
 async function removeNotice() {
   const id = editing;
-  if (!id || !confirm(`Remove "${id}" from the feed? Phones stop showing it after the next refresh.`)) return;
+  const n = feed.notices.find(x => x.id === id);
+  if (!id || !confirm(`Remove "${n?.exam}" from the app? Students stop seeing it after their next refresh.`)) return;
   try {
     const version = await commitFeed(f => { f.notices = f.notices.filter(x => x.id !== id); }, `remove ${id}`);
-    toast(`Removed. Saved as version ${version}.`);
+    toast(`Removed (version ${version}).`);
     editing = null; show('notices'); refreshViews();
   } catch (e) { showErrors([e.message]); }
 }
 
 function showErrors(list) {
-  const box = $('errors'); box.replaceChildren(...list.map(t => el('li', null, t)));
+  const box = $('errors'); box.replaceChildren(el('b', null, 'Please fix:'), ...list.map(t => el('li', null, t)));
+  for (const t of list) for (const [re, id] of FIELD_FOR) if (re.test(t) && $(id)) $(id).classList.add('invalid');
   box.classList.remove('hidden'); box.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
-function showErr(e) { toast(e.message || String(e), 9000); }
+function showErr(e) { toast(e.message || String(e), 10000); }
 
-// ---------------------------------------------------------------- sources
+// ---------------------------------------------------------------- websites we watch
 /** sources.json as watch.py's maintainers keep it: one line per page. */
 function formatSources(d) {
   // Same separators as Python's json.dumps(ensure_ascii=False).
@@ -727,10 +996,10 @@ function regexProblem(p, what) {
 }
 
 function sourceProblems(src, all) {
-  const out = [], id = src.id || '?';
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(src.id || '')) out.push(`${id}: the id may use only a-z, 0-9 and -`);
-  if (!src.name) out.push(`${id}: name is required`);
-  if (!httpsHost(src.url || '')) out.push(`${id}: the address must start with https://`);
+  const out = [], id = src.name || src.id || 'This website';
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(src.id || '')) out.push(`${id}: the Id (technical settings) may use only small letters, numbers and -`);
+  if (!src.name) out.push('Write a name.');
+  if (!httpsHost(src.url || '')) out.push('The address must start with https://');
   for (const [k, what] of [['include', 'Keep links matching'], ['exclude', 'Skip links matching']]) {
     const p = regexProblem(src[k], what); if (p) out.push(`${id}: ${p}`);
   }
@@ -743,55 +1012,53 @@ function sourceProblems(src, all) {
     if (typeof src.headers !== 'object' || Array.isArray(src.headers)) out.push(`${id}: headers must be an object`);
     else for (const k of Object.keys(src.headers)) if (!HEADER_OK.includes(k.toLowerCase())) out.push(`${id}: header ${k} is not allowed`);
   }
-  if (src.group === 'state' && !src.state) out.push(`${id}: name the state`);
+  if (src.group === 'state' && !src.state) out.push(`${id}: write the state`);
   for (const g of src.goals || []) if (!GOALS.includes(g)) out.push(`${id}: unknown goal ${g}`);
-  if (all.filter(x => x.id === src.id).length > 1) out.push(`${id}: two pages have this id`);
+  if (all.filter(x => x.id === src.id).length > 1) out.push(`${id}: another website already uses this Id`);
   if (all.filter(x => x.url === src.url && (x.include || '') === (src.include || '')).length > 1)
-    out.push(`${id}: another page already reads this address`);
+    out.push(`${id}: this address is already watched`);
   return out;
 }
 const sourcesProblems = d => (d.sources || []).flatMap(x => sourceProblems(x, d.sources));
 
 function healthOf(src) {
   const h = health[src.id];
-  if (src.active === false) return { cls: 'pill closed', text: 'paused' };
-  if (!h) return { cls: 'pill upcoming', text: 'not checked yet' };
-  if (h.failStreak >= 3) return { cls: 'pill bad-pill', text: `failing ${h.failStreak}× in a row` };
-  if (h.failStreak > 0) return { cls: 'pill upcoming', text: `failed last check` };
-  return { cls: 'pill open', text: 'ok' };
+  if (src.active === false) return { cls: 'tag off', text: 'paused' };
+  if (!h) return { cls: 'tag warn', text: 'not checked yet' };
+  if (h.failStreak >= 3) return { cls: 'tag bad', text: `not working (${h.failStreak} checks)` };
+  if (h.failStreak > 0) return { cls: 'tag warn', text: 'failed last check' };
+  return { cls: 'tag ok', text: 'working' };
 }
 
 function renderSources() {
   const q = $('srcSearch').value.trim().toLowerCase(), f = $('srcFilter').value;
   const box = $('srcList'); box.replaceChildren();
   const all = sources.sources || [];
-  const failing = all.filter(x => x.active !== false && (health[x.id]?.failStreak || 0) > 0);
-  $('srcSummary').textContent = `${all.length} pages · ${all.filter(x => x.active === false).length} paused · ` +
-    `${failing.length} failing · ${(sources.manual_checks || []).length} checked by hand (see Review queue)`;
+  const failing = all.filter(x => x.active !== false && (health[x.id]?.failStreak || 0) >= 3);
+  $('countSources').textContent = failing.length || '';
+  $('srcSummary').textContent = `${all.length} websites · ${failing.length} not working · ${all.filter(x => x.active === false).length} paused`;
   const items = all.filter(x => {
-    if (f === 'problems' && !failing.includes(x)) return false;
+    if (f === 'problems' && !(x.active !== false && (health[x.id]?.failStreak || 0) > 0)) return false;
     if (f === 'paused' && x.active !== false) return false;
     if ((f === 'central' || f === 'state') && (x.group || 'central') !== f) return false;
     return !q || [x.id, x.name, x.state, x.url].some(v => (v || '').toLowerCase().includes(q));
-  });
-  if (!items.length) box.append(el('p', 'muted', 'No pages match.'));
+  }).sort((a, b) => (health[b.id]?.failStreak || 0) - (health[a.id]?.failStreak || 0));
+  if (!items.length) box.append(el('p', 'muted', 'Nothing matches.'));
   for (const x of items) {
     const h = health[x.id] || {}, st = healthOf(x);
-    const card = el('div', 'card row');
-    const body = el('div', 'grow');
-    const top = el('div'); top.append(el('b', null, x.name), ' ', el('span', st.cls, st.text));
-    if (x.kind === 'json') top.append(' ', el('span', 'pill', 'data address'));
-    if (x.insecureTls) top.append(' ', el('span', 'pill', 'broken certificate'));
-    body.append(top);
-    const facts = [x.id, x.group === 'state' ? x.state : 'central'];
-    if (h.lastOk) facts.push(`last ok ${h.lastOk}`);
-    if (h.links !== undefined) facts.push(`${h.links} links`);
-    if (h.lastNew) facts.push(`last new ${h.lastNew}`);
-    body.append(el('div', 'muted', facts.join(' · ')));
-    if (h.lastError && h.failStreak) body.append(el('div', 'bad', h.lastError));
-    const edit = el('button', null, 'Edit'); edit.onclick = () => openSourceForm(x.id);
-    const page = x.kind === 'json' ? null : link(x.url, 'Page');
-    card.append(body); if (page) card.append(page); card.append(edit);
+    const card = el('div', 'card');
+    const top = el('div', 'row'); top.append(el('h3', 'grow', x.name), el('span', st.cls, st.text));
+    card.append(top);
+    const facts = [x.group === 'state' ? x.state : 'Central govt'];
+    if (h.lastOk) facts.push(`last worked ${fmtDate(h.lastOk)}`);
+    if (h.lastNew) facts.push(`last new document ${fmtDate(h.lastNew)}`);
+    card.append(el('div', 'muted small', facts.join(' · ')));
+    if (h.lastError && h.failStreak) card.append(el('div', 'bad small', `Problem: ${h.lastError}`));
+    const row = el('div', 'row'); row.style.marginTop = '8px';
+    const edit = el('button', null, 'Change'); edit.onclick = () => openSourceForm(x.id);
+    row.append(edit);
+    if (x.kind !== 'json') { const page = link(x.url, 'Open website ↗'); page.className = 'btn'; row.append(page); }
+    card.append(row);
     box.append(card);
   }
 }
@@ -799,11 +1066,11 @@ function renderSources() {
 function openSourceForm(id) {
   editingSource = id;
   const x = id ? sources.sources.find(s => s.id === id) : null;
-  $('srcFormTitle').textContent = x ? `Edit: ${x.name}` : 'Add a page';
+  $('srcFormTitle').textContent = x ? `Change: ${x.name}` : 'Add a website';
   $('s_remove').classList.toggle('hidden', !x);
   $('srcErrors').classList.add('hidden'); $('s_tryOut').classList.add('hidden');
   const v = (k, val) => { $(k).value = val ?? ''; };
-  v('s_id', x?.id); $('s_id').disabled = !!x;
+  v('s_id', x?.id); $('s_id').disabled = !!x; delete $('s_id').dataset.touched;
   v('s_name', x?.name); v('s_group', x?.group || 'state'); v('s_state', x?.state); v('s_url', x?.url);
   v('s_kind', x?.kind || 'links'); v('s_examIds', (x?.examIds || []).join(', '));
   v('s_include', x?.include); v('s_exclude', x?.exclude);
@@ -817,14 +1084,14 @@ function openSourceForm(id) {
   $('srcForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-/** The page definition as it will be saved. Keeps fields this form doesn't edit. */
+/** The website definition as it will be saved. Keeps fields this form doesn't edit. */
 function readSourceForm() {
   const old = editingSource ? sources.sources.find(s => s.id === editingSource) : null;
   const x = old ? JSON.parse(JSON.stringify(old)) : {};
   const t = id => $(id).value.trim();
   const put = (k, val) => { if (val === '' || val === undefined || val === null || val === false || (Array.isArray(val) && !val.length)) delete x[k]; else x[k] = val; };
   const parse = (id, what) => { if (!t(id)) return undefined; try { return JSON.parse(t(id)); } catch (_) { throw new Error(`${what}: not valid JSON`); } };
-  put('id', editingSource || t('s_id'));
+  put('id', editingSource || t('s_id') || slug(t('s_name')));
   put('name', t('s_name'));
   put('group', t('s_group'));
   put('state', t('s_group') === 'state' ? t('s_state') : '');
@@ -842,7 +1109,7 @@ function readSourceForm() {
 }
 
 function showSourceErrors(list) {
-  const box = $('srcErrors'); box.replaceChildren(...list.map(t => el('li', null, t)));
+  const box = $('srcErrors'); box.replaceChildren(el('b', null, 'Please fix:'), ...list.map(t => el('li', null, t)));
   box.classList.remove('hidden'); box.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
@@ -856,10 +1123,10 @@ async function saveSource() {
   try {
     sources = await commitJson(SOURCES, d => {
       const i = d.sources.findIndex(s => s.id === x.id);
-      if (editingSource) { if (i < 0) throw new Error('This page was removed by someone else.'); d.sources[i] = x; }
-      else { if (i >= 0) throw new Error('A page with this id already exists.'); d.sources.push(x); }
+      if (editingSource) { if (i < 0) throw new Error('Someone else removed this website. Tap Refresh.'); d.sources[i] = x; }
+      else { if (i >= 0) throw new Error('A website with this Id already exists.'); d.sources.push(x); }
     }, `feed-watch: ${editingSource ? 'edit' : 'add'} source ${x.id}`, formatSources, sourcesProblems);
-    toast('Saved. The watcher uses it from its next check (every 6 hours).');
+    toast('Saved. The computer uses it from its next check (within 6 hours).');
     $('srcForm').classList.add('hidden'); editingSource = null; renderSources();
   } catch (e) { showSourceErrors(String(e.message).split('\n')); }
   finally { $('s_save').disabled = false; }
@@ -867,7 +1134,7 @@ async function saveSource() {
 
 async function removeSource() {
   const id = editingSource;
-  if (!id || !confirm(`Stop watching "${id}" and remove it? To stop for a while, untick "Check this page" instead.`)) return;
+  if (!id || !confirm('Stop watching this website and remove it? To stop only for a while, untick "Check this website" instead.')) return;
   try {
     sources = await commitJson(SOURCES, d => { d.sources = d.sources.filter(s => s.id !== id); },
       `feed-watch: remove source ${id}`, formatSources, sourcesProblems);
@@ -889,7 +1156,7 @@ async function trySource() {
   const request = Math.random().toString(36).slice(2, 10);
   const started = Date.now();
   try {
-    out.textContent = 'Starting…';
+    out.textContent = 'Starting the test… (about a minute)';
     await gh(`/repos/${repo}/actions/workflows/feed-source-try.yml/dispatches`, { method: 'POST',
       body: JSON.stringify({ ref: 'main', inputs: { source: JSON.stringify(x), request } }) });
     let run = null;
@@ -897,10 +1164,10 @@ async function trySource() {
       await new Promise(r => setTimeout(r, 5000));
       const runs = (await gh(`/repos/${repo}/actions/workflows/feed-source-try.yml/runs?event=workflow_dispatch&per_page=10`)).workflow_runs;
       run = runs.find(r => (r.display_title || r.name || '').includes(request)) || run;
-      out.textContent = run ? `Reading the page… (${run.status})` : 'Waiting for GitHub to start it…';
+      out.textContent = run ? 'Reading the website…' : 'Waiting for GitHub to start the test…';
       if (run?.status === 'completed') break;
     }
-    if (!run || run.status !== 'completed') { out.textContent = 'Still running. '; out.append(run ? link(run.html_url, 'Open the run') : ''); return; }
+    if (!run || run.status !== 'completed') { out.textContent = 'Still running. '; out.append(run ? link(run.html_url, 'Open the test') : ''); return; }
     let text = '';
     try {
       const jobs = (await gh(`/repos/${repo}/actions/runs/${run.id}/jobs`)).jobs;
@@ -909,11 +1176,11 @@ async function trySource() {
       const notes = await gh(path).catch(() => fetch(`https://api.github.com${path}`).then(r => r.ok ? r.json() : []));
       text = (notes.find(a => a.title === 'Try result') || {}).message || '';
     } catch (_) {}
-    out.textContent = text || `Finished: ${run.conclusion}. `;
-    out.append('\n', link(run.html_url, 'Open the run'));
+    out.textContent = (run.conclusion === 'success' ? '✓ It works. ' : '✗ It does not work yet. ') + '\n\n' + (text || '');
+    out.append('\n', link(run.html_url, 'Open the test'));
   } catch (e) {
     out.textContent = e.status === 403
-      ? 'GitHub refused: the token needs "Actions: Read and write" to try a page.'
+      ? 'GitHub said no: your key needs "Actions: Read and write" to test a website.'
       : (e.message || String(e));
   } finally { btn.disabled = false; }
 }
@@ -926,10 +1193,10 @@ function link(href, text) {
   return a;
 }
 function show(tab) {
-  for (const s of ['queue', 'notices', 'edit', 'sources']) $(s).classList.toggle('hidden', s !== tab);
+  for (const s of ['queue', 'fix', 'notices', 'edit', 'sources']) $(s).classList.toggle('hidden', s !== tab);
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
 }
-function refreshViews() { renderStatus(); renderList(); renderSources(); renderQueue().catch(showErr); }
+function refreshViews() { renderStatus(); renderList(); renderFix(); renderSources(); renderQueue().catch(showErr); }
 
 async function start() {
   await loadFeed();
@@ -951,10 +1218,12 @@ async function start() {
 async function signIn() {
   repo = $('repo').value.trim(); token = $('token').value.trim();
   $('loginMsg').textContent = '';
-  if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) { $('loginMsg').textContent = 'Enter the repository and a token.'; return; }
+  if (!token) { $('loginMsg').textContent = 'Paste your key first.'; return; }
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { $('loginMsg').textContent = 'The project name is wrong. Ask the app owner.'; return; }
+  $('signin').disabled = true;
   try {
     const [user, r] = await Promise.all([gh('/user'), gh(`/repos/${repo}`)]);
-    if (!r.permissions?.push) throw new Error('This GitHub account has no write access to the repository.');
+    if (!r.permissions?.push) throw new Error('Your GitHub account is not added to the project yet. Ask the app owner to add you.');
     localStorage.setItem('ek_remember', $('remember').checked ? '1' : '0');
     store().setItem('ek_repo', repo); store().setItem('ek_token', token);
     $('who').textContent = `Signed in as ${user.login}`;
@@ -962,8 +1231,10 @@ async function signIn() {
     await start();
   } catch (e) {
     token = '';
-    $('loginMsg').textContent = e.status === 401 ? 'The token is not valid or has expired.' : e.message;
-  }
+    $('loginMsg').textContent = e.status === 401 ? 'This key is not valid or has expired. Make a new one (steps above).'
+      : e.status === 404 ? 'The key can\'t see the project. When making the key, pick the ExamKit project under "Only select repositories".'
+      : e.message;
+  } finally { $('signin').disabled = false; }
 }
 
 function signOut() {
@@ -977,13 +1248,13 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
 $('signin').onclick = signIn;
 $('token').addEventListener('keydown', e => { if (e.key === 'Enter') signIn(); });
 $('signout').onclick = signOut;
-$('addNew').onclick = () => openForm(null);
 $('save').onclick = save;
 $('cancel').onclick = () => show(editing ? 'notices' : 'queue');
 $('remove').onclick = removeNotice;
 $('search').oninput = renderList;
 $('filter').onchange = renderList;
 $('f_id').addEventListener('input', () => { $('f_id').dataset.touched = '1'; });
+$('f_updates').addEventListener('change', kindChanged);
 $('srcSearch').oninput = renderSources;
 $('srcFilter').onchange = renderSources;
 $('srcAdd').onclick = () => openSourceForm(null);
@@ -992,10 +1263,6 @@ $('s_try').onclick = trySource;
 $('s_remove').onclick = removeSource;
 $('s_cancel').onclick = () => { $('srcForm').classList.add('hidden'); editingSource = null; };
 $('s_kind').onchange = () => $('s_jsonBox').classList.toggle('hidden', $('s_kind').value !== 'json');
-for (const g of GOALS) {
-  const l = el('label'); const c = el('input'); c.type = 'checkbox'; c.value = g; c.className = 'sgoal';
-  l.append(c, g); $('s_goals').append(l);
-}
 buildFormChrome();
 
 $('repo').value = store().getItem('ek_repo') || localStorage.getItem('ek_repo') || guessRepo() || 'Vicky91661/examkit';

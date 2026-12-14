@@ -17,14 +17,17 @@ Nothing goes from a website to phones without a person reading the official docu
 
 ## Admin page (the usual way to review and add)
 
-`pages/admin.html` is published with the feed at `https://<owner>.github.io/<repo>/admin.html`. It works on a phone or a computer and does everything below without editing JSON by hand:
+`pages/admin.html` is published with the feed at `https://<owner>.github.io/<repo>/admin.html`. It is written for people who are not technical, works on a phone, and does everything below without editing JSON:
 
-- **Review queue**: the open "New official notices" issues, link by link. **Add to feed** opens the form with the document link filled in; **Not needed** ticks the link off; close the issue when all are done. Below it, the sites that must be checked by hand (`manual_checks`).
-- **All notices**: search, check and correct any notice, or remove it.
-- **Add a notice**: for anything the watcher missed.
-- **Sources**: the official pages the watcher reads, with their health (last successful check, failures in a row, links found, last new link). Add, edit, pause or remove a page; **Try** runs the watcher on the form's definition (the "Try a notice source" workflow, about a minute) and shows what it finds, before you save.
+- **New to check**: the new documents the watcher found, one by one. **Open the document**, then **Add to app** (opens the form with the link, the page's goals and state filled in) or **Not needed**. When every link of a watcher issue is done, the issue closes by itself. Below: the websites to check by hand (`manual_checks`).
+- **Fix apply links**: open jobs whose `applyUrl` is missing, a PDF, or a site's home page, with the steps to find the registration / apply page and a **Test the link** button. Saving changes only that link.
+- **All jobs & notices**: search, check and change any notice, or remove it.
+- **Add new**: a step-by-step form (document → what it is about → exam and title → dates → job details → apply link). Technical fields (the notice id, the exam preset, "don't use in tracker") are under **More options**; the id is made from the exam name. Age limits are entered as minimum/maximum age on a date and saved as the `age` rule (other `age` fields, such as relaxations, are kept).
+- **Websites we watch**: the watched pages with their health, add / change / pause / remove, and **Test this website** (the "Try a notice source" workflow). Patterns, JSON reading and headers are under **Technical settings**.
 
-Saving checks the same rules as `check_feed.py` and the app's parser (plus: the apply link must be on a trusted host, dates in order, no duplicate id or document), raises `version`, sets `updated`, and commits `feed.json` to `main` under the admin's GitHub name. That push runs **Publish feed** as usual; the status bar shows when phones have the new version, or links to the run if it failed.
+The apply link is checked as it is typed: it must be https on a trusted host (`portals.json`), and a home page or PDF is flagged. If students really do start on such a page (a state single-sign-on page, for example), the admin ticks "I checked", which saves `"applyUrlChecked": true` in the job so it no longer appears under **Fix apply links**. The app ignores that field.
+
+Saving checks the same rules as `check_feed.py` and the app's parser (plus: dates in order, no duplicate id or document), raises `version`, sets `updated`, and commits `feed.json` to `main` under the admin's GitHub name. That push runs **Publish feed** as usual; the status bar says in plain words whether the app has the change yet.
 
 **Who is an admin**: anyone with write access to the repository (Settings → Collaborators). Each admin signs in with their own fine-grained personal access token limited to this repository, with Contents: read and write, Issues: read and write, Actions: read and write (Actions write is only needed for **Try**). The token stays in that browser. To remove an admin, remove their access or they revoke the token. Every change is a normal commit, so a mistake can be found in the history and reverted.
 
