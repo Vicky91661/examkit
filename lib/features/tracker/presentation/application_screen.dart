@@ -87,6 +87,7 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
   Future<void> _addFile() async {
     final l = context.l10n;
     final kind = await showModalBottomSheet<FileKind>(
+      useRootNavigator: true,
       context: context,
       showDragHandle: true,
       builder: (ctx) => SafeArea(

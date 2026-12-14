@@ -623,6 +623,7 @@ enum _Source { camera, gallery, pages, file }
 Future<({Uint8List bytes, String ext})?> pickDocument(BuildContext context) async {
   final l = context.l10n;
   final source = await showModalBottomSheet<_Source>(
+    useRootNavigator: true,
     context: context,
     builder: (ctx) => SafeArea(
       child: Column(mainAxisSize: MainAxisSize.min, children: [

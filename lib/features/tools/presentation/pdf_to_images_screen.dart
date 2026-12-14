@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 
+import '../../../app/theme.dart';
 import '../../../core/pdf/pdf_tools.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
@@ -59,37 +60,45 @@ class _PdfToImagesScreenState extends State<PdfToImagesScreen> {
     return Scaffold(
       appBar: AppBar(title: TitleWithSubtitle(l.toolPdfToImages, l.toolPdfToImagesSub)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
+          if (input == null) ...[
+            EmptyHint(icon: Icons.image_outlined, text: l.pdfToImagesHint),
+            const SizedBox(height: 16),
+          ] else ...[
+            Card(
+              child: RowTile(
+                leading: const TintTile(Icons.picture_as_pdf_outlined, tint: Tint.rose),
+                title: input.name,
+                extra: Text(AppFiles.sizeLabel(input.bytes.length), style: monoText(context)),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           OutlinedButton.icon(
             onPressed: _busy ? null : () async {
               final f = await pickPdf(context);
               if (f != null) setState(() { _in = f; _out = []; });
             },
-            icon: const Icon(Icons.folder_open_outlined),
+            icon: const Icon(Icons.upload_file_outlined),
             label: Text(input == null ? l.chooseAPdf : l.chooseAnotherPdf),
           ),
-          const SizedBox(height: 12),
-          if (input == null)
-            EmptyHint(icon: Icons.image_outlined, text: l.pdfToImagesHint)
-          else ...[
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.picture_as_pdf_outlined),
-              title: Text(input.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-              subtitle: Text(AppFiles.sizeLabel(input.bytes.length)),
-            ),
-            SegmentedButton<double>(
-              segments: [
-                ButtonSegment(value: 100, label: Text(l.qualitySmall)),
-                ButtonSegment(value: 150, label: Text(l.qualityNormal)),
-                ButtonSegment(value: 220, label: Text(l.qualitySharp)),
-              ],
-              selected: {_dpi},
-              onSelectionChanged: (s) => setState(() => _dpi = s.first),
-            ),
+          if (input != null) ...[
             const SizedBox(height: 16),
-            BusyButton(label: _status ?? l.convertToJpg, busy: _busy, onPressed: _run, icon: Icons.image_outlined),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: SegmentedButton<double>(
+                  segments: [
+                    ButtonSegment(value: 100, label: Text(l.qualitySmall)),
+                    ButtonSegment(value: 150, label: Text(l.qualityNormal)),
+                    ButtonSegment(value: 220, label: Text(l.qualitySharp)),
+                  ],
+                  selected: {_dpi},
+                  onSelectionChanged: (s) => setState(() => _dpi = s.first),
+                ),
+              ),
+            ),
           ],
           if (_out.isNotEmpty) ...[
             const SizedBox(height: 16),
@@ -99,11 +108,18 @@ class _PdfToImagesScreenState extends State<PdfToImagesScreen> {
               label: Text(l.shareAllImages(_out.length)),
             ),
             const SizedBox(height: 8),
-            for (var i = 0; i < _out.length; i++)
+            for (var i = 0; i < _out.length; i++) ...[
+              const SizedBox(height: 8),
               OutputCard(file: _out[i], title: l.pageN(i + 1), preview: _out[i].readAsBytesSync()),
+            ],
           ],
         ],
       ),
+      bottomNavigationBar: input == null
+          ? null
+          : BottomBar(
+              child: BusyButton(label: _status ?? l.convertToJpg, busy: _busy, onPressed: _run, icon: Icons.image_outlined),
+            ),
     );
   }
 }

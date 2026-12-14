@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
 
+import '../../../app/theme.dart';
 import '../../../core/imaging/image_pipeline.dart';
 import '../../../core/imaging/image_spec.dart';
 import '../../../core/storage/app_files.dart';
@@ -140,89 +141,134 @@ class _ResizeScreenState extends State<ResizeScreen> {
   Widget build(BuildContext context) {
     final num = [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))];
     final l = context.l10n;
+    final theme = Theme.of(context);
+    final src = _src;
+    InputDecoration box(String label) => InputDecoration(labelText: label, border: const OutlineInputBorder());
     return Scaffold(
       appBar: AppBar(title: TitleWithSubtitle(l.toolResize, l.toolResizeSub)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
-          if (_src == null)
-            EmptyHint(icon: Icons.add_photo_alternate_outlined, text: l.pickPhotoToResize)
-          else
-            Row(children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: Image.memory(_src!, width: 72, height: 72, fit: BoxFit.cover, cacheWidth: 200),
-              ),
-              const SizedBox(width: 12),
-              Text('${l.originalInfo(_srcW, _srcH)}\n${AppFiles.sizeLabel(_src!.length)}'),
-            ]),
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: _pick,
-            icon: const Icon(Icons.photo_library_outlined),
-            label: Text(_src == null ? l.pickPhoto : l.changePhoto),
-          ),
-          const SizedBox(height: 16),
-          SegmentedButton<bool>(
-            segments: [
-              ButtonSegment(value: false, label: Text(l.pixels)),
-              ButtonSegment(value: true, label: Text(l.centimetres)),
-            ],
-            selected: {_cm},
-            onSelectionChanged: (s) => setState(() => _cm = s.first),
-          ),
-          const SizedBox(height: 12),
-          Row(children: [
-            Expanded(child: TextField(controller: _w, inputFormatters: num,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: _cm ? l.widthCm : l.widthPx,
-                    border: const OutlineInputBorder()))),
-            const SizedBox(width: 12),
-            Expanded(child: TextField(controller: _h, inputFormatters: num,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: _cm ? l.heightCm : l.heightPx,
-                    border: const OutlineInputBorder()))),
-            if (_cm) ...[
-              const SizedBox(width: 12),
-              SizedBox(width: 80, child: TextField(controller: _dpi, inputFormatters: num,
-                  keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(labelText: 'DPI', border: OutlineInputBorder()))),
-            ],
-          ]),
-          if (!_cm)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(l.keepProportions),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Row(children: [
+                if (src == null)
+                  const TintTile(Icons.add_photo_alternate_outlined, tint: Tint.teal, size: 56)
+                else
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                    child: Image.memory(src, width: 56, height: 56, fit: BoxFit.cover, cacheWidth: 200),
+                  ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    if (src == null)
+                      Text(l.pickPhotoToResize,
+                          style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant))
+                    else
+                      Text('${l.originalInfo(_srcW, _srcH)} · ${AppFiles.sizeLabel(src.length)}',
+                          style: monoText(context)),
+                    const SizedBox(height: 8),
+                    SmallPillButton(
+                      icon: Icons.photo_library_outlined,
+                      label: src == null ? l.pickPhoto : l.changePhoto,
+                      onPressed: _pick,
+                    ),
+                  ]),
+                ),
+              ]),
             ),
-          const SizedBox(height: 12),
-          Row(children: [
-            Expanded(child: TextField(controller: _minKb, inputFormatters: num,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: l.minKb, border: const OutlineInputBorder()))),
-            const SizedBox(width: 12),
-            Expanded(child: TextField(controller: _maxKb, inputFormatters: num,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: l.maxKb, border: const OutlineInputBorder()))),
-          ]),
-          const SizedBox(height: 12),
-          DropdownButtonFormField<ImageProcess>(
-            initialValue: _process,
-            decoration: InputDecoration(labelText: l.thisIsA, border: const OutlineInputBorder()),
-            items: [
-              DropdownMenuItem(value: ImageProcess.none, child: Text(l.kindAnyPhoto)),
-              DropdownMenuItem(value: ImageProcess.photo, child: Text(l.kindPassport)),
-              DropdownMenuItem(value: ImageProcess.ink, child: Text(l.kindSignature)),
-            ],
-            onChanged: (v) => setState(() => _process = v ?? ImageProcess.none),
           ),
+          SectionHeader(l.thisIsA),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final (p, label) in [
+              (ImageProcess.none, l.kindAnyPhoto),
+              (ImageProcess.photo, l.kindPassport),
+              (ImageProcess.ink, l.kindSignature),
+            ])
+              ChoiceChip(
+                label: Text(label),
+                selected: _process == p,
+                onSelected: (_) => setState(() => _process = p),
+              ),
+          ]),
           const SizedBox(height: 16),
-          BusyButton(label: l.resizeButton, busy: _busy, onPressed: _src == null ? null : _run,
-              icon: Icons.photo_size_select_large),
-          const SizedBox(height: 16),
-          if (_out != null && _result != null)
-            OutputCard(file: _out!, title: l.resizedPhoto, checks: _result!.checks,
-                preview: _result!.bytes),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                SegmentedButton<bool>(
+                  segments: [
+                    ButtonSegment(value: false, label: Text(l.pixels)),
+                    ButtonSegment(value: true, label: Text(l.centimetres)),
+                  ],
+                  selected: {_cm},
+                  onSelectionChanged: (s) => setState(() => _cm = s.first),
+                ),
+                const SizedBox(height: 14),
+                Row(children: [
+                  Expanded(
+                    child: TextField(
+                        controller: _w,
+                        inputFormatters: num,
+                        keyboardType: TextInputType.number,
+                        decoration: box(_cm ? l.widthCm : l.widthPx)),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: TextField(
+                        controller: _h,
+                        inputFormatters: num,
+                        keyboardType: TextInputType.number,
+                        decoration: box(_cm ? l.heightCm : l.heightPx)),
+                  ),
+                  if (_cm) ...[
+                    const SizedBox(width: 12),
+                    SizedBox(
+                      width: 80,
+                      child: TextField(
+                          controller: _dpi,
+                          inputFormatters: num,
+                          keyboardType: TextInputType.number,
+                          decoration: box('DPI')),
+                    ),
+                  ],
+                ]),
+                if (!_cm)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(l.keepProportions,
+                        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                  ),
+                const SizedBox(height: 14),
+                Row(children: [
+                  Expanded(
+                    child: TextField(
+                        controller: _minKb, inputFormatters: num, keyboardType: TextInputType.number, decoration: box(l.minKb)),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: TextField(
+                        controller: _maxKb, inputFormatters: num, keyboardType: TextInputType.number, decoration: box(l.maxKb)),
+                  ),
+                ]),
+              ]),
+            ),
+          ),
+          if (_out != null && _result != null) ...[
+            const SizedBox(height: 16),
+            OutputCard(file: _out!, title: l.resizedPhoto, checks: _result!.checks, preview: _result!.bytes),
+          ],
         ],
+      ),
+      bottomNavigationBar: BottomBar(
+        child: BusyButton(
+          label: l.resizeButton,
+          busy: _busy,
+          onPressed: src == null ? null : _run,
+          icon: Icons.photo_size_select_large,
+        ),
       ),
     );
   }

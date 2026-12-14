@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:path/path.dart' as p;
 import 'package:pdfrx/pdfrx.dart';
 
+import '../../../app/theme.dart';
 import '../../../core/pdf/pdf_sign.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
@@ -135,7 +136,7 @@ class _SignPdfScreenState extends ConsumerState<SignPdfScreen> {
     final doc = _doc;
     final openButton = OutlinedButton.icon(
       onPressed: _busy ? null : _open,
-      icon: const Icon(Icons.folder_open_outlined),
+      icon: const Icon(Icons.upload_file_outlined),
       label: Text(doc == null ? l.openAPdf : l.openAnotherPdf),
     );
     final card = _signatureCard(context, sig, fromVault: _picked == null && vaultSig != null);
@@ -143,7 +144,7 @@ class _SignPdfScreenState extends ConsumerState<SignPdfScreen> {
       return Scaffold(
         appBar: AppBar(title: TitleWithSubtitle(l.toolSignPdf, l.toolSignPdfSub)),
         body: ListView(padding: const EdgeInsets.all(16), children: [
-          Text(l.signPdfHint, style: theme.textTheme.bodyMedium),
+          Text(l.signPdfHint, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
           const SizedBox(height: 12),
           card,
           const SizedBox(height: 12),
@@ -155,22 +156,21 @@ class _SignPdfScreenState extends ConsumerState<SignPdfScreen> {
     // The page sits outside the scrolling list, so dragging the signature
     // never scrolls the screen.
     return Scaffold(
-      appBar: AppBar(title: TitleWithSubtitle(l.toolSignPdf, l.toolSignPdfSub)),
-      body: Column(children: [
-        Row(children: [
-          IconButton(
-            icon: const Icon(Icons.chevron_left),
-            onPressed: _page > 0 ? () => setState(() => _page--) : null,
-          ),
-          Expanded(
-            child: Text(l.signPdfPageOf(_page + 1, doc.pages.length),
-                textAlign: TextAlign.center, style: theme.textTheme.titleSmall),
-          ),
-          IconButton(
-            icon: const Icon(Icons.chevron_right),
-            onPressed: _page < doc.pages.length - 1 ? () => setState(() => _page++) : null,
+      appBar: AppBar(
+        // Square while the navy page bar continues below it.
+        shape: const RoundedRectangleBorder(),
+        title: TitleWithSubtitle(l.toolSignPdf, l.toolSignPdfSub),
+      ),
+      body: SeamlessTop(
+        child: Column(children: [
+        HeaderBand(children: [
+          PageNavBar(
+            label: l.signPdfPageOf(_page + 1, doc.pages.length),
+            onPrev: _page > 0 ? () => setState(() => _page--) : null,
+            onNext: _page < doc.pages.length - 1 ? () => setState(() => _page++) : null,
           ),
         ]),
+        const SizedBox(height: 8),
         SizedBox(
           height: MediaQuery.sizeOf(context).height * 0.45,
           child: Center(child: _pageView(doc, sig)),
@@ -178,13 +178,9 @@ class _SignPdfScreenState extends ConsumerState<SignPdfScreen> {
         Expanded(
           child: ListView(padding: const EdgeInsets.all(16), children: [
             if (sig != null) _pageControls(context),
-            Text(l.signPdfSignedPages(_spots.length), style: theme.textTheme.bodySmall),
-            const SizedBox(height: 12),
-            BusyButton(
-              label: l.signPdfSave,
-              busy: _busy,
-              icon: Icons.save_outlined,
-              onPressed: sig == null ? null : () => _save(sig),
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(l.signPdfSignedPages(_spots.length), textAlign: TextAlign.center, style: monoText(context)),
             ),
             if (_out != null) ...[
               const SizedBox(height: 12),
@@ -196,7 +192,16 @@ class _SignPdfScreenState extends ConsumerState<SignPdfScreen> {
             openButton,
           ]),
         ),
-      ]),
+        ]),
+      ),
+      bottomNavigationBar: BottomBar(
+        child: BusyButton(
+          label: l.signPdfSave,
+          busy: _busy,
+          icon: Icons.save_outlined,
+          onPressed: sig == null ? null : () => _save(sig),
+        ),
+      ),
     );
   }
 

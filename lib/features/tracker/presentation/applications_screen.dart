@@ -40,6 +40,7 @@ class ApplicationsScreen extends ConsumerWidget {
     final exams = await ref.read(examListProvider.future);
     if (!context.mounted) return;
     final picked = await showModalBottomSheet<Object>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       showDragHandle: true,

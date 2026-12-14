@@ -103,6 +103,7 @@ Future<List<InputFile>> pickFiles(BuildContext context, List<String> extensions)
 /// Asks camera or gallery, returns the picked image bytes and extension.
 Future<({Uint8List bytes, String ext})?> pickImage(BuildContext context) async {
   final source = await showModalBottomSheet<ImageSource>(
+    useRootNavigator: true,
     context: context,
     builder: (ctx) => SafeArea(
       child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -425,7 +426,8 @@ class SectionHeader extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         Expanded(child: Text(title, style: theme.textTheme.titleLarge)),
-        if (action == null && trailing != null) trailing!,
+        // Flexible, so a long note can never squeeze the title away.
+        if (action == null && trailing != null) Flexible(child: trailing!),
         if (action != null)
           TextButton(
             onPressed: onAction,

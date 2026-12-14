@@ -232,6 +232,7 @@ class _PhotoMakerScreenState extends ConsumerState<PhotoMakerScreen> {
   Future<void> _showResult(File f, Uint8List bytes, {required bool plain}) async {
     final l = context.l10n;
     await showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
@@ -278,18 +279,26 @@ class _PhotoMakerScreenState extends ConsumerState<PhotoMakerScreen> {
       length: 4,
       child: Scaffold(
         appBar: AppBar(
+          // Square while the navy crop window continues below it.
+          shape: photo == null ? null : const RoundedRectangleBorder(),
           title: TitleWithSubtitle(l.toolPhotoMaker, l.toolPhotoMakerSub),
           actions: [
             if (photo != null)
-              IconButton(
-                tooltip: l.changePhoto,
-                onPressed: _loading ? null : _pick,
+              HeaderIconButton(
                 icon: const Icon(Icons.photo_library_outlined),
+                tooltip: l.changePhoto,
+                onPressed: _loading ? () {} : _pick,
               ),
+            const SizedBox(width: 8),
           ],
           bottom: photo == null
               ? null
-              : TabBar(tabs: [
+              : TabBar(
+                  indicatorWeight: 3,
+                  // Scrolls rather than cut "Background" and longer translations.
+                  isScrollable: true,
+                  tabAlignment: TabAlignment.center,
+                  tabs: [
                   Tab(text: l.makerTabCrop),
                   Tab(text: l.makerTabAdjust),
                   Tab(text: l.makerTabBackground),
@@ -298,25 +307,25 @@ class _PhotoMakerScreenState extends ConsumerState<PhotoMakerScreen> {
         ),
         body: photo == null
             ? _empty(l, vaultPhoto)
-            : Column(children: [
-                _frame(),
-                if (_finding) const LinearProgressIndicator(),
-                Expanded(
-                  child: TabBarView(children: [_cropTab(l), _adjustTab(l), _backgroundTab(l), _extrasTab(l)]),
-                ),
-                SafeArea(
-                  top: false,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                    child: BusyButton(
-                      label: l.createPhoto,
-                      busy: _making,
-                      icon: Icons.check_circle_outline,
-                      onPressed: _finding ? null : _make,
-                    ),
+            : SeamlessTop(
+                child: Column(children: [
+                  _frame(),
+                  if (_finding) const LinearProgressIndicator(),
+                  Expanded(
+                    child: TabBarView(children: [_cropTab(l), _adjustTab(l), _backgroundTab(l), _extrasTab(l)]),
                   ),
+                ]),
+              ),
+        bottomNavigationBar: photo == null
+            ? null
+            : BottomBar(
+                child: BusyButton(
+                  label: l.createPhoto,
+                  busy: _making,
+                  icon: Icons.check_circle_outline,
+                  onPressed: _finding ? null : _make,
                 ),
-              ]),
+              ),
       ),
     );
   }
@@ -327,21 +336,22 @@ class _PhotoMakerScreenState extends ConsumerState<PhotoMakerScreen> {
         const SizedBox(height: 16),
         if (_loading)
           const Center(child: CircularProgressIndicator())
-        else ...[
-          FilledButton.icon(
-            onPressed: _pick,
-            icon: const Icon(Icons.photo_library_outlined),
-            label: Text(l.pickPhoto),
-          ),
-          if (vaultPhoto != null) ...[
-            const SizedBox(height: 8),
-            OutlinedButton.icon(
-              onPressed: () => _load(vaultPhoto),
-              icon: const Icon(Icons.inventory_2_outlined),
-              label: Text(l.vaultPhoto),
+        else
+          GroupCard(children: [
+            if (vaultPhoto != null)
+              RowTile(
+                leading: const TintTile(Icons.inventory_2_outlined, tint: Tint.green),
+                title: l.vaultPhoto,
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _load(vaultPhoto),
+              ),
+            RowTile(
+              leading: const TintTile(Icons.photo_library_outlined, tint: Tint.blue),
+              title: l.pickPhoto,
+              trailing: const Icon(Icons.chevron_right),
+              onTap: _pick,
             ),
-          ],
-        ],
+          ]),
       ]);
 
   /// The crop window: the photo is dragged and pinched under a fixed frame.
@@ -349,8 +359,11 @@ class _PhotoMakerScreenState extends ConsumerState<PhotoMakerScreen> {
     final theme = Theme.of(context);
     final preview = _preview;
     return Container(
-      color: theme.brightness == Brightness.dark ? Colors.black : AppColors.navyDeep,
-      padding: const EdgeInsets.symmetric(vertical: 16),
+      decoration: BoxDecoration(
+        color: theme.appBarTheme.backgroundColor ?? AppColors.navy,
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(AppRadius.xl)),
+      ),
+      padding: const EdgeInsets.fromLTRB(0, 8, 0, 20),
       height: MediaQuery.sizeOf(context).height * 0.38,
       child: LayoutBuilder(builder: (context, box) {
         final fh = box.maxHeight, fw = fh * _aspect;

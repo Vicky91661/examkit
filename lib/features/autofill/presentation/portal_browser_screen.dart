@@ -214,6 +214,7 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
     if (prefs.getBool('fillIntroSeen') ?? false) return;
     if (!mounted) return;
     await showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       showDragHandle: true,
       builder: (ctx) {
@@ -331,6 +332,7 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
     final items = _pending.values.toList();
     final chosen = {for (var i = 0; i < items.length; i++) i};
     final ok = await showModalBottomSheet<bool>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
@@ -390,6 +392,7 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
     final l = context.l10n;
     final theme = Theme.of(context);
     await showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
@@ -473,6 +476,7 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
     if (!mounted) return const [];
 
     final choice = await showModalBottomSheet<Object>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
@@ -558,6 +562,7 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
 
   void _openCopyPanel() {
     showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       showDragHandle: true,

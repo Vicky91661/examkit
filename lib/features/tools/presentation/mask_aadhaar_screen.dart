@@ -112,23 +112,34 @@ class _MaskAadhaarScreenState extends ConsumerState<MaskAadhaarScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final theme = Theme.of(context);
     final pages = _pages;
     final hasVault = ref.watch(vaultProvider).value?.primary(DocType.aadhaar) != null;
     final sources = Wrap(spacing: 8, runSpacing: 8, children: [
-      FilledButton.tonalIcon(
-          onPressed: _finding ? null : _pickPhoto,
-          icon: const Icon(Icons.photo_outlined),
-          label: Text(l.maskPickPhoto)),
-      FilledButton.tonalIcon(
-          onPressed: _finding ? null : _pickPdf,
-          icon: const Icon(Icons.picture_as_pdf_outlined),
-          label: Text(l.maskPickPdf)),
+      SmallPillButton(icon: Icons.photo_outlined, label: l.maskPickPhoto, onPressed: _finding ? null : _pickPhoto),
+      SmallPillButton(icon: Icons.picture_as_pdf_outlined, label: l.maskPickPdf, onPressed: _finding ? null : _pickPdf),
       if (hasVault)
-        FilledButton.tonalIcon(
-            onPressed: _finding ? null : _fromVault,
-            icon: const Icon(Icons.inventory_2_outlined),
-            label: Text(l.maskFromVault)),
+        SmallPillButton(icon: Icons.inventory_2_outlined, label: l.maskFromVault, onPressed: _finding ? null : _fromVault),
+    ]);
+    final sourceRows = GroupCard(children: [
+      if (hasVault)
+        RowTile(
+          leading: const TintTile(Icons.inventory_2_outlined, tint: Tint.green),
+          title: l.maskFromVault,
+          trailing: const Icon(Icons.chevron_right),
+          onTap: _finding ? null : _fromVault,
+        ),
+      RowTile(
+        leading: const TintTile(Icons.photo_outlined, tint: Tint.blue),
+        title: l.maskPickPhoto,
+        trailing: const Icon(Icons.chevron_right),
+        onTap: _finding ? null : _pickPhoto,
+      ),
+      RowTile(
+        leading: const TintTile(Icons.picture_as_pdf_outlined, tint: Tint.rose),
+        title: l.maskPickPdf,
+        trailing: const Icon(Icons.chevron_right),
+        onTap: _finding ? null : _pickPdf,
+      ),
     ]);
 
     if (pages == null) {
@@ -137,7 +148,7 @@ class _MaskAadhaarScreenState extends ConsumerState<MaskAadhaarScreen> {
         body: ListView(padding: const EdgeInsets.all(16), children: [
           EmptyHint(icon: Icons.privacy_tip_outlined, text: l.maskHint),
           const SizedBox(height: 16),
-          sources,
+          sourceRows,
           if (_finding) ...[
             const SizedBox(height: 24),
             const Center(child: CircularProgressIndicator()),
@@ -150,44 +161,48 @@ class _MaskAadhaarScreenState extends ConsumerState<MaskAadhaarScreen> {
 
     final total = pages.fold(0, (n, p) => n + p.boxes.length);
     return Scaffold(
-      appBar: AppBar(title: TitleWithSubtitle(l.toolMaskAadhaar, l.toolMaskAadhaarSub)),
-      body: Column(children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-          child: Text(total == 0 ? l.maskFoundNone : l.maskFound(total), style: theme.textTheme.bodyMedium),
-        ),
-        if (pages.length > 1)
-          Row(children: [
-            IconButton(
-                icon: const Icon(Icons.chevron_left),
-                onPressed: _page > 0 ? () => setState(() => _page--) : null),
-            Expanded(
-                child: Text(l.signPdfPageOf(_page + 1, pages.length),
-                    textAlign: TextAlign.center, style: theme.textTheme.titleSmall)),
-            IconButton(
-                icon: const Icon(Icons.chevron_right),
-                onPressed: _page < pages.length - 1 ? () => setState(() => _page++) : null),
-          ]),
+      appBar: AppBar(
+        // Square while the navy summary continues below it.
+        shape: const RoundedRectangleBorder(),
+        title: TitleWithSubtitle(l.toolMaskAadhaar, l.toolMaskAadhaarSub),
+      ),
+      body: SeamlessTop(
+        child: Column(children: [
+        HeaderBand(children: [
+          HeaderSubtitle(total == 0 ? l.maskFoundNone : l.maskFound(total)),
+          if (pages.length > 1) ...[
+            const SizedBox(height: 8),
+            PageNavBar(
+              label: l.signPdfPageOf(_page + 1, pages.length),
+              onPrev: _page > 0 ? () => setState(() => _page--) : null,
+              onNext: _page < pages.length - 1 ? () => setState(() => _page++) : null,
+            ),
+          ],
+        ]),
+        const SizedBox(height: 8),
+
         SizedBox(
           height: MediaQuery.sizeOf(context).height * 0.42,
           child: Center(child: _editor(pages[_page])),
         ),
         Expanded(
-          child: ListView(padding: const EdgeInsets.all(16), children: [
-            Text(l.maskEditHint, style: theme.textTheme.bodySmall),
-            const SizedBox(height: 4),
-            Text(l.maskQrNote, style: theme.textTheme.bodySmall),
-            const SizedBox(height: 12),
-            BusyButton(label: l.maskMake, busy: _busy, icon: Icons.privacy_tip_outlined, onPressed: _make),
+          child: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
             if (_out != null) ...[
-              const SizedBox(height: 12),
               OutputCard(file: _out!, title: l.toolMaskAadhaar),
+              const SizedBox(height: 12),
             ],
+            NoteBox(icon: Icons.touch_app_outlined, text: l.maskEditHint, tint: Tint.blue),
+            const SizedBox(height: 8),
+            NoteBox(icon: Icons.qr_code_2, text: l.maskQrNote),
             const SizedBox(height: 16),
             sources,
           ]),
         ),
-      ]),
+        ]),
+      ),
+      bottomNavigationBar: BottomBar(
+        child: BusyButton(label: l.maskMake, busy: _busy, icon: Icons.privacy_tip_outlined, onPressed: _make),
+      ),
     );
   }
 

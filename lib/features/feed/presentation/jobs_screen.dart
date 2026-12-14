@@ -341,6 +341,7 @@ Future<void> startApplication(BuildContext context, WidgetRef ref, Notice n, Exa
   final kit = exam == null || exam.uploads.isEmpty ? null : await latestKitFiles(exam.id);
   if (!context.mounted) return;
   final go = await showModalBottomSheet<bool>(
+    useRootNavigator: true,
     context: context,
     showDragHandle: true,
     isScrollControlled: true,

@@ -122,6 +122,7 @@ class _PhotoSheetScreenState extends ConsumerState<PhotoSheetScreen> {
     if (!mounted) return;
     if (made.isEmpty) return showSnack(context, l.printNoneMade);
     final chosen = await showModalBottomSheet<({File file, PhotoSize size})>(
+      useRootNavigator: true,
       context: context,
       showDragHandle: true,
       builder: (ctx) => SafeArea(

@@ -59,6 +59,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       final file = await ref.read(backupServiceProvider).export(pass);
       if (!mounted) return;
       await showModalBottomSheet<void>(
+        useRootNavigator: true,
         context: context,
         builder: (ctx) => SafeArea(
           child: Padding(

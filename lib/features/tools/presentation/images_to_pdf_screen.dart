@@ -148,8 +148,11 @@ class _ImagesToPdfScreenState extends State<ImagesToPdfScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final out = _out;
+    final editing = out == null && _pages.isNotEmpty;
     return Scaffold(
       appBar: AppBar(
+        // Square while the navy summary continues below it.
+        shape: editing ? const RoundedRectangleBorder() : null,
         title: TitleWithSubtitle(l.toolImagesToPdf, l.toolImagesToPdfSub),
         bottom: _busy
             ? const PreferredSize(preferredSize: Size.fromHeight(3), child: LinearProgressIndicator(minHeight: 3))
@@ -159,7 +162,7 @@ class _ImagesToPdfScreenState extends State<ImagesToPdfScreen> {
           ? _result(out)
           : _pages.isEmpty
               ? _empty()
-              : _editor(),
+              : SeamlessTop(child: _editor()),
       bottomNavigationBar: out == null && _pages.isNotEmpty
           ? BottomBar(
               child: Padding(
@@ -183,7 +186,7 @@ class _ImagesToPdfScreenState extends State<ImagesToPdfScreen> {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.document_scanner_outlined, size: 72, color: theme.colorScheme.primary),
+          const TintTile(Icons.document_scanner_outlined, tint: Tint.amber, size: 88),
           const SizedBox(height: 16),
           Text(l.addPagesHint, style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
           const SizedBox(height: 24),
@@ -221,11 +224,22 @@ class _ImagesToPdfScreenState extends State<ImagesToPdfScreen> {
   Widget _editor() {
     final l = context.l10n;
     final theme = Theme.of(context);
+    final total = _pages.fold<int>(0, (n, p) => n + p.out.bytes.length);
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      padding: const EdgeInsets.only(bottom: 24),
       children: [
-        Text(l.tapPageToEdit, style: theme.textTheme.bodySmall),
-        const SizedBox(height: 8),
+        HeaderBand(children: [
+          HeaderSummary('${l.pagesCount(_pages.length)} · ${l.pageSizeLabel(_size)} · ${AppFiles.sizeLabel(total)}'),
+        ]),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        SectionHeader('${l.toolImagesToPdf} (${_pages.length})'),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+          child: Text(l.tapPageToEdit,
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        ),
         ReorderableListView(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -244,21 +258,27 @@ class _ImagesToPdfScreenState extends State<ImagesToPdfScreen> {
                     child: Row(children: [
                       ReorderableDragStartListener(
                         index: i,
-                        child: const Padding(padding: EdgeInsets.all(8), child: Icon(Icons.drag_indicator)),
-                      ),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(6),
-                        child: Container(
-                          color: theme.colorScheme.surfaceContainerHighest,
-                          width: 64,
-                          height: 84,
-                          child: Image.memory(p.out.bytes, fit: BoxFit.contain, cacheWidth: 180, gaplessPlayback: true),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: Icon(Icons.drag_indicator, color: theme.colorScheme.onSurfaceVariant),
                         ),
+                      ),
+                      Container(
+                        width: 64,
+                        height: 84,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(AppRadius.sm),
+                          border: Border.all(color: theme.colorScheme.outlineVariant),
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: Image.memory(p.out.bytes, fit: BoxFit.contain, cacheWidth: 180, gaplessPlayback: true),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(l.pageN(i + 1), style: theme.textTheme.titleSmall),
+                          Text(AppFiles.sizeLabel(p.out.bytes.length), style: monoText(context)),
                           const SizedBox(height: 4),
                           Wrap(spacing: 6, runSpacing: 4, children: [
                             if (p.edit.corners != null) _tag(Icons.crop, l.cropTab),
@@ -275,6 +295,7 @@ class _ImagesToPdfScreenState extends State<ImagesToPdfScreen> {
                       IconButton(
                         tooltip: l.delete,
                         icon: const Icon(Icons.delete_outline),
+                        color: theme.colorScheme.error,
                         onPressed: _busy ? null : () => setState(() => _pages.remove(p)),
                       ),
                     ]),
@@ -301,49 +322,37 @@ class _ImagesToPdfScreenState extends State<ImagesToPdfScreen> {
             ),
           ),
         ]),
-        const SizedBox(height: 12),
+        SectionHeader(l.pdfSettings),
         Card(
-          clipBehavior: Clip.antiAlias,
-          child: ExpansionTile(
-            leading: const Icon(Icons.settings_outlined),
-            title: Text(l.pdfSettings),
-            subtitle: Text('${l.pageSizeLabel(_size)} · ${_name.text}.pdf', maxLines: 1, overflow: TextOverflow.ellipsis),
-            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            children: [
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               TextField(
                 controller: _name,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(labelText: l.fileName, border: const OutlineInputBorder(), suffixText: '.pdf'),
               ),
-              const SizedBox(height: 12),
-              DropdownButtonFormField<PageSize>(
-                initialValue: _size,
-                decoration: InputDecoration(labelText: l.pageSize, border: const OutlineInputBorder()),
-                items: [for (final s in PageSize.values) DropdownMenuItem(value: s, child: Text(l.pageSizeLabel(s)))],
-                onChanged: (v) => setState(() => _size = v ?? PageSize.a4),
-              ),
-            ],
+              const SizedBox(height: 14),
+              Text(l.pageSize, style: theme.textTheme.titleSmall),
+              const SizedBox(height: 8),
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final ps in PageSize.values)
+                  ChoiceChip(
+                    label: Text(l.pageSizeLabel(ps)),
+                    selected: _size == ps,
+                    onSelected: (_) => setState(() => _size = ps),
+                  ),
+              ]),
+            ]),
           ),
+        ),
+          ]),
         ),
       ],
     );
   }
 
-  Widget _tag(IconData icon, String text) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.secondaryContainer,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, size: 12, color: theme.colorScheme.onSecondaryContainer),
-        const SizedBox(width: 3),
-        Text(text, style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSecondaryContainer)),
-      ]),
-    );
-  }
+  Widget _tag(IconData icon, String text) => StatusChip(text, tint: Tint.blue);
 
   Widget _result(File out) {
     final l = context.l10n;

@@ -603,3 +603,33 @@ class HeaderSummary extends StatelessWidget {
         ]),
       );
 }
+
+/// "Page 2 of 5" with previous / next arrows, on the navy header band.
+class PageNavBar extends StatelessWidget {
+  const PageNavBar({super.key, required this.label, this.onPrev, this.onNext});
+  final String label;
+  final VoidCallback? onPrev;
+  final VoidCallback? onNext;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget arrow(IconData icon, VoidCallback? onTap) => IconButton(
+          onPressed: onTap,
+          icon: Icon(icon),
+          color: Colors.white,
+          disabledColor: Colors.white24,
+          style: IconButton.styleFrom(backgroundColor: AppColors.navyCard),
+        );
+    return Row(children: [
+      arrow(Icons.chevron_left, onPrev),
+      Expanded(
+        child: Text(
+          label,
+          textAlign: TextAlign.center,
+          style: monoText(context, color: Colors.white, size: 14),
+        ),
+      ),
+      arrow(Icons.chevron_right, onNext),
+    ]);
+  }
+}

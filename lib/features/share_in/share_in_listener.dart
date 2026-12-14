@@ -121,6 +121,7 @@ class _ShareInListenerState extends ConsumerState<ShareInListener> {
         (Icons.merge_type, l.mergeNPdfs(pdfs.length), () => context.push('/tools/merge', extra: pdfs)),
     ];
     final chosen = await showModalBottomSheet<VoidCallback>(
+      useRootNavigator: true,
       context: context,
       builder: (ctx) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -137,6 +138,7 @@ class _ShareInListenerState extends ConsumerState<ShareInListener> {
     // Exam upload sources must be images, so a PDF can only be a certificate.
     final types = DocType.values.where((t) => !pdf || !t.imageOnly);
     final type = await showModalBottomSheet<DocType>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       builder: (ctx) => SafeArea(

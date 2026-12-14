@@ -20,6 +20,7 @@ const _englishNames = {
 Future<void> showLanguagePicker(BuildContext context, WidgetRef ref) async {
   final current = ref.read(localeProvider)?.languageCode ?? '';
   final picked = await showModalBottomSheet<String>(
+    useRootNavigator: true,
     context: context,
     isScrollControlled: true,
     builder: (ctx) {
