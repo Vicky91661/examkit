@@ -16,10 +16,66 @@ import '../app/theme.dart';
 /// A file handed to a tool screen (picked, or shared in from another app).
 typedef InputFile = ({String name, Uint8List bytes});
 
-Future<InputFile?> pickPdf() async {
-  final f = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: ['pdf']);
-  if (f == null) return null;
-  return (name: f.name, bytes: await f.xFile.readAsBytes());
+Future<InputFile?> pickPdf(BuildContext context) async =>
+    (await pickFiles(context, const ['pdf'])).firstOrNull;
+
+/// Files picked with the system picker, read into memory. A file from
+/// Google Drive or another cloud downloads first; a "Getting the file"
+/// dialog shows while it does. Empty when cancelled; on failure a message
+/// is shown and the list is empty.
+Future<List<InputFile>> pickFiles(BuildContext context, List<String> extensions) async {
+  final nav = Navigator.of(context, rootNavigator: true);
+  final l = context.l10n;
+  var showing = false, chosen = false;
+  void close() {
+    if (showing) {
+      showing = false;
+      nav.pop();
+    }
+  }
+
+  try {
+    final files = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: extensions,
+      onFileLoading: (status) {
+        if (status == FilePickerStatus.picking) {
+          chosen = true;
+          if (!showing && context.mounted) {
+            showing = true;
+            showDialog<void>(
+              context: context,
+              useRootNavigator: true,
+              barrierDismissible: false,
+              builder: (ctx) => PopScope(
+                canPop: false,
+                child: AlertDialog(
+                  content: Row(children: [
+                    const CircularProgressIndicator(),
+                    const SizedBox(width: 20),
+                    Expanded(child: Text(l.fileDownloading)),
+                  ]),
+                ),
+              ),
+            );
+          }
+        } else {
+          close();
+        }
+      },
+    );
+    close();
+    final out = <InputFile>[];
+    for (final f in files) {
+      out.add((name: f.name, bytes: await f.xFile.readAsBytes()));
+    }
+    if (out.isEmpty && chosen && context.mounted) showSnack(context, l.sharedFileUnreadable);
+    return out;
+  } catch (_) {
+    close();
+    if (context.mounted) showSnack(context, l.sharedFileUnreadable);
+    return const [];
+  }
 }
 
 /// Asks camera or gallery, returns the picked image bytes and extension.

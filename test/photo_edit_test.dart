@@ -109,4 +109,13 @@ void main() {
     expect(withSig.width, 413);
     expect(withSig.height, 531 + (413 * 0.4).round());
   });
+
+  test('a small mask scales up smoothly, keeping inside and outside', () {
+    // 4×1: person on the left half.
+    final m = scaleMask(Uint8List.fromList([255, 255, 0, 0]), 4, 1, 16, 2);
+    expect(m[0], 255);
+    expect(m[15], 0);
+    expect(m[7], inExclusiveRange(0, 255)); // soft edge, not a hard step
+    expect(m.length, 32);
+  });
 }

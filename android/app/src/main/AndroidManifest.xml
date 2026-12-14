@@ -8,6 +8,7 @@
     <application
         android:label="ExamKit"
         android:allowBackup="false"
+        android:largeHeap="true"
         android:fullBackupContent="false"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
@@ -45,11 +46,12 @@
                 <data android:mimeType="image/*"/>
                 <data android:mimeType="application/pdf"/>
             </intent-filter>
-            <!-- "Open with ExamKit" for PDFs -->
+            <!-- "Open with ExamKit" for PDFs and photos -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:mimeType="application/pdf"/>
+                <data android:mimeType="image/*"/>
             </intent-filter>
         </activity>
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />

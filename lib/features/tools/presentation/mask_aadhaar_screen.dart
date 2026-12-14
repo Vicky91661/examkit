@@ -81,7 +81,7 @@ class _MaskAadhaarScreenState extends ConsumerState<MaskAadhaarScreen> {
   }
 
   Future<void> _pickPdf() async {
-    final f = await pickPdf();
+    final f = await pickPdf(context);
     if (f != null) await _load(f.bytes, isPdf: true);
   }
 

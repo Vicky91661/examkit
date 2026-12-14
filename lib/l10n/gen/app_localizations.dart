@@ -5301,6 +5301,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Make masked copy'**
   String get maskMake;
+
+  /// No description provided for @sharedFileUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this file. Save it to your phone first, then try again.'**
+  String get sharedFileUnreadable;
+
+  /// No description provided for @fileDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting the file… Files from Google Drive download first.'**
+  String get fileDownloading;
+
+  /// No description provided for @docChooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file (PDF or photo)'**
+  String get docChooseFile;
 }
 
 class _AppLocalizationsDelegate

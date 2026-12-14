@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +9,7 @@ import 'package:intl/intl.dart';
 import 'package:path/path.dart' as p;
 
 import '../../../core/imaging/face_check.dart';
+import '../../../core/imaging/readable_image.dart';
 import '../../../core/imaging/document_scan.dart';
 import '../../../core/imaging/image_pipeline.dart';
 import '../../../core/pdf/pdf_tools.dart';
@@ -548,7 +548,7 @@ Future<void> _confirmDelete(BuildContext context, WidgetRef ref, VaultDoc doc, S
   if (ok == true) await ref.read(vaultProvider.notifier).remove(doc);
 }
 
-enum _Source { camera, gallery, pages, pdf }
+enum _Source { camera, gallery, pages, file }
 
 /// A certificate as a photo, several photos joined into one PDF, or a PDF.
 Future<({Uint8List bytes, String ext})?> pickDocument(BuildContext context) async {
@@ -561,7 +561,7 @@ Future<({Uint8List bytes, String ext})?> pickDocument(BuildContext context) asyn
           (_Source.camera, Icons.photo_camera_outlined, l.takePhoto),
           (_Source.gallery, Icons.photo_library_outlined, l.chooseFromGallery),
           (_Source.pages, Icons.collections_outlined, l.docScanPages),
-          (_Source.pdf, Icons.picture_as_pdf_outlined, l.docChoosePdf),
+          (_Source.file, Icons.folder_open_outlined, l.docChooseFile),
         ])
           ListTile(
             leading: Icon(icon),
@@ -601,9 +601,14 @@ Future<({Uint8List bytes, String ext})?> pickDocument(BuildContext context) asyn
       if (scans == null) return null;
       final pages = [for (final b in scans) await applyPageEdit(b, PageEdit.none)];
       return (bytes: await PdfTools.imagesToPdf(pages), ext: '.pdf');
-    case _Source.pdf:
-      final files = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['pdf']);
-      if (files.isEmpty) return null;
-      return (bytes: await files.first.xFile.readAsBytes(), ext: '.pdf');
+    case _Source.file:
+      // PDFs and photos, from the phone, Google Drive or another cloud.
+      if (!context.mounted) return null;
+      final f = (await pickFiles(context, const ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'heic', 'heif'])).firstOrNull;
+      if (f == null) return null;
+      if (f.name.toLowerCase().endsWith('.pdf')) return (bytes: f.bytes, ext: '.pdf');
+      final image = await asReadableImage(f.bytes);
+      final ext = p.extension(f.name).toLowerCase();
+      return (bytes: image.bytes, ext: image.converted || ext.isEmpty ? '.jpg' : ext);
   }
 }

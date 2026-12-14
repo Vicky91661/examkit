@@ -59,17 +59,32 @@ img.Image _fit(img.Image im, int side) {
       : img.copyResize(im, height: side, interpolation: img.Interpolation.average);
 }
 
+/// Longest side of the copy sent to segmentation. Masks come back as one
+/// float per pixel per subject, so a full 1800 px photo would mean tens of
+/// MB copied between Android and Dart, enough to run a phone out of
+/// memory. The refined mask is scaled up to the photo afterwards.
+const segmentSide = 1024;
+
 /// The person in the photo as an alpha mask (255 = person) at the photo's
 /// full and preview sizes. ML Kit subject segmentation finds each subject
-/// at full resolution on the phone; the one under the [face] is kept and
-/// its edge refined. Null if no person was found.
+/// on the phone; the one under the [face] is kept and its edge refined.
+/// Null if no person was found.
 ///
 /// The model comes through Google Play services, downloaded once on first
 /// use, so this throws [SegmenterUnavailable] when that hasn't happened
 /// (offline) or the device doesn't support it.
 Future<({Uint8List full, Uint8List small})?> personMask(LoadedPhoto photo, {FaceBox? face}) async {
+  final source = photo.jpg;
+  final seg = await Isolate.run(() {
+    final im = _fit(img.decodeJpg(source)!, segmentSide);
+    final gray = Uint8List(im.width * im.height);
+    for (final px in im) {
+      gray[px.y * im.width + px.x] = (0.299 * px.r + 0.587 * px.g + 0.114 * px.b).round().clamp(0, 255);
+    }
+    return (jpg: img.encodeJpg(im, quality: 92), w: im.width, h: im.height, gray: gray);
+  });
   final tmp = File(p.join((await getTemporaryDirectory()).path, 'seg_${DateTime.now().microsecondsSinceEpoch}.jpg'));
-  await tmp.writeAsBytes(photo.jpg, flush: true);
+  await tmp.writeAsBytes(seg.jpg, flush: true);
   final segmenter = SubjectSegmenter(
     options: SubjectSegmenterOptions(
       enableForegroundBitmap: false,
@@ -90,23 +105,19 @@ Future<({Uint8List full, Uint8List small})?> personMask(LoadedPhoto photo, {Face
           (x: s.startX, y: s.startY, w: s.width, h: s.height, conf: s.confidenceMask!),
     ];
     final fg = res.foregroundConfidenceMask;
-    final (jpg, w, h, sw, sh) = (photo.jpg, photo.width, photo.height, photo.smallWidth, photo.smallHeight);
+    final (gw, gh, gray) = (seg.w, seg.h, seg.gray);
+    final (w, h, sw, sh) = (photo.width, photo.height, photo.smallWidth, photo.smallHeight);
     return Isolate.run(() {
-      final alpha = pickPerson(w, h, subjects, fg, face: face);
+      final alpha = pickPerson(gw, gh, subjects, fg, face: face);
       if (alpha == null) return null;
-      final im = img.decodeJpg(jpg)!;
-      final gray = Uint8List(w * h);
-      for (final px in im) {
-        gray[px.y * w + px.x] = (0.299 * px.r + 0.587 * px.g + 0.114 * px.b).round().clamp(0, 255);
-      }
-      final full = refineMask(alpha, gray, w, h);
+      final mask = refineMask(alpha, gray, gw, gh);
       // Nearly nothing marked as person: treat as not found.
       var on = 0;
-      for (final a in full) {
+      for (final a in mask) {
         if (a > 127) on++;
       }
-      if (on < full.length * 0.03) return null;
-      return (full: full, small: resizeMask(full, w, h, sw, sh));
+      if (on < mask.length * 0.03) return null;
+      return (full: scaleMask(mask, gw, gh, w, h), small: scaleMask(mask, gw, gh, sw, sh));
     });
   } finally {
     await segmenter.close();

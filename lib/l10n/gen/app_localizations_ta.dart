@@ -3064,4 +3064,15 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get maskMake => 'மறைக்கப்பட்ட நகலை உருவாக்கு';
+
+  @override
+  String get sharedFileUnreadable =>
+      'இந்தக் கோப்பைத் திறக்க முடியவில்லை. முதலில் ஃபோனில் சேமித்து, மீண்டும் முயலுங்கள்.';
+
+  @override
+  String get fileDownloading =>
+      'கோப்பைப் பெறுகிறது… Google Drive கோப்புகள் முதலில் பதிவிறக்கமாகும்.';
+
+  @override
+  String get docChooseFile => 'கோப்பைத் தேர்வு செய் (PDF அல்லது புகைப்படம்)';
 }

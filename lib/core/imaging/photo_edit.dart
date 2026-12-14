@@ -176,12 +176,17 @@ Float32List _keepLargest(Float32List alpha, int w, int h) {
     while (head < tail) {
       final i = queue[head++];
       final x = i % w;
-      for (final n in [if (x > 0) i - 1, if (x < w - 1) i + 1, if (i >= w) i - w, if (i + w < w * h) i + w]) {
+      void visit(int n) {
         if (label[n] == 0 && alpha[n] > 0.15) {
           label[n] = next;
           queue[tail++] = n;
         }
       }
+
+      if (x > 0) visit(i - 1);
+      if (x < w - 1) visit(i + 1);
+      if (i >= w) visit(i - w);
+      if (i + w < w * h) visit(i + w);
     }
     if (tail > bestSize) (bestSize, bestLabel) = (tail, next);
   }
@@ -249,13 +254,22 @@ Float32List boxMean(Float32List src, int w, int h, int r) {
   return out;
 }
 
-/// A mask of [w]×[h] resized to [nw]×[nh] (nearest is enough: it's smooth).
-Uint8List resizeMask(Uint8List mask, int w, int h, int nw, int nh) {
+/// A mask of [w]×[h] scaled to [nw]×[nh] with bilinear filtering, so an
+/// edge stays smooth when a small mask is enlarged.
+Uint8List scaleMask(Uint8List mask, int w, int h, int nw, int nh) {
+  if (w == nw && h == nh) return mask;
   final out = Uint8List(nw * nh);
   for (var y = 0; y < nh; y++) {
-    final sy = math.min(h - 1, (y * h / nh).floor());
+    final fy = ((y + 0.5) * h / nh - 0.5).clamp(0.0, h - 1.0);
+    final y0 = fy.floor(), y1 = math.min(y0 + 1, h - 1);
+    final ty = fy - y0;
     for (var x = 0; x < nw; x++) {
-      out[y * nw + x] = mask[sy * w + math.min(w - 1, (x * w / nw).floor())];
+      final fx = ((x + 0.5) * w / nw - 0.5).clamp(0.0, w - 1.0);
+      final x0 = fx.floor(), x1 = math.min(x0 + 1, w - 1);
+      final tx = fx - x0;
+      final top = mask[y0 * w + x0] * (1 - tx) + mask[y0 * w + x1] * tx;
+      final bottom = mask[y1 * w + x0] * (1 - tx) + mask[y1 * w + x1] * tx;
+      out[y * nw + x] = (top * (1 - ty) + bottom * ty).round();
     }
   }
   return out;

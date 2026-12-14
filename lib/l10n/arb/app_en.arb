@@ -1544,5 +1544,8 @@
   },
   "maskEditHint": "Drag on the picture to add a black box. Tap a box to remove it.",
   "maskQrNote": "The QR code is not hidden. On older Aadhaar cards it holds the full number, so cover it too if you are unsure.",
-  "maskMake": "Make masked copy"
+  "maskMake": "Make masked copy",
+  "sharedFileUnreadable": "Could not open this file. Save it to your phone first, then try again.",
+  "fileDownloading": "Getting the file… Files from Google Drive download first.",
+  "docChooseFile": "Choose a file (PDF or photo)"
 }

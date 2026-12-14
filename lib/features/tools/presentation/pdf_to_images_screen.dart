@@ -62,7 +62,7 @@ class _PdfToImagesScreenState extends State<PdfToImagesScreen> {
         children: [
           OutlinedButton.icon(
             onPressed: _busy ? null : () async {
-              final f = await pickPdf();
+              final f = await pickPdf(context);
               if (f != null) setState(() { _in = f; _out = []; });
             },
             icon: const Icon(Icons.folder_open_outlined),

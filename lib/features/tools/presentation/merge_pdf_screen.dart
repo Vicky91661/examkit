@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/pdf/pdf_tools.dart';
@@ -39,10 +38,8 @@ class _MergePdfScreenState extends State<MergePdfScreen> {
   }
 
   Future<void> _add() async {
-    final files = await FilePicker.pickFiles(
-        type: FileType.custom, allowedExtensions: ['pdf']);
-    if (files.isEmpty) return;
-    await _addAll([for (final f in files) (name: f.name, bytes: await f.xFile.readAsBytes())]);
+    final files = await pickFiles(context, const ['pdf']);
+    if (files.isNotEmpty) await _addAll(files);
   }
 
   Future<void> _addAll(List<InputFile> files) async {

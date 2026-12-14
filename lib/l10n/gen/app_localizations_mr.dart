@@ -3027,4 +3027,15 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get maskMake => 'मास्क्ड प्रत बनवा';
+
+  @override
+  String get sharedFileUnreadable =>
+      'ही फाइल उघडता आली नाही. आधी ती फोनमध्ये सेव्ह करा, मग पुन्हा प्रयत्न करा.';
+
+  @override
+  String get fileDownloading =>
+      'फाइल आणत आहे… Google Drive मधील फाइल्स आधी डाउनलोड होतात.';
+
+  @override
+  String get docChooseFile => 'फाइल निवडा (PDF किंवा फोटो)';
 }

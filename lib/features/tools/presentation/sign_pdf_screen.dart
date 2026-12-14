@@ -57,7 +57,7 @@ class _SignPdfScreenState extends ConsumerState<SignPdfScreen> {
   }
 
   Future<void> _open() async {
-    final f = await pickPdf();
+    final f = await pickPdf(context);
     if (f != null) await _openFile(f);
   }
 

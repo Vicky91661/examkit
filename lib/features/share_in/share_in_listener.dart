@@ -1,18 +1,28 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path/path.dart' as p;
-import 'package:receive_sharing_intent/receive_sharing_intent.dart';
+import 'package:flutter/services.dart';
 
+import '../../core/imaging/readable_image.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/labels.dart';
 import '../../shared/widgets.dart';
 import '../vault/data/vault_doc.dart';
 import '../vault/data/vault_repository.dart';
+
+enum SharedKind { pdf, image, other }
+
+/// What a shared file is, from its type or else its name.
+SharedKind sharedKind(String name, String? mime) {
+  final m = (mime ?? '').toLowerCase(), n = name.toLowerCase();
+  if (m == 'application/pdf' || n.endsWith('.pdf')) return SharedKind.pdf;
+  if (m.startsWith('image/') || RegExp(r'\.(jpe?g|png|webp|heic|heif|gif|bmp)$').hasMatch(n)) return SharedKind.image;
+  return SharedKind.other;
+}
 
 /// Receives photos and PDFs shared into the app (WhatsApp, Gallery, Files,
 /// "Open with") and asks what to do with them. Android only for now; iOS
@@ -26,43 +36,53 @@ class ShareInListener extends ConsumerStatefulWidget {
 }
 
 class _ShareInListenerState extends ConsumerState<ShareInListener> {
-  StreamSubscription<List<SharedMediaFile>>? _sub;
+  /// Files shared in or opened with the app. Android copies each one into
+  /// the cache first (see MainActivity), so here they are plain files.
+  static const _channel = MethodChannel('examkit/share');
 
   @override
   void initState() {
     super.initState();
     if (!Platform.isAndroid) return;
-    final intent = ReceiveSharingIntent.instance;
-    _sub = intent.getMediaStream().listen(_handle, onError: (_) {});
-    intent.getInitialMedia().then(_handle);
+    _channel.setMethodCallHandler((call) async {
+      if (call.method == 'shared') await _handle(call.arguments as List?);
+    });
+    _channel.invokeMethod<List>('ready').then(_handle, onError: (_) {});
   }
 
   @override
   void dispose() {
-    _sub?.cancel();
+    if (Platform.isAndroid) _channel.setMethodCallHandler(null);
     super.dispose();
   }
 
-  bool _isPdf(SharedMediaFile f) =>
-      f.mimeType == 'application/pdf' || f.path.toLowerCase().endsWith('.pdf');
-
-  Future<void> _handle(List<SharedMediaFile> files) async {
-    if (files.isEmpty || !mounted) return;
-    unawaited(ReceiveSharingIntent.instance.reset());
+  Future<void> _handle(List? raw) async {
+    if (raw == null || raw.isEmpty || !mounted) return;
     final pdfs = <InputFile>[];
     final images = <Uint8List>[];
-    for (final f in files) {
-      final file = File(f.path);
-      if (!file.existsSync()) continue;
-      if (_isPdf(f)) {
-        pdfs.add((name: p.basename(f.path), bytes: await file.readAsBytes()));
-      } else if (f.type == SharedMediaType.image) {
-        images.add(await file.readAsBytes());
+    var failed = 0;
+    for (final item in raw.whereType<Map>()) {
+      final path = item['path'] as String?;
+      if (path == null) {
+        failed++;
+        continue;
+      }
+      try {
+        final file = File(path);
+        final name = (item['name'] as String?) ?? p.basename(path);
+        final kind = sharedKind(name, item['mime'] as String?);
+        if (kind == SharedKind.pdf) {
+          pdfs.add((name: name, bytes: await file.readAsBytes()));
+        } else if (kind == SharedKind.image) {
+          images.add((await asReadableImage(await file.readAsBytes())).bytes);
+        }
+      } catch (_) {
+        failed++;
       }
     }
     if (!mounted) return;
     if (pdfs.isEmpty && images.isEmpty) {
-      showSnack(context, context.l10n.onlyPhotosAndPdfs);
+      showSnack(context, failed > 0 ? context.l10n.sharedFileUnreadable : context.l10n.onlyPhotosAndPdfs);
       return;
     }
     await _askAction(pdfs, images);

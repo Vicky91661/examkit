@@ -3037,4 +3037,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get maskMake => 'Make masked copy';
+
+  @override
+  String get sharedFileUnreadable =>
+      'Could not open this file. Save it to your phone first, then try again.';
+
+  @override
+  String get fileDownloading =>
+      'Getting the file… Files from Google Drive download first.';
+
+  @override
+  String get docChooseFile => 'Choose a file (PDF or photo)';
 }

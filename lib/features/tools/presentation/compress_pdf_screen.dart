@@ -100,7 +100,7 @@ class _CompressPdfScreenState extends State<CompressPdfScreen> {
         children: [
           OutlinedButton.icon(
             onPressed: _busy ? null : () async {
-              final f = await pickPdf();
+              final f = await pickPdf(context);
               if (f != null) await _load(f);
             },
             icon: const Icon(Icons.folder_open_outlined),

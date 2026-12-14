@@ -3041,4 +3041,15 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get maskMake => 'మాస్క్డ్ కాపీ చేయండి';
+
+  @override
+  String get sharedFileUnreadable =>
+      'ఈ ఫైల్ తెరవలేకపోయాం. ముందు ఫోన్‌లో సేవ్ చేసి, మళ్ళీ ప్రయత్నించండి.';
+
+  @override
+  String get fileDownloading =>
+      'ఫైల్ తెస్తున్నాం… Google Drive ఫైళ్లు ముందు డౌన్‌లోడ్ అవుతాయి.';
+
+  @override
+  String get docChooseFile => 'ఫైల్ ఎంచుకోండి (PDF లేదా ఫోటో)';
 }

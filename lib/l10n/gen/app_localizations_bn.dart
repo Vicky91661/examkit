@@ -3020,4 +3020,15 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get maskMake => 'মাস্কড কপি বানান';
+
+  @override
+  String get sharedFileUnreadable =>
+      'এই ফাইলটি খোলা গেল না। আগে ফোনে সেভ করুন, তারপর আবার চেষ্টা করুন।';
+
+  @override
+  String get fileDownloading =>
+      'ফাইল আনা হচ্ছে… Google Drive-এর ফাইল আগে ডাউনলোড হয়।';
+
+  @override
+  String get docChooseFile => 'ফাইল বাছুন (PDF বা ছবি)';
 }
