@@ -3078,4 +3078,73 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notAPdf => 'यह फ़ाइल PDF नहीं है।';
+
+  @override
+  String get onPhone => 'फ़ोन पर';
+
+  @override
+  String get statComplete => 'पूरा';
+
+  @override
+  String get statInProgress => 'जारी है';
+
+  @override
+  String statFields(int filled, int total) {
+    return '$filled/$total फ़ील्ड';
+  }
+
+  @override
+  String get statReady => 'तैयार';
+
+  @override
+  String statLeft(int n) {
+    return '$n बाकी';
+  }
+
+  @override
+  String get statAdded => 'जोड़े गए';
+
+  @override
+  String get officialSourcesOnly => 'सिर्फ़ आधिकारिक स्रोत';
+
+  @override
+  String homeMatchedTo(String goals) {
+    return '$goals के लिए';
+  }
+
+  @override
+  String get examsHeaderSub =>
+      'आधिकारिक परीक्षा तिथियाँ, और फ़ोटो व हस्ताक्षर के साइज़।';
+
+  @override
+  String get toolsHeaderSub =>
+      'फ़ोटो, हस्ताक्षर और PDF, हर फ़ॉर्म के लिए तैयार।';
+
+  @override
+  String get searchTools => 'टूल खोजें';
+
+  @override
+  String get toolsAll => 'सभी टूल';
+
+  @override
+  String get noToolFound => 'आपकी खोज से कोई टूल नहीं मिला।';
+
+  @override
+  String get mostUsed => 'सबसे ज़्यादा इस्तेमाल';
+
+  @override
+  String vaultReadyOf(int ready, int total) {
+    return '$total में से $ready तैयार';
+  }
+
+  @override
+  String get profileTapToEdit => 'बदलने के लिए टैप करें';
+
+  @override
+  String get profileComplete => 'प्रोफ़ाइल पूरी';
+
+  @override
+  String fieldsOf(int filled, int total) {
+    return '$total में से $filled';
+  }
 }

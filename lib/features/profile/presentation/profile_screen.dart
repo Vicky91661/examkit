@@ -6,6 +6,7 @@ import '../../autofill/data/saved_answers.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../../app/theme.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../../account/data/account_service.dart';
 import '../../account/data/cloud_backup.dart';
@@ -24,13 +25,14 @@ class ProfileScreen extends ConsumerWidget {
       appBar: AppBar(
         // Square: the navy header continues below and curves there.
         shape: const RoundedRectangleBorder(),
-        title: Text(l.myProfile),
+        title: HeaderTitle(l.myProfile, pill: HeaderPill(icon: Icons.smartphone, label: l.onPhone)),
         actions: [
-          IconButton(
+          HeaderIconButton(
             tooltip: l.settings,
             icon: const Icon(Icons.settings_outlined),
             onPressed: () => context.go('/profile/settings'),
           ),
+          const SizedBox(width: 8),
         ],
       ),
       body: profile.when(
@@ -42,140 +44,141 @@ class ProfileScreen extends ConsumerWidget {
           final signedIn = ref.watch(authUserProvider).value;
           final cloudOn = ref.watch(cloudBackupProvider).enabled;
           final goals = ref.watch(goalsProvider).value ?? const <Goal>{};
-          Widget group(List<Widget> tiles) => Card(
-            child: Column(
-              children: [
-                for (final (i, t) in tiles.indexed) ...[if (i > 0) const Divider(indent: 72), t],
-              ],
-            ),
-          );
+          final name = (values['fullName'] ?? '').trim();
+          final account = signedIn == null ? '' : accountLabel(signedIn);
           return SeamlessTop(
             child: ListView(
               padding: EdgeInsets.zero,
               children: [
-                Container(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
-                  decoration: BoxDecoration(
-                    color: AppColors.navy,
-                    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(AppRadius.xl)),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l.percentComplete((pct * 100).round()),
-                        style: theme.textTheme.headlineSmall?.copyWith(color: Colors.white),
-                      ),
-                      const SizedBox(height: 10),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(4),
-                        child: LinearProgressIndicator(
-                          value: pct,
-                          minHeight: 8,
-                          color: AppColors.amber,
-                          backgroundColor: Colors.white.withValues(alpha: 0.18),
+                HeaderBand(children: [
+                  if (name.isNotEmpty || account.isNotEmpty) ...[
+                    Row(children: [
+                      CircleAvatar(
+                        radius: 22,
+                        backgroundColor: AppColors.navyCard,
+                        foregroundColor: AppColors.amber,
+                        child: Text(
+                          (name.isNotEmpty ? name : account).characters.first.toUpperCase(),
+                          style: theme.textTheme.titleLarge?.copyWith(color: AppColors.amber),
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      Text(l.profileIntro, style: theme.textTheme.bodySmall?.copyWith(color: Colors.white70)),
-                    ],
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          if (name.isNotEmpty)
+                            Text(name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleLarge?.copyWith(color: Colors.white)),
+                          if (account.isNotEmpty)
+                            Text(account,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.8))),
+                        ]),
+                      ),
+                    ]),
+                    const SizedBox(height: 14),
+                  ],
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: AppColors.navyCard,
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
+                    ),
+                    child: Row(children: [
+                      ProgressRing(value: pct, label: '${(pct * 100).round()}%', size: 56, onNavy: true),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Row(children: [
+                            Expanded(
+                              child: Text(l.profileComplete,
+                                  style: theme.textTheme.titleMedium?.copyWith(color: Colors.white)),
+                            ),
+                            Text(
+                              l.fieldsOf(profileFilled(values), allProfileFields.length),
+                              style: theme.textTheme.labelSmall?.copyWith(color: AppColors.amber),
+                            ),
+                          ]),
+                          const SizedBox(height: 4),
+                          Text(l.profileIntro,
+                              style: theme.textTheme.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.8))),
+                        ]),
+                      ),
+                    ]),
                   ),
-                ),
+                ]),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Card(
-                        color: AppColors.amber,
-                        child: ListTile(
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                          leading: const IconBadge(
-                            Icons.document_scanner_outlined,
-                            color: AppColors.navy,
-                            background: Colors.white,
-                          ),
-                          title: Text(
-                            l.ocrProfileCard,
-                            style: theme.textTheme.titleSmall?.copyWith(color: AppColors.navyDeep),
-                          ),
-                          subtitle: Text(
-                            l.ocrProfileCardSub,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: AppColors.navyDeep.withValues(alpha: 0.8),
-                            ),
-                          ),
-                          trailing: const Icon(Icons.arrow_forward, color: AppColors.navy),
-                          onTap: () => context.push('/ocr'),
-                        ),
+                      ActionBanner(
+                        icon: Icons.document_scanner_outlined,
+                        title: l.ocrProfileCard,
+                        subtitle: l.ocrProfileCardSub,
+                        onTap: () => context.push('/ocr'),
                       ),
-                      SectionHeader(l.profileDetails),
-                      group([
+                      SectionHeader(
+                        l.profileDetails,
+                        trailing: Text(l.profileTapToEdit, style: theme.textTheme.labelMedium),
+                      ),
+                      GroupCard(children: [
                         for (var i = 0; i < profileSections.length; i++)
                           Builder(
                             builder: (context) {
                               final s = profileSections[i];
                               final filled = s.fields.where((f) => values[f.key]?.isNotEmpty ?? false).length;
-                              return ListTile(
-                                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+                              return RowTile(
                                 leading: _SectionRing(filled: filled, total: s.fields.length),
-                                title: Text(l.sectionTitle(s), style: theme.textTheme.titleSmall),
-                                subtitle: Text(l.filledOf(filled, s.fields.length)),
-                                trailing: const Icon(Icons.chevron_right),
+                                title: l.sectionTitle(s),
+                                subtitle: l.filledOf(filled, s.fields.length),
                                 onTap: () => context.go('/profile/section/$i'),
                               );
                             },
                           ),
                       ]),
                       SectionHeader(l.profileMore),
-                      group([
-                        ListTile(
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-                          leading: const IconBadge(Icons.flag_outlined, color: AppColors.blue),
-                          title: Text(l.goalsMine, style: theme.textTheme.titleSmall),
-                          subtitle: Text(
-                            goals.isEmpty
-                                ? l.goalsAsk
-                                : [
-                                    for (final g in Goal.values)
-                                      if (goals.contains(g)) l.goalLabel(g),
-                                  ].join(', '),
-                          ),
-                          trailing: const Icon(Icons.chevron_right),
+                      GroupCard(children: [
+                        RowTile(
+                          leading: const TintTile(Icons.flag_outlined),
+                          title: l.goalsMine,
+                          subtitle: goals.isEmpty
+                              ? l.goalsAsk
+                              : [
+                                  for (final g in Goal.values)
+                                    if (goals.contains(g)) l.goalLabel(g),
+                                ].join(', '),
                           onTap: () => context.push('/goals'),
                         ),
                         if (ref.watch(firebaseReadyProvider))
-                          ListTile(
-                            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-                            leading: IconBadge(
-                              cloudOn ? Icons.cloud_done_outlined : Icons.cloud_upload_outlined,
-                              color: cloudOn ? AppColors.success : AppColors.blue,
+                          RowTile(
+                            leading: TintTile(
+                              cloudOn ? Icons.cloud_done_outlined : Icons.cloud_off_outlined,
+                              tint: cloudOn ? Tint.green : Tint.amber,
                             ),
-                            title: Text(
-                              signedIn == null ? l.accountCardSignedOut : l.signedInAs(accountLabel(signedIn)),
-                              style: theme.textTheme.titleSmall,
-                            ),
-                            subtitle: Text(
-                              signedIn == null
-                                  ? l.accountCardSignedOutSub
-                                  : (cloudOn ? l.cloudBackup : l.turnOnCloudBackup),
-                            ),
-                            trailing: const Icon(Icons.chevron_right),
+                            title: signedIn == null ? l.accountCardSignedOut : l.signedInAs(account),
+                            subtitle: signedIn == null ? l.accountCardSignedOutSub : (cloudOn ? l.cloudBackup : null),
+                            extra: signedIn != null && !cloudOn
+                                ? Text(
+                                    l.turnOnCloudBackup,
+                                    style: theme.textTheme.labelMedium?.copyWith(
+                                      color: theme.brightness == Brightness.dark ? AppColors.amber : AppColors.onAmberSoft,
+                                    ),
+                                  )
+                                : null,
                             onTap: () => context.go('/profile/account'),
                           ),
-                        ListTile(
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-                          leading: const IconBadge(Icons.bookmark_outline, color: AppColors.blue),
-                          title: Text(l.savedAnswersTitle, style: theme.textTheme.titleSmall),
-                          subtitle: Text(l.savedAnswersSub(savedAnswers(values).length)),
-                          trailing: const Icon(Icons.chevron_right),
+                        RowTile(
+                          leading: const TintTile(Icons.bookmark_outline, tint: Tint.indigo),
+                          title: l.savedAnswersTitle,
+                          subtitle: l.savedAnswersSub(savedAnswers(values).length),
                           onTap: () => context.go('/profile/answers'),
                         ),
-                        ListTile(
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-                          leading: const IconBadge(Icons.settings_outlined),
-                          title: Text(l.settings, style: theme.textTheme.titleSmall),
-                          trailing: const Icon(Icons.chevron_right),
+                        RowTile(
+                          leading: const TintTile(Icons.settings_outlined, tint: Tint.grey),
+                          title: l.settings,
                           onTap: () => context.go('/profile/settings'),
                         ),
                       ]),
@@ -191,33 +194,23 @@ class ProfileScreen extends ConsumerWidget {
   }
 }
 
-/// How much of one section is filled, as a ring with the count inside.
+/// How much of one section is filled: an amber ring with the count inside,
+/// or a green tick when the section is done.
 class _SectionRing extends StatelessWidget {
   const _SectionRing({required this.filled, required this.total});
   final int filled, total;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final done = total > 0 && filled >= total;
-    final color = done ? AppColors.success : (theme.brightness == Brightness.dark ? AppColors.amber : AppColors.blue);
-    return SizedBox(
-      width: 44,
-      height: 44,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          CircularProgressIndicator(
-            value: total == 0 ? 0 : filled / total,
-            strokeWidth: 4,
-            color: color,
-            backgroundColor: theme.colorScheme.outlineVariant,
-          ),
-          done
-              ? Icon(Icons.check, size: 20, color: color)
-              : Text('$filled', style: theme.textTheme.labelLarge?.copyWith(color: color)),
-        ],
-      ),
-    );
+    if (total > 0 && filled >= total) {
+      final (bg, fg) = Tint.green.colors(context);
+      return Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+        child: Icon(Icons.check, size: 20, color: fg),
+      );
+    }
+    return ProgressRing(value: total == 0 ? 0 : filled / total, label: '$filled', size: 40);
   }
 }

@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/labels.dart';
 import '../../l10n/language_picker.dart';
+import '../../shared/design.dart';
 import '../../shared/widgets.dart';
 import '../../app/theme.dart';
 import '../account/data/cloud_backup.dart';
@@ -14,6 +15,7 @@ import '../feed/data/feed_repository.dart';
 import '../feed/data/job.dart';
 import '../goals/data/goals.dart';
 import '../profile/data/profile_repository.dart';
+import '../profile/data/profile_schema.dart';
 import '../tools/presentation/tools_screen.dart';
 import '../tracker/data/application.dart';
 import '../tracker/data/tracker_repository.dart';
@@ -61,10 +63,11 @@ class HomeScreen extends ConsumerWidget {
     final fmt = DateFormat('d MMM yyyy', Localizations.localeOf(context).languageCode);
     final upcoming = upcomingDates(ref.watch(trackerProvider).value ?? const [], now, days: 30);
     final fresh = ref.watch(newNoticesProvider);
+    final goals = ref.watch(goalsProvider).value ?? const <Goal>{};
     final openJobs = forGoals([
       for (final n in currentJobs(ref.watch(feedProvider).value?.notices ?? const [], now))
         if (jobStatus(n, now) == JobStatus.open) n,
-    ], ref.watch(goalsProvider).value ?? const {});
+    ], goals);
 
     final firstName = (profile['fullName'] ?? '').trim().split(RegExp(r'\s+')).first;
     final vaultDone = uploads.where(vault.has).length;
@@ -75,13 +78,23 @@ class HomeScreen extends ConsumerWidget {
         // Square: the navy header continues below and curves there.
         shape: const RoundedRectangleBorder(),
         titleSpacing: 16,
-        title: const BrandTitle(),
+        title: HeaderTitle(
+          'ExamKit',
+          leading: const BrandLogo(),
+          pill: HeaderPill(icon: Icons.smartphone, label: l.onPhone),
+        ),
         actions: [
-          IconButton(
+          HeaderPillButton(
+            icon: Icons.folder_open_outlined,
+            label: l.toolMyFiles,
+            onPressed: () => context.go('/tools/files'),
+          ),
+          HeaderIconButton(
             tooltip: l.language,
             icon: const Icon(Icons.translate),
             onPressed: () => showLanguagePicker(context, ref),
           ),
+          const SizedBox(width: 8),
         ],
       ),
       body: SeamlessTop(
@@ -91,20 +104,22 @@ class HomeScreen extends ConsumerWidget {
             _Hero(
               greeting: firstName.isEmpty ? l.homeHelloAnon : l.homeHello(firstName),
               stats: [
-                _HeroStat(
+                HeaderStat(
                   label: l.navProfile,
-                  value: '${(pct * 100).round()}%',
-                  caption: l.homeComplete,
-                  progress: pct,
+                  ring: pct,
+                  ringLabel: '${(pct * 100).round()}%',
+                  value: pct >= 1 ? l.statComplete : l.statInProgress,
+                  caption: l.statFields(profileFilled(profile), allProfileFields.length),
                   onTap: () => context.go('/profile'),
                 ),
-                _HeroStat(
+                HeaderStat(
                   // Only the four exam-form originals; certificates are
                   // optional and counted on the Vault screen.
                   label: l.docGroupExamUploads,
-                  value: '$vaultDone/${uploads.length}',
+                  ring: uploads.isEmpty ? 0 : vaultDone / uploads.length,
+                  ringLabel: '$vaultDone/${uploads.length}',
+                  value: vaultDone >= uploads.length ? l.statReady : l.statLeft(uploads.length - vaultDone),
                   caption: l.homeUploadsReady,
-                  progress: uploads.isEmpty ? 0 : vaultDone / uploads.length,
                   onTap: () => context.go('/vault'),
                 ),
               ],
@@ -162,23 +177,35 @@ class HomeScreen extends ConsumerWidget {
                       tone: _Tone.danger,
                       onTap: () => context.go('/vault'),
                     ),
-                  _PrepareCard(onTap: () => context.go('/exams')),
+                  const SizedBox(height: 4),
+                  ActionBanner(
+                    icon: Icons.auto_fix_high,
+                    title: l.homePrepareTitle,
+                    subtitle: l.homePrepareSubtitle,
+                    onTap: () => context.go('/exams'),
+                  ),
                   if (hasForYou) ...[
-                    SectionHeader(l.homeForYou),
+                    SectionHeader(l.homeForYou, trailing: StatusChip(l.officialSourcesOnly, tint: Tint.blue)),
                     if (openJobs.isNotEmpty)
                       _LinkCard(
                         icon: Icons.work_outline,
                         title: l.homeJobsOpen(openJobs.length),
-                        lines: [for (final n in openJobs.take(3)) n.exam],
+                        subtitle: goals.isEmpty
+                            ? null
+                            : l.homeMatchedTo([
+                                for (final g in Goal.values)
+                                  if (goals.contains(g)) l.goalLabel(g),
+                              ].join(', ')),
+                        lines: [for (final n in openJobs.take(3)) (n.exam, _host(n.sourceUrl))],
                         onTap: () => context.push('/exams/jobs'),
                       ),
                     if (fresh.isNotEmpty)
                       _LinkCard(
                         icon: Icons.campaign_outlined,
-                        accent: true,
+                        tint: Tint.amber,
                         badge: '${fresh.length}',
                         title: l.homeNewNotices,
-                        lines: [for (final n in fresh.take(3)) '${n.exam}: ${l.noticeKindLabel(n.kind)}'],
+                        lines: [for (final n in fresh.take(3)) ('${n.exam}: ${l.noticeKindLabel(n.kind)}', _host(n.sourceUrl))],
                         onTap: () => context.push('/exams/notices'),
                       ),
                   ],
@@ -202,16 +229,7 @@ class HomeScreen extends ConsumerWidget {
                     ),
                   ],
                   SectionHeader(l.quickTools, action: l.seeAll, onAction: () => context.go('/tools')),
-                  GridView.count(
-                    shrinkWrap: true,
-                    padding: EdgeInsets.zero,
-                    physics: const NeverScrollableScrollPhysics(),
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 10,
-                    crossAxisSpacing: 10,
-                    childAspectRatio: 1.25,
-                    children: [for (final t in tools.take(4)) ToolTile(tool: t)],
-                  ),
+                  ToolGrid(tools: tools.take(4).toList()),
                 ],
               ),
             ),
@@ -226,181 +244,93 @@ class HomeScreen extends ConsumerWidget {
 class _Hero extends StatelessWidget {
   const _Hero({required this.greeting, required this.stats});
   final String greeting;
-  final List<_HeroStat> stats;
+  final List<Widget> stats;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
-      decoration: BoxDecoration(
-        color: AppColors.navy,
-        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(AppRadius.xl)),
+    return HeaderBand(children: [
+      const SizedBox(height: 4),
+      Text(greeting, style: theme.textTheme.displaySmall?.copyWith(color: Colors.white)),
+      const SizedBox(height: 4),
+      HeaderSubtitle(context.l10n.homeHeroSub),
+      const SizedBox(height: 16),
+      IntrinsicHeight(
+        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          for (final (i, s) in stats.indexed) ...[if (i > 0) const SizedBox(width: 12), Expanded(child: s)],
+        ]),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(greeting, style: theme.textTheme.headlineSmall?.copyWith(color: Colors.white)),
-          const SizedBox(height: 4),
-          Text(context.l10n.homeHeroSub, style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70)),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              for (final (i, s) in stats.indexed) ...[if (i > 0) const SizedBox(width: 12), Expanded(child: s)],
-            ],
-          ),
-        ],
-      ),
-    );
+    ]);
   }
 }
 
-class _HeroStat extends StatelessWidget {
-  const _HeroStat({
-    required this.label,
-    required this.value,
-    required this.caption,
-    required this.progress,
-    required this.onTap,
-  });
-  final String label, value, caption;
-  final double progress;
-  final VoidCallback onTap;
+/// "sbi.bank.in" from a notice's address, for the line it sits on.
+String _host(String url) => (Uri.tryParse(url)?.host ?? '').replaceFirst(RegExp(r'^www\.'), '');
 
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Material(
-      color: Colors.white.withValues(alpha: 0.10),
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelLarge?.copyWith(color: Colors.white70)),
-              const SizedBox(height: 4),
-              Text(value, style: theme.textTheme.headlineSmall?.copyWith(color: Colors.white)),
-              Text(caption, maxLines: 2, overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(color: Colors.white70)),
-              const SizedBox(height: 8),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: LinearProgressIndicator(
-                  value: progress.clamp(0, 1).toDouble(),
-                  minHeight: 6,
-                  color: AppColors.amber,
-                  backgroundColor: Colors.white.withValues(alpha: 0.18),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// The main action: start preparing a form.
-class _PrepareCard extends StatelessWidget {
-  const _PrepareCard({required this.onTap});
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final l = context.l10n;
-    return Card(
-      color: AppColors.amber,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              const IconBadge(Icons.auto_fix_high, color: AppColors.navy, background: Colors.white, size: 48),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l.homePrepareTitle, style: theme.textTheme.titleMedium?.copyWith(color: AppColors.navyDeep)),
-                    const SizedBox(height: 2),
-                    Text(
-                      l.homePrepareSubtitle,
-                      style: theme.textTheme.bodySmall?.copyWith(color: AppColors.navyDeep.withValues(alpha: 0.8)),
-                    ),
-                  ],
-                ),
-              ),
-              const Icon(Icons.arrow_forward, color: AppColors.navy),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A card that leads to a list: icon, title, up to three lines.
+/// A card that leads to a list: icon, title, then up to three lines, each
+/// with the official website it came from.
 class _LinkCard extends StatelessWidget {
   const _LinkCard({
     required this.icon,
     required this.title,
     required this.lines,
     required this.onTap,
+    this.subtitle,
     this.badge,
-    this.accent = false,
+    this.tint = Tint.blue,
   });
   final IconData icon;
   final String title;
-  final List<String> lines;
+  final String? subtitle;
+  final List<(String, String)> lines;
   final VoidCallback onTap;
   final String? badge;
-  final bool accent;
+  final Tint tint;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    Widget lead = IconBadge(icon, color: accent ? AppColors.blue : null);
+    Widget lead = TintTile(icon, tint: tint);
     if (badge != null) lead = Badge(label: Text(badge!), child: lead);
     return Card(
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+          padding: const EdgeInsets.all(16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
               lead,
               const SizedBox(width: 14),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: theme.textTheme.titleSmall),
-                    const SizedBox(height: 4),
-                    for (final line in lines)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Text(
-                          '• $line',
-                          style: theme.textTheme.bodySmall,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                  ],
-                ),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(title, style: theme.textTheme.titleLarge),
+                  if (subtitle != null) Text(subtitle!, style: theme.textTheme.bodySmall),
+                ]),
               ),
-              Icon(Icons.chevron_right, color: theme.colorScheme.outline),
-            ],
-          ),
+              Icon(Icons.chevron_right, color: theme.colorScheme.onSurfaceVariant),
+            ]),
+            const SizedBox(height: 12),
+            const Divider(),
+            const SizedBox(height: 8),
+            for (final (line, host) in lines)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(children: [
+                  Expanded(
+                    child: Text('• $line',
+                        style: theme.textTheme.bodyMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  ),
+                  if (host.isNotEmpty) ...[
+                    const SizedBox(width: 8),
+                    Text(host,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: theme.brightness == Brightness.dark ? theme.colorScheme.primary : AppColors.navy,
+                          fontWeight: FontWeight.w600,
+                        )),
+                  ],
+                ]),
+              ),
+          ]),
         ),
       ),
     );
@@ -427,7 +357,10 @@ class _AlertCard extends StatelessWidget {
     };
     return Card(
       color: bg,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        side: BorderSide(color: fg.withValues(alpha: 0.35)),
+      ),
       child: InkWell(
         onTap: onTap,
         child: Padding(
@@ -438,14 +371,22 @@ class _AlertCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(icon, color: fg),
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.surfaceContainerLowest,
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                    ),
+                    child: Icon(icon, color: fg, size: 22),
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         if (title != null) Text(title!, style: theme.textTheme.titleSmall?.copyWith(color: fg)),
-                        Text(text, style: theme.textTheme.bodySmall?.copyWith(color: fg)),
+                        Text(text, style: theme.textTheme.bodyMedium?.copyWith(color: fg)),
                       ],
                     ),
                   ),

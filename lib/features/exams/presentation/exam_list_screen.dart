@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/theme.dart';
 import '../../../l10n/l10n.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../../feed/presentation/notices_screen.dart';
 import '../../../l10n/labels.dart';
@@ -33,22 +34,25 @@ class _ExamListScreenState extends ConsumerState<ExamListScreen> {
     final l = context.l10n;
     return Scaffold(
       appBar: AppBar(
+        // Square: the navy header continues below and curves there.
+        shape: const RoundedRectangleBorder(),
         title: Text(l.navExams),
         actions: [
-          IconButton(
+          HeaderIconButton(
             tooltip: context.l10n.jobsTitle,
             icon: const Icon(Icons.work_outline),
             onPressed: () => context.push('/exams/jobs'),
           ),
           const NoticesButton(),
-          IconButton(
+          HeaderIconButton(
             tooltip: l.myApplications,
             icon: const Icon(Icons.fact_check_outlined),
             onPressed: () => context.push('/exams/applications'),
           ),
+          const SizedBox(width: 8),
         ],
       ),
-      body: exams.when(
+      body: SeamlessTop(child: exams.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text(l.couldNotLoadExams)),
         data: (list) {
@@ -83,38 +87,49 @@ class _ExamListScreenState extends ConsumerState<ExamListScreen> {
           for (final e in filtered) {
             groups.putIfAbsent(e.group, () => []).add(e);
           }
+          final now = DateTime.now();
           return ListView(
             padding: const EdgeInsets.only(bottom: 24),
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
-                child: SearchBar(
-                  hintText: l.searchExams,
-                  leading: const Icon(Icons.search),
-                  onChanged: (v) => setState(() => _query = v),
-                ),
-              ),
+              HeaderBand(children: [
+                HeaderSubtitle(l.examsHeaderSub),
+                const SizedBox(height: 14),
+                HeaderSearch(hint: l.searchExams, onChanged: (v) => setState(() => _query = v)),
+              ]),
               if (ref.watch(trackerProvider).value case final apps? when apps.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
                   child: Card(
-                    child: ListTile(
-                      leading: const IconBadge(Icons.fact_check_outlined),
-                      title: Text(l.myApplications),
-                      subtitle: Text(switch (upcomingDates(apps, DateTime.now()).firstOrNull) {
-                        final u? =>
-                          '${u.app.examName}: ${l.keyDateLabel(u.kind)} · ${l.inDays(u.daysFrom(DateTime.now()))}',
-                        null => l.applicationsCount(apps.length),
-                      }),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => context.push('/exams/applications'),
-                    ),
+                    child: switch (upcomingDates(apps, now).firstOrNull) {
+                      final u? => RowTile(
+                          leading: const TintTile(Icons.fact_check_outlined),
+                          title: l.myApplications,
+                          subtitle: '${u.app.examName}\n${l.keyDateLabel(u.kind)}',
+                          extra: Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: StatusChip(
+                                l.inDays(u.daysFrom(now)),
+                                tint: u.daysFrom(now) <= 7 ? Tint.rose : Tint.amber,
+                              ),
+                            ),
+                          ),
+                          onTap: () => context.push('/exams/applications'),
+                        ),
+                      null => RowTile(
+                          leading: const TintTile(Icons.fact_check_outlined),
+                          title: l.myApplications,
+                          subtitle: l.applicationsCount(apps.length),
+                          onTap: () => context.push('/exams/applications'),
+                        ),
+                    },
                   ),
                 ),
               if (states.isNotEmpty)
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
                   child: Row(
                     children: [
                       for (final (value, label) in [
@@ -134,79 +149,66 @@ class _ExamListScreenState extends ConsumerState<ExamListScreen> {
                   ),
                 ),
               if (filtered.isEmpty) Padding(padding: const EdgeInsets.all(24), child: Text(l.noExamFound)),
-              for (final g in groups.entries)
+              for (final (gi, g) in groups.entries.indexed)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SectionHeader(g.key, padding: const EdgeInsets.fromLTRB(4, 18, 4, 6)),
-                      Card(
-                        child: Column(
-                          children: [
-                            for (final (i, e) in g.value.indexed) ...[
-                              if (i > 0) const Divider(indent: 72),
-                              ListTile(
-                                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-                                leading: _BodyMark(e.body),
-                                title: Text(
-                                  e.state == null || _state == e.state ? e.name : '${e.name} · ${e.state}',
-                                  style: Theme.of(context).textTheme.titleSmall,
-                                ),
-                                subtitle: Text('${e.body} · ${l.uploadsCount(e.uploads.length)}'),
-                                trailing: e.verified
-                                    ? const Icon(Icons.chevron_right)
-                                    : Tooltip(
-                                        message: l.notVerified,
-                                        child: Icon(
-                                          Icons.info_outline,
-                                          size: 20,
-                                          color: Theme.of(context).colorScheme.outline,
-                                        ),
-                                      ),
-                                onTap: () => context.go('/exams/${e.id}'),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
+                      SectionHeader(g.key),
+                      GroupCard(children: [
+                        for (final e in g.value)
+                          RowTile(
+                            leading: _BodyMark(e.body, tint: _groupTints[gi % _groupTints.length]),
+                            title: e.state == null || _state == e.state ? e.name : '${e.name} · ${e.state}',
+                            subtitle: '${e.body} · ${l.uploadsCount(e.uploads.length)}',
+                            trailing: e.verified
+                                ? null
+                                : Tooltip(
+                                    message: l.notVerified,
+                                    child: Icon(
+                                      Icons.info_outline,
+                                      size: 20,
+                                      color: Theme.of(context).colorScheme.outline,
+                                    ),
+                                  ),
+                            onTap: () => context.go('/exams/${e.id}'),
+                          ),
+                      ]),
                     ],
                   ),
                 ),
             ],
           );
         },
-      ),
+      )),
     );
   }
 }
 
+/// Each exam group gets its own tint, in turn.
+const _groupTints = [Tint.teal, Tint.indigo, Tint.amber, Tint.violet, Tint.blue, Tint.rose];
+
 /// The conducting body's short name in a tinted square (NTA, UPSC, SSC...).
 class _BodyMark extends StatelessWidget {
-  const _BodyMark(this.body);
+  const _BodyMark(this.body, {required this.tint});
   final String body;
+  final Tint tint;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final dark = theme.brightness == Brightness.dark;
+    final (bg, fg) = tint.colors(context);
     final short = body.split(RegExp(r'\s+')).first;
-    final fg = dark ? theme.colorScheme.primary : AppColors.navy;
     return Container(
-      width: 44,
-      height: 44,
+      width: 40,
+      height: 40,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: fg.withValues(alpha: dark ? 0.18 : 0.07),
-        borderRadius: BorderRadius.circular(12),
-      ),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppRadius.md)),
       child: FittedBox(
         child: Padding(
           padding: const EdgeInsets.all(4),
-          child: Text(
-            short,
-            style: theme.textTheme.labelMedium?.copyWith(color: fg, fontWeight: FontWeight.w700),
-          ),
+          child: Text(short, style: theme.textTheme.labelMedium?.copyWith(color: fg, fontWeight: FontWeight.w700)),
         ),
       ),
     );

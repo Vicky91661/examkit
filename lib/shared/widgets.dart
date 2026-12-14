@@ -365,9 +365,12 @@ class _TextPromptState extends State<_TextPrompt> {
 
 /// A heading that starts a group of cards, with an optional action on the right.
 class SectionHeader extends StatelessWidget {
-  const SectionHeader(this.title, {super.key, this.action, this.onAction, this.padding});
+  const SectionHeader(this.title, {super.key, this.action, this.onAction, this.padding, this.trailing});
   final String title;
   final String? action;
+
+  /// Shown on the right when there is no [action]: a note or a badge.
+  final Widget? trailing;
   final VoidCallback? onAction;
   final EdgeInsetsGeometry? padding;
 
@@ -383,7 +386,8 @@ class SectionHeader extends StatelessWidget {
           decoration: BoxDecoration(color: AppColors.amber, borderRadius: BorderRadius.circular(2)),
         ),
         const SizedBox(width: 8),
-        Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
+        Expanded(child: Text(title, style: theme.textTheme.titleLarge)),
+        if (action == null && trailing != null) trailing!,
         if (action != null)
           TextButton(
             onPressed: onAction,

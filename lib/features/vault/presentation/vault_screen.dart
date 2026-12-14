@@ -17,6 +17,7 @@ import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../../shared/page_editor.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../../ocr/data/certificate_dates.dart';
 import '../../ocr/data/ocr_reader.dart';
@@ -32,23 +33,79 @@ class VaultScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final vault = ref.watch(vaultProvider);
     final l = context.l10n;
-    final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l.navVault)),
-      body: vault.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('$e')),
-        data: (docs) => ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Text(l.vaultIntro, style: theme.textTheme.bodyMedium),
-            SectionHeader(l.docGroupLabel(DocGroup.examUploads)),
-            for (final type in DocType.inGroup(DocGroup.examUploads))
-              _DocCard(type: type, doc: docs.primary(type)),
-            SectionHeader(l.vaultCertificates),
-            for (final g in DocGroup.values.where((g) => g != DocGroup.examUploads))
-              _GroupCard(group: g, docs: docs),
-          ],
+      appBar: AppBar(
+        // Square: the navy header continues below and curves there.
+        shape: const RoundedRectangleBorder(),
+        title: HeaderTitle(l.navVault, pill: HeaderPill(icon: Icons.smartphone, label: l.onPhone)),
+      ),
+      body: SeamlessTop(
+        child: vault.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Center(child: Text('$e')),
+          data: (docs) {
+            final uploads = DocType.inGroup(DocGroup.examUploads).toList();
+            final ready = uploads.where(docs.has).length;
+            final certs = DocType.values.where((t) => t.group != DocGroup.examUploads).toList();
+            final certsAdded = certs.where(docs.has).length;
+            return ListView(
+              padding: const EdgeInsets.only(bottom: 24),
+              children: [
+                HeaderBand(children: [
+                  HeaderSubtitle(l.vaultIntro),
+                  const SizedBox(height: 16),
+                  IntrinsicHeight(
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      Expanded(
+                        child: HeaderStat(
+                          label: l.docGroupExamUploads,
+                          ring: ready / uploads.length,
+                          ringLabel: '$ready/${uploads.length}',
+                          value: ready >= uploads.length ? l.statReady : l.statLeft(uploads.length - ready),
+                          caption: l.homeUploadsReady,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: HeaderStat(
+                          label: l.vaultCertificates,
+                          ring: certsAdded / certs.length,
+                          ringLabel: '$certsAdded/${certs.length}',
+                          value: l.statAdded,
+                          caption: l.docsAddedCount(certsAdded, certs.length),
+                        ),
+                      ),
+                    ]),
+                  ),
+                ]),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    Card(
+                      child: RowTile(
+                        leading: const TintTile(Icons.folder_open_outlined),
+                        title: l.toolMyFiles,
+                        subtitle: l.toolMyFilesSub,
+                        trailing: Icon(Icons.arrow_forward, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                        onTap: () => context.go('/tools/files'),
+                      ),
+                    ),
+                    SectionHeader(
+                      l.docGroupLabel(DocGroup.examUploads),
+                      trailing: Text(l.vaultReadyOf(ready, uploads.length),
+                          style: Theme.of(context).textTheme.labelMedium),
+                    ),
+                    GroupCard(children: [
+                      for (final type in uploads) _DocCard(type: type, doc: docs.primary(type)),
+                    ]),
+                    SectionHeader(l.vaultCertificates),
+                    for (final g in DocGroup.values.where((g) => g != DocGroup.examUploads))
+                      _GroupCard(group: g, docs: docs),
+                  ]),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
@@ -100,41 +157,41 @@ class _DocCard extends ConsumerWidget {
     final l = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
     final d = doc;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          _Thumb(type: type, doc: d, size: 84),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(l.docLabel(type), style: theme.textTheme.titleSmall),
-              const SizedBox(height: 4),
-              Text(
-                d == null
-                    ? l.docHint(type)
-                    : l.addedOn(DateFormat('d MMM yyyy', lang).format(d.addedOn)),
-                style: theme.textTheme.bodySmall,
+    return RowTile(
+      leading: d == null ? TintTile(_uploadIcon(type), tint: _uploadTint(type)) : _Thumb(type: type, doc: d, size: 40),
+      title: l.docLabel(type),
+      subtitle: d == null ? l.docHint(type) : l.addedOn(DateFormat('d MMM yyyy', lang).format(d.addedOn)),
+      onTap: d == null ? () => _add(context, ref) : null,
+      trailing: d == null
+          ? SmallPillButton(label: l.add, onPressed: () => _add(context, ref))
+          : Row(mainAxisSize: MainAxisSize.min, children: [
+              StatusChip(l.statReady),
+              PopupMenuButton<bool>(
+                icon: Icon(Icons.more_vert, color: theme.colorScheme.onSurfaceVariant),
+                onSelected: (replace) =>
+                    replace ? _add(context, ref) : _confirmDelete(context, ref, d, l.docLabel(type)),
+                itemBuilder: (_) => [
+                  PopupMenuItem(value: true, child: Text(l.replace)),
+                  PopupMenuItem(value: false, child: Text(l.delete)),
+                ],
               ),
-              const SizedBox(height: 4),
-              Row(children: [
-                TextButton(
-                  onPressed: () => _add(context, ref),
-                  child: Text(d == null ? l.add : l.replace),
-                ),
-                if (d != null)
-                  TextButton(
-                    onPressed: () => _confirmDelete(context, ref, d, l.docLabel(type)),
-                    child: Text(l.delete),
-                  ),
-              ]),
             ]),
-          ),
-        ]),
-      ),
     );
   }
 }
+
+IconData _uploadIcon(DocType t) => switch (t) {
+      DocType.photo => Icons.portrait_outlined,
+      DocType.signature => Icons.draw_outlined,
+      DocType.leftThumb => Icons.fingerprint,
+      _ => Icons.edit_note,
+    };
+
+Tint _uploadTint(DocType t) => switch (t) {
+      DocType.photo => Tint.teal,
+      DocType.signature => Tint.violet,
+      _ => Tint.grey,
+    };
 
 /// A collapsible group of certificates (ID, education, category, other).
 class _GroupCard extends StatelessWidget {
@@ -155,11 +212,23 @@ class _GroupCard extends StatelessWidget {
       child: ExpansionTile(
         shape: const Border(),
         collapsedShape: const Border(),
-        leading: IconBadge(
-          Icons.folder_copy_outlined,
-          color: outdated + soon > 0 ? Theme.of(context).colorScheme.error : AppColors.blue,
+        leading: TintTile(
+          switch (group) {
+            DocGroup.identity => Icons.badge_outlined,
+            DocGroup.education => Icons.school_outlined,
+            DocGroup.category => Icons.verified_user_outlined,
+            _ => Icons.folder_outlined,
+          },
+          tint: outdated + soon > 0
+              ? Tint.rose
+              : switch (group) {
+                  DocGroup.identity => Tint.blue,
+                  DocGroup.education => Tint.violet,
+                  DocGroup.category => Tint.amber,
+                  _ => Tint.grey,
+                },
         ),
-        title: Text(l.docGroupLabel(group), style: Theme.of(context).textTheme.titleSmall),
+        title: Text(l.docGroupLabel(group), style: Theme.of(context).textTheme.titleMedium),
         subtitle: Text(
           [
             l.docsAddedCount(added, types.length),

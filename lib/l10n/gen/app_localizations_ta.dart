@@ -3109,4 +3109,73 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get notAPdf => 'இந்தக் கோப்பு PDF அல்ல.';
+
+  @override
+  String get onPhone => 'போனில்';
+
+  @override
+  String get statComplete => 'முழுமை';
+
+  @override
+  String get statInProgress => 'நடைபெறுகிறது';
+
+  @override
+  String statFields(int filled, int total) {
+    return '$filled/$total புலங்கள்';
+  }
+
+  @override
+  String get statReady => 'தயார்';
+
+  @override
+  String statLeft(int n) {
+    return '$n மீதம்';
+  }
+
+  @override
+  String get statAdded => 'சேர்க்கப்பட்டவை';
+
+  @override
+  String get officialSourcesOnly => 'அதிகாரப்பூர்வ மூலங்கள் மட்டும்';
+
+  @override
+  String homeMatchedTo(String goals) {
+    return '$goals க்கானவை';
+  }
+
+  @override
+  String get examsHeaderSub =>
+      'அதிகாரப்பூர்வ தேர்வு தேதிகள், புகைப்படம் மற்றும் கையொப்ப அளவுகள்.';
+
+  @override
+  String get toolsHeaderSub =>
+      'புகைப்படம், கையொப்பம், PDF: எந்தப் படிவத்துக்கும் தயார்.';
+
+  @override
+  String get searchTools => 'கருவிகளைத் தேடு';
+
+  @override
+  String get toolsAll => 'அனைத்து கருவிகள்';
+
+  @override
+  String get noToolFound => 'உங்கள் தேடலுக்கு எந்தக் கருவியும் இல்லை.';
+
+  @override
+  String get mostUsed => 'அதிகம் பயன்படுவது';
+
+  @override
+  String vaultReadyOf(int ready, int total) {
+    return '$total-இல் $ready தயார்';
+  }
+
+  @override
+  String get profileTapToEdit => 'திருத்த தட்டவும்';
+
+  @override
+  String get profileComplete => 'சுயவிவரம் நிறைவு';
+
+  @override
+  String fieldsOf(int filled, int total) {
+    return '$total-இல் $filled';
+  }
 }

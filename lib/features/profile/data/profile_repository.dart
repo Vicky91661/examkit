@@ -71,10 +71,11 @@ final profileProvider =
     AsyncNotifierProvider<ProfileNotifier, Map<String, String>>(ProfileNotifier.new);
 
 /// Share of Master Profile fields filled in, 0–1.
-double profileCompleteness(Map<String, String> values) {
-  final filled = allProfileFields.where((f) => values[f.key]?.isNotEmpty ?? false);
-  return filled.length / allProfileFields.length;
-}
+/// How many profile fields have a value.
+int profileFilled(Map<String, String> values) =>
+    allProfileFields.where((f) => values[f.key]?.isNotEmpty ?? false).length;
+
+double profileCompleteness(Map<String, String> values) => profileFilled(values) / allProfileFields.length;
 
 /// Applies a portal transform (`upper`, `date:dd/MM/yyyy`) to a stored value.
 String applyTransform(String value, String? transform) {

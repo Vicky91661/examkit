@@ -3086,4 +3086,72 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get notAPdf => 'ఈ ఫైల్ PDF కాదు.';
+
+  @override
+  String get onPhone => 'ఫోన్‌లో';
+
+  @override
+  String get statComplete => 'పూర్తి';
+
+  @override
+  String get statInProgress => 'కొనసాగుతోంది';
+
+  @override
+  String statFields(int filled, int total) {
+    return '$filled/$total వివరాలు';
+  }
+
+  @override
+  String get statReady => 'సిద్ధం';
+
+  @override
+  String statLeft(int n) {
+    return '$n మిగిలాయి';
+  }
+
+  @override
+  String get statAdded => 'జోడించినవి';
+
+  @override
+  String get officialSourcesOnly => 'అధికారిక మూలాలు మాత్రమే';
+
+  @override
+  String homeMatchedTo(String goals) {
+    return '$goals కోసం';
+  }
+
+  @override
+  String get examsHeaderSub =>
+      'అధికారిక పరీక్ష తేదీలు, ఫోటో మరియు సంతకం సైజులు.';
+
+  @override
+  String get toolsHeaderSub => 'ఫోటోలు, సంతకాలు, PDFలు: ఏ ఫారమ్‌కైనా సిద్ధం.';
+
+  @override
+  String get searchTools => 'టూల్స్ వెతకండి';
+
+  @override
+  String get toolsAll => 'అన్ని టూల్స్';
+
+  @override
+  String get noToolFound => 'మీ వెతుకులాటకు సరిపోయే టూల్ లేదు.';
+
+  @override
+  String get mostUsed => 'ఎక్కువగా వాడేది';
+
+  @override
+  String vaultReadyOf(int ready, int total) {
+    return '$totalలో $ready సిద్ధం';
+  }
+
+  @override
+  String get profileTapToEdit => 'మార్చడానికి నొక్కండి';
+
+  @override
+  String get profileComplete => 'ప్రొఫైల్ పూర్తి';
+
+  @override
+  String fieldsOf(int filled, int total) {
+    return '$totalలో $filled';
+  }
 }

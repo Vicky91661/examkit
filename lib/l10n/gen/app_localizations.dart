@@ -5373,6 +5373,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This file is not a PDF.'**
   String get notAPdf;
+
+  /// No description provided for @onPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'On phone'**
+  String get onPhone;
+
+  /// No description provided for @statComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get statComplete;
+
+  /// No description provided for @statInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get statInProgress;
+
+  /// No description provided for @statFields.
+  ///
+  /// In en, this message translates to:
+  /// **'{filled}/{total} fields'**
+  String statFields(int filled, int total);
+
+  /// No description provided for @statReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get statReady;
+
+  /// No description provided for @statLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} left'**
+  String statLeft(int n);
+
+  /// No description provided for @statAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get statAdded;
+
+  /// No description provided for @officialSourcesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Official sources only'**
+  String get officialSourcesOnly;
+
+  /// No description provided for @homeMatchedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched to {goals}'**
+  String homeMatchedTo(String goals);
+
+  /// No description provided for @examsHeaderSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Official exam dates, and photo and signature sizes.'**
+  String get examsHeaderSub;
+
+  /// No description provided for @toolsHeaderSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos, signatures and PDFs, ready for any form.'**
+  String get toolsHeaderSub;
+
+  /// No description provided for @searchTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tools'**
+  String get searchTools;
+
+  /// No description provided for @toolsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All tools'**
+  String get toolsAll;
+
+  /// No description provided for @noToolFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No tool matches your search.'**
+  String get noToolFound;
+
+  /// No description provided for @mostUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Most used'**
+  String get mostUsed;
+
+  /// No description provided for @vaultReadyOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready} of {total} ready'**
+  String vaultReadyOf(int ready, int total);
+
+  /// No description provided for @profileTapToEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to edit'**
+  String get profileTapToEdit;
+
+  /// No description provided for @profileComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile complete'**
+  String get profileComplete;
+
+  /// No description provided for @fieldsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{filled} of {total}'**
+  String fieldsOf(int filled, int total);
 }
 
 class _AppLocalizationsDelegate

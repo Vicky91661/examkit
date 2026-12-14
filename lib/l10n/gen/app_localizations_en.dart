@@ -3082,4 +3082,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notAPdf => 'This file is not a PDF.';
+
+  @override
+  String get onPhone => 'On phone';
+
+  @override
+  String get statComplete => 'Complete';
+
+  @override
+  String get statInProgress => 'In progress';
+
+  @override
+  String statFields(int filled, int total) {
+    return '$filled/$total fields';
+  }
+
+  @override
+  String get statReady => 'Ready';
+
+  @override
+  String statLeft(int n) {
+    return '$n left';
+  }
+
+  @override
+  String get statAdded => 'Added';
+
+  @override
+  String get officialSourcesOnly => 'Official sources only';
+
+  @override
+  String homeMatchedTo(String goals) {
+    return 'Matched to $goals';
+  }
+
+  @override
+  String get examsHeaderSub =>
+      'Official exam dates, and photo and signature sizes.';
+
+  @override
+  String get toolsHeaderSub =>
+      'Photos, signatures and PDFs, ready for any form.';
+
+  @override
+  String get searchTools => 'Search tools';
+
+  @override
+  String get toolsAll => 'All tools';
+
+  @override
+  String get noToolFound => 'No tool matches your search.';
+
+  @override
+  String get mostUsed => 'Most used';
+
+  @override
+  String vaultReadyOf(int ready, int total) {
+    return '$ready of $total ready';
+  }
+
+  @override
+  String get profileTapToEdit => 'Tap to edit';
+
+  @override
+  String get profileComplete => 'Profile complete';
+
+  @override
+  String fieldsOf(int filled, int total) {
+    return '$filled of $total';
+  }
 }

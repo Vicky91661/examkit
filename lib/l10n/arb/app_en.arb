@@ -1577,5 +1577,68 @@
       }
     }
   },
-  "notAPdf": "This file is not a PDF."
+  "notAPdf": "This file is not a PDF.",
+  "onPhone": "On phone",
+  "statComplete": "Complete",
+  "statInProgress": "In progress",
+  "statFields": "{filled}/{total} fields",
+  "@statFields": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statReady": "Ready",
+  "statLeft": "{n} left",
+  "@statLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "statAdded": "Added",
+  "officialSourcesOnly": "Official sources only",
+  "homeMatchedTo": "Matched to {goals}",
+  "@homeMatchedTo": {
+    "placeholders": {
+      "goals": {
+        "type": "String"
+      }
+    }
+  },
+  "examsHeaderSub": "Official exam dates, and photo and signature sizes.",
+  "toolsHeaderSub": "Photos, signatures and PDFs, ready for any form.",
+  "searchTools": "Search tools",
+  "toolsAll": "All tools",
+  "noToolFound": "No tool matches your search.",
+  "mostUsed": "Most used",
+  "vaultReadyOf": "{ready} of {total} ready",
+  "@vaultReadyOf": {
+    "placeholders": {
+      "ready": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "profileTapToEdit": "Tap to edit",
+  "profileComplete": "Profile complete",
+  "fieldsOf": "{filled} of {total}",
+  "@fieldsOf": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

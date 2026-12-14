@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../../shared/design.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -303,7 +305,7 @@ class NoticesButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final count = ref.watch(newNoticesProvider).length;
-    return IconButton(
+    return HeaderIconButton(
       tooltip: context.l10n.notices,
       icon: Badge(
         isLabelVisible: count > 0,
