@@ -3154,4 +3154,43 @@ class AppLocalizationsTe extends AppLocalizations {
   String fieldsOf(int filled, int total) {
     return '$totalలో $filled';
   }
+
+  @override
+  String get languageSheetSub => '6 భాషల్లో, ఇంటర్నెట్ లేకుండా';
+
+  @override
+  String get languageNote =>
+      'మెనూలు, సూచనలు వెంటనే మారతాయి. మీ సేవ్ చేసిన ప్రొఫైల్ అధికారిక ఫారమ్‌లకు కావలసినట్లు ఇంగ్లీష్‌లోనే ఉంటుంది.';
+
+  @override
+  String get onPhoneTitle => 'మీ ఫోన్‌లో ఎన్‌క్రిప్ట్ అయి ఉంటుంది';
+
+  @override
+  String get onPhoneBody =>
+      'మీ ప్రొఫైల్, పత్రాలు ఈ ఫోన్‌లోనే ఎన్‌క్రిప్ట్ అయి ఉంటాయి. బ్యాకప్ ఆన్ చేయకపోతే ఏదీ అప్‌లోడ్ కాదు.';
+
+  @override
+  String get featBackupTitle => 'ఎన్‌క్రిప్ట్ చేసిన క్లౌడ్ బ్యాకప్';
+
+  @override
+  String get featBackupSub => 'ఐచ్ఛికం. కొత్త ఫోన్‌లో అన్నీ తిరిగి పొందండి.';
+
+  @override
+  String get featToolsTitle => 'ఫోటో, సంతకం, PDF టూల్స్';
+
+  @override
+  String get featToolsSub =>
+      'సరైన KB పరిమితికి సైజు మార్చి, తగ్గించండి, ఇంటర్నెట్ లేకుండా.';
+
+  @override
+  String get featRemindersTitle => 'చివరి తేదీ రిమైండర్‌లు';
+
+  @override
+  String get featRemindersSub => 'మీరు దరఖాస్తు చేసే పరీక్షల చివరి తేదీలు.';
+
+  @override
+  String get showPassphrase => 'పాస్‌ఫ్రేజ్ చూపించు లేదా దాచు';
+
+  @override
+  String get encryptedOnPhone => 'ఫోన్‌లో ఎన్‌క్రిప్ట్ చేయబడింది';
 }

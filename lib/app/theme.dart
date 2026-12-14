@@ -189,6 +189,21 @@ ThemeData appTheme(Brightness b) {
       iconTheme: const IconThemeData(color: barFg),
       actionsIconTheme: const IconThemeData(color: barFg),
     ),
+    // Back buttons on the navy bars sit in a soft navy square.
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (context) => Container(
+        width: 36,
+        height: 36,
+        decoration: BoxDecoration(color: AppColors.navyCard, borderRadius: BorderRadius.circular(AppRadius.md)),
+        child: const Icon(Icons.arrow_back, size: 20, color: barFg),
+      ),
+      closeButtonIconBuilder: (context) => Container(
+        width: 36,
+        height: 36,
+        decoration: BoxDecoration(color: AppColors.navyCard, borderRadius: BorderRadius.circular(AppRadius.md)),
+        child: const Icon(Icons.close, size: 20, color: barFg),
+      ),
+    ),
     tabBarTheme: TabBarThemeData(
       labelColor: barFg,
       unselectedLabelColor: barFg.withValues(alpha: 0.7),
@@ -280,6 +295,18 @@ ThemeData appTheme(Brightness b) {
       hintStyle: WidgetStatePropertyAll(textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant)),
     ),
     // Filter chips: pills, navy when selected (amber is kept for actions).
+    // Two-way switches (Pixels / Centimetres, Photograph / Signature):
+    // the chosen side in amber.
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: ButtonStyle(
+        backgroundColor: WidgetStateProperty.resolveWith(
+            (st) => st.contains(WidgetState.selected) ? AppColors.amber : card),
+        foregroundColor: WidgetStateProperty.resolveWith(
+            (st) => st.contains(WidgetState.selected) ? const Color(0xFF0B1C30) : scheme.onSurface),
+        side: WidgetStatePropertyAll(BorderSide(color: scheme.outlineVariant)),
+        textStyle: WidgetStatePropertyAll(textTheme.labelLarge),
+      ),
+    ),
     chipTheme: ChipThemeData(
       backgroundColor: card,
       selectedColor: dark ? scheme.primary : AppColors.navy,

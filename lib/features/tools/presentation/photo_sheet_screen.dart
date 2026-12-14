@@ -12,6 +12,7 @@ import '../../../core/pdf/photo_sheet.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../../profile/data/profile_repository.dart';
 import '../../vault/data/vault_doc.dart';
@@ -218,7 +219,7 @@ class _PhotoSheetScreenState extends ConsumerState<PhotoSheetScreen> {
     final fit = grid.cols * grid.rows;
     final count = (_count ?? fit).clamp(1, fit);
     return Scaffold(
-      appBar: AppBar(title: Text(l.toolPhotoSheet)),
+      appBar: AppBar(title: TitleWithSubtitle(l.toolPhotoSheet, l.toolPhotoSheetSub)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         Text(l.photoSheetIntro),
         const SizedBox(height: 16),

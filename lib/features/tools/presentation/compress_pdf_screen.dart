@@ -7,6 +7,7 @@ import '../../../core/pdf/pdf_tools.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 
 /// Shrinks a PDF by a preset level or to a target size such as
@@ -94,7 +95,7 @@ class _CompressPdfScreenState extends State<CompressPdfScreen> {
     final input = _in;
     final l = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l.toolCompress)),
+      appBar: AppBar(title: TitleWithSubtitle(l.toolCompress, l.toolCompressSub)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

@@ -9,6 +9,7 @@ import '../../../core/imaging/signature.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../../vault/data/vault_doc.dart';
 import '../../vault/data/vault_repository.dart';
@@ -64,7 +65,7 @@ class _SignatureScreenState extends ConsumerState<SignatureScreen> {
     final l = context.l10n;
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l.toolSignature)),
+      appBar: AppBar(title: TitleWithSubtitle(l.toolSignature, l.toolSignatureSub)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         Text(l.sigHint, style: theme.textTheme.bodyMedium),
         const SizedBox(height: 12),

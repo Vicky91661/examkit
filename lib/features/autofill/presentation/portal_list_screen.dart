@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../l10n/l10n.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../data/portals.dart';
 
@@ -49,10 +50,9 @@ class _PortalListScreenState extends ConsumerState<PortalListScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final theme = Theme.of(context);
     final catalog = ref.watch(portalCatalogProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l.toolFillTitle)),
+      appBar: AppBar(title: TitleWithSubtitle(l.toolFillTitle, l.toolFillSubtitle)),
       body: catalog.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
@@ -67,44 +67,36 @@ class _PortalListScreenState extends ConsumerState<PortalListScreen> {
               .toList();
           final national = shown.where((p) => p.state == null).toList();
           final byState = shown.where((p) => p.state != null).toList()..sort((a, b) => a.state!.compareTo(b.state!));
-          Widget header(String t) => Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-                child: Text(t, style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary)),
-              );
-          Widget tile(Portal p) => ListTile(
-                leading: const Icon(Icons.account_balance_outlined),
-                title: Text(p.name),
-                subtitle: Text([if (p.state != null) p.state!, Uri.parse(p.url).host].join(' · ')),
-                trailing: const Icon(Icons.chevron_right),
+          Widget tile(Portal p) => RowTile(
+                leading: const TintTile(Icons.account_balance_outlined),
+                title: p.name,
+                subtitle: [if (p.state != null) p.state!, Uri.parse(p.url).host].join(' · '),
                 onTap: () => context.push(browseLocation(p.url, p.name,
                     examId: p.exams.length == 1 ? p.exams.single : null)),
               );
-          return ListView(padding: const EdgeInsets.only(bottom: 24), children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: Text(l.fillOnlyOfficial, style: theme.textTheme.bodySmall),
+          return ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 24), children: [
+            const SizedBox(height: 12),
+            NoteBox(icon: Icons.verified_user_outlined, text: l.fillOnlyOfficial, tint: Tint.green),
+            const SizedBox(height: 12),
+            TextField(
+              decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: l.portalSearch),
+              onChanged: (v) => setState(() => _query = v.trim()),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-              child: TextField(
-                decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  hintText: l.portalSearch,
-                  border: const OutlineInputBorder(),
-                  isDense: true,
-                ),
-                onChanged: (v) => setState(() => _query = v.trim()),
+            if (national.isNotEmpty) ...[
+              SectionHeader(l.portalsNational),
+              GroupCard(children: [for (final p in national) tile(p)]),
+            ],
+            if (byState.isNotEmpty) ...[
+              SectionHeader(l.portalsState),
+              GroupCard(children: [for (final p in byState) tile(p)]),
+            ],
+            const SizedBox(height: 12),
+            Card(
+              child: RowTile(
+                leading: const TintTile(Icons.add_link, tint: Tint.amber),
+                title: l.portalOpenOther,
+                onTap: () => _openOther(c),
               ),
-            ),
-            if (national.isNotEmpty) header(l.portalsNational),
-            for (final p in national) tile(p),
-            if (byState.isNotEmpty) header(l.portalsState),
-            for (final p in byState) tile(p),
-            const Divider(height: 32),
-            ListTile(
-              leading: const Icon(Icons.add_link),
-              title: Text(l.portalOpenOther),
-              onTap: () => _openOther(c),
             ),
           ]);
         },

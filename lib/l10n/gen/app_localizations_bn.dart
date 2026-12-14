@@ -3132,4 +3132,43 @@ class AppLocalizationsBn extends AppLocalizations {
   String fieldsOf(int filled, int total) {
     return '$totalটির মধ্যে $filled';
   }
+
+  @override
+  String get languageSheetSub => '6টি ভাষায়, ইন্টারনেট ছাড়াই';
+
+  @override
+  String get languageNote =>
+      'মেনু আর নির্দেশনা সঙ্গে সঙ্গে বদলে যায়। আপনার সেভ করা প্রোফাইল ইংরেজিতেই থাকে, যেমন সরকারি ফর্মে লাগে।';
+
+  @override
+  String get onPhoneTitle => 'আপনার ফোনে এনক্রিপ্ট হয়ে থাকে';
+
+  @override
+  String get onPhoneBody =>
+      'আপনার প্রোফাইল আর নথি এই ফোনেই এনক্রিপ্ট হয়ে থাকে। ব্যাকআপ চালু না করলে কিছুই আপলোড হয় না।';
+
+  @override
+  String get featBackupTitle => 'এনক্রিপ্ট করা ক্লাউড ব্যাকআপ';
+
+  @override
+  String get featBackupSub => 'চাইলে। নতুন ফোনে সব ফিরে পান।';
+
+  @override
+  String get featToolsTitle => 'ছবি, সই আর PDF টুল';
+
+  @override
+  String get featToolsSub =>
+      'ঠিক KB সীমা পর্যন্ত মাপ বদলান ও ছোট করুন, ইন্টারনেট ছাড়াই।';
+
+  @override
+  String get featRemindersTitle => 'শেষ তারিখের রিমাইন্ডার';
+
+  @override
+  String get featRemindersSub => 'যেসব পরীক্ষায় আবেদন করেন, তাদের শেষ তারিখ।';
+
+  @override
+  String get showPassphrase => 'পাসফ্রেজ দেখান বা লুকান';
+
+  @override
+  String get encryptedOnPhone => 'ফোনে এনক্রিপ্ট করা';
 }

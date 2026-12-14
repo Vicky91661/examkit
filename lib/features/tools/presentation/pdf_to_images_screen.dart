@@ -7,6 +7,7 @@ import '../../../core/pdf/pdf_tools.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 
 /// Exports each PDF page as a JPG, for portals that only accept images.
@@ -56,7 +57,7 @@ class _PdfToImagesScreenState extends State<PdfToImagesScreen> {
     final input = _in;
     final l = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l.toolPdfToImages)),
+      appBar: AppBar(title: TitleWithSubtitle(l.toolPdfToImages, l.toolPdfToImagesSub)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

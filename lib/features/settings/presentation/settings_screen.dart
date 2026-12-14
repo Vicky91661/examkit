@@ -13,6 +13,7 @@ import '../../../l10n/labels.dart';
 import '../../../l10n/language_picker.dart';
 import '../../reminders/reminder_service.dart';
 import '../../tracker/data/tracker_repository.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../../account/data/cloud_backup.dart';
 import '../../exams/data/exam_repository.dart';
@@ -156,12 +157,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final lock = ref.watch(appLockProvider);
-    final theme = Theme.of(context);
     final l = context.l10n;
-    Widget header(String t) => Padding(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
-      child: Text(t, style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary)),
-    );
+    Widget toggle(bool value, ValueChanged<bool> onChanged) => Switch(value: value, onChanged: onChanged);
+    final goals = ref.watch(goalsProvider).value ?? const <Goal>{};
     return Scaffold(
       appBar: AppBar(
         title: Text(l.settings),
@@ -170,66 +168,94 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       body: AbsorbPointer(
         absorbing: _busy,
         child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
           children: [
-            ListTile(
-              leading: const Icon(Icons.translate),
-              title: Text(l.language),
-              subtitle: Text(currentLanguageName(context, ref)),
-              onTap: () => showLanguagePicker(context, ref),
-            ),
-            ListTile(
-              leading: const Icon(Icons.account_circle_outlined),
-              title: Text(l.account),
-              subtitle: Text(l.cloudBackup),
-              onTap: () => context.go('/profile/account'),
-            ),
-            SwitchListTile(
-              secondary: const Icon(Icons.notifications_active_outlined),
-              title: Text(l.remindersSetting),
-              subtitle: Text(l.remindersSettingSub),
-              value: ref.watch(remindersEnabledProvider).value ?? true,
-              onChanged: (v) => ref.read(remindersEnabledProvider.notifier).set(v),
-            ),
-            header(l.secSecurity),
-            SwitchListTile(
-              title: Text(l.appLock),
-              subtitle: Text(l.appLockSub),
-              value: lock.enabled,
-              onChanged: _toggleLock,
-            ),
-            if (lock.enabled && _bioAvailable == true)
-              SwitchListTile(
-                title: Text(l.unlockFingerprint),
-                value: lock.biometric,
-                onChanged: (v) => ref.read(appLockProvider.notifier).setBiometric(v),
+            const SizedBox(height: 12),
+            GroupCard(children: [
+              RowTile(
+                leading: const TintTile(Icons.account_circle_outlined),
+                title: l.account,
+                subtitle: l.cloudBackup,
+                onTap: () => context.go('/profile/account'),
               ),
-            ListTile(
-              leading: const Icon(Icons.enhanced_encryption_outlined),
-              title: Text(l.dataEncrypted),
-              subtitle: Text(l.dataEncryptedSub),
-            ),
-            header(l.secBackup),
-            ListTile(
-              leading: const Icon(Icons.backup_outlined),
-              title: Text(l.saveBackupFile),
-              subtitle: Text(l.saveBackupFileSub),
-              onTap: _export,
-            ),
-            ListTile(leading: const Icon(Icons.restore), title: Text(l.restoreBackup), onTap: _restore),
-            header(l.navExams),
-            ListTile(
-              leading: const Icon(Icons.update),
-              title: Text(l.checkExamUpdates),
-              subtitle: Text(l.checkExamUpdatesSub),
-              onTap: _checkSpecs,
-            ),
-            header(l.secPrivacy),
-            ListTile(
-              leading: Icon(Icons.delete_forever_outlined, color: theme.colorScheme.error),
-              title: Text(l.deleteAllData, style: TextStyle(color: theme.colorScheme.error)),
-              onTap: _deleteAll,
-            ),
-            const SizedBox(height: 24),
+              RowTile(
+                leading: const TintTile(Icons.flag_outlined, tint: Tint.violet),
+                title: l.goalsMine,
+                subtitle: goals.isEmpty
+                    ? l.goalsAsk
+                    : [
+                        for (final g in Goal.values)
+                          if (goals.contains(g)) l.goalLabel(g),
+                      ].join(', '),
+                onTap: () => context.push('/goals'),
+              ),
+              RowTile(
+                leading: const TintTile(Icons.translate, tint: Tint.indigo),
+                title: l.language,
+                subtitle: currentLanguageName(context, ref),
+                onTap: () => showLanguagePicker(context, ref),
+              ),
+              RowTile(
+                leading: const TintTile(Icons.notifications_active_outlined, tint: Tint.amber),
+                title: l.remindersSetting,
+                subtitle: l.remindersSettingSub,
+                trailing: toggle(
+                  ref.watch(remindersEnabledProvider).value ?? true,
+                  (v) => ref.read(remindersEnabledProvider.notifier).set(v),
+                ),
+              ),
+            ]),
+            SectionHeader(l.secSecurity),
+            GroupCard(children: [
+              RowTile(
+                leading: const TintTile(Icons.lock_outline),
+                title: l.appLock,
+                subtitle: l.appLockSub,
+                trailing: toggle(lock.enabled, _toggleLock),
+              ),
+              if (lock.enabled && _bioAvailable == true)
+                RowTile(
+                  leading: const TintTile(Icons.fingerprint, tint: Tint.teal),
+                  title: l.unlockFingerprint,
+                  trailing: toggle(lock.biometric, (v) => ref.read(appLockProvider.notifier).setBiometric(v)),
+                ),
+              RowTile(
+                leading: const TintTile(Icons.shield_outlined, tint: Tint.green),
+                title: l.dataEncrypted,
+                subtitle: l.dataEncryptedSub,
+              ),
+            ]),
+            SectionHeader(l.secBackup),
+            GroupCard(children: [
+              RowTile(
+                leading: const TintTile(Icons.save_alt, tint: Tint.teal),
+                title: l.saveBackupFile,
+                subtitle: l.saveBackupFileSub,
+                onTap: _export,
+              ),
+              RowTile(
+                leading: const TintTile(Icons.restore, tint: Tint.blue),
+                title: l.restoreBackup,
+                onTap: _restore,
+              ),
+            ]),
+            SectionHeader(l.navExams),
+            GroupCard(children: [
+              RowTile(
+                leading: const TintTile(Icons.update, tint: Tint.indigo),
+                title: l.checkExamUpdates,
+                subtitle: l.checkExamUpdatesSub,
+                onTap: _checkSpecs,
+              ),
+            ]),
+            SectionHeader(l.secPrivacy),
+            GroupCard(children: [
+              RowTile(
+                leading: const TintTile(Icons.delete_forever_outlined, tint: Tint.rose),
+                title: l.deleteAllData,
+                onTap: _deleteAll,
+              ),
+            ]),
           ],
         ),
       ),

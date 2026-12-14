@@ -12,6 +12,7 @@ import '../../feed/presentation/notices_screen.dart';
 import '../../tracker/data/tracker_repository.dart';
 import '../../tracker/presentation/applications_screen.dart';
 import '../../../l10n/labels.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../../profile/data/profile_repository.dart';
 import '../../profile/data/profile_schema.dart';
@@ -41,111 +42,117 @@ class ExamDetailScreen extends ConsumerWidget {
         if (e == null) {
           return Scaffold(body: Center(child: Text(l.examNotFound)));
         }
+        final ready = e.uploads.where((u) => vault.has(u.from)).length;
+        final tracked = (ref.watch(trackerProvider).value ?? const []).any(
+          (a) => a.examId == examId && a.year == trackingYear(ref, examId),
+        );
+        final host = e.sourceUrl == null ? '' : (Uri.tryParse(e.sourceUrl!)?.host ?? '').replaceFirst('www.', '');
         return Scaffold(
-          appBar: AppBar(title: Text(e.name)),
+          appBar: AppBar(title: TitleWithSubtitle(e.name, [e.body, if (host.isNotEmpty) host].join(' · '))),
           body: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: [
-              if (!e.verified || e.notes.isNotEmpty)
-                Card(
-                  color: e.verified ? null : theme.colorScheme.tertiaryContainer,
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (!e.verified) Text(l.checkNotification, style: theme.textTheme.titleSmall),
-                        for (final n in e.notes) Padding(padding: const EdgeInsets.only(top: 4), child: Text('• $n')),
-                      ],
-                    ),
-                  ),
+              if (!e.verified || e.notes.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                NoteBox(
+                  icon: Icons.info_outline,
+                  title: e.verified ? null : l.checkNotification,
+                  text: e.notes.map((n) => '• $n').join('\n'),
+                  tint: e.verified ? Tint.blue : Tint.amber,
                 ),
-              if (e.ageRule != null)
-                Card(
-                  child: ListTile(
-                    leading: const Icon(Icons.cake_outlined),
-                    title: Text(l.toolAge),
-                    subtitle: Text(l.toolAgeSub),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => context.go('/exams/$examId/age'),
-                  ),
-                ),
-              const SizedBox(height: 8),
-              Text(l.filesToUpload, style: theme.textTheme.titleMedium),
+              ],
+              SectionHeader(
+                l.filesToUpload,
+                trailing: e.uploads.isEmpty
+                    ? null
+                    : Text(l.vaultReadyOf(ready, e.uploads.length), style: theme.textTheme.labelMedium),
+              ),
               if (e.uploads.isEmpty)
-                Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(l.noUploadsToMake)),
-              for (final u in e.uploads)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(
-                    vault.has(u.from) ? Icons.check_circle : Icons.radio_button_unchecked,
-                    color: vault.has(u.from) ? AppColors.success : null,
-                  ),
-                  title: Text(u.label),
-                  subtitle: Text(
-                    '${u.spec.describe}${vault.has(u.from) ? '' : '\n${l.addDocInVault(l.docLabel(u.from))}'}',
-                  ),
-                ),
-              const SizedBox(height: 8),
-              if (e.uploads.isNotEmpty)
+                Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(l.noUploadsToMake))
+              else
+                GroupCard(children: [
+                  for (final u in e.uploads)
+                    RowTile(
+                      leading: TintTile(
+                        vault.has(u.from) ? Icons.check : Icons.upload_file_outlined,
+                        tint: vault.has(u.from) ? Tint.green : Tint.grey,
+                      ),
+                      title: u.label,
+                      extra: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(u.spec.describe, style: monoText(context)),
+                        if (!vault.has(u.from))
+                          Text(l.addDocInVault(l.docLabel(u.from)), style: theme.textTheme.bodySmall),
+                      ]),
+                      trailing: vault.has(u.from)
+                          ? StatusChip(l.statReady)
+                          : SmallPillButton(label: l.add, onPressed: () => context.go('/vault')),
+                    ),
+                ]),
+              const SizedBox(height: 14),
+              if (e.uploads.isNotEmpty) ...[
                 BusyButton(
                   label: l.generateKit,
                   icon: Icons.auto_fix_high,
                   onPressed: () => context.go('/exams/$examId/kit'),
                 ),
-              const SizedBox(height: 8),
-              SizedBox(
-                width: double.infinity,
-                height: 48,
-                child: OutlinedButton.icon(
-                  onPressed: () => trackExam(context, ref, examId: examId, examName: e.name),
-                  icon: const Icon(Icons.fact_check_outlined),
-                  label: Text(
-                    (ref.watch(trackerProvider).value ?? const []).any(
-                          (a) => a.examId == examId && a.year == trackingYear(ref, examId),
-                        )
-                        ? l.openMyApplication
-                        : l.trackThisApplication,
-                  ),
-                ),
-              ),
-              if (ref.watch(portalCatalogProvider).value?.forExam(examId) case final portal?) ...[
                 const SizedBox(height: 8),
+              ],
+              if (ref.watch(portalCatalogProvider).value?.forExam(examId) case final portal?) ...[
                 SizedBox(
-                  width: double.infinity,
                   height: 48,
-                  child: FilledButton.tonalIcon(
+                  child: ElevatedButton.icon(
                     onPressed: () => context.push(browseLocation(portal.url, portal.name, examId: examId)),
                     icon: const Icon(Icons.edit_note),
                     label: Text(l.fillInExamKit),
                   ),
                 ),
-              ],
-              if (e.sourceUrl != null) ...[
                 const SizedBox(height: 8),
-                SizedBox(
-                  width: double.infinity,
-                  height: 48,
+              ],
+              Row(children: [
+                Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: () => launchUrl(Uri.parse(e.sourceUrl!), mode: LaunchMode.externalApplication),
-                    icon: const Icon(Icons.open_in_new),
-                    label: Text(l.openOfficialSite),
+                    onPressed: () => trackExam(context, ref, examId: examId, examName: e.name),
+                    icon: const Icon(Icons.fact_check_outlined, size: 18),
+                    label: Text(tracked ? l.openMyApplication : l.trackThisApplication, textAlign: TextAlign.center),
+                  ),
+                ),
+                if (e.sourceUrl != null) ...[
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => launchUrl(Uri.parse(e.sourceUrl!), mode: LaunchMode.externalApplication),
+                      icon: const Icon(Icons.open_in_new, size: 18),
+                      label: Text(l.openOfficialSite, textAlign: TextAlign.center),
+                    ),
+                  ),
+                ],
+              ]),
+              if (e.ageRule != null) ...[
+                const SizedBox(height: 10),
+                Card(
+                  child: RowTile(
+                    leading: const TintTile(Icons.cake_outlined, tint: Tint.teal),
+                    title: l.toolAge,
+                    subtitle: l.toolAgeSub,
+                    onTap: () => context.go('/exams/$examId/age'),
                   ),
                 ),
               ],
               const SizedBox(height: 16),
               ExamNoticesSection(examId: examId),
-              const SizedBox(height: 24),
-              Text(l.formFieldsTitle, style: theme.textTheme.titleMedium),
-              const SizedBox(height: 4),
-              Text(l.formFieldsHelp, style: theme.textTheme.bodySmall),
+              SectionHeader(l.formFieldsTitle),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+                child: Text(l.formFieldsHelp, style: theme.textTheme.bodySmall),
+              ),
+              if (e.fields.isNotEmpty)
+                GroupCard(children: [
               for (final f in e.fields)
                 Builder(
                   builder: (context) {
                     final raw = profile[f.profileKey] ?? '';
                     final value = applyTransform(raw, f.transform);
                     return ListTile(
-                      contentPadding: EdgeInsets.zero,
                       title: Text(f.portalLabel, style: theme.textTheme.bodySmall),
                       subtitle: Text(
                         value.isEmpty ? l.notFilled : value,
@@ -164,6 +171,7 @@ class ExamDetailScreen extends ConsumerWidget {
                     );
                   },
                 ),
+                ]),
             ],
           ),
         );

@@ -10,6 +10,7 @@ import '../../../core/imaging/image_spec.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 
 /// Width and height of a photo after EXIF rotation, or null if it can't be
@@ -140,7 +141,7 @@ class _ResizeScreenState extends State<ResizeScreen> {
     final num = [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))];
     final l = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l.toolResize)),
+      appBar: AppBar(title: TitleWithSubtitle(l.toolResize, l.toolResizeSub)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

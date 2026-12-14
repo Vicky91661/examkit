@@ -9,6 +9,7 @@ import '../../../core/imaging/aadhaar_mask.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../../vault/data/vault_doc.dart';
 import '../../vault/data/vault_repository.dart';
@@ -132,7 +133,7 @@ class _MaskAadhaarScreenState extends ConsumerState<MaskAadhaarScreen> {
 
     if (pages == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(l.toolMaskAadhaar)),
+        appBar: AppBar(title: TitleWithSubtitle(l.toolMaskAadhaar, l.toolMaskAadhaarSub)),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           EmptyHint(icon: Icons.privacy_tip_outlined, text: l.maskHint),
           const SizedBox(height: 16),
@@ -149,7 +150,7 @@ class _MaskAadhaarScreenState extends ConsumerState<MaskAadhaarScreen> {
 
     final total = pages.fold(0, (n, p) => n + p.boxes.length);
     return Scaffold(
-      appBar: AppBar(title: Text(l.toolMaskAadhaar)),
+      appBar: AppBar(title: TitleWithSubtitle(l.toolMaskAadhaar, l.toolMaskAadhaarSub)),
       body: Column(children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),

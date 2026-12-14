@@ -3178,4 +3178,45 @@ class AppLocalizationsTa extends AppLocalizations {
   String fieldsOf(int filled, int total) {
     return '$total-இல் $filled';
   }
+
+  @override
+  String get languageSheetSub => '6 மொழிகளில், இணையம் இல்லாமல்';
+
+  @override
+  String get languageNote =>
+      'மெனுக்களும் வழிகாட்டிகளும் உடனே மாறும். உங்கள் சேமித்த சுயவிவரம் அரசுப் படிவங்களுக்குத் தேவைப்படுவது போல் ஆங்கிலத்திலேயே இருக்கும்.';
+
+  @override
+  String get onPhoneTitle => 'உங்கள் போனில் குறியாக்கப்பட்டு இருக்கும்';
+
+  @override
+  String get onPhoneBody =>
+      'உங்கள் சுயவிவரமும் ஆவணங்களும் இந்த போனிலேயே குறியாக்கப்பட்டு இருக்கும். காப்புப்பிரதியை இயக்காவிட்டால் எதுவும் பதிவேற்றப்படாது.';
+
+  @override
+  String get featBackupTitle => 'குறியாக்கப்பட்ட கிளவுட் காப்புப்பிரதி';
+
+  @override
+  String get featBackupSub =>
+      'விருப்பம். புதிய போனில் எல்லாவற்றையும் திரும்பப் பெறுங்கள்.';
+
+  @override
+  String get featToolsTitle => 'புகைப்படம், கையொப்பம், PDF கருவிகள்';
+
+  @override
+  String get featToolsSub =>
+      'சரியான KB வரம்புக்கு அளவை மாற்றிச் சுருக்குங்கள், இணையம் இல்லாமல்.';
+
+  @override
+  String get featRemindersTitle => 'கடைசி தேதி நினைவூட்டல்கள்';
+
+  @override
+  String get featRemindersSub =>
+      'நீங்கள் விண்ணப்பிக்கும் தேர்வுகளின் கடைசி தேதிகள்.';
+
+  @override
+  String get showPassphrase => 'கடவுச்சொற்றொடரைக் காட்டு அல்லது மறை';
+
+  @override
+  String get encryptedOnPhone => 'போனில் குறியாக்கப்பட்டது';
 }

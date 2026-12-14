@@ -3147,4 +3147,44 @@ class AppLocalizationsHi extends AppLocalizations {
   String fieldsOf(int filled, int total) {
     return '$total में से $filled';
   }
+
+  @override
+  String get languageSheetSub => '6 भाषाओं में, बिना इंटरनेट के';
+
+  @override
+  String get languageNote =>
+      'मेन्यू और जानकारी तुरंत बदल जाती है। आपकी सेव प्रोफ़ाइल अंग्रेज़ी में ही रहती है, जैसा सरकारी फ़ॉर्म में चाहिए।';
+
+  @override
+  String get onPhoneTitle => 'आपके फ़ोन पर एन्क्रिप्ट होकर रहता है';
+
+  @override
+  String get onPhoneBody =>
+      'आपकी प्रोफ़ाइल और दस्तावेज़ इसी फ़ोन पर एन्क्रिप्ट होकर रहते हैं। बैकअप चालू किए बिना कुछ भी अपलोड नहीं होता।';
+
+  @override
+  String get featBackupTitle => 'एन्क्रिप्टेड क्लाउड बैकअप';
+
+  @override
+  String get featBackupSub => 'चाहें तो। नए फ़ोन पर सब कुछ वापस पाएँ।';
+
+  @override
+  String get featToolsTitle => 'फ़ोटो, हस्ताक्षर और PDF टूल';
+
+  @override
+  String get featToolsSub =>
+      'ठीक KB सीमा तक साइज़ बदलें और छोटा करें, बिना इंटरनेट के।';
+
+  @override
+  String get featRemindersTitle => 'अंतिम तिथि के रिमाइंडर';
+
+  @override
+  String get featRemindersSub =>
+      'जिन परीक्षाओं में आवेदन करें, उनकी अंतिम तिथियाँ।';
+
+  @override
+  String get showPassphrase => 'पासफ़्रेज़ दिखाएँ या छिपाएँ';
+
+  @override
+  String get encryptedOnPhone => 'फ़ोन पर एन्क्रिप्टेड';
 }

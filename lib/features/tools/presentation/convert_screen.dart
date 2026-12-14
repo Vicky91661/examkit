@@ -8,6 +8,7 @@ import '../../../core/imaging/convert.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 
 /// Changes a photo's file format: HEIC/WebP/PNG to JPG, JPG to PNG or PDF,
@@ -62,7 +63,7 @@ class _ConvertScreenState extends State<ConvertScreen> {
     final theme = Theme.of(context);
     final src = _src;
     return Scaffold(
-      appBar: AppBar(title: Text(l.toolConvert)),
+      appBar: AppBar(title: TitleWithSubtitle(l.toolConvert, l.toolConvertSub)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         if (src == null)
           EmptyHint(icon: Icons.transform, text: l.toolConvertSub)

@@ -9,6 +9,7 @@ import '../../../core/pdf/pdf_tools.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 
 class _PageEntry {
@@ -96,7 +97,7 @@ class _OrganisePdfScreenState extends State<OrganisePdfScreen> {
     final removed = doc == null ? 0 : doc.pages.length - _pages.length;
     final l = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l.toolOrganise)),
+      appBar: AppBar(title: TitleWithSubtitle(l.toolOrganise, l.toolOrganiseSub)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

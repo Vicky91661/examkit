@@ -11,6 +11,7 @@ import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../../shared/page_editor.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../../../app/theme.dart';
 
@@ -149,7 +150,7 @@ class _ImagesToPdfScreenState extends State<ImagesToPdfScreen> {
     final out = _out;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.toolImagesToPdf),
+        title: TitleWithSubtitle(l.toolImagesToPdf, l.toolImagesToPdfSub),
         bottom: _busy
             ? const PreferredSize(preferredSize: Size.fromHeight(3), child: LinearProgressIndicator(minHeight: 3))
             : null,
@@ -160,9 +161,9 @@ class _ImagesToPdfScreenState extends State<ImagesToPdfScreen> {
               ? _empty()
               : _editor(),
       bottomNavigationBar: out == null && _pages.isNotEmpty
-          ? SafeArea(
+          ? BottomBar(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                padding: EdgeInsets.zero,
                 child: BusyButton(
                   label: '${l.createPdf} · ${l.pagesCount(_pages.length)}',
                   busy: _busy,

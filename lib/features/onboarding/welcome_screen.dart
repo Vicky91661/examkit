@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../app/theme.dart';
 import '../../l10n/l10n.dart';
+import '../../shared/design.dart';
 import '../../shared/widgets.dart';
 import '../account/data/account_service.dart';
 import '../account/presentation/account_screen.dart';
@@ -27,64 +27,47 @@ class WelcomeScreen extends ConsumerWidget {
       if (!context.mounted) return;
       context.pushReplacement('/backup-setup');
     });
-    final dark = theme.brightness == Brightness.dark;
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
-          Container(
-            padding: EdgeInsets.fromLTRB(24, MediaQuery.paddingOf(context).top + 40, 24, 56),
-            decoration: BoxDecoration(
-              color: dark ? theme.colorScheme.surfaceContainer : AppColors.navy,
-              borderRadius: const BorderRadius.vertical(bottom: Radius.circular(32)),
-            ),
-            child: Column(children: [
-              const IconBadge(Icons.school, size: 72, color: AppColors.navy, background: AppColors.amber),
-              const SizedBox(height: 20),
-              Text(
-                l.welcomeTitle,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.headlineSmall?.copyWith(color: Colors.white),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                l.welcomeSubtitle,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70),
-              ),
-            ]),
+          HeroHeader(
+            mark: const BrandLogo(size: 72),
+            title: l.welcomeTitle,
+            subtitle: l.welcomeSubtitle,
           ),
-          Transform.translate(
-            offset: const Offset(0, -32),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                const Card(
-                  child: Padding(padding: EdgeInsets.all(16), child: LoginForm(showIntro: false)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              const Card(
+                child: Padding(padding: EdgeInsets.all(16), child: LoginForm(showIntro: false)),
+              ),
+              const SizedBox(height: 10),
+              NoteBox(icon: Icons.shield_outlined, title: l.onPhoneTitle, text: l.onPhoneBody, tint: Tint.green),
+              const SizedBox(height: 10),
+              GroupCard(children: [
+                RowTile(
+                  leading: const TintTile(Icons.cloud_done_outlined),
+                  title: l.featBackupTitle,
+                  subtitle: l.featBackupSub,
                 ),
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.secondaryContainer,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Icon(Icons.info_outline, color: theme.colorScheme.onSecondaryContainer),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        l.welcomeSkipWarning,
-                        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSecondaryContainer),
-                      ),
-                    ),
-                  ]),
+                RowTile(
+                  leading: const TintTile(Icons.auto_fix_high, tint: Tint.teal),
+                  title: l.featToolsTitle,
+                  subtitle: l.featToolsSub,
                 ),
-                const SizedBox(height: 12),
-                OutlinedButton(onPressed: () => context.pop(), child: Text(l.welcomeSkip)),
+                RowTile(
+                  leading: const TintTile(Icons.notifications_active_outlined, tint: Tint.violet),
+                  title: l.featRemindersTitle,
+                  subtitle: l.featRemindersSub,
+                ),
               ]),
-            ),
+              const SizedBox(height: 10),
+              NoteBox(icon: Icons.info_outline, text: l.welcomeSkipWarning),
+              const SizedBox(height: 12),
+              OutlinedButton(onPressed: () => context.pop(), child: Text(l.welcomeSkip)),
+            ]),
           ),
         ],
       ),

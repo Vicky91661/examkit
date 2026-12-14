@@ -3151,4 +3151,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String fieldsOf(int filled, int total) {
     return '$filled of $total';
   }
+
+  @override
+  String get languageSheetSub => 'Works offline in 6 languages';
+
+  @override
+  String get languageNote =>
+      'Menus and guides switch right away. Your saved profile stays in English, as official forms need.';
+
+  @override
+  String get onPhoneTitle => 'Stored encrypted on your phone';
+
+  @override
+  String get onPhoneBody =>
+      'Your profile and documents are kept encrypted on this phone. Nothing is uploaded unless you turn on backup.';
+
+  @override
+  String get featBackupTitle => 'Encrypted cloud backup';
+
+  @override
+  String get featBackupSub => 'Optional. Get everything back on a new phone.';
+
+  @override
+  String get featToolsTitle => 'Photo, signature and PDF tools';
+
+  @override
+  String get featToolsSub =>
+      'Resize and compress to the exact KB limit, offline.';
+
+  @override
+  String get featRemindersTitle => 'Deadline reminders';
+
+  @override
+  String get featRemindersSub => 'Last dates for the exams you apply to.';
+
+  @override
+  String get showPassphrase => 'Show or hide passphrase';
+
+  @override
+  String get encryptedOnPhone => 'Encrypted on phone';
 }

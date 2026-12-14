@@ -15,6 +15,7 @@ import '../../../core/pdf/photo_sheet.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../../profile/data/profile_repository.dart';
 import '../../vault/data/vault_doc.dart';
@@ -277,7 +278,7 @@ class _PhotoMakerScreenState extends ConsumerState<PhotoMakerScreen> {
       length: 4,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(l.toolPhotoMaker),
+          title: TitleWithSubtitle(l.toolPhotoMaker, l.toolPhotoMakerSub),
           actions: [
             if (photo != null)
               IconButton(

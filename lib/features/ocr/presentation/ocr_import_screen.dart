@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../../profile/data/profile_repository.dart';
 import '../../profile/data/profile_schema.dart';
@@ -183,9 +184,9 @@ class _OcrImportScreenState extends ConsumerState<OcrImportScreen> {
               : _review(context, rows),
       bottomNavigationBar: rows == null || rows.isEmpty || _busy
           ? null
-          : SafeArea(
+          : BottomBar(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                padding: EdgeInsets.zero,
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
                   onPressed: rows.any((r) => r.selected && !r.same) || (_saveToVault && _picked != null)

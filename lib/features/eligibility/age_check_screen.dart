@@ -11,6 +11,7 @@ import '../profile/data/profile_repository.dart';
 import '../profile/data/profile_schema.dart';
 import 'age_rules.dart';
 import '../../app/theme.dart';
+import '../../shared/design.dart';
 
 /// Age eligibility from the profile's date of birth, category and PwD
 /// status. With [examId], uses that exam's preset; otherwise the student
@@ -64,7 +65,7 @@ class _AgeCheckScreenState extends ConsumerState<AgeCheckScreen> {
         : checkAge(dob, rule, category: category, pwd: pwd, female: female, domiciled: domiciled);
 
     return Scaffold(
-      appBar: AppBar(title: Text(exam == null ? l.toolAge : '${l.toolAge} · ${exam.name}')),
+      appBar: AppBar(title: TitleWithSubtitle(l.toolAge, exam?.name ?? l.toolAgeSub)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         if (presetRule != null)
           Card(

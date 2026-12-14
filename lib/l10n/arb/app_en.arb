@@ -1640,5 +1640,17 @@
         "type": "int"
       }
     }
-  }
+  },
+  "languageSheetSub": "Works offline in 6 languages",
+  "languageNote": "Menus and guides switch right away. Your saved profile stays in English, as official forms need.",
+  "onPhoneTitle": "Stored encrypted on your phone",
+  "onPhoneBody": "Your profile and documents are kept encrypted on this phone. Nothing is uploaded unless you turn on backup.",
+  "featBackupTitle": "Encrypted cloud backup",
+  "featBackupSub": "Optional. Get everything back on a new phone.",
+  "featToolsTitle": "Photo, signature and PDF tools",
+  "featToolsSub": "Resize and compress to the exact KB limit, offline.",
+  "featRemindersTitle": "Deadline reminders",
+  "featRemindersSub": "Last dates for the exams you apply to.",
+  "showPassphrase": "Show or hide passphrase",
+  "encryptedOnPhone": "Encrypted on phone"
 }

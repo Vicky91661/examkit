@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../app/theme.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/labels.dart';
+import '../../shared/design.dart';
 import '../../shared/widgets.dart';
 import '../account/data/cloud_backup.dart';
 import '../goals/data/goals.dart';
@@ -26,6 +26,7 @@ class _BackupSetupScreenState extends ConsumerState<BackupSetupScreen> {
   final _repeat = TextEditingController();
   bool _checking = true;
   bool _busy = false;
+  bool _show = false;
   DateTime? _remote;
   String? _error;
 
@@ -92,15 +93,27 @@ class _BackupSetupScreenState extends ConsumerState<BackupSetupScreen> {
     final l = context.l10n;
     final sure = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        icon: const Icon(Icons.warning_amber_rounded),
-        title: Text(l.backupSkipTitle),
-        content: Text(l.backupSkipBody),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.backupSkipConfirm)),
-          FilledButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.turnOnCloudBackup)),
-        ],
-      ),
+      builder: (ctx) {
+        final (bg, fg) = Tint.amber.colors(ctx);
+        return AlertDialog(
+          icon: Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+            child: Icon(Icons.warning_amber_rounded, color: fg),
+          ),
+          title: Text(l.backupSkipTitle, textAlign: TextAlign.center),
+          content: Text(l.backupSkipBody, textAlign: TextAlign.center),
+          actionsOverflowDirection: VerticalDirection.down,
+          actions: [
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              FilledButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.turnOnCloudBackup)),
+              const SizedBox(height: 4),
+              TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.backupSkipConfirm)),
+            ]),
+          ],
+        );
+      },
     );
     if (sure == true) await _next();
   }
@@ -109,7 +122,6 @@ class _BackupSetupScreenState extends ConsumerState<BackupSetupScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final dark = theme.brightness == Brightness.dark;
     final remote = _remote;
     final restoring = remote != null;
     final date = remote == null
@@ -125,30 +137,14 @@ class _BackupSetupScreenState extends ConsumerState<BackupSetupScreen> {
         body: ListView(
           padding: EdgeInsets.zero,
           children: [
-            Container(
-              padding: EdgeInsets.fromLTRB(24, MediaQuery.paddingOf(context).top + 40, 24, 56),
-              color: dark ? theme.colorScheme.surfaceContainer : AppColors.navy,
-              child: Column(children: [
-                IconBadge(restoring ? Icons.cloud_download_outlined : Icons.cloud_upload_outlined,
-                    size: 72, color: AppColors.navy, background: AppColors.amber),
-                const SizedBox(height: 20),
-                Text(
-                  restoring ? l.cloudFoundTitle : l.backupSetupTitle,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.headlineSmall?.copyWith(color: Colors.white),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  restoring ? l.backupSetupRestoreSub(date) : l.backupSetupSub,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70),
-                ),
-              ]),
+            HeroHeader(
+              mark: const BrandLogo(size: 64),
+              title: restoring ? l.cloudFoundTitle : l.backupSetupTitle,
+              subtitle: restoring ? l.backupSetupRestoreSub(date) : l.backupSetupSub,
             ),
-            Transform.translate(
-              offset: const Offset(0, -32),
+            Center(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
                 child: Card(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
@@ -159,21 +155,28 @@ class _BackupSetupScreenState extends ConsumerState<BackupSetupScreen> {
                           )
                         : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                             if (!restoring) ...[
-                              Text(l.passphraseWarning, style: theme.textTheme.bodySmall),
+                              NoteBox(icon: Icons.lock_outline, text: l.passphraseWarning, tint: Tint.green),
                               const SizedBox(height: 16),
                             ],
                             TextField(
                               controller: _pass,
-                              obscureText: true,
+                              obscureText: !_show,
                               enabled: !_busy,
-                              decoration: InputDecoration(labelText: l.passphrase),
+                              decoration: InputDecoration(
+                                labelText: l.passphrase,
+                                suffixIcon: IconButton(
+                                  tooltip: l.showPassphrase,
+                                  icon: Icon(_show ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                                  onPressed: () => setState(() => _show = !_show),
+                                ),
+                              ),
                               onSubmitted: (_) => restoring ? _restore() : null,
                             ),
                             if (!restoring) ...[
                               const SizedBox(height: 12),
                               TextField(
                                 controller: _repeat,
-                                obscureText: true,
+                                obscureText: !_show,
                                 enabled: !_busy,
                                 decoration: InputDecoration(labelText: l.repeatPassphrase),
                                 onSubmitted: (_) => _turnOn(),

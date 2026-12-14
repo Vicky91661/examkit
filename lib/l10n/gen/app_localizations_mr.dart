@@ -3139,4 +3139,44 @@ class AppLocalizationsMr extends AppLocalizations {
   String fieldsOf(int filled, int total) {
     return '$total पैकी $filled';
   }
+
+  @override
+  String get languageSheetSub => '6 भाषांमध्ये, इंटरनेटशिवाय';
+
+  @override
+  String get languageNote =>
+      'मेन्यू आणि माहिती लगेच बदलते. तुमची सेव्ह केलेली प्रोफाइल इंग्रजीतच राहते, जसे सरकारी फॉर्मला लागते.';
+
+  @override
+  String get onPhoneTitle => 'तुमच्या फोनवर एन्क्रिप्ट होऊन राहते';
+
+  @override
+  String get onPhoneBody =>
+      'तुमची प्रोफाइल आणि कागदपत्रे याच फोनवर एन्क्रिप्ट होऊन राहतात. बॅकअप सुरू केल्याशिवाय काहीही अपलोड होत नाही.';
+
+  @override
+  String get featBackupTitle => 'एन्क्रिप्टेड क्लाउड बॅकअप';
+
+  @override
+  String get featBackupSub => 'हवे असल्यास. नवीन फोनवर सर्व परत मिळवा.';
+
+  @override
+  String get featToolsTitle => 'फोटो, सही आणि PDF साधने';
+
+  @override
+  String get featToolsSub =>
+      'अचूक KB मर्यादेपर्यंत आकार बदला आणि लहान करा, इंटरनेटशिवाय.';
+
+  @override
+  String get featRemindersTitle => 'शेवटच्या तारखेची आठवण';
+
+  @override
+  String get featRemindersSub =>
+      'तुम्ही अर्ज केलेल्या परीक्षांच्या शेवटच्या तारखा.';
+
+  @override
+  String get showPassphrase => 'पासफ्रेज दाखवा किंवा लपवा';
+
+  @override
+  String get encryptedOnPhone => 'फोनवर एन्क्रिप्टेड';
 }

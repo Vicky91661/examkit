@@ -5487,6 +5487,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{filled} of {total}'**
   String fieldsOf(int filled, int total);
+
+  /// No description provided for @languageSheetSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Works offline in 6 languages'**
+  String get languageSheetSub;
+
+  /// No description provided for @languageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Menus and guides switch right away. Your saved profile stays in English, as official forms need.'**
+  String get languageNote;
+
+  /// No description provided for @onPhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored encrypted on your phone'**
+  String get onPhoneTitle;
+
+  /// No description provided for @onPhoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile and documents are kept encrypted on this phone. Nothing is uploaded unless you turn on backup.'**
+  String get onPhoneBody;
+
+  /// No description provided for @featBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted cloud backup'**
+  String get featBackupTitle;
+
+  /// No description provided for @featBackupSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Get everything back on a new phone.'**
+  String get featBackupSub;
+
+  /// No description provided for @featToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo, signature and PDF tools'**
+  String get featToolsTitle;
+
+  /// No description provided for @featToolsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize and compress to the exact KB limit, offline.'**
+  String get featToolsSub;
+
+  /// No description provided for @featRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline reminders'**
+  String get featRemindersTitle;
+
+  /// No description provided for @featRemindersSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Last dates for the exams you apply to.'**
+  String get featRemindersSub;
+
+  /// No description provided for @showPassphrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide passphrase'**
+  String get showPassphrase;
+
+  /// No description provided for @encryptedOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted on phone'**
+  String get encryptedOnPhone;
 }
 
 class _AppLocalizationsDelegate

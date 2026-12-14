@@ -8,6 +8,7 @@ import 'package:path/path.dart' as p;
 
 import '../../core/storage/app_files.dart';
 import '../../l10n/l10n.dart';
+import '../../shared/design.dart';
 import '../../shared/widgets.dart';
 
 /// Every generated file (kits, PDFs, photos, backups), newest first.
@@ -32,7 +33,7 @@ class MyFilesScreen extends ConsumerWidget {
     final l = context.l10n;
     final files = ref.watch(myFilesProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l.toolMyFiles)),
+      appBar: AppBar(title: TitleWithSubtitle(l.toolMyFiles, l.toolMyFilesSub)),
       body: files.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text(l.somethingWrong)),

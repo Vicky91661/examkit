@@ -102,6 +102,9 @@ void main() {
       expect(find.text('Welcome to ExamKit'), findsOneWidget);
       expect(find.textContaining('if you uninstall the app'), findsOneWidget);
       expect(find.text('Continue with Google'), findsOneWidget);
+      // The button is below the feature list: scroll to it first.
+      await tester.ensureVisible(find.text('Skip for now'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Skip for now'));
       await tester.pumpAndSettle();
       expect(find.text('home'), findsOneWidget);

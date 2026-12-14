@@ -10,6 +10,7 @@ import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../../shared/page_editor.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../../../app/theme.dart';
 
@@ -175,7 +176,7 @@ class _IdCopyScreenState extends State<IdCopyScreen> {
     final out = _out;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.toolIdCopy),
+        title: TitleWithSubtitle(l.toolIdCopy, l.toolIdCopySub),
         bottom: _busy
             ? const PreferredSize(preferredSize: Size.fromHeight(3), child: LinearProgressIndicator(minHeight: 3))
             : null,
@@ -218,9 +219,9 @@ class _IdCopyScreenState extends State<IdCopyScreen> {
         ],
       ),
       bottomNavigationBar: out == null
-          ? SafeArea(
+          ? BottomBar(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                padding: EdgeInsets.zero,
                 child: BusyButton(
                   label: l.createA4Copy,
                   busy: _busy,

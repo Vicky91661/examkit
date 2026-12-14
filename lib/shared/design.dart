@@ -464,3 +464,116 @@ class HeaderSearch extends StatelessWidget {
     );
   }
 }
+
+/// A screen title with a short line under it, for a navy app bar.
+class TitleWithSubtitle extends StatelessWidget {
+  const TitleWithSubtitle(this.title, this.subtitle, {super.key});
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+      Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+      Text(
+        subtitle,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: theme.textTheme.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.78)),
+      ),
+    ]);
+  }
+}
+
+/// The white bar at the bottom of a screen that holds its main action.
+class BottomBar extends StatelessWidget {
+  const BottomBar({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: theme.brightness == Brightness.dark ? theme.colorScheme.surfaceContainerLow : Colors.white,
+        border: Border(top: BorderSide(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.7))),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(padding: const EdgeInsets.fromLTRB(16, 10, 16, 10), child: child),
+      ),
+    );
+  }
+}
+
+/// The tall navy header of a full-screen step (welcome, backup): a mark,
+/// a big title and a line under it. Paints behind the status bar.
+class HeroHeader extends StatelessWidget {
+  const HeroHeader({super.key, required this.mark, required this.title, required this.subtitle});
+  final Widget mark;
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: EdgeInsets.fromLTRB(24, MediaQuery.paddingOf(context).top + 28, 24, 28),
+      decoration: const BoxDecoration(
+        color: AppColors.navy,
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(AppRadius.xl)),
+      ),
+      child: Column(children: [
+        mark,
+        const SizedBox(height: 16),
+        Text(title, textAlign: TextAlign.center, style: theme.textTheme.displaySmall?.copyWith(color: Colors.white)),
+        const SizedBox(height: 8),
+        Text(subtitle,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white.withValues(alpha: 0.82))),
+      ]),
+    );
+  }
+}
+
+/// A soft tinted box with an icon: reassurance (green), warning (amber).
+class NoteBox extends StatelessWidget {
+  const NoteBox({super.key, required this.icon, required this.text, this.title, this.tint = Tint.amber});
+  final IconData icon;
+  final String? title;
+  final String text;
+  final Tint tint;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final (bg, fg) = tint.colors(context);
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: fg.withValues(alpha: 0.25)),
+      ),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surfaceContainerLowest,
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
+          child: Icon(icon, color: fg, size: 20),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (title != null) Text(title!, style: theme.textTheme.titleSmall?.copyWith(color: fg)),
+            Text(text, style: theme.textTheme.bodySmall?.copyWith(color: fg)),
+          ]),
+        ),
+      ]),
+    );
+  }
+}

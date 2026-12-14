@@ -13,6 +13,7 @@ import '../../../core/pdf/pdf_sign.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../../vault/data/vault_doc.dart';
 import '../../vault/data/vault_repository.dart';
@@ -140,7 +141,7 @@ class _SignPdfScreenState extends ConsumerState<SignPdfScreen> {
     final card = _signatureCard(context, sig, fromVault: _picked == null && vaultSig != null);
     if (doc == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(l.toolSignPdf)),
+        appBar: AppBar(title: TitleWithSubtitle(l.toolSignPdf, l.toolSignPdfSub)),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           Text(l.signPdfHint, style: theme.textTheme.bodyMedium),
           const SizedBox(height: 12),
@@ -154,7 +155,7 @@ class _SignPdfScreenState extends ConsumerState<SignPdfScreen> {
     // The page sits outside the scrolling list, so dragging the signature
     // never scrolls the screen.
     return Scaffold(
-      appBar: AppBar(title: Text(l.toolSignPdf)),
+      appBar: AppBar(title: TitleWithSubtitle(l.toolSignPdf, l.toolSignPdfSub)),
       body: Column(children: [
         Row(children: [
           IconButton(

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../../app/theme.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../data/goals.dart';
 
@@ -47,10 +48,11 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final theme = Theme.of(context);
     final picked = _picked ??= {...?ref.watch(goalsProvider).value};
     return Scaffold(
       appBar: AppBar(
+        // Square: the navy header continues below and curves there.
+        shape: const RoundedRectangleBorder(),
         title: Text(l.goalsTitle),
         automaticallyImplyLeading: !widget.afterLogin,
         actions: [
@@ -62,37 +64,33 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
             ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        children: [
-          Text(l.goalsHint, style: theme.textTheme.bodyMedium),
-          for (final group in GoalGroup.values) ...[
-            const SizedBox(height: 22),
-            SectionHeader(l.goalGroupLabel(group), padding: const EdgeInsets.fromLTRB(4, 0, 4, 10)),
-            GridView.count(
-              shrinkWrap: true,
-              padding: EdgeInsets.zero,
-              physics: const NeverScrollableScrollPhysics(),
-              crossAxisCount: 2,
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-              childAspectRatio: 2.7,
-              children: [
-                for (final g in Goal.values)
-                  if (g.group == group)
-                    _GoalCard(
-                      goal: g,
-                      selected: picked.contains(g),
-                      onTap: () => setState(() => picked.contains(g) ? picked.remove(g) : picked.add(g)),
-                    ),
-              ],
-            ),
+      body: SeamlessTop(
+        child: ListView(
+          padding: const EdgeInsets.only(bottom: 24),
+          children: [
+            HeaderBand(children: [HeaderSubtitle(l.goalsHint)]),
+            for (final group in GoalGroup.values)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  SectionHeader(l.goalGroupLabel(group)),
+                  _GoalGrid(children: [
+                    for (final g in Goal.values)
+                      if (g.group == group)
+                        _GoalCard(
+                          goal: g,
+                          selected: picked.contains(g),
+                          onTap: () => setState(() => picked.contains(g) ? picked.remove(g) : picked.add(g)),
+                        ),
+                  ]),
+                ]),
+              ),
           ],
-        ],
+        ),
       ),
-      bottomNavigationBar: SafeArea(
+      bottomNavigationBar: BottomBar(
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.zero,
           child: FilledButton(
             onPressed: picked.isEmpty ? null : () => _finish(picked),
             child: Text(picked.isEmpty ? l.goalsPickOne : l.goalsContinue(picked.length)),
@@ -103,7 +101,31 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
   }
 }
 
-/// One goal as a tappable card: icon and name; amber border and tick when picked.
+/// Goal cards two to a row; a row is as tall as its taller card.
+class _GoalGrid extends StatelessWidget {
+  const _GoalGrid({required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Column(children: [
+        for (var i = 0; i < children.length; i += 2)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: IntrinsicHeight(
+              child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Expanded(child: children[i]),
+                const SizedBox(width: 10),
+                Expanded(child: i + 1 < children.length ? children[i + 1] : const SizedBox()),
+              ]),
+            ),
+          ),
+      ]);
+}
+
+const _tints = [Tint.blue, Tint.rose, Tint.teal, Tint.indigo, Tint.violet, Tint.amber];
+
+/// One goal as a tappable card: tinted icon and name; navy border and tick
+/// when picked.
 class _GoalCard extends StatelessWidget {
   const _GoalCard({required this.goal, required this.selected, required this.onTap});
   final Goal goal;
@@ -113,32 +135,34 @@ class _GoalCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final dark = theme.brightness == Brightness.dark;
-    final bg = selected ? (dark ? AppColors.amber.withValues(alpha: 0.18) : AppColors.amberSoft) : theme.cardTheme.color;
-    return Material(
-      color: bg,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: selected ? AppColors.amber : theme.colorScheme.outlineVariant, width: selected ? 2 : 1),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: Row(children: [
-            IconBadge(goalIcon(goal), size: 36, color: selected && !dark ? AppColors.navy : null),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                context.l10n.goalLabel(goal),
-                style: theme.textTheme.labelLarge,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+    final scheme = theme.colorScheme;
+    final accent = theme.brightness == Brightness.dark ? scheme.primary : AppColors.navy;
+    return Semantics(
+      selected: selected,
+      child: Material(
+        color: selected ? scheme.surfaceContainerLow : theme.cardTheme.color,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          side: BorderSide(color: selected ? accent : scheme.outlineVariant, width: selected ? 2 : 1),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+            child: Row(children: [
+              TintTile(goalIcon(goal), tint: _tints[goal.index % _tints.length], size: 36),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  context.l10n.goalLabel(goal),
+                  style: theme.textTheme.labelLarge,
+                  maxLines: 3,
+                ),
               ),
-            ),
-            if (selected) const Icon(Icons.check_circle, color: AppColors.amber, size: 20),
-          ]),
+              if (selected) Icon(Icons.check_circle, color: accent, size: 20),
+            ]),
+          ),
         ),
       ),
     );
