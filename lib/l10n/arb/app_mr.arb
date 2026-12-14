@@ -876,5 +876,6 @@
   "jobTypeApprentice": "शिकाऊ उमेदवारी",
   "noticeUpdatedOn": "{date} रोजी बदलले",
   "noticeUpdatedBy": "नंतरच्या सूचनेने बदलले. दाखवलेल्या तारखांमध्ये बदल समाविष्ट आहे.",
-  "noticeUpdates": "आधीच्या सूचनेत बदल: {title}"
+  "noticeUpdates": "आधीच्या सूचनेत बदल: {title}",
+  "notAPdf": "ही फाइल PDF नाही."
 }

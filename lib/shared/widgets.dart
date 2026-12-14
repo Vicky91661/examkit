@@ -9,6 +9,7 @@ import 'package:path/path.dart' as p;
 import '../core/imaging/image_pipeline.dart';
 import '../core/imaging/readable_image.dart';
 import '../core/storage/app_files.dart';
+import '../core/storage/file_kind.dart';
 import '../l10n/l10n.dart';
 import '../l10n/labels.dart';
 import '../app/theme.dart';
@@ -35,9 +36,11 @@ Future<List<InputFile>> pickFiles(BuildContext context, List<String> extensions)
   }
 
   try {
+    // Any file can be chosen: Google Drive labels many PDFs and photos as a
+    // generic binary type, which a type filter would grey out. What each
+    // file is gets decided from its content below.
     final files = await FilePicker.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: extensions,
+      type: FileType.any,
       onFileLoading: (status) {
         if (status == FilePickerStatus.picking) {
           chosen = true;
@@ -65,13 +68,31 @@ Future<List<InputFile>> pickFiles(BuildContext context, List<String> extensions)
       },
     );
     close();
+    final wantPdf = extensions.contains('pdf');
+    final wantImage = extensions.any((e) => e != 'pdf');
     final out = <InputFile>[];
+    var wrongKind = 0;
     for (final f in files) {
-      out.add((name: f.name, bytes: await f.xFile.readAsBytes()));
+      final bytes = await f.xFile.readAsBytes();
+      if (bytes.isEmpty) continue;
+      final kind = fileKindOf(bytes);
+      if ((kind == FileKind.pdf && wantPdf) || (kind.isImage && wantImage)) {
+        out.add((name: nameForContent(f.name, kind), bytes: bytes));
+      } else {
+        debugPrint('pickFiles: ${f.name} is $kind, wanted $extensions');
+        wrongKind++;
+      }
     }
-    if (out.isEmpty && chosen && context.mounted) showSnack(context, l.sharedFileUnreadable);
+    if (out.isEmpty && context.mounted) {
+      if (wrongKind > 0) {
+        showSnack(context, wantImage ? l.onlyPhotosAndPdfs : l.notAPdf);
+      } else if (chosen || files.isNotEmpty) {
+        showSnack(context, l.sharedFileUnreadable);
+      }
+    }
     return out;
-  } catch (_) {
+  } catch (e, st) {
+    debugPrint('pickFiles failed: $e\n$st');
     close();
     if (context.mounted) showSnack(context, l.sharedFileUnreadable);
     return const [];

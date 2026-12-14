@@ -1,3 +1,4 @@
+import '../../core/storage/file_kind.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -69,14 +70,22 @@ class _ShareInListenerState extends ConsumerState<ShareInListener> {
       }
       try {
         final file = File(path);
-        final name = (item['name'] as String?) ?? p.basename(path);
-        final kind = sharedKind(name, item['mime'] as String?);
+        final bytes = await file.readAsBytes();
+        final content = fileKindOf(bytes);
+        final name = nameForContent((item['name'] as String?) ?? p.basename(path), content);
+        // The content decides; the name and type the other app gave are a fallback.
+        final kind = content == FileKind.pdf
+            ? SharedKind.pdf
+            : content.isImage
+                ? SharedKind.image
+                : sharedKind(name, item['mime'] as String?);
         if (kind == SharedKind.pdf) {
-          pdfs.add((name: name, bytes: await file.readAsBytes()));
+          pdfs.add((name: name, bytes: bytes));
         } else if (kind == SharedKind.image) {
-          images.add((await asReadableImage(await file.readAsBytes())).bytes);
+          images.add((await asReadableImage(bytes)).bytes);
         }
-      } catch (_) {
+      } catch (e, st) {
+        debugPrint('Shared file unreadable: $e\n$st');
         failed++;
       }
     }

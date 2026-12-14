@@ -876,5 +876,6 @@
   "jobTypeApprentice": "అప్రెంటిస్‌షిప్",
   "noticeUpdatedOn": "{date}న మార్చారు",
   "noticeUpdatedBy": "తర్వాతి ప్రకటనతో మారింది. చూపిన తేదీల్లో మార్పు ఉంది.",
-  "noticeUpdates": "ముందటి ప్రకటనలో మార్పు: {title}"
+  "noticeUpdates": "ముందటి ప్రకటనలో మార్పు: {title}",
+  "notAPdf": "ఈ ఫైల్ PDF కాదు."
 }

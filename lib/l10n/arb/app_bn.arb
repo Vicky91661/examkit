@@ -876,5 +876,6 @@
   "jobTypeApprentice": "শিক্ষানবিশি",
   "noticeUpdatedOn": "{date} তারিখে বদলানো হয়েছে",
   "noticeUpdatedBy": "পরের বিজ্ঞপ্তিতে বদলানো হয়েছে। দেখানো তারিখে পরিবর্তন ধরা আছে।",
-  "noticeUpdates": "আগের বিজ্ঞপ্তিতে পরিবর্তন: {title}"
+  "noticeUpdates": "আগের বিজ্ঞপ্তিতে পরিবর্তন: {title}",
+  "notAPdf": "এই ফাইলটি PDF নয়।"
 }

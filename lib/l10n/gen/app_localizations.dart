@@ -5367,6 +5367,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Changes an earlier notice: {title}'**
   String noticeUpdates(String title);
+
+  /// No description provided for @notAPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a PDF.'**
+  String get notAPdf;
 }
 
 class _AppLocalizationsDelegate

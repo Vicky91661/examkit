@@ -876,5 +876,6 @@
   "jobTypeApprentice": "अप्रेंटिसशिप",
   "noticeUpdatedOn": "{date} को बदला गया",
   "noticeUpdatedBy": "बाद की सूचना से बदला गया। दिखाई गई तारीख़ों में बदलाव शामिल है।",
-  "noticeUpdates": "पिछली सूचना में बदलाव: {title}"
+  "noticeUpdates": "पिछली सूचना में बदलाव: {title}",
+  "notAPdf": "यह फ़ाइल PDF नहीं है।"
 }

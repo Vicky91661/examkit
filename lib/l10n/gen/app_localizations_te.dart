@@ -3083,4 +3083,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String noticeUpdates(String title) {
     return 'ముందటి ప్రకటనలో మార్పు: $title';
   }
+
+  @override
+  String get notAPdf => 'ఈ ఫైల్ PDF కాదు.';
 }

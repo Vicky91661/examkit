@@ -47,6 +47,11 @@ import '../l10n/l10n.dart';
 /// Bottom navigation: Home · Exams · Tools · Vault · Profile.
 final appRouter = GoRouter(
   initialLocation: '/',
+  // Android hands "Open with ExamKit" files over as a content:// address.
+  // Deep links are off (AndroidManifest), and the share handler reads the
+  // file itself; any address the app has no screen for goes home instead of
+  // showing an error page.
+  onException: (_, state, router) => router.go('/'),
   routes: [
     // Full screen, above the bottom bar: the portal has its own controls.
     GoRoute(

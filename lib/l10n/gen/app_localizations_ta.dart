@@ -3106,4 +3106,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String noticeUpdates(String title) {
     return 'முந்தைய அறிவிப்பில் மாற்றம்: $title';
   }
+
+  @override
+  String get notAPdf => 'இந்தக் கோப்பு PDF அல்ல.';
 }

@@ -3079,4 +3079,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String noticeUpdates(String title) {
     return 'Changes an earlier notice: $title';
   }
+
+  @override
+  String get notAPdf => 'This file is not a PDF.';
 }

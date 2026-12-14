@@ -1,3 +1,4 @@
+import '../../../core/storage/file_kind.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -82,7 +83,8 @@ class _OcrImportScreenState extends ConsumerState<OcrImportScreen> {
     try {
       final bytes = await ref.read(vaultRepositoryProvider).read(doc);
       await _read(bytes, doc.ext, picked: false);
-    } catch (_) {
+    } catch (e, st) {
+      debugPrint('Vault read failed: $e\n$st');
       if (mounted) {
         setState(() => _busy = false);
         showSnack(context, context.l10n.somethingWrong);
@@ -101,7 +103,9 @@ class _OcrImportScreenState extends ConsumerState<OcrImportScreen> {
   Future<void> _read(Uint8List bytes, String ext, {required bool picked}) async {
     final l = context.l10n;
     try {
-      final text = ext.toLowerCase() == '.pdf'
+      final kind = fileKindOf(bytes);
+      final isPdf = kind == FileKind.pdf || (kind == FileKind.unknown && ext.toLowerCase() == '.pdf');
+      final text = isPdf
           ? await OcrReader.readPdf(bytes, askPassword: _askPassword)
           : await OcrReader.readImageBytes(bytes);
       final found = parseDocument(_kind!, text);
@@ -119,7 +123,8 @@ class _OcrImportScreenState extends ConsumerState<OcrImportScreen> {
       });
     } on OcrLockedPdf {
       if (mounted) showSnack(context, l.ocrLockedPdf);
-    } catch (_) {
+    } catch (e, st) {
+      debugPrint('OCR failed (${bytes.length} bytes, $ext, ${fileKindOf(bytes)}): $e\n$st');
       if (mounted) showSnack(context, l.ocrFailed);
     } finally {
       if (mounted) setState(() => _busy = false);

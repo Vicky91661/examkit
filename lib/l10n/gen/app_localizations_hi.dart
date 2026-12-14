@@ -3075,4 +3075,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String noticeUpdates(String title) {
     return 'पिछली सूचना में बदलाव: $title';
   }
+
+  @override
+  String get notAPdf => 'यह फ़ाइल PDF नहीं है।';
 }

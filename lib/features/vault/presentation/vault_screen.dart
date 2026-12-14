@@ -606,6 +606,7 @@ Future<({Uint8List bytes, String ext})?> pickDocument(BuildContext context) asyn
       if (!context.mounted) return null;
       final f = (await pickFiles(context, const ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'heic', 'heif'])).firstOrNull;
       if (f == null) return null;
+      // pickFiles already named it after its content.
       if (f.name.toLowerCase().endsWith('.pdf')) return (bytes: f.bytes, ext: '.pdf');
       final image = await asReadableImage(f.bytes);
       final ext = p.extension(f.name).toLowerCase();
