@@ -5,6 +5,7 @@
     {"id": "upsc", "name": "UPSC – active examinations", "group": "central", "goals": ["upsc", "defence"], "examIds": ["upsc-cse"], "url": "https://upsc.gov.in/active-examinations/", "include": "/active-examinations/[a-z0-9-]+-20[0-9]{2}", "insecureTls": true},
     {"id": "rrb", "name": "RRB – centralised notices (CEN)", "group": "central", "goals": ["railways"], "examIds": ["rrb-ntpc"], "kind": "json", "url": "https://api.recruitmentrrb.in/api/Common/GetAllAdvertisement", "headers": {"Origin": "https://www.rrbapply.gov.in", "Referer": "https://www.rrbapply.gov.in/"}, "json": {"items": "result", "title": "{advertisementNo}: {notificationContent}", "link": "https://www.rrbapply.gov.in/#{advertisementNo}"}},
     {"id": "ibps", "name": "IBPS – recruitments (also SBI, RBI and others run by IBPS)", "group": "central", "goals": ["banking"], "examIds": ["ibps-po", "sbi-po"], "url": "https://www.ibps.in/index.php/recruitment/", "include": "^https://ibpsreg\\.ibps\\.in/[a-z0-9]+/?$"},
+    {"id": "sbi", "name": "SBI careers – current openings", "group": "central", "goals": ["banking"], "examIds": ["sbi-po"], "url": "https://sbi.bank.in/web/careers/current-openings", "exclude": "biodata|ctc negotiation|application format|annexure"},
     {"id": "nta", "name": "NTA – latest news", "group": "central", "goals": ["jee", "neet", "cuet"], "url": "https://nta.ac.in/"},
     {"id": "jee-main", "name": "NTA – JEE (Main)", "group": "central", "goals": ["jee"], "url": "https://jeemain.nta.nic.in/", "examIds": ["nta-jee-main"]},
     {"id": "neet-ug", "name": "NTA – NEET (UG)", "group": "central", "goals": ["neet"], "url": "https://neet.nta.nic.in/", "examIds": ["nta-neet-ug"]},
@@ -53,7 +54,6 @@
     {"id": "wbssc", "name": "WBSSC (West Bengal)", "group": "state", "state": "West Bengal", "goals": ["teaching"], "url": "https://www.westbengalssc.com/"}
   ],
   "manual_checks": [
-    {"name": "SBI careers", "url": "https://sbi.bank.in/web/careers/current-openings", "why": "list loads by script (SBI exams run by IBPS are watched)"},
     {"name": "RBI vacancies", "url": "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx", "why": "list loads by script"},
     {"name": "NABARD", "url": "https://www.nabard.org/careers-notices.aspx", "why": "list loads by script"},
     {"name": "LIC careers", "url": "https://licindia.in/careers", "why": "list loads by script"},

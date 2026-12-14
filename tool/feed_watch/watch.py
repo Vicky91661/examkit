@@ -38,6 +38,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -151,6 +152,24 @@ def json_links(source: dict, body: str) -> list[tuple[str, str]]:
     return out
 
 
+# Link texts that say nothing about the document.
+_VAGUE = re.compile(r"^\W*(english|hindi|हिंदी|हिन्दी|click here|here|download|view|pdf|new|details?|notice|link|open)\b[\W\d]*(kb|mb)?\W*$", re.I)
+
+
+def describe(url: str, text: str) -> str:
+    """The link text, with the file name added when the text alone says
+    nothing (SBI's adverts are linked as just "English" / "Hindi")."""
+    if text and len(text) > 3 and not _VAGUE.match(text):
+        return text
+    path = urllib.parse.unquote_plus(urllib.parse.urlsplit(url).path)
+    m = re.search(r"([^/]+)\.pdf(?:/|$)", path, re.I)
+    name = m.group(1) if m else path.rstrip("/").rsplit("/", 1)[-1]
+    name = " ".join(re.sub(r"[_+]+", " ", name).split())
+    if not name:
+        return text
+    return f"{name} ({text})" if text else name
+
+
 def is_official(url: str, source_url: str) -> bool:
     host = (urllib.parse.urlsplit(url).hostname or "").lower()
     own = (urllib.parse.urlsplit(source_url).hostname or "").lower()
@@ -165,7 +184,8 @@ def notice_links(source: dict, body: str) -> list[dict]:
         default_include = "."
     else:
         candidates = links_in(body, source["url"])
-        default_include = r"\.pdf($|\?)"
+        # Also ".pdf/<id>?t=…", as some portals (SBI) serve their documents.
+        default_include = r"\.pdf($|[?/#])"
     include = re.compile(source.get("include") or default_include, re.I)
     exclude = re.compile(source["exclude"], re.I) if source.get("exclude") else None
     seen: set[str] = set()
@@ -178,7 +198,7 @@ def notice_links(source: dict, body: str) -> list[dict]:
         if ALWAYS_EXCLUDE.search(text) or (exclude and (exclude.search(url) or exclude.search(text))):
             continue
         seen.add(url)
-        out.append({"url": url, "text": text[:200]})
+        out.append({"url": url, "text": describe(url, text)[:200]})
     return out
 
 
@@ -205,11 +225,33 @@ def fetch(url: str, source: dict | None = None, timeout: int = 30) -> str:
     for k, v in (source.get("headers") or {}).items():
         if k.lower() in ALLOWED_HEADERS:
             headers[k] = str(v)
+    headers["Accept-Encoding"] = "gzip, deflate"
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout, context=_context(bool(source.get("insecureTls")))) as r:
-        raw = r.read(5_000_000)
+        raw = r.read(MAX_BYTES)
         charset = r.headers.get_content_charset() or "utf-8"
-    return raw.decode(charset, errors="replace")
+        encoding = (r.headers.get("Content-Encoding") or "").lower()
+    return decompress(raw, encoding).decode(charset, errors="replace")
+
+
+MAX_BYTES = 5_000_000
+
+
+def decompress(raw: bytes, encoding: str = "") -> bytes:
+    """The body as sent before compression. Some servers (SBI) gzip the page
+    even when the reader didn't ask, so gzip is also recognised by its first
+    bytes. Limited to 4x MAX_BYTES so a hostile page can't fill memory."""
+    if raw[:2] == b"\x1f\x8b" or "gzip" in encoding:
+        wbits = 16 + zlib.MAX_WBITS
+    elif "deflate" in encoding:
+        wbits = zlib.MAX_WBITS if raw[:1] == b"\x78" else -zlib.MAX_WBITS
+    else:
+        return raw
+    try:
+        d = zlib.decompressobj(wbits)
+        return d.decompress(raw, 4 * MAX_BYTES)
+    except zlib.error as e:
+        raise ValueError(f"could not unpack the page ({e})") from e
 
 
 def known_feed_urls(feed_path: Path) -> set[str]:

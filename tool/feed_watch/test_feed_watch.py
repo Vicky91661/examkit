@@ -45,6 +45,28 @@ class NoticeLinks(unittest.TestCase):
                '<a href="/t.pdf">E-Tender for canteen</a>'
         self.assertEqual(watch.notice_links(SRC, page), [{"url": "https://www.board.gov.in/a.pdf", "text": "Advt 7 of 2027"}])
 
+    def test_pdf_links_with_a_path_after_the_name(self):
+        page = '<a href="/documents/1/ADV_SCO_33.pdf/4f1d?t=17">Advt SCO 33</a><a href="/x.pdfx">Not a pdf</a>'
+        self.assertEqual([f["text"] for f in watch.notice_links(SRC, page)], ["Advt SCO 33"])
+
+    def test_vague_link_text_gets_the_file_name(self):
+        self.assertEqual(watch.describe("https://sbi.bank.in/d/1/ADV_CRPD_SCO_2026_27_33.pdf/4f1d?t=1", "English"),
+                         "ADV CRPD SCO 2026 27 33 (English)")
+        self.assertEqual(watch.describe("https://x.gov.in/a/Advt+12.pdf", "Hindi / (521 KB)"), "Advt 12 (Hindi / (521 KB))")
+        self.assertEqual(watch.describe("https://x.gov.in/a/Advt12.pdf", ""), "Advt12")
+        self.assertEqual(watch.describe("https://x.gov.in/a.pdf", "Constable recruitment 2027"), "Constable recruitment 2027")
+
+    def test_compressed_pages_are_unpacked(self):
+        import gzip
+        import zlib
+        html = b"<a href='/a.pdf'>A</a>"
+        self.assertEqual(watch.decompress(gzip.compress(html)), html, "gzip without a header saying so")
+        self.assertEqual(watch.decompress(gzip.compress(html), "gzip"), html)
+        self.assertEqual(watch.decompress(zlib.compress(html), "deflate"), html)
+        self.assertEqual(watch.decompress(html), html)
+        with self.assertRaises(ValueError):
+            watch.decompress(b"\x1f\x8bnot really gzip")
+
     def test_include_and_exclude(self):
         urls = [f["url"] for f in watch.notice_links({**SRC, "exclude": "external_links"}, PAGE)]
         self.assertFalse(any("external_links" in u for u in urls))

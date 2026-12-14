@@ -88,7 +88,7 @@ For each link in the issue:
 
 ## Pages the watcher reads
 
-`sources.json` lists about 50 official pages (central bodies, and the PSCs, selection boards, police boards and high courts of the states students most ask about). Its `manual_checks` list names the sites to check by hand, because their lists load by script, their servers refuse automated readers, or they move every cycle (SBI and RBI careers, UPPSC, UPSSSC, MP ESB, the Army, Air Force and Coast Guard, and others). The admin page's **Sources** tab is the easiest way to change it; the fields are:
+`sources.json` lists about 50 official pages (pages are read like a browser reads them, including gzip-compressed pages such as SBI careers, which are sent compressed even when not asked for) (central bodies, and the PSCs, selection boards, police boards and high courts of the states students most ask about). Its `manual_checks` list names the sites to check by hand, because their lists load by script, their servers refuse automated readers, or they move every cycle (RBI careers, UPPSC, UPSSSC, MP ESB, the Army, Air Force and Coast Guard, and others). The admin page's **Sources** tab is the easiest way to change it; the fields are:
 
 | Field | Meaning |
 | --- | --- |
