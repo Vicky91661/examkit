@@ -868,5 +868,13 @@
   "maskMake": "मास्क्ड प्रत बनवा",
   "sharedFileUnreadable": "ही फाइल उघडता आली नाही. आधी ती फोनमध्ये सेव्ह करा, मग पुन्हा प्रयत्न करा.",
   "fileDownloading": "फाइल आणत आहे… Google Drive मधील फाइल्स आधी डाउनलोड होतात.",
-  "docChooseFile": "फाइल निवडा (PDF किंवा फोटो)"
+  "docChooseFile": "फाइल निवडा (PDF किंवा फोटो)",
+  "jobAdvtNo": "जाहिरात क्र. {no}",
+  "jobPay": "वेतन",
+  "jobTypePermanent": "कायम",
+  "jobTypeContract": "कंत्राटी",
+  "jobTypeApprentice": "शिकाऊ उमेदवारी",
+  "noticeUpdatedOn": "{date} रोजी बदलले",
+  "noticeUpdatedBy": "नंतरच्या सूचनेने बदलले. दाखवलेल्या तारखांमध्ये बदल समाविष्ट आहे.",
+  "noticeUpdates": "आधीच्या सूचनेत बदल: {title}"
 }

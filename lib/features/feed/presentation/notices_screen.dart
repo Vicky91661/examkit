@@ -147,6 +147,16 @@ class NoticeCard extends StatelessWidget {
               const SizedBox(height: 8),
               Text(n.note!, style: theme.textTheme.bodySmall),
             ],
+            if (n.updatedBy.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(l.noticeUpdatedBy, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary)),
+              for (final u in n.updatedBy)
+                Text('• ${fmt.format(u.published)}: ${u.title}', style: theme.textTheme.bodySmall),
+            ],
+            if (n.updatesTitle case final t?) ...[
+              const SizedBox(height: 4),
+              Text(l.noticeUpdates(t), style: theme.textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic)),
+            ],
             if (n.tentative) ...[
               const SizedBox(height: 4),
               Text(l.noticeTentativeHelp, style: theme.textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic)),

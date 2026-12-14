@@ -22,16 +22,17 @@ Nothing goes from a website to phones without a person reading the official docu
 - **Review queue**: the open "New official notices" issues, link by link. **Add to feed** opens the form with the document link filled in; **Not needed** ticks the link off; close the issue when all are done. Below it, the sites that must be checked by hand (`manual_checks`).
 - **All notices**: search, check and correct any notice, or remove it.
 - **Add a notice**: for anything the watcher missed.
+- **Sources**: the official pages the watcher reads, with their health (last successful check, failures in a row, links found, last new link). Add, edit, pause or remove a page; **Try** runs the watcher on the form's definition (the "Try a notice source" workflow, about a minute) and shows what it finds, before you save.
 
 Saving checks the same rules as `check_feed.py` and the app's parser (plus: the apply link must be on a trusted host, dates in order, no duplicate id or document), raises `version`, sets `updated`, and commits `feed.json` to `main` under the admin's GitHub name. That push runs **Publish feed** as usual; the status bar shows when phones have the new version, or links to the run if it failed.
 
-**Who is an admin**: anyone with write access to the repository (Settings → Collaborators). Each admin signs in with their own fine-grained personal access token limited to this repository, with Contents: read and write, Issues: read and write, Actions: read. The token stays in that browser. To remove an admin, remove their access or they revoke the token. Every change is a normal commit, so a mistake can be found in the history and reverted.
+**Who is an admin**: anyone with write access to the repository (Settings → Collaborators). Each admin signs in with their own fine-grained personal access token limited to this repository, with Contents: read and write, Issues: read and write, Actions: read and write (Actions write is only needed for **Try**). The token stays in that browser. To remove an admin, remove their access or they revoke the token. Every change is a normal commit, so a mistake can be found in the history and reverted.
 
 ## One-time setup
 
 1. Put the project in a GitHub repository (`git init`, then add the remote and push to `main`). It can be private, but on a free plan GitHub Pages needs a public repository; on paid plans Pages works for private repositories too.
 2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Under **Settings → Actions → General → Workflow permissions**, allow **Read and write**. The watcher commits `seen.json` and opens issues.
+3. Under **Settings → Actions → General → Workflow permissions**, allow **Read and write**. The watcher commits `seen.json` and `health.json` and opens issues.
 4. Run **Actions → Publish feed → Run workflow** once. The feed is then at `https://<owner>.github.io/<repo>/feed.json`.
 5. Build the app with that address:
    ```
@@ -55,7 +56,7 @@ For each link in the issue:
      "published": "2027-01-15",
      "dates": {"lastDate": "2027-02-14", "feeLastDate": "2027-02-14", "examDate": "2027-04-20"},
      "sourceUrl": "https://…/the-official.pdf",
-     "note": "Advt No. 12/2027. Anything a student must know, in one or two lines.",
+     "note": "Anything a student must know, in one or two lines.",
      "job": {
        "org": "Full name of the recruiting body",
        "posts": 1234,
@@ -65,11 +66,16 @@ For each link in the issue:
        "qualification": "c12",
        "state": "State name, or leave out for all-India",
        "otr": true,
-       "goals": ["police"]
+       "goals": ["police"],
+       "advtNo": "12/2027",
+       "type": "permanent",
+       "pay": "Level 5 (Rs 29,200–92,300)"
      }
    }
    ```
    - `job.goals` (required): who the job is for, so it shows under the student's goals. One or more of `jee`, `neet`, `neet-pg`, `cuet`, `clat`, `cat`, `gate`, `upsc`, `state-psc`, `ssc`, `railways`, `banking`, `police`, `defence`, `teaching`, `judiciary`, `state-jobs` (see `lib/features/goals/data/goals.dart`).
+   - `job.advtNo`, `job.type` (`permanent`, `contract` or `apprentice`) and `job.pay` are optional; copy them as the notice prints them.
+   - A corrigendum or date extension is its own notice with `"updates": "<id of the original notice>"` (usually `kind` `dates` or `correction`, with only the changed dates). The app applies its dates to the original, so the job shows the new last date and says it was updated. Point it at the original advertisement, not at an earlier update. A notice that others update can't be removed while they point at it.
    - `kind`: `calendar`, `notification`, `dates`, `correction`, `admitCard`, `answerKey`, `result` or `other`.
    - `dates` keys: `lastDate`, `feeLastDate`, `correctionFrom`, `correctionTill`, `admitCard`, `examDate`, `answerKey`, `result`.
    - `job` only for notices that open applications. Leave out any value the document doesn't state clearly. `qualification` is the minimum level (`c10`, `c12`, `ug`, `pg`); leave it out when students who are still appearing may apply. `age` takes the preset format (`cutoff`, `bornNotBefore`, `bornNotAfter`, `relaxation`) for exams without a preset.
@@ -79,12 +85,26 @@ For each link in the issue:
 
 ## Pages the watcher reads
 
-`sources.json` lists 13 official pages whose notice links are in the page itself: UP Police, UKSSSC, JEE (Main), NEET (UG), CTET, BPSSC, CSBC, MPPSC, CGPSC, HSSC, OJAS, APSC and Maharashtra Police. Its `manual_checks` list names the sites to check by hand, because their lists load by script or their servers refuse automated readers: SSC, UPSC, UPPSC, RRB, NTA (all exams), IBPS, MP ESB, WB Police, TNUSRB and SLPRB Assam.
+`sources.json` lists about 50 official pages (central bodies, and the PSCs, selection boards, police boards and high courts of the states students most ask about). Its `manual_checks` list names the sites to check by hand, because their lists load by script, their servers refuse automated readers, or they move every cycle (SBI and RBI careers, UPPSC, UPSSSC, MP ESB, the Army, Air Force and Coast Guard, and others). The admin page's **Sources** tab is the easiest way to change it; the fields are:
 
-Adding a page: give an `id`, `name`, the `url` of the page that lists notices, and the `examIds` it covers; add `include`/`exclude` patterns if its notice links aren't PDFs or the page has unrelated PDFs. A page seen for the first time is only recorded (a baseline), so it never floods an issue. A page that fails or shows no links is listed in the next issue under "Pages that could not be checked".
+| Field | Meaning |
+| --- | --- |
+| `id`, `name`, `url` | Stable id (never change it: the seen links are kept under it), display name, and the page that lists notices. |
+| `kind` | `links` (default): links on an HTML page. `json`: the data address a script-built page loads its list from. |
+| `include` / `exclude` | Regular expressions on the link or its text. Default: PDF links (`links`) or every item (`json`). Tenders, RTI and annual reports are always skipped. |
+| `json` | For `json`: `{"items": "data", "title": "{headline}", "link": "https://…/{attachments.0.path}"}`. `items` is the path to the list; `{field.path}` takes a value from each item (backslashes become slashes). Items without the link's fields are skipped. |
+| `headers` | Extra request headers, for data addresses that only answer their own site: only `Origin`, `Referer`, `Accept`, `Accept-Language`, `X-Requested-With`. |
+| `insecureTls` | Read an official site whose certificate chain is broken. Its links are marked in the issue; still check that each opens on the official site. |
+| `active` | `false` pauses the page. |
+| `group`, `state`, `goals`, `examIds` | For people: central or state, which state, and the goals and exam presets to pre-fill when adding a notice from this page. |
+
+How SSC, UPSC, RRB and IBPS are read: SSC's notice board through its data address (`ssc.gov.in/api/general-website/portal/records`, PDFs at `ssc.gov.in/api/attachment/…`); UPSC through its server-rendered **Active examinations** page; RRB's centralised notices (CEN) through `api.recruitmentrrb.in` (needs the `Origin` header of rrbapply.gov.in); IBPS through its recruitment page's registration links (this also covers the SBI, RBI and other recruitments IBPS runs).
+
+A page seen for the first time, or whose address or patterns changed, is only recorded (a baseline), so it never floods an issue. A page that fails or shows no links is listed in the next issue under "Pages that could not be checked", and `health.json` counts its failures in a row; the **Sources** tab lists the failing ones first under **Failing**. GitHub's runners are outside India, so a site that works from an Indian connection can still fail there: if a page keeps failing, move it to `manual_checks`.
 
 Locally:
 ```
-python3 -I tool/feed_watch/watch.py --out /tmp/fw     # check now (updates seen.json)
+python3 -I tool/feed_watch/watch.py --out /tmp/fw     # check now (updates seen.json and health.json)
+python3 -I tool/feed_watch/watch.py --try '{"id": "x", "name": "X", "url": "https://…"}'   # one definition, saves nothing
 python3 -I -m unittest discover -s tool/feed_watch -p 'test_*.py'
 ```

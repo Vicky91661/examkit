@@ -3052,4 +3052,35 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get docChooseFile => 'ఫైల్ ఎంచుకోండి (PDF లేదా ఫోటో)';
+
+  @override
+  String jobAdvtNo(String no) {
+    return 'ప్రకటన సం. $no';
+  }
+
+  @override
+  String get jobPay => 'జీతం';
+
+  @override
+  String get jobTypePermanent => 'శాశ్వత';
+
+  @override
+  String get jobTypeContract => 'కాంట్రాక్ట్';
+
+  @override
+  String get jobTypeApprentice => 'అప్రెంటిస్‌షిప్';
+
+  @override
+  String noticeUpdatedOn(String date) {
+    return '$dateన మార్చారు';
+  }
+
+  @override
+  String get noticeUpdatedBy =>
+      'తర్వాతి ప్రకటనతో మారింది. చూపిన తేదీల్లో మార్పు ఉంది.';
+
+  @override
+  String noticeUpdates(String title) {
+    return 'ముందటి ప్రకటనలో మార్పు: $title';
+  }
 }

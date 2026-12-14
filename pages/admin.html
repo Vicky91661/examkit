@@ -26,6 +26,7 @@
   .bad { color: var(--bad); }
   .good { color: var(--good); }
   .pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; background: #e8edf5; }
+  .pill.bad-pill { background: #fde7e5; color: var(--bad); }
   .pill.open { background: #dcf3e3; } .pill.upcoming { background: #fff4d6; } .pill.closed { background: #eee; color: #777; }
   button, .btn { font: inherit; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); text-decoration: none; display: inline-block; }
   button.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
@@ -65,7 +66,7 @@
     <ol class="muted">
       <li>GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.</li>
       <li>Repository access: <b>Only select repositories</b> → this repository.</li>
-      <li>Permissions: <b>Contents: Read and write</b>, <b>Issues: Read and write</b>, <b>Actions: Read-only</b>. Nothing else.</li>
+      <li>Permissions: <b>Contents: Read and write</b>, <b>Issues: Read and write</b>, <b>Actions: Read and write</b> (to read publish runs and to try a source). Nothing else.</li>
       <li>Set an expiry (90 days is sensible) and paste the token here.</li>
     </ol>
     <label>Repository <span class="muted">(owner/name)</span></label>
@@ -84,6 +85,7 @@
     <button data-tab="queue" class="on">Review queue</button>
     <button data-tab="notices">All notices</button>
     <button data-tab="edit" id="tabEdit">Add a notice</button>
+    <button data-tab="sources">Sources</button>
   </nav>
   <main>
     <div class="card row" id="status"></div>
@@ -113,6 +115,63 @@
       <div id="list"></div>
     </section>
 
+    <section id="sources" class="hidden">
+      <div class="card">
+        <h2 style="margin-top:0">Official pages the watcher reads</h2>
+        <p class="muted">Each page is checked every 6 hours. <b>Health</b> shows the last successful check; a page that fails several times in a row has probably moved or changed its layout: open it, fix the address or pattern, and use <b>Try</b> to see what the watcher finds before saving. A new or changed page starts with a baseline: links already on it are not reported, only ones added later.</p>
+        <div class="row">
+          <input id="srcSearch" class="grow" placeholder="Search by name, id or state">
+          <select id="srcFilter" style="width:auto">
+            <option value="">All</option><option value="problems">Failing</option><option value="paused">Paused</option>
+            <option value="central">Central</option><option value="state">State</option>
+          </select>
+          <button class="primary" id="srcAdd">Add a page</button>
+        </div>
+        <p class="muted" id="srcSummary"></p>
+      </div>
+      <div id="srcList"></div>
+      <div class="card hidden" id="srcForm">
+        <h2 style="margin-top:0" id="srcFormTitle">Add a page</h2>
+        <ul class="errors hidden" id="srcErrors"></ul>
+        <div class="grid">
+          <div><label>Id <span class="muted">(a-z 0-9 -, never change it later)</span></label><input id="s_id" spellcheck="false"></div>
+          <div><label>Name</label><input id="s_name"></div>
+          <div><label>Level</label><select id="s_group"><option value="central">Central</option><option value="state">State</option></select></div>
+          <div><label>State <span class="muted">(state pages)</span></label><input id="s_state"></div>
+        </div>
+        <label>Address <span class="muted">(https; the page that lists notices, or its data address)</span></label>
+        <input id="s_url" spellcheck="false">
+        <div class="grid">
+          <div><label>Read as</label><select id="s_kind"><option value="links">Links on the page</option><option value="json">Data address (JSON)</option></select></div>
+          <div><label>Exam presets <span class="muted">(comma-separated ids)</span></label><input id="s_examIds" spellcheck="false"></div>
+        </div>
+        <label>Keep links matching <span class="muted">(regular expression on the link or its text; empty = PDF links, or every item for JSON)</span></label>
+        <input id="s_include" spellcheck="false">
+        <label>Skip links matching <span class="muted">(optional regular expression)</span></label>
+        <input id="s_exclude" spellcheck="false">
+        <label>Who it is for <span class="muted">(pre-ticked when adding a notice from this page)</span></label>
+        <div class="checks" id="s_goals"></div>
+        <div id="s_jsonBox">
+          <label>JSON reading <span class="muted">{"items": path to the list, "title": "{field}", "link": "https://…/{field.path}"}</span></label>
+          <textarea id="s_json" spellcheck="false"></textarea>
+        </div>
+        <label>Extra request headers <span class="muted">(optional JSON; only Origin, Referer, Accept, Accept-Language, X-Requested-With)</span></label>
+        <textarea id="s_headers" spellcheck="false" style="min-height:40px"></textarea>
+        <div class="checks">
+          <label><input type="checkbox" id="s_active"> Check this page</label>
+          <label><input type="checkbox" id="s_insecure"> The site's certificate is broken: read it anyway <span class="muted">&nbsp;(official sites only; links are marked)</span></label>
+        </div>
+        <p class="row">
+          <button id="s_try">Try</button>
+          <button class="primary" id="s_save">Save</button>
+          <button id="s_cancel">Cancel</button>
+          <span class="grow"></span>
+          <button class="danger hidden" id="s_remove">Remove this page</button>
+        </p>
+        <div id="s_tryOut" class="hidden"><pre id="s_tryText"></pre></div>
+      </div>
+    </section>
+
     <section id="edit" class="hidden">
       <div class="card">
         <h2 style="margin-top:0" id="formTitle">Add a notice</h2>
@@ -140,9 +199,10 @@
             <div><label>Exam preset <span class="muted">(optional)</span></label><select id="f_examId"><option value="">None</option></select></div>
             <div><label>Published on</label><input id="f_published" type="date"></div>
             <div><label>Id <span class="muted">(stable, a-z 0-9 -)</span></label><input id="f_id" spellcheck="false"></div>
+            <div><label>Changes an earlier notice <span class="muted">(corrigendum, extension)</span></label><select id="f_updates"><option value="">No</option></select></div>
           </div>
           <label>Title <span class="muted">what changed, in one line</span></label><input id="f_title">
-          <label>Note <span class="muted">(optional) advertisement number and anything a student must know</span></label><textarea id="f_note"></textarea>
+          <label>Note <span class="muted">(optional) anything a student must know, in one or two lines</span></label><textarea id="f_note"></textarea>
           <div class="checks">
             <label><input type="checkbox" id="f_tentative"> Dates are tentative (from an annual calendar)</label>
             <label><input type="checkbox" id="f_noTracker"> Don't use these dates in the student's tracker (e.g. a second session)</label>
@@ -164,7 +224,12 @@
                   <option value="c10">Class 10</option><option value="c12">Class 12</option>
                   <option value="ug">Graduation</option><option value="pg">Post-graduation</option></select></div>
               <div><label>State <span class="muted">(empty = all-India)</span></label><input id="f_state"></div>
+              <div><label>Advertisement number <span class="muted">as printed</span></label><input id="f_advtNo"></div>
+              <div><label>Type of job</label>
+                <select id="f_type"><option value="">Not stated</option><option value="permanent">Permanent</option>
+                  <option value="contract">Contract</option><option value="apprentice">Apprenticeship</option></select></div>
             </div>
+            <label>Pay <span class="muted">one line, e.g. Level 6 (Rs 35,400–1,12,400)</span></label><input id="f_pay">
             <label>Apply link <span class="muted">(official site the notice names; must be a trusted government host)</span></label>
             <input id="f_applyUrl" spellcheck="false">
             <label>Fee <span class="muted">one line, by category</span></label><input id="f_fee">
@@ -194,6 +259,10 @@
 'use strict';
 // ---------------------------------------------------------------- settings
 const FEED = 'assets/feed/feed.json';
+const SOURCES = 'tool/feed_watch/sources.json';
+const HEALTH = 'tool/feed_watch/health.json';
+const JOB_TYPES = ['permanent', 'contract', 'apprentice'];      // JobType in job.dart
+const HEADER_OK = ['origin', 'referer', 'accept', 'accept-language', 'x-requested-with']; // watch.py ALLOWED_HEADERS
 const GOALS = ['jee', 'neet', 'neet-pg', 'cuet', 'clat', 'cat', 'gate', 'upsc', 'state-psc', 'ssc', 'railways',
   'banking', 'police', 'defence', 'teaching', 'judiciary', 'state-jobs']; // lib/features/goals/data/goals.dart
 const DATE_KEYS = [['lastDate', 'Last date to apply'], ['feeLastDate', 'Last date for fee'],
@@ -207,6 +276,8 @@ let feed = null, feedSha = null;          // the repository copy
 let trusted = [], examIds = [], manualChecks = [];
 let editing = null;                       // id of the notice being edited, or null for a new one
 let fromIssue = null;                     // {number, url} when adding from the queue
+let sources = { sources: [], manual_checks: [] }, health = {};
+let editingSource = null;                 // id of the source being edited, or null for a new one
 
 function guessRepo() {
   const m = location.hostname.match(/^([^.]+)\.github\.io$/);
@@ -250,6 +321,26 @@ async function getFile(path) {
 async function loadFeed() {
   const f = await getFile(FEED);
   feed = JSON.parse(f.text); feedSha = f.sha;
+}
+
+/** Applies [change] to the latest copy of a JSON file and commits it.
+ *  Retries once if someone else saved in between. */
+async function commitJson(path, change, message, format, check) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const f = await getFile(path);
+    const next = JSON.parse(f.text);
+    change(next);
+    const errs = check(next);
+    if (errs.length) throw new Error(errs.join('\n'));
+    try {
+      await gh(`/repos/${repo}/contents/${path}`, { method: 'PUT', body: JSON.stringify({
+        message, content: utf8Encode(format(next)), sha: f.sha, branch: 'main' }) });
+      return next;
+    } catch (e) {
+      if (e.status !== 409 && e.status !== 422) throw e;
+    }
+  }
+  throw new Error('Someone else saved at the same time. Please try again.');
 }
 
 /** Applies [change] to the latest feed, raises the version and commits.
@@ -310,14 +401,18 @@ function noticeProblems(n) {
     if (j.qualification && !['c10', 'c12', 'ug', 'pg'].includes(j.qualification)) out.push(`${id}: unknown qualification`);
     if (j.posts !== undefined && !(Number.isInteger(j.posts) && j.posts > 0)) out.push(`${id}: posts must be a whole number`);
     if (j.age !== undefined && (typeof j.age !== 'object' || !isDate(j.age.cutoff || ''))) out.push(`${id}: age needs at least a "cutoff" date`);
+    if (j.type !== undefined && !JOB_TYPES.includes(j.type)) out.push(`${id}: unknown type of job`);
+    for (const k of ['advtNo', 'pay']) if (j[k] !== undefined && !String(j[k]).trim()) out.push(`${id}: ${k} is empty`);
   }
   return out;
 }
 function feedProblems(f) {
-  const out = [], seen = new Set();
+  const out = [], seen = new Set(), ids = new Set((f.notices || []).map(n => n.id));
   for (const n of f.notices || []) {
     if (seen.has(n.id)) out.push(`${n.id}: two notices have this id`);
     seen.add(n.id);
+    if (n.updates !== undefined && (n.updates === n.id || !ids.has(n.updates)))
+      out.push(`${n.id}: it changes "${n.updates}", which is not in the feed (a notice that others change can't be removed)`);
     out.push(...noticeProblems(n));
   }
   return out;
@@ -382,8 +477,10 @@ async function renderQueue() {
         if (known.has(m[3])) li.append(el('span', 'pill', ' already in the feed'));
         if (!done) {
           const add = el('button', null, 'Add to feed');
+          const page = sources.sources.find(x => x.name === section);
           add.onclick = () => openForm(null, { sourceUrl: m[3], examIds: (m[4] || '').split(',').map(s => s.trim()).filter(Boolean),
-            title: m[2], issue: issue.number, issueUrl: issue.html_url, source: section });
+            title: m[2], issue: issue.number, issueUrl: issue.html_url, source: section, goals: page?.goals,
+            state: page?.group === 'state' ? page.state : undefined });
           const skip = el('button', null, 'Not needed');
           skip.onclick = () => tick(issue.number, m[3]).then(renderQueue).catch(showErr);
           li.append(' ', add, ' ', skip);
@@ -494,13 +591,21 @@ function openForm(id, seed = null) {
   v('f_examId', n?.examId ?? (seed?.examIds?.length === 1 ? seed.examIds[0] : ''));
   v('f_published', n?.published ?? today()); v('f_id', n?.id); $('f_id').disabled = !!n; delete $('f_id').dataset.touched;
   v('f_title', n?.title); v('f_note', n?.note);
+  const up = $('f_updates'); up.replaceChildren(el('option', null, 'No')); up.options[0].value = '';
+  for (const x of feed.notices) {
+    if (x.id === n?.id) continue;
+    const o = el('option', null, `${x.exam}: ${x.title} (${x.published})`); o.value = x.id; up.append(o);
+  }
+  v('f_updates', n?.updates);
   $('f_tentative').checked = !!n?.tentative; $('f_noTracker').checked = n?.applyToTracker === false;
   for (const [k] of DATE_KEYS) v('d_' + k, n?.dates?.[k]);
   const j = n?.job;
   $('f_isJob').checked = n ? !!j : true; $('jobFields').classList.toggle('hidden', !$('f_isJob').checked);
   v('f_org', j?.org); v('f_posts', j?.posts); v('f_applyFrom', j?.applyFrom); v('f_applyUrl', j?.applyUrl);
-  v('f_fee', j?.fee); v('f_qualification', j?.qualification); v('f_state', j?.state); $('f_otr').checked = !!j?.otr;
-  document.querySelectorAll('.goal').forEach(c => { c.checked = (j?.goals || []).includes(c.value); });
+  v('f_fee', j?.fee); v('f_qualification', j?.qualification); v('f_state', j?.state ?? seed?.state); $('f_otr').checked = !!j?.otr;
+  v('f_advtNo', j?.advtNo); v('f_type', j?.type); v('f_pay', j?.pay);
+  const pageGoals = seed?.goals || [];
+  document.querySelectorAll('.goal').forEach(c => { c.checked = (j?.goals || pageGoals).includes(c.value); });
   v('f_age', j?.age ? JSON.stringify(j.age) : '');
   const fi = $('fromIssue');
   if (fromIssue) {
@@ -533,6 +638,7 @@ function readForm() {
   put(n, 'dates', Object.keys(dates).length ? dates : '');
   put(n, 'sourceUrl', t('f_sourceUrl'));
   put(n, 'note', t('f_note'));
+  put(n, 'updates', t('f_updates'));
   if ($('f_isJob').checked) {
     const j = { ...(n.job || {}) };
     put(j, 'org', t('f_org'));
@@ -546,6 +652,9 @@ function readForm() {
     } else delete j.age;
     put(j, 'state', t('f_state'));
     put(j, 'otr', $('f_otr').checked);
+    put(j, 'advtNo', t('f_advtNo'));
+    put(j, 'type', t('f_type'));
+    put(j, 'pay', t('f_pay'));
     j.goals = [...document.querySelectorAll('.goal:checked')].map(c => c.value);
     n.job = j;
   } else delete n.job;
@@ -598,6 +707,217 @@ function showErrors(list) {
 }
 function showErr(e) { toast(e.message || String(e), 9000); }
 
+// ---------------------------------------------------------------- sources
+/** sources.json as watch.py's maintainers keep it: one line per page. */
+function formatSources(d) {
+  // Same separators as Python's json.dumps(ensure_ascii=False).
+  const one = v => Array.isArray(v) ? `[${v.map(one).join(', ')}]`
+    : v && typeof v === 'object' ? `{${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${one(x)}`).join(', ')}}`
+    : JSON.stringify(v);
+  const parts = Object.entries(d).map(([k, v]) => Array.isArray(v)
+    ? `  ${JSON.stringify(k)}: [\n${v.map(x => '    ' + one(x)).join(',\n')}\n  ]`
+    : `  ${JSON.stringify(k)}: ${one(v)}`);
+  return `{\n${parts.join(',\n')}\n}\n`;
+}
+
+function regexProblem(p, what) {
+  if (!p) return null;
+  try { new RegExp(p); } catch (e) { return `${what}: not a valid pattern (${e.message})`; }
+  return null;
+}
+
+function sourceProblems(src, all) {
+  const out = [], id = src.id || '?';
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(src.id || '')) out.push(`${id}: the id may use only a-z, 0-9 and -`);
+  if (!src.name) out.push(`${id}: name is required`);
+  if (!httpsHost(src.url || '')) out.push(`${id}: the address must start with https://`);
+  for (const [k, what] of [['include', 'Keep links matching'], ['exclude', 'Skip links matching']]) {
+    const p = regexProblem(src[k], what); if (p) out.push(`${id}: ${p}`);
+  }
+  if (src.kind === 'json') {
+    const j = src.json;
+    if (!j || typeof j !== 'object' || typeof j.link !== 'string' || !/^https:\/\//.test(j.link))
+      out.push(`${id}: JSON reading needs at least "link": "https://…{field}"`);
+  } else if (src.json) out.push(`${id}: JSON reading is only for data addresses`);
+  if (src.headers !== undefined) {
+    if (typeof src.headers !== 'object' || Array.isArray(src.headers)) out.push(`${id}: headers must be an object`);
+    else for (const k of Object.keys(src.headers)) if (!HEADER_OK.includes(k.toLowerCase())) out.push(`${id}: header ${k} is not allowed`);
+  }
+  if (src.group === 'state' && !src.state) out.push(`${id}: name the state`);
+  for (const g of src.goals || []) if (!GOALS.includes(g)) out.push(`${id}: unknown goal ${g}`);
+  if (all.filter(x => x.id === src.id).length > 1) out.push(`${id}: two pages have this id`);
+  if (all.filter(x => x.url === src.url && (x.include || '') === (src.include || '')).length > 1)
+    out.push(`${id}: another page already reads this address`);
+  return out;
+}
+const sourcesProblems = d => (d.sources || []).flatMap(x => sourceProblems(x, d.sources));
+
+function healthOf(src) {
+  const h = health[src.id];
+  if (src.active === false) return { cls: 'pill closed', text: 'paused' };
+  if (!h) return { cls: 'pill upcoming', text: 'not checked yet' };
+  if (h.failStreak >= 3) return { cls: 'pill bad-pill', text: `failing ${h.failStreak}× in a row` };
+  if (h.failStreak > 0) return { cls: 'pill upcoming', text: `failed last check` };
+  return { cls: 'pill open', text: 'ok' };
+}
+
+function renderSources() {
+  const q = $('srcSearch').value.trim().toLowerCase(), f = $('srcFilter').value;
+  const box = $('srcList'); box.replaceChildren();
+  const all = sources.sources || [];
+  const failing = all.filter(x => x.active !== false && (health[x.id]?.failStreak || 0) > 0);
+  $('srcSummary').textContent = `${all.length} pages · ${all.filter(x => x.active === false).length} paused · ` +
+    `${failing.length} failing · ${(sources.manual_checks || []).length} checked by hand (see Review queue)`;
+  const items = all.filter(x => {
+    if (f === 'problems' && !failing.includes(x)) return false;
+    if (f === 'paused' && x.active !== false) return false;
+    if ((f === 'central' || f === 'state') && (x.group || 'central') !== f) return false;
+    return !q || [x.id, x.name, x.state, x.url].some(v => (v || '').toLowerCase().includes(q));
+  });
+  if (!items.length) box.append(el('p', 'muted', 'No pages match.'));
+  for (const x of items) {
+    const h = health[x.id] || {}, st = healthOf(x);
+    const card = el('div', 'card row');
+    const body = el('div', 'grow');
+    const top = el('div'); top.append(el('b', null, x.name), ' ', el('span', st.cls, st.text));
+    if (x.kind === 'json') top.append(' ', el('span', 'pill', 'data address'));
+    if (x.insecureTls) top.append(' ', el('span', 'pill', 'broken certificate'));
+    body.append(top);
+    const facts = [x.id, x.group === 'state' ? x.state : 'central'];
+    if (h.lastOk) facts.push(`last ok ${h.lastOk}`);
+    if (h.links !== undefined) facts.push(`${h.links} links`);
+    if (h.lastNew) facts.push(`last new ${h.lastNew}`);
+    body.append(el('div', 'muted', facts.join(' · ')));
+    if (h.lastError && h.failStreak) body.append(el('div', 'bad', h.lastError));
+    const edit = el('button', null, 'Edit'); edit.onclick = () => openSourceForm(x.id);
+    const page = x.kind === 'json' ? null : link(x.url, 'Page');
+    card.append(body); if (page) card.append(page); card.append(edit);
+    box.append(card);
+  }
+}
+
+function openSourceForm(id) {
+  editingSource = id;
+  const x = id ? sources.sources.find(s => s.id === id) : null;
+  $('srcFormTitle').textContent = x ? `Edit: ${x.name}` : 'Add a page';
+  $('s_remove').classList.toggle('hidden', !x);
+  $('srcErrors').classList.add('hidden'); $('s_tryOut').classList.add('hidden');
+  const v = (k, val) => { $(k).value = val ?? ''; };
+  v('s_id', x?.id); $('s_id').disabled = !!x;
+  v('s_name', x?.name); v('s_group', x?.group || 'state'); v('s_state', x?.state); v('s_url', x?.url);
+  v('s_kind', x?.kind || 'links'); v('s_examIds', (x?.examIds || []).join(', '));
+  v('s_include', x?.include); v('s_exclude', x?.exclude);
+  v('s_json', x?.json ? JSON.stringify(x.json, null, 1) : '');
+  v('s_headers', x?.headers ? JSON.stringify(x.headers) : '');
+  $('s_active').checked = x ? x.active !== false : true;
+  $('s_insecure').checked = !!x?.insecureTls;
+  document.querySelectorAll('.sgoal').forEach(c => { c.checked = (x?.goals || []).includes(c.value); });
+  $('s_jsonBox').classList.toggle('hidden', $('s_kind').value !== 'json');
+  $('srcForm').classList.remove('hidden');
+  $('srcForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/** The page definition as it will be saved. Keeps fields this form doesn't edit. */
+function readSourceForm() {
+  const old = editingSource ? sources.sources.find(s => s.id === editingSource) : null;
+  const x = old ? JSON.parse(JSON.stringify(old)) : {};
+  const t = id => $(id).value.trim();
+  const put = (k, val) => { if (val === '' || val === undefined || val === null || val === false || (Array.isArray(val) && !val.length)) delete x[k]; else x[k] = val; };
+  const parse = (id, what) => { if (!t(id)) return undefined; try { return JSON.parse(t(id)); } catch (_) { throw new Error(`${what}: not valid JSON`); } };
+  put('id', editingSource || t('s_id'));
+  put('name', t('s_name'));
+  put('group', t('s_group'));
+  put('state', t('s_group') === 'state' ? t('s_state') : '');
+  put('goals', [...document.querySelectorAll('.sgoal:checked')].map(c => c.value));
+  put('examIds', t('s_examIds').split(',').map(v => v.trim()).filter(Boolean));
+  put('kind', t('s_kind') === 'json' ? 'json' : '');
+  put('url', t('s_url'));
+  put('include', t('s_include'));
+  put('exclude', t('s_exclude'));
+  put('json', t('s_kind') === 'json' ? parse('s_json', 'JSON reading') : '');
+  put('headers', parse('s_headers', 'Extra request headers'));
+  put('insecureTls', $('s_insecure').checked);
+  if ($('s_active').checked) delete x.active; else x.active = false;
+  return x;
+}
+
+function showSourceErrors(list) {
+  const box = $('srcErrors'); box.replaceChildren(...list.map(t => el('li', null, t)));
+  box.classList.remove('hidden'); box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function saveSource() {
+  let x;
+  try { x = readSourceForm(); } catch (e) { return showSourceErrors([e.message]); }
+  const next = editingSource ? sources.sources.map(s => s.id === editingSource ? x : s) : [...sources.sources, x];
+  const errs = sourceProblems(x, next);
+  if (errs.length) return showSourceErrors(errs);
+  $('s_save').disabled = true;
+  try {
+    sources = await commitJson(SOURCES, d => {
+      const i = d.sources.findIndex(s => s.id === x.id);
+      if (editingSource) { if (i < 0) throw new Error('This page was removed by someone else.'); d.sources[i] = x; }
+      else { if (i >= 0) throw new Error('A page with this id already exists.'); d.sources.push(x); }
+    }, `feed-watch: ${editingSource ? 'edit' : 'add'} source ${x.id}`, formatSources, sourcesProblems);
+    toast('Saved. The watcher uses it from its next check (every 6 hours).');
+    $('srcForm').classList.add('hidden'); editingSource = null; renderSources();
+  } catch (e) { showSourceErrors(String(e.message).split('\n')); }
+  finally { $('s_save').disabled = false; }
+}
+
+async function removeSource() {
+  const id = editingSource;
+  if (!id || !confirm(`Stop watching "${id}" and remove it? To stop for a while, untick "Check this page" instead.`)) return;
+  try {
+    sources = await commitJson(SOURCES, d => { d.sources = d.sources.filter(s => s.id !== id); },
+      `feed-watch: remove source ${id}`, formatSources, sourcesProblems);
+    toast('Removed.'); $('srcForm').classList.add('hidden'); editingSource = null; renderSources();
+  } catch (e) { showSourceErrors([e.message]); }
+}
+
+/** Runs the "Try a notice source" workflow with the form's definition and
+ *  shows what the watcher found (about a minute). */
+async function trySource() {
+  let x;
+  try { x = readSourceForm(); } catch (e) { return showSourceErrors([e.message]); }
+  if (!x.id) x.id = 'try';
+  const errs = sourceProblems(x, [x]);
+  if (errs.length) return showSourceErrors(errs);
+  $('srcErrors').classList.add('hidden');
+  const out = $('s_tryText'); $('s_tryOut').classList.remove('hidden');
+  const btn = $('s_try'); btn.disabled = true;
+  const request = Math.random().toString(36).slice(2, 10);
+  const started = Date.now();
+  try {
+    out.textContent = 'Starting…';
+    await gh(`/repos/${repo}/actions/workflows/feed-source-try.yml/dispatches`, { method: 'POST',
+      body: JSON.stringify({ ref: 'main', inputs: { source: JSON.stringify(x), request } }) });
+    let run = null;
+    while (Date.now() - started < 4 * 60_000) {
+      await new Promise(r => setTimeout(r, 5000));
+      const runs = (await gh(`/repos/${repo}/actions/workflows/feed-source-try.yml/runs?event=workflow_dispatch&per_page=10`)).workflow_runs;
+      run = runs.find(r => (r.display_title || r.name || '').includes(request)) || run;
+      out.textContent = run ? `Reading the page… (${run.status})` : 'Waiting for GitHub to start it…';
+      if (run?.status === 'completed') break;
+    }
+    if (!run || run.status !== 'completed') { out.textContent = 'Still running. '; out.append(run ? link(run.html_url, 'Open the run') : ''); return; }
+    let text = '';
+    try {
+      const jobs = (await gh(`/repos/${repo}/actions/runs/${run.id}/jobs`)).jobs;
+      const path = `/repos/${repo}/check-runs/${jobs[0].id}/annotations`;
+      // Tokens without "Checks" access can still read a public repository's annotations anonymously.
+      const notes = await gh(path).catch(() => fetch(`https://api.github.com${path}`).then(r => r.ok ? r.json() : []));
+      text = (notes.find(a => a.title === 'Try result') || {}).message || '';
+    } catch (_) {}
+    out.textContent = text || `Finished: ${run.conclusion}. `;
+    out.append('\n', link(run.html_url, 'Open the run'));
+  } catch (e) {
+    out.textContent = e.status === 403
+      ? 'GitHub refused: the token needs "Actions: Read and write" to try a page.'
+      : (e.message || String(e));
+  } finally { btn.disabled = false; }
+}
+
 // ---------------------------------------------------------------- shell
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 function link(href, text) {
@@ -606,20 +926,22 @@ function link(href, text) {
   return a;
 }
 function show(tab) {
-  for (const s of ['queue', 'notices', 'edit']) $(s).classList.toggle('hidden', s !== tab);
+  for (const s of ['queue', 'notices', 'edit', 'sources']) $(s).classList.toggle('hidden', s !== tab);
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
 }
-function refreshViews() { renderStatus(); renderList(); renderQueue().catch(showErr); }
+function refreshViews() { renderStatus(); renderList(); renderSources(); renderQueue().catch(showErr); }
 
 async function start() {
   await loadFeed();
-  const [portals, specs, sources] = await Promise.all([
+  const [portals, specs, src, hl] = await Promise.all([
     getFile('assets/portals/portals.json').then(f => JSON.parse(f.text)),
     gh(`/repos/${repo}/contents/assets/specs?ref=main`),
-    getFile('tool/feed_watch/sources.json').then(f => JSON.parse(f.text)).catch(() => ({})),
+    getFile(SOURCES).then(f => JSON.parse(f.text)).catch(() => ({})),
+    getFile(HEALTH).then(f => JSON.parse(f.text)).catch(() => ({})),
   ]);
   trusted = portals.trustedHostSuffixes || [];
   examIds = specs.filter(f => f.name.endsWith('.json')).map(f => f.name.replace(/\.json$/, '')).sort();
+  sources = { sources: [], manual_checks: [], ...src }; health = hl;
   manualChecks = sources.manual_checks || [];
   if ($('f_examId').options.length === 1) fillExamIds();
   renderManual();
@@ -662,6 +984,18 @@ $('remove').onclick = removeNotice;
 $('search').oninput = renderList;
 $('filter').onchange = renderList;
 $('f_id').addEventListener('input', () => { $('f_id').dataset.touched = '1'; });
+$('srcSearch').oninput = renderSources;
+$('srcFilter').onchange = renderSources;
+$('srcAdd').onclick = () => openSourceForm(null);
+$('s_save').onclick = saveSource;
+$('s_try').onclick = trySource;
+$('s_remove').onclick = removeSource;
+$('s_cancel').onclick = () => { $('srcForm').classList.add('hidden'); editingSource = null; };
+$('s_kind').onchange = () => $('s_jsonBox').classList.toggle('hidden', $('s_kind').value !== 'json');
+for (const g of GOALS) {
+  const l = el('label'); const c = el('input'); c.type = 'checkbox'; c.value = g; c.className = 'sgoal';
+  l.append(c, g); $('s_goals').append(l);
+}
 buildFormChrome();
 
 $('repo').value = store().getItem('ek_repo') || localStorage.getItem('ek_repo') || guessRepo() || 'Vicky91661/examkit';

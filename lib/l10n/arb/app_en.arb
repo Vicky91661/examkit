@@ -1547,5 +1547,34 @@
   "maskMake": "Make masked copy",
   "sharedFileUnreadable": "Could not open this file. Save it to your phone first, then try again.",
   "fileDownloading": "Getting the file… Files from Google Drive download first.",
-  "docChooseFile": "Choose a file (PDF or photo)"
+  "docChooseFile": "Choose a file (PDF or photo)",
+  "jobAdvtNo": "Advt. No. {no}",
+  "@jobAdvtNo": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "jobPay": "Pay",
+  "jobTypePermanent": "Permanent",
+  "jobTypeContract": "Contract",
+  "jobTypeApprentice": "Apprenticeship",
+  "noticeUpdatedOn": "Updated {date}",
+  "@noticeUpdatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeUpdatedBy": "Changed by a later notice. The dates shown include the change.",
+  "noticeUpdates": "Changes an earlier notice: {title}",
+  "@noticeUpdates": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  }
 }

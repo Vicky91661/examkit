@@ -3048,4 +3048,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docChooseFile => 'Choose a file (PDF or photo)';
+
+  @override
+  String jobAdvtNo(String no) {
+    return 'Advt. No. $no';
+  }
+
+  @override
+  String get jobPay => 'Pay';
+
+  @override
+  String get jobTypePermanent => 'Permanent';
+
+  @override
+  String get jobTypeContract => 'Contract';
+
+  @override
+  String get jobTypeApprentice => 'Apprenticeship';
+
+  @override
+  String noticeUpdatedOn(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String get noticeUpdatedBy =>
+      'Changed by a later notice. The dates shown include the change.';
+
+  @override
+  String noticeUpdates(String title) {
+    return 'Changes an earlier notice: $title';
+  }
 }

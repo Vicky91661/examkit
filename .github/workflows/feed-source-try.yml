@@ -1,0 +1,47 @@
+# Started from the admin page ("Try" on a source): reads one source
+# definition and shows what the watcher would find. Saves nothing.
+name: Try a notice source
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Source definition (JSON, as in tool/feed_watch/sources.json)"
+        required: true
+      request:
+        description: "Request id from the admin page (to find this run)"
+        required: false
+        default: ""
+
+run-name: "Try a notice source ${{ inputs.request }}"
+
+permissions:
+  contents: read
+
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read the source
+        env:
+          SOURCE: ${{ inputs.source }}
+        run: |
+          code=0
+          python3 -I tool/feed_watch/watch.py --try "$SOURCE" > result.txt 2>&1 || code=$?
+          # Page text must never be read as a workflow command.
+          stop=$(python3 -I -c "import secrets; print(secrets.token_hex(16))")
+          echo "::stop-commands::$stop"
+          cat result.txt
+          echo "::$stop::"
+          { echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          # The admin page reads the result from this annotation.
+          msg=$(head -c 4000 result.txt | python3 -I -c "import sys; print(sys.stdin.read().replace('%', '%25').replace('\r', '').replace('\n', '%0A'))")
+          if [ "$code" = 0 ]; then echo "::notice title=Try result::$msg"; else echo "::error title=Try result::$msg"; fi
+          exit $code

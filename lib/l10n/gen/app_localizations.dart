@@ -5319,6 +5319,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a file (PDF or photo)'**
   String get docChooseFile;
+
+  /// No description provided for @jobAdvtNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Advt. No. {no}'**
+  String jobAdvtNo(String no);
+
+  /// No description provided for @jobPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get jobPay;
+
+  /// No description provided for @jobTypePermanent.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent'**
+  String get jobTypePermanent;
+
+  /// No description provided for @jobTypeContract.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract'**
+  String get jobTypeContract;
+
+  /// No description provided for @jobTypeApprentice.
+  ///
+  /// In en, this message translates to:
+  /// **'Apprenticeship'**
+  String get jobTypeApprentice;
+
+  /// No description provided for @noticeUpdatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String noticeUpdatedOn(String date);
+
+  /// No description provided for @noticeUpdatedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed by a later notice. The dates shown include the change.'**
+  String get noticeUpdatedBy;
+
+  /// No description provided for @noticeUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes an earlier notice: {title}'**
+  String noticeUpdates(String title);
 }
 
 class _AppLocalizationsDelegate

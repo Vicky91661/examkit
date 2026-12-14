@@ -225,6 +225,8 @@ class JobCard extends ConsumerWidget {
               [job.org, if (job.posts != null) l.jobPosts(job.posts!)].join(' · '),
               style: theme.textTheme.bodySmall,
             ),
+            if (job.advtNo != null)
+              Text(l.jobAdvtNo(job.advtNo!), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 6,
@@ -235,6 +237,16 @@ class JobCard extends ConsumerWidget {
                   soon ? theme.colorScheme.errorContainer : theme.colorScheme.primaryContainer,
                   soon ? theme.colorScheme.onErrorContainer : theme.colorScheme.onPrimaryContainer,
                 ),
+                if (job.type case final t?)
+                  _Chip(
+                    switch (t) {
+                      JobType.permanent => l.jobTypePermanent,
+                      JobType.contract => l.jobTypeContract,
+                      JobType.apprentice => l.jobTypeApprentice,
+                    },
+                    theme.colorScheme.surfaceContainerHighest,
+                    theme.colorScheme.onSurface,
+                  ),
                 if (applied)
                   _Chip(l.jobApplied, theme.colorScheme.tertiaryContainer, theme.colorScheme.onTertiaryContainer)
                 else if (fit != Fit.unknown)
@@ -246,6 +258,17 @@ class JobCard extends ConsumerWidget {
             if (last != null) ...[
               const SizedBox(height: 4),
               Text(l.jobLastDate(fmt.format(last)), style: theme.textTheme.bodySmall),
+            ],
+            if (n.updatedBy.isNotEmpty) ...[
+              const SizedBox(height: 2),
+              Text(
+                l.noticeUpdatedOn(fmt.format(n.updatedBy.last.published)),
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary),
+              ),
+            ],
+            if (job.pay != null) ...[
+              const SizedBox(height: 2),
+              Text('${l.jobPay}: ${job.pay}', style: theme.textTheme.bodySmall),
             ],
             if (job.fee != null) ...[
               const SizedBox(height: 2),

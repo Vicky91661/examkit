@@ -20,6 +20,9 @@ import urllib.request
 from pathlib import Path
 
 
+JOB_TYPES = ("permanent", "contract", "apprentice")
+
+
 def problems(feed: dict) -> list[str]:
     out = []
     if not isinstance(feed.get("version"), int):
@@ -27,6 +30,7 @@ def problems(feed: dict) -> list[str]:
     if not isinstance(feed.get("updated"), str):
         out.append("updated must be a date (YYYY-MM-DD)")
     ids = set()
+    all_ids = {n.get("id") for n in feed.get("notices", [])}
     for n in feed.get("notices", []):
         nid = n.get("id", "?")
         if nid in ids:
@@ -34,8 +38,16 @@ def problems(feed: dict) -> list[str]:
         ids.add(nid)
         if not str(n.get("sourceUrl", "")).startswith("https://"):
             out.append(f"{nid}: sourceUrl must be an https link to the official document")
+        up = n.get("updates")
+        if up is not None and (up == nid or up not in all_ids):
+            out.append(f"{nid}: updates must be the id of another notice in the feed")
         job = n.get("job")
         if job is not None:
+            if job.get("type") is not None and job["type"] not in JOB_TYPES:
+                out.append(f"{nid}: job.type must be one of {', '.join(JOB_TYPES)}")
+            for key in ("advtNo", "pay"):
+                if job.get(key) is not None and not str(job[key]).strip():
+                    out.append(f"{nid}: job.{key} is empty; leave it out instead")
             if not job.get("org"):
                 out.append(f"{nid}: job.org is required")
             url = job.get("applyUrl")

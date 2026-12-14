@@ -3038,4 +3038,35 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get docChooseFile => 'फाइल निवडा (PDF किंवा फोटो)';
+
+  @override
+  String jobAdvtNo(String no) {
+    return 'जाहिरात क्र. $no';
+  }
+
+  @override
+  String get jobPay => 'वेतन';
+
+  @override
+  String get jobTypePermanent => 'कायम';
+
+  @override
+  String get jobTypeContract => 'कंत्राटी';
+
+  @override
+  String get jobTypeApprentice => 'शिकाऊ उमेदवारी';
+
+  @override
+  String noticeUpdatedOn(String date) {
+    return '$date रोजी बदलले';
+  }
+
+  @override
+  String get noticeUpdatedBy =>
+      'नंतरच्या सूचनेने बदलले. दाखवलेल्या तारखांमध्ये बदल समाविष्ट आहे.';
+
+  @override
+  String noticeUpdates(String title) {
+    return 'आधीच्या सूचनेत बदल: $title';
+  }
 }

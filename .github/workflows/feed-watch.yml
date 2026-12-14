@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # records the links it has seen (tool/feed_watch/seen.json)
+  contents: write # records the links it has seen and each page's health (seen.json, health.json)
   issues: write
 
 concurrency:
@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add tool/feed_watch/seen.json
+          git add tool/feed_watch/seen.json tool/feed_watch/health.json
           if ! git diff --cached --quiet; then
             git commit -m "feed-watch: record notices seen $(date -u +%F)"
             git push

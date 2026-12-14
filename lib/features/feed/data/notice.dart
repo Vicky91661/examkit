@@ -26,6 +26,9 @@ class Notice {
     this.applyToTracker = true,
     this.note,
     this.job,
+    this.updates,
+    this.updatedBy = const [],
+    this.updatesTitle,
   });
 
   /// Unique and stable; used to remember what the student has seen.
@@ -57,6 +60,35 @@ class Notice {
   /// Recruitment details, for notices that open applications (Latest jobs).
   final JobInfo? job;
 
+  /// Id of the earlier notice this one corrects or extends.
+  final String? updates;
+
+  /// Later notices that correct or extend this one, oldest first. Their
+  /// dates are already applied to [dates] (see [Feed.parse]).
+  final List<Notice> updatedBy;
+
+  /// Title of the notice [updates] points to, when it is in the feed.
+  final String? updatesTitle;
+
+  Notice _linked(List<Notice> later, String? originalTitle) => Notice(
+    id: id,
+    examId: examId,
+    exam: exam,
+    year: year,
+    kind: kind,
+    title: title,
+    published: published,
+    sourceUrl: sourceUrl,
+    dates: {...dates, for (final u in later) ...u.dates},
+    tentative: tentative && later.every((u) => u.dates.isEmpty),
+    applyToTracker: applyToTracker,
+    note: note,
+    job: job,
+    updates: updates,
+    updatedBy: later,
+    updatesTitle: originalTitle,
+  );
+
   bool isNew(Set<String> seen, DateTime now) =>
       !seen.contains(id) && now.difference(published).inDays <= 30;
 
@@ -82,6 +114,7 @@ class Notice {
       applyToTracker: j['applyToTracker'] as bool? ?? true,
       note: j['note'] as String?,
       job: j['job'] == null ? null : JobInfo.fromJson(j['job'] as Map<String, dynamic>, j['id'] as String),
+      updates: j['updates'] as String?,
     );
   }
 }
@@ -95,15 +128,35 @@ class Feed {
   static final empty = Feed(version: 0, updated: DateTime.utc(1970), notices: const []);
 
   /// Throws on anything malformed, so a bad upload is never cached.
+  ///
+  /// A notice that [Notice.updates] another (a corrigendum, a date
+  /// extension) is kept as its own notice, and its dates are applied to the
+  /// original, so the original (and its job) shows the current last date.
+  /// An update whose original isn't in the feed is shown on its own.
   factory Feed.parse(String json) {
     final j = jsonDecode(json) as Map<String, dynamic>;
-    final notices = [
+    var notices = [
       for (final n in j['notices'] as List<dynamic>) Notice.fromJson(n as Map<String, dynamic>),
     ];
     final ids = <String>{};
     for (final n in notices) {
       if (!ids.add(n.id)) throw FormatException('duplicate notice id ${n.id}');
     }
+    final byId = {for (final n in notices) n.id: n};
+    final later = <String, List<Notice>>{};
+    for (final n in notices) {
+      if (n.updates != null && n.updates != n.id && byId.containsKey(n.updates)) (later[n.updates!] ??= []).add(n);
+    }
+    for (final u in later.values) {
+      u.sort((a, b) => a.published.compareTo(b.published));
+    }
+    notices = [
+      for (final n in notices)
+        if (later[n.id] != null || (n.updates != null && byId.containsKey(n.updates)))
+          n._linked(later[n.id] ?? const [], byId[n.updates]?.title)
+        else
+          n,
+    ];
     notices.sort((a, b) => b.published.compareTo(a.published));
     return Feed(
       version: (j['version'] as num).toInt(),

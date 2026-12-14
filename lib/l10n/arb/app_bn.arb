@@ -868,5 +868,13 @@
   "maskMake": "মাস্কড কপি বানান",
   "sharedFileUnreadable": "এই ফাইলটি খোলা গেল না। আগে ফোনে সেভ করুন, তারপর আবার চেষ্টা করুন।",
   "fileDownloading": "ফাইল আনা হচ্ছে… Google Drive-এর ফাইল আগে ডাউনলোড হয়।",
-  "docChooseFile": "ফাইল বাছুন (PDF বা ছবি)"
+  "docChooseFile": "ফাইল বাছুন (PDF বা ছবি)",
+  "jobAdvtNo": "বিজ্ঞপ্তি নং {no}",
+  "jobPay": "বেতন",
+  "jobTypePermanent": "স্থায়ী",
+  "jobTypeContract": "চুক্তিভিত্তিক",
+  "jobTypeApprentice": "শিক্ষানবিশি",
+  "noticeUpdatedOn": "{date} তারিখে বদলানো হয়েছে",
+  "noticeUpdatedBy": "পরের বিজ্ঞপ্তিতে বদলানো হয়েছে। দেখানো তারিখে পরিবর্তন ধরা আছে।",
+  "noticeUpdates": "আগের বিজ্ঞপ্তিতে পরিবর্তন: {title}"
 }

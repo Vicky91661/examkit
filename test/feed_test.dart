@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:examkit/features/autofill/data/portals.dart';
 import 'package:examkit/features/feed/data/feed_repository.dart';
+import 'package:examkit/features/feed/data/job.dart';
 import 'package:examkit/features/feed/data/notice.dart';
 import 'package:examkit/features/reminders/application_plan.dart';
 import 'package:examkit/features/tracker/data/application.dart';
@@ -203,5 +204,47 @@ void main() {
     final done = app().copyWith(status: AppStatus.result);
     expect(effectiveFollowing({'ssc-cgl'}, [app(), app(examId: null)]), {'ssc-cgl', 'upsc-cse'});
     expect(effectiveFollowing(const {}, [done]), isEmpty);
+  });
+
+  group('updates and new job fields', () {
+    Map<String, dynamic> n(String id, String published, Map<String, String> dates, {String? updates, Map<String, dynamic>? job}) => {
+      'id': id,
+      'exam': 'Board 2027',
+      'year': 2027,
+      'kind': updates == null ? 'notification' : 'dates',
+      'title': 'T-$id',
+      'published': published,
+      'sourceUrl': 'https://board.gov.in/$id.pdf',
+      'dates': dates,
+      'updates': ?updates,
+      'job': ?job,
+    };
+    String feed(List<Map<String, dynamic>> notices) => jsonEncode({'version': 1, 'updated': '2027-01-20', 'notices': notices});
+
+    test('a later notice extends the original and both say so', () {
+      final f = Feed.parse(feed([
+        n('advt', '2027-01-01', {'lastDate': '2027-01-31', 'examDate': '2027-03-01'},
+            job: {'org': 'Board', 'goals': ['police'], 'advtNo': '12/2027', 'type': 'contract', 'pay': 'Level 3'}),
+        n('ext-1', '2027-01-25', {'lastDate': '2027-02-10'}, updates: 'advt'),
+        n('ext-2', '2027-02-05', {'lastDate': '2027-02-20'}, updates: 'advt'),
+      ]));
+      final advt = f.notices.firstWhere((x) => x.id == 'advt');
+      expect(advt.dates[KeyDate.lastDate], DateTime(2027, 2, 20));
+      expect(advt.dates[KeyDate.examDate], DateTime(2027, 3, 1));
+      expect([for (final u in advt.updatedBy) u.id], ['ext-1', 'ext-2']);
+      expect(f.notices.firstWhere((x) => x.id == 'ext-1').updatesTitle, 'T-advt');
+      expect(advt.job!.advtNo, '12/2027');
+      expect(advt.job!.type, JobType.contract);
+      expect(advt.job!.pay, 'Level 3');
+    });
+
+    test('an update whose original is gone stands alone; unknown job type is ignored', () {
+      final f = Feed.parse(feed([
+        n('ext', '2027-01-25', {'lastDate': '2027-02-10'}, updates: 'missing'),
+        n('j', '2027-01-01', {'lastDate': '2027-01-31'}, job: {'org': 'B', 'goals': ['police'], 'type': 'gig'}),
+      ]));
+      expect(f.notices.firstWhere((x) => x.id == 'ext').updatesTitle, isNull);
+      expect(f.notices.firstWhere((x) => x.id == 'j').job!.type, isNull);
+    });
   });
 }

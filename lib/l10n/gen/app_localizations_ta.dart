@@ -3075,4 +3075,35 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get docChooseFile => 'கோப்பைத் தேர்வு செய் (PDF அல்லது புகைப்படம்)';
+
+  @override
+  String jobAdvtNo(String no) {
+    return 'விளம்பர எண் $no';
+  }
+
+  @override
+  String get jobPay => 'ஊதியம்';
+
+  @override
+  String get jobTypePermanent => 'நிரந்தரம்';
+
+  @override
+  String get jobTypeContract => 'ஒப்பந்தம்';
+
+  @override
+  String get jobTypeApprentice => 'தொழிற்பயிற்சி';
+
+  @override
+  String noticeUpdatedOn(String date) {
+    return '$date அன்று மாற்றப்பட்டது';
+  }
+
+  @override
+  String get noticeUpdatedBy =>
+      'பிந்தைய அறிவிப்பால் மாற்றப்பட்டது. காட்டப்படும் தேதிகளில் மாற்றம் சேர்க்கப்பட்டுள்ளது.';
+
+  @override
+  String noticeUpdates(String title) {
+    return 'முந்தைய அறிவிப்பில் மாற்றம்: $title';
+  }
 }

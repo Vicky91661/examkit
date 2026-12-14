@@ -1,22 +1,36 @@
 #!/usr/bin/env python3
-"""Watches official recruitment pages for new notices (PDF links).
+"""Watches official recruitment pages for new notices.
 
 It only *finds* new documents. A person reads each one and adds it to
 assets/feed/feed.json; nothing is published automatically, so every value in
 the feed still comes from an official document someone opened.
 
-Usage:
-  python3 tool/feed_watch/watch.py [--sources FILE] [--state FILE] [--out DIR]
+A source is read one of two ways:
+  - "links" (default): the <a href> links on an HTML page; by default only
+    PDF links are kept (see "include" / "exclude").
+  - "json": the data address a script-built page loads its list from (SSC,
+    RRB). "json" says where the list is and how to build each item's title
+    and link, e.g. {"items": "data", "title": "{headline}",
+    "link": "https://ssc.gov.in/api/attachment/{attachments.0.path}"}.
 
-Writes <out>/new.json and <out>/new.md (empty list / no file when nothing is
-new) and updates the state file. The first time a source is seen, its current
-links are recorded as a baseline and not reported.
+Usage:
+  python3 tool/feed_watch/watch.py [--sources FILE] [--state FILE]
+                                   [--health FILE] [--out DIR] [--only ID]
+  python3 tool/feed_watch/watch.py --try '{"id": ..., "url": ...}'
+
+Writes <out>/new.json and <out>/new.md (no file when nothing is new), updates
+the state file (links already seen) and the health file (when each source
+last worked). The first time a source is seen, its current links are recorded
+as a baseline and not reported. --try reads one source definition and prints
+what it finds without saving anything.
 """
 
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import datetime as dt
+import hashlib
 import json
 import re
 import ssl
@@ -29,14 +43,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-UA = "Mozilla/5.0 (compatible; ExamKit-FeedWatch/1.0)"
+UA = "Mozilla/5.0 (compatible; ExamKit-FeedWatch/1.1)"
 
 # Links are only kept on government hosts (and the source's own host), so
 # adverts and mirror sites on a page are never reported.
 OFFICIAL_SUFFIXES = (".gov.in", ".nic.in")
 
+# Never useful to a student, whatever the source.
+ALWAYS_EXCLUDE = re.compile(r"\b(e-?tenders?|tenders?|rti|annual[ _-]?report|budget|citizen[ _-]?charter)\b", re.I)
+
 # A page redesign can make every link look new; keep the report readable.
 MAX_PER_SOURCE = 25
+
+# Headers a source may set (some data addresses only answer their own site).
+ALLOWED_HEADERS = {"origin", "referer", "accept", "accept-language", "x-requested-with"}
 
 
 class _Links(HTMLParser):
@@ -44,11 +64,14 @@ class _Links(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.links: list[tuple[str, str]] = []
         self._href: str | None = None
+        self._label = ""
         self._text: list[str] = []
 
     def handle_starttag(self, tag, attrs):
         if tag == "a":
-            self._href = dict(attrs).get("href")
+            a = dict(attrs)
+            self._href = a.get("href")
+            self._label = a.get("aria-label") or a.get("title") or ""
             self._text = []
 
     def handle_data(self, data):
@@ -57,8 +80,15 @@ class _Links(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "a" and self._href is not None:
-            self.links.append((self._href, " ".join(" ".join(self._text).split())))
+            text = " ".join(" ".join(self._text).split())
+            # Icon-only links ("download" images) are named by aria-label/title.
+            self.links.append((self._href, text or " ".join(self._label.split())))
             self._href = None
+
+
+def _clean_url(url: str) -> str:
+    # Spaces in file names are common on these sites.
+    return urllib.parse.quote(url, safe=":/?&=%#+,;~@!$'()*")
 
 
 def links_in(html: str, base: str) -> list[tuple[str, str]]:
@@ -70,10 +100,54 @@ def links_in(html: str, base: str) -> list[tuple[str, str]]:
         href = (href or "").strip()
         if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
             continue
-        url = urllib.parse.urljoin(base, href)
-        # Spaces in file names are common on these sites.
-        url = urllib.parse.quote(url, safe=":/?&=%#+,;~@!$'()*")
-        out.append((url, text))
+        out.append((_clean_url(urllib.parse.urljoin(base, href)), text))
+    return out
+
+
+def _path(obj, dotted: str):
+    """obj["a"]["b"][0] for "a.b.0"; None when any step is missing."""
+    for part in dotted.split(".") if dotted else []:
+        if isinstance(obj, list) and part.isdigit() and int(part) < len(obj):
+            obj = obj[int(part)]
+        elif isinstance(obj, dict) and part in obj:
+            obj = obj[part]
+        else:
+            return None
+    return obj
+
+
+_FIELD = re.compile(r"\{([\w.]+)\}")
+
+
+def _fill(template: str, item) -> str | None:
+    """The template with each {field.path} replaced; None if a field is empty."""
+    missing = False
+
+    def sub(m):
+        nonlocal missing
+        v = _path(item, m.group(1))
+        if v is None or v == "" or isinstance(v, (dict, list)):
+            missing = True
+            return ""
+        return str(v).replace("\\", "/").strip()
+
+    out = _FIELD.sub(sub, template)
+    return None if missing else out
+
+
+def json_links(source: dict, body: str) -> list[tuple[str, str]]:
+    """(url, title) for each item of a JSON source."""
+    spec = source["json"]
+    items = _path(json.loads(body), spec.get("items", ""))
+    if not isinstance(items, list):
+        raise ValueError(f"no list at '{spec.get('items', '')}' in the response")
+    out = []
+    for item in items:
+        link = _fill(spec["link"], item)
+        if not link:
+            continue
+        title = _fill(spec.get("title", ""), item) or ""
+        out.append((_clean_url(urllib.parse.urljoin(source["url"], link)), " ".join(title.split())))
     return out
 
 
@@ -84,35 +158,55 @@ def is_official(url: str, source_url: str) -> bool:
     return host.endswith(OFFICIAL_SUFFIXES) or host == own or host.endswith("." + bare_own) or host == bare_own
 
 
-def notice_links(source: dict, html: str) -> list[dict]:
-    """The links on a source page that look like notices, de-duplicated."""
-    include = re.compile(source.get("include", r"\.pdf($|\?)"), re.I)
+def notice_links(source: dict, body: str) -> list[dict]:
+    """The links in a source's page (or data) that look like notices, de-duplicated."""
+    if source.get("kind") == "json":
+        candidates = json_links(source, body)
+        default_include = "."
+    else:
+        candidates = links_in(body, source["url"])
+        default_include = r"\.pdf($|\?)"
+    include = re.compile(source.get("include") or default_include, re.I)
     exclude = re.compile(source["exclude"], re.I) if source.get("exclude") else None
     seen: set[str] = set()
     out = []
-    for url, text in links_in(html, source["url"]):
+    for url, text in candidates:
         if url in seen or not is_official(url, source["url"]):
             continue
         if not include.search(url) and not include.search(text):
             continue
-        if exclude and (exclude.search(url) or exclude.search(text)):
+        if ALWAYS_EXCLUDE.search(text) or (exclude and (exclude.search(url) or exclude.search(text))):
             continue
         seen.add(url)
         out.append({"url": url, "text": text[:200]})
     return out
 
 
-def _context() -> ssl.SSLContext:
-    # Some state servers still need legacy TLS renegotiation. Certificates
-    # are always verified: a page that fails that is reported, not read.
+def _context(insecure: bool = False) -> ssl.SSLContext:
+    # Some state servers still need legacy TLS renegotiation.
     ctx = ssl.create_default_context()
     ctx.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
+    if insecure:
+        # Only for sources marked "insecureTls" (incomplete certificate chains
+        # or old ciphers on a few state sites). Their links are flagged in the
+        # report, and the document itself is still opened by a person.
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+        try:
+            ctx.set_ciphers("DEFAULT@SECLEVEL=1")
+        except ssl.SSLError:
+            pass
     return ctx
 
 
-def fetch(url: str, timeout: int = 30) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*"})
-    with urllib.request.urlopen(req, timeout=timeout, context=_context()) as r:
+def fetch(url: str, source: dict | None = None, timeout: int = 30) -> str:
+    source = source or {}
+    headers = {"User-Agent": UA, "Accept": "application/json,*/*" if source.get("kind") == "json" else "text/html,*/*"}
+    for k, v in (source.get("headers") or {}).items():
+        if k.lower() in ALLOWED_HEADERS:
+            headers[k] = str(v)
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout, context=_context(bool(source.get("insecureTls")))) as r:
         raw = r.read(5_000_000)
         charset = r.headers.get_content_charset() or "utf-8"
     return raw.decode(charset, errors="replace")
@@ -125,30 +219,69 @@ def known_feed_urls(feed_path: Path) -> set[str]:
     return {n["sourceUrl"] for n in feed.get("notices", [])}
 
 
-def run(sources: list[dict], state: dict, known: set[str], today: str, get=fetch):
-    """Returns (new items, errors, updated state). Pure apart from [get]."""
+def check(source: dict, get=fetch) -> tuple[list[dict] | None, str | None]:
+    """(links, None) or (None, error) for one source."""
+    try:
+        found = notice_links(source, get(source["url"], source))
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+        return None, (str(e) or type(e).__name__)[:200]
+    if not found:
+        return None, "no notice links found (page layout changed, or it loads by script)"
+    return found, None
+
+
+FP_KEY = "_source"
+
+
+def fingerprint(source: dict) -> str:
+    """Changes when what the watcher reads for [source] changes."""
+    keys = ("url", "kind", "include", "exclude", "json")
+    raw = json.dumps({k: source.get(k) for k in keys}, sort_keys=True)
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def run(sources: list[dict], state: dict, known: set[str], today: str, get=fetch,
+        health: dict | None = None, workers: int = 8):
+    """Returns (new items, errors, updated state, updated health). Pure apart from [get]."""
     new, errors = [], []
     state = {k: dict(v) for k, v in state.items()}
-    for s in sources:
-        try:
-            found = notice_links(s, get(s["url"]))
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
-            errors.append({"source": s["id"], "name": s["name"], "url": s["url"], "error": str(e)[:200]})
-            continue
-        if not found:
-            errors.append({"source": s["id"], "name": s["name"], "url": s["url"],
-                           "error": "no notice links found (page layout changed, or it loads by script)"})
-            continue  # don't start a baseline from an empty page
-        baseline = s["id"] not in state
+    health = {k: dict(v) for k, v in (health or {}).items()}
+    active = [s for s in sources if s.get("active", True)]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        results = list(pool.map(lambda s: check(s, get), active))
+    for s, (found, error) in zip(active, results):
+        h = health.setdefault(s["id"], {})
+        h["lastChecked"] = today
+        if error:
+            errors.append({"source": s["id"], "name": s["name"], "url": s["url"], "error": error})
+            h["lastError"] = error
+            h["failStreak"] = h.get("failStreak", 0) + 1
+            continue  # don't start a baseline from a failed or empty page
+        h.update(lastOk=today, links=len(found), failStreak=0)
+        h.pop("lastError", None)
+        # A new source, or one whose page or patterns changed, starts a fresh
+        # baseline instead of reporting everything on the page as new.
+        fp = fingerprint(s)
+        prev = state.get(s["id"])
+        baseline = prev is None or prev.get(FP_KEY, fp) != fp
         seen = state.setdefault(s["id"], {})
+        seen[FP_KEY] = fp
+        fresh = 0
         for item in found:
             if item["url"] in seen:
                 continue
             seen[item["url"]] = today
             if not baseline and item["url"] not in known:
+                fresh += 1
                 new.append({"source": s["id"], "name": s["name"], "page": s["url"],
-                            "examIds": s.get("examIds", []), **item})
-    return new, errors, state
+                            "examIds": s.get("examIds", []),
+                            **({"unverified": True} if s.get("insecureTls") else {}), **item})
+        if fresh:
+            h["lastNew"] = today
+    # Sources removed from the list drop out of the health file.
+    ids = {s["id"] for s in sources}
+    health = {k: v for k, v in health.items() if k in ids}
+    return new, errors, state, health
 
 
 def report(new: list[dict], errors: list[dict], today: str) -> str:
@@ -161,11 +294,14 @@ def report(new: list[dict], errors: list[dict], today: str) -> str:
             by.setdefault(n["name"], []).append(n)
         for name, items in by.items():
             lines.append(f"## {name}")
+            if items[0].get("unverified"):
+                lines.append("_This site's certificate could not be verified; check the link opens on the official site._")
             if len(items) > MAX_PER_SOURCE:
                 lines.append(f"{len(items)} new links; the first {MAX_PER_SOURCE} are listed. Check the page: {items[0]['page']}")
             for n in items[:MAX_PER_SOURCE]:
                 exams = f" (exams: {', '.join(n['examIds'])})" if n["examIds"] else ""
-                lines.append(f"- [ ] [{n['text'] or n['url']}]({n['url']}){exams}")
+                text = (n["text"] or n["url"]).replace("[", "(").replace("]", ")")
+                lines.append(f"- [ ] [{text}]({n['url']}){exams}")
             lines.append("")
     if errors:
         lines += ["## Pages that could not be checked", ""]
@@ -174,20 +310,53 @@ def report(new: list[dict], errors: list[dict], today: str) -> str:
     return "\n".join(lines)
 
 
+def _write_json(path: Path, data) -> None:
+    path.write_text(json.dumps(data, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def try_source(source: dict, get=fetch) -> int:
+    for key in ("id", "name", "url"):
+        if not source.get(key):
+            print(f"missing \"{key}\"", file=sys.stderr)
+            return 2
+    found, error = check(source, get)
+    if error:
+        print(f"✗ {source['name']}: {error}")
+        return 1
+    print(f"✓ {source['name']}: {len(found)} notice links")
+    for f in found[:40]:
+        print(f"  - {f['text'] or '(no text)'}\n    {f['url']}")
+    if len(found) > 40:
+        print(f"  … and {len(found) - 40} more")
+    return 0
+
+
 def main(argv=None) -> int:
     a = argparse.ArgumentParser()
     a.add_argument("--sources", default=HERE / "sources.json", type=Path)
     a.add_argument("--state", default=HERE / "seen.json", type=Path)
+    a.add_argument("--health", default=HERE / "health.json", type=Path)
     a.add_argument("--feed", default=ROOT / "assets/feed/feed.json", type=Path)
     a.add_argument("--out", default=HERE / "out", type=Path)
+    a.add_argument("--only", help="check only this source id")
+    a.add_argument("--try", dest="try_", metavar="JSON", help="read one source definition and print what it finds")
     args = a.parse_args(argv)
 
-    sources = json.loads(args.sources.read_text(encoding="utf-8"))["sources"]
-    state = json.loads(args.state.read_text(encoding="utf-8")) if args.state.exists() else {}
-    today = dt.date.today().isoformat()
-    new, errors, state = run(sources, state, known_feed_urls(args.feed), today)
+    if args.try_:
+        return try_source(json.loads(args.try_))
 
-    args.state.write_text(json.dumps(state, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    sources = json.loads(args.sources.read_text(encoding="utf-8"))["sources"]
+    if args.only:
+        sources = [s for s in sources if s["id"] == args.only]
+    state = json.loads(args.state.read_text(encoding="utf-8")) if args.state.exists() else {}
+    health = json.loads(args.health.read_text(encoding="utf-8")) if args.health.exists() else {}
+    today = dt.date.today().isoformat()
+    new, errors, state, new_health = run(sources, state, known_feed_urls(args.feed), today, health=health)
+    if args.only:  # keep the other sources' health
+        new_health = {**health, **new_health}
+
+    _write_json(args.state, state)
+    _write_json(args.health, new_health)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "new.json").write_text(json.dumps({"new": new, "errors": errors}, indent=1, ensure_ascii=False) + "\n",
                                        encoding="utf-8")
@@ -196,7 +365,8 @@ def main(argv=None) -> int:
         md.write_text(report(new, errors, today), encoding="utf-8")
     elif md.exists():
         md.unlink()
-    print(f"{len(sources)} pages checked, {len(new)} new notices, {len(errors)} problems")
+    active = sum(1 for s in sources if s.get("active", True))
+    print(f"{active} pages checked, {len(new)} new notices, {len(errors)} problems")
     for e in errors:
         print(f"  ! {e['name']}: {e['error']}", file=sys.stderr)
     return 0

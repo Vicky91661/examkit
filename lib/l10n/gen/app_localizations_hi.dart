@@ -3044,4 +3044,35 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get docChooseFile => 'फ़ाइल चुनें (PDF या फ़ोटो)';
+
+  @override
+  String jobAdvtNo(String no) {
+    return 'विज्ञापन सं. $no';
+  }
+
+  @override
+  String get jobPay => 'वेतन';
+
+  @override
+  String get jobTypePermanent => 'स्थायी';
+
+  @override
+  String get jobTypeContract => 'संविदा';
+
+  @override
+  String get jobTypeApprentice => 'अप्रेंटिसशिप';
+
+  @override
+  String noticeUpdatedOn(String date) {
+    return '$date को बदला गया';
+  }
+
+  @override
+  String get noticeUpdatedBy =>
+      'बाद की सूचना से बदला गया। दिखाई गई तारीख़ों में बदलाव शामिल है।';
+
+  @override
+  String noticeUpdates(String title) {
+    return 'पिछली सूचना में बदलाव: $title';
+  }
 }

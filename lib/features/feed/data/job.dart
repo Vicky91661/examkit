@@ -10,6 +10,9 @@ import 'notice.dart';
 /// Education levels, lowest first, as profile key prefixes.
 const qualificationLevels = ['c10', 'c12', 'ug', 'pg'];
 
+/// Kind of appointment the notice offers.
+enum JobType { permanent, contract, apprentice }
+
 class JobInfo {
   const JobInfo({
     required this.org,
@@ -22,6 +25,9 @@ class JobInfo {
     this.state,
     this.otr = false,
     this.goals = const [],
+    this.advtNo,
+    this.type,
+    this.pay,
   });
 
   /// Recruiting body, e.g. "UP Police Recruitment and Promotion Board".
@@ -52,6 +58,15 @@ class JobInfo {
   /// Goal ids (see Goal in goals.dart) the job is for, e.g. police, banking.
   final List<String> goals;
 
+  /// Advertisement number as printed, e.g. "CEN 08/2026".
+  final String? advtNo;
+
+  /// Permanent, contract or apprenticeship; null when the notice doesn't say.
+  final JobType? type;
+
+  /// Pay as one line from the notice, e.g. "Level 6 (Rs 35,400–1,12,400)".
+  final String? pay;
+
   factory JobInfo.fromJson(Map<String, dynamic> j, String id) {
     final url = j['applyUrl'] as String?;
     if (url != null && Uri.tryParse(url)?.scheme != 'https') throw FormatException('$id: applyUrl must be https');
@@ -68,6 +83,10 @@ class JobInfo {
       state: j['state'] as String?,
       otr: j['otr'] as bool? ?? false,
       goals: [...?(j['goals'] as List<dynamic>?)?.cast<String>()],
+      advtNo: j['advtNo'] as String?,
+      // A type this version doesn't know is left out, not an error.
+      type: JobType.values.asNameMap()[j['type']],
+      pay: j['pay'] as String?,
     );
   }
 }

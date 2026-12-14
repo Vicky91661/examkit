@@ -3,6 +3,7 @@
 Run: python3 -I -m unittest discover -s tool/feed_watch -p 'test_*.py'
 """
 
+import json
 import sys
 import unittest
 import urllib.error
@@ -39,6 +40,11 @@ class NoticeLinks(unittest.TestCase):
         self.assertEqual(len(urls), len(set(urls)), "duplicates removed")
         self.assertEqual(found[0]["text"], "SI recruitment 2026 notice")
 
+    def test_icon_links_use_their_label_and_tenders_are_skipped(self):
+        page = '<a href="/a.pdf" aria-label="Advt 7 of 2027"><img src="pdf.png"></a>' \
+               '<a href="/t.pdf">E-Tender for canteen</a>'
+        self.assertEqual(watch.notice_links(SRC, page), [{"url": "https://www.board.gov.in/a.pdf", "text": "Advt 7 of 2027"}])
+
     def test_include_and_exclude(self):
         urls = [f["url"] for f in watch.notice_links({**SRC, "exclude": "external_links"}, PAGE)]
         self.assertFalse(any("external_links" in u for u in urls))
@@ -52,39 +58,99 @@ class NoticeLinks(unittest.TestCase):
         self.assertFalse(watch.is_official("https://gov.in.example.com/a.pdf", "https://x.gov.in/"))
 
 
+class JsonSources(unittest.TestCase):
+    SSC = {"id": "ssc", "name": "SSC", "kind": "json", "url": "https://ssc.gov.in/api/portal/records?x=1",
+           "json": {"items": "data", "title": "{headline}", "link": "https://ssc.gov.in/api/attachment/{attachments.0.path}"}}
+    BODY = json.dumps({"data": [
+        {"headline": "CGL 2027  notice", "attachments": [{"path": "uploads\\masterData\\NoticeBoards\\CGL 2027.pdf"}]},
+        {"headline": "No file", "attachments": []},
+        {"headline": "Tender for printing", "attachments": [{"path": "uploads/t.pdf"}]},
+    ]})
+
+    def test_items_become_links(self):
+        found = watch.notice_links(self.SSC, self.BODY)
+        self.assertEqual(found, [{"url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/CGL%202027.pdf",
+                                  "text": "CGL 2027 notice"}])
+
+    def test_bad_shape_is_an_error(self):
+        found, error = watch.check(self.SSC, get=lambda u, s: '{"data": {"oops": 1}}')
+        self.assertIsNone(found)
+        self.assertIn("no list at 'data'", error)
+        found, error = watch.check(self.SSC, get=lambda u, s: "<html>not json</html>")
+        self.assertIsNone(found)
+        self.assertTrue(error)
+
+    def test_links_off_official_hosts_are_dropped(self):
+        src = {**self.SSC, "json": {**self.SSC["json"], "link": "https://mirror.example.com/{headline}"}}
+        self.assertEqual(watch.notice_links(src, self.BODY), [])
+
+
 class Run(unittest.TestCase):
     def test_first_run_is_a_baseline_then_only_new_links(self):
         pages = {SRC["url"]: PAGE}
-        new, errors, state = watch.run([SRC], {}, set(), "2026-12-10", get=lambda u: pages[u])
+        new, errors, state, health = watch.run([SRC], {}, set(), "2026-12-10", get=lambda u, s: pages[u])
         self.assertEqual(new, [])
         self.assertEqual(errors, [])
-        self.assertEqual(len(state["board"]), 3)
+        self.assertEqual(len(state["board"]), 3 + 1, "3 links and the source's fingerprint")
+        self.assertEqual(health["board"], {"lastChecked": "2026-12-10", "lastOk": "2026-12-10", "links": 3, "failStreak": 0})
 
         pages[SRC["url"]] = PAGE + '<a href="/FilesUploaded/Notice/Advt 26.pdf">Advt 26</a>' \
             '<a href="https://www.board.gov.in/in-feed.pdf">Already in feed</a>'
-        new, errors, state = watch.run([SRC], state, {"https://www.board.gov.in/in-feed.pdf"}, "2026-12-11",
-                                       get=lambda u: pages[u])
+        new, errors, state, health = watch.run([SRC], state, {"https://www.board.gov.in/in-feed.pdf"}, "2026-12-11",
+                                               get=lambda u, s: pages[u], health=health)
         self.assertEqual([n["text"] for n in new], ["Advt 26"])
         self.assertEqual(new[0]["examIds"], ["exam-a"])
         self.assertEqual(state["board"]["https://www.board.gov.in/FilesUploaded/Notice/Advt%2026.pdf"], "2026-12-11")
+        self.assertEqual(health["board"]["lastNew"], "2026-12-11")
 
         # Seen once, never reported again.
-        new, _, _ = watch.run([SRC], state, set(), "2026-12-12", get=lambda u: pages[u])
+        new, _, _, _ = watch.run([SRC], state, set(), "2026-12-12", get=lambda u, s: pages[u])
         self.assertEqual(new, [])
 
     def test_unreachable_and_empty_pages_are_reported_not_fatal(self):
         other = {**SRC, "id": "other", "name": "Other", "url": "https://other.gov.in/"}
 
-        def get(u):
+        def get(u, s):
             if u == SRC["url"]:
                 raise urllib.error.URLError("timed out")
             return "<html>loading…</html>"
 
-        new, errors, state = watch.run([SRC, other], {}, set(), "2026-12-10", get=get)
+        old = {"board": {"lastOk": "2026-12-01", "failStreak": 2}, "removed": {"lastOk": "2026-01-01"}}
+        new, errors, state, health = watch.run([SRC, other], {}, set(), "2026-12-10", get=get, health=old)
         self.assertEqual(new, [])
         self.assertEqual([e["source"] for e in errors], ["board", "other"])
         self.assertNotIn("board", state, "a failed page doesn't start its baseline")
         self.assertNotIn("other", state, "nor does an empty one")
+        self.assertEqual(health["board"]["failStreak"], 3)
+        self.assertEqual(health["board"]["lastOk"], "2026-12-01", "last success is kept")
+        self.assertIn("timed out", health["board"]["lastError"])
+        self.assertEqual(health["other"]["failStreak"], 1)
+        self.assertNotIn("removed", health, "sources no longer listed drop out")
+
+    def test_changing_a_source_starts_a_new_baseline(self):
+        moved = {**SRC, "url": "https://www.board.gov.in/notices/"}
+        old_state = {"board": {"https://www.board.gov.in/x.pdf": "2026-12-01", watch.FP_KEY: watch.fingerprint(SRC)}}
+        new, _, state, _ = watch.run([moved], old_state, set(), "2026-12-10", get=lambda u, s: PAGE)
+        self.assertEqual(new, [], "a moved page is a baseline")
+        self.assertEqual(state["board"][watch.FP_KEY], watch.fingerprint(moved))
+        # State from before fingerprints existed is not re-baselined.
+        legacy = {"board": {"https://www.board.gov.in/x.pdf": "2026-12-01"}}
+        new, _, state, _ = watch.run([SRC], legacy, set(), "2026-12-10", get=lambda u, s: PAGE)
+        self.assertEqual(len(new), 3)
+
+    def test_paused_sources_are_skipped(self):
+        def get(u, s):
+            raise AssertionError("a paused source is never fetched")
+
+        new, errors, _, health = watch.run([{**SRC, "active": False}], {}, set(), "2026-12-10", get=get)
+        self.assertEqual((new, errors, health), ([], [], {}))
+
+    def test_insecure_sources_are_flagged(self):
+        src = {**SRC, "insecureTls": True}
+        state = {"board": {}}
+        new, _, _, _ = watch.run([src], state, set(), "2026-12-10", get=lambda u, s: PAGE)
+        self.assertTrue(all(n["unverified"] for n in new))
+        self.assertIn("certificate could not be verified", watch.report(new, [], "2026-12-10"))
 
     def test_report_caps_each_source(self):
         items = [{"source": "b", "name": "Board", "page": "https://b.gov.in/", "examIds": [],
@@ -102,14 +168,21 @@ class CheckFeed(unittest.TestCase):
 
     def test_valid_feed(self):
         self.assertEqual(check_feed.problems(self.FEED), [])
+        ok = {**self.FEED, "notices": self.FEED["notices"] + [
+            {"id": "b", "sourceUrl": "https://x.gov.in/b.pdf", "updates": "a", "dates": {"lastDate": "2027-01-10"}}]}
+        self.assertEqual(check_feed.problems(ok), [])
 
     def test_problems_found(self):
         bad = {"version": "3", "notices": [
             {"id": "a", "sourceUrl": "http://x.gov.in/a.pdf", "job": {"applyUrl": "http://x"}},
             {"id": "a", "sourceUrl": "https://x.gov.in/b.pdf"},
         ]}
+        bad["notices"].append({"id": "c", "sourceUrl": "https://x.gov.in/c.pdf", "updates": "zz",
+                               "job": {"org": "B", "goals": ["police"], "type": "gig", "pay": " "},
+                               "dates": {"lastDate": "2027-01-01"}})
         p = " | ".join(check_feed.problems(bad))
-        for want in ["version", "updated", "sourceUrl", "job.org", "applyUrl", "lastDate", "job.goals", "duplicate"]:
+        for want in ["version", "updated", "sourceUrl", "job.org", "applyUrl", "lastDate", "job.goals", "duplicate",
+                     "updates must be", "job.type", "job.pay"]:
             self.assertIn(want, p)
 
     def test_version_must_rise_when_content_changes(self):
