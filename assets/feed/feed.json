@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "updated": "2026-12-10",
+  "version": 5,
+  "updated": "2026-12-14",
   "notices": [
     {
       "id": "up-police-constable-2026-application",
@@ -322,9 +322,10 @@
         "org": "Rajasthan Staff Selection Board",
         "posts": 1909,
         "applyFrom": "2026-11-18",
-        "applyUrl": "https://rssb.rajasthan.gov.in/",
+        "applyUrl": "https://sso.rajasthan.gov.in/",
         "state": "Rajasthan",
         "goals": [
+          "gate",
           "state-jobs"
         ]
       }
