@@ -77,7 +77,15 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
       ..addJavaScriptChannel(watchChannel, onMessageReceived: _onWatch)
       ..setNavigationDelegate(NavigationDelegate(
         onProgress: (p) => mounted ? setState(() => _progress = p) : null,
-        onUrlChange: (c) => mounted ? setState(() => _url = Uri.tryParse(c.url ?? '')) : null,
+        onUrlChange: (c) {
+          // The "Webpage not available" page of a link handed to another app.
+          if (c.url != null && c.url == _handedOff) {
+            _handedOff = null;
+            _web.goBack();
+            return;
+          }
+          if (mounted) setState(() => _url = Uri.tryParse(c.url ?? ''));
+        },
         onPageStarted: (u) => mounted
             ? setState(() {
                 _url = Uri.tryParse(u);
@@ -86,17 +94,14 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
               })
             : null,
         onPageFinished: (_) => _onPageReady(),
-        onNavigationRequest: (req) {
-          final uri = Uri.tryParse(req.url);
-          if (uri == null) return NavigationDecision.prevent;
-          if (uri.scheme == 'http' || uri.scheme == 'https' || uri.scheme == 'about' || uri.scheme == 'data' ||
-              uri.scheme == 'blob') {
-            return NavigationDecision.navigate;
-          }
-          // tel:, mailto:, upi:, intent: go to the phone's apps.
-          launchUrl(uri, mode: LaunchMode.externalApplication);
-          return NavigationDecision.prevent;
-        },
+        // No onNavigationRequest on purpose: with one, the Android plugin
+        // cancels every main-frame navigation, server redirects included,
+        // and starts it again with loadUrl, a fresh GET without the Referer
+        // and the original request. IBPS/SBI reject that redirect after Save
+        // & Next with "Unauthorized Access (E800)". Links the WebView can't
+        // open (tel:, mailto:, upi:, intent:) fail instead and are handed to
+        // the phone's apps here.
+        onWebResourceError: _onWebError,
       ))
       ..loadRequest(Uri.parse(widget.target.url));
     final platform = _web.platform;
@@ -111,6 +116,22 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
     SharedPreferences.getInstance().then((p) => mounted ? setState(() => _auto = p.getBool('autoFill') ?? true) : null);
     WidgetsBinding.instance.addPostFrameCallback((_) => _introOnce());
   }
+
+  /// A main-frame link to another app (tel:, mailto:, upi:, intent:) opens
+  /// that app. The WebView's "Webpage not available" page for it commits
+  /// right after this; [_handedOff] has onUrlChange leave it again.
+  void _onWebError(WebResourceError e) {
+    if (e.isForMainFrame == false || e.errorType != WebResourceErrorType.unsupportedScheme) return;
+    final uri = Uri.tryParse(e.url ?? '');
+    if (uri == null || !uri.hasScheme || const {'http', 'https', 'about', 'data', 'blob'}.contains(uri.scheme)) {
+      return;
+    }
+    _handedOff = e.url;
+    launchUrl(uri, mode: LaunchMode.externalApplication).catchError((_) => false);
+  }
+
+  /// A link just handed to another app; see [_onWebError].
+  String? _handedOff;
 
   Future<void> _onPageReady() async {
     if (!_trusted) return;
