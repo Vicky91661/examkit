@@ -1,0 +1,290 @@
+{
+ "allahabadhc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 6
+ },
+ "apsc": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error timed out>"
+ },
+ "barc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 2
+ },
+ "bceceb": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 406
+ },
+ "bpsc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 10
+ },
+ "bpssc": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
+ },
+ "bsf": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "HTTP Error 403: Forbidden"
+ },
+ "bssc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 838
+ },
+ "btsc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 5
+ },
+ "cbse": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 152
+ },
+ "cgpsc": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error timed out>"
+ },
+ "clat": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 1
+ },
+ "csbc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 184
+ },
+ "csirnet": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 15
+ },
+ "ctet": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 13
+ },
+ "cuet": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 13
+ },
+ "dsssb": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 10
+ },
+ "esic": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error timed out>"
+ },
+ "gpsc": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error [Errno 101] Network is unreachable>"
+ },
+ "hcraj": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 29
+ },
+ "hpsc": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error timed out>"
+ },
+ "hssc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastNew": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 10
+ },
+ "ibps": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error timed out>"
+ },
+ "indiapost": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 152
+ },
+ "isro": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 17
+ },
+ "itbp": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error timed out>"
+ },
+ "jee-main": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 19
+ },
+ "jpsc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 14
+ },
+ "kpsc": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error timed out>"
+ },
+ "kvs": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 33
+ },
+ "mahapolice": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 38
+ },
+ "mppsc": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error timed out>"
+ },
+ "navy": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error timed out>"
+ },
+ "neet-ug": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 49
+ },
+ "nta": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 881
+ },
+ "ojas": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error [Errno 101] Network is unreachable>"
+ },
+ "psssb": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error timed out>"
+ },
+ "rpsc": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error [Errno 101] Network is unreachable>"
+ },
+ "rrb": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "HTTP Error 403: Forbidden"
+ },
+ "rssb": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error timed out>"
+ },
+ "sbi": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 347
+ },
+ "slprb-assam": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 63
+ },
+ "ssc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 10
+ },
+ "tnpsc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 566
+ },
+ "tnusrb": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error timed out>"
+ },
+ "ugcnet": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 21
+ },
+ "uksssc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 20
+ },
+ "upessc": {
+  "failStreak": 1,
+  "lastChecked": "2026-12-15",
+  "lastError": "<urlopen error timed out>"
+ },
+ "uppbpb": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 4
+ },
+ "upsc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 9
+ },
+ "wbssc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-15",
+  "lastOk": "2026-12-15",
+  "links": 27
+ }
+}
