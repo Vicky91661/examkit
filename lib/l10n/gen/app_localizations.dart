@@ -5320,6 +5320,12 @@ abstract class AppLocalizations {
   /// **'Choose a file (PDF or photo)'**
   String get docChooseFile;
 
+  /// No description provided for @imageChooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file (Drive or phone)'**
+  String get imageChooseFile;
+
   /// No description provided for @jobAdvtNo.
   ///
   /// In en, this message translates to:

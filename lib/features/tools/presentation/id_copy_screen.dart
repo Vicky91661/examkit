@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../core/imaging/document_scan.dart';
+import '../../../core/imaging/readable_image.dart';
 import '../../../core/pdf/pdf_tools.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
@@ -21,7 +22,7 @@ class _Side {
   final Uint8List out;
 }
 
-enum _Source { scan, camera, gallery }
+enum _Source { scan, camera, gallery, file }
 
 /// Front and back of Aadhaar / PAN / college ID on one A4 page at true size.
 class IdCopyScreen extends StatefulWidget {
@@ -60,6 +61,11 @@ class _IdCopyScreenState extends State<IdCopyScreen> {
             title: Text(l.chooseFromGallery),
             onTap: () => Navigator.pop(ctx, _Source.gallery),
           ),
+          ListTile(
+            leading: const Icon(Icons.folder_open_outlined),
+            title: Text(l.imageChooseFile),
+            onTap: () => Navigator.pop(ctx, _Source.file),
+          ),
         ]),
       ),
     );
@@ -75,6 +81,10 @@ class _IdCopyScreenState extends State<IdCopyScreen> {
         if (mounted) showSnack(context, l.scannerUnavailable);
         return;
       }
+    } else if (source == _Source.file) {
+      if (!mounted) return;
+      final f = (await pickFiles(context, imageExtensions)).firstOrNull;
+      bytes = f == null ? null : (await asReadableImage(f.bytes)).bytes;
     } else {
       final f = await ImagePicker()
           .pickImage(source: source == _Source.camera ? ImageSource.camera : ImageSource.gallery);

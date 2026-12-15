@@ -674,7 +674,7 @@ Future<({Uint8List bytes, String ext})?> pickDocument(BuildContext context) asyn
     case _Source.file:
       // PDFs and photos, from the phone, Google Drive or another cloud.
       if (!context.mounted) return null;
-      final f = (await pickFiles(context, const ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'heic', 'heif'])).firstOrNull;
+      final f = (await pickFiles(context, const ['pdf', ...imageExtensions])).firstOrNull;
       if (f == null) return null;
       // pickFiles already named it after its content.
       if (f.name.toLowerCase().endsWith('.pdf')) return (bytes: f.bytes, ext: '.pdf');

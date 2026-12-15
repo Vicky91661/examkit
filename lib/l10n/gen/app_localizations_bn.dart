@@ -3033,6 +3033,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get docChooseFile => 'ফাইল বাছুন (PDF বা ছবি)';
 
   @override
+  String get imageChooseFile => 'ফাইল বাছুন (Drive বা ফোন)';
+
+  @override
   String jobAdvtNo(String no) {
     return 'বিজ্ঞপ্তি নং $no';
   }

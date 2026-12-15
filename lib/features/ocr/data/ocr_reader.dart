@@ -84,17 +84,22 @@ class OcrReader {
         final pixels = Uint8List.fromList(image.pixels);
         final iw = image.width, ih = image.height;
         image.dispose();
-        final jpg = await Isolate.run(() => img.encodeJpg(
-            img.Image.fromBytes(width: iw, height: ih, bytes: pixels.buffer, numChannels: 4, order: img.ChannelOrder.bgra)
-                .convert(numChannels: 3),
-            quality: 90));
-        rows.addAll(await readImageBytes(jpg));
+        rows.addAll(await readImageBytes(await _bgraToJpg(pixels, iw, ih)));
       }
       return rows;
     } finally {
       await doc.dispose();
     }
   }
+
+  /// JPEG of a rendered page, encoded off the UI thread. Kept out of
+  /// [readPdf]: a closure there would carry readPdf's whole context
+  /// (the password callback, and through it the screen), which can't be
+  /// sent to another isolate, so every scanned PDF failed.
+  static Future<Uint8List> _bgraToJpg(Uint8List pixels, int w, int h) => Isolate.run(() => img.encodeJpg(
+      img.Image.fromBytes(width: w, height: h, bytes: pixels.buffer, numChannels: 4, order: img.ChannelOrder.bgra)
+          .convert(numChannels: 3),
+      quality: 90));
 
   /// Words with their boxes (image pixels), grouped by line, from JPEG or
   /// PNG [bytes]. Used to find numbers to hide.

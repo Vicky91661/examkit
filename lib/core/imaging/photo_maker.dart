@@ -3,7 +3,7 @@ import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:google_mlkit_subject_segmentation/google_mlkit_subject_segmentation.dart';
+import 'package:google_mlkit_selfie_segmentation/google_mlkit_selfie_segmentation.dart';
 import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -66,13 +66,13 @@ img.Image _fit(img.Image im, int side) {
 const segmentSide = 1024;
 
 /// The person in the photo as an alpha mask (255 = person) at the photo's
-/// full and preview sizes. ML Kit subject segmentation finds each subject
-/// on the phone; the one under the [face] is kept and its edge refined.
-/// Null if no person was found.
+/// full and preview sizes, with its edge refined. Null if no person was
+/// found.
 ///
-/// The model comes through Google Play services, downloaded once on first
-/// use, so this throws [SegmenterUnavailable] when that hasn't happened
-/// (offline) or the device doesn't support it.
+/// Uses ML Kit selfie segmentation, whose model ships inside the app: it
+/// works offline and is fast. (Subject segmentation, used before, came
+/// from Google Play services and crashed the app natively on a second
+/// run.)
 Future<({Uint8List full, Uint8List small})?> personMask(LoadedPhoto photo, {FaceBox? face}) async {
   final source = photo.jpg;
   final seg = await Isolate.run(() {
@@ -85,30 +85,18 @@ Future<({Uint8List full, Uint8List small})?> personMask(LoadedPhoto photo, {Face
   });
   final tmp = File(p.join((await getTemporaryDirectory()).path, 'seg_${DateTime.now().microsecondsSinceEpoch}.jpg'));
   await tmp.writeAsBytes(seg.jpg, flush: true);
-  final segmenter = SubjectSegmenter(
-    options: SubjectSegmenterOptions(
-      enableForegroundBitmap: false,
-      enableForegroundConfidenceMask: true,
-      enableMultipleSubjects: SubjectResultOptions(enableConfidenceMask: true, enableSubjectBitmap: false),
-    ),
-  );
+  final segmenter = SelfieSegmenter(mode: SegmenterMode.single);
   try {
-    final SubjectSegmentationResult res;
-    try {
-      res = await segmenter.processImage(InputImage.fromFilePath(tmp.path));
-    } catch (e) {
-      throw SegmenterUnavailable(e);
-    }
-    final subjects = <SubjectMask>[
-      for (final s in res.subjects)
-        if (s.confidenceMask != null && s.confidenceMask!.length == s.width * s.height)
-          (x: s.startX, y: s.startY, w: s.width, h: s.height, conf: s.confidenceMask!),
-    ];
-    final fg = res.foregroundConfidenceMask;
+    final res = await segmenter.processImage(InputImage.fromFilePath(tmp.path));
+    if (res == null) return null;
     final (gw, gh, gray) = (seg.w, seg.h, seg.gray);
+    final (mw, mh, conf) = (res.width, res.height, res.confidences);
     final (w, h, sw, sh) = (photo.width, photo.height, photo.smallWidth, photo.smallHeight);
     return Isolate.run(() {
-      final alpha = pickPerson(gw, gh, subjects, fg, face: face);
+      if (conf.length != mw * mh) return null;
+      // The mask normally comes at the image's size; scale it if not.
+      final fg = mw == gw && mh == gh ? conf : _scaleConf(conf, mw, mh, gw, gh);
+      final alpha = pickPerson(gw, gh, const [], fg, face: face);
       if (alpha == null) return null;
       final mask = refineMask(alpha, gray, gw, gh);
       // Nearly nothing marked as person: treat as not found.
@@ -125,13 +113,16 @@ Future<({Uint8List full, Uint8List small})?> personMask(LoadedPhoto photo, {Face
   }
 }
 
-/// The background tool's model isn't on this phone yet (it downloads once
-/// through Google Play services) or can't run here.
-class SegmenterUnavailable implements Exception {
-  const SegmenterUnavailable(this.cause);
-  final Object cause;
-  @override
-  String toString() => 'SegmenterUnavailable: $cause';
+/// Nearest-neighbour resize of a [sw]×[sh] confidence mask to [dw]×[dh].
+List<double> _scaleConf(List<double> src, int sw, int sh, int dw, int dh) {
+  final out = Float32List(dw * dh);
+  for (var y = 0; y < dh; y++) {
+    final sy = math.min(sh - 1, y * sh ~/ dh);
+    for (var x = 0; x < dw; x++) {
+      out[y * dw + x] = src[sy * sw + math.min(sw - 1, x * sw ~/ dw)];
+    }
+  }
+  return out;
 }
 
 /// The preview: the small copy edited (not cropped), as a JPEG.

@@ -1,8 +1,9 @@
 import 'dart:io';
-import 'dart:typed_data';
 
+import 'package:android_file_picker/android_file_picker.dart' show AndroidSAFOptions, FilePickerAndroidOptions;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
 
@@ -21,14 +22,61 @@ typedef InputFile = ({String name, Uint8List bytes});
 Future<InputFile?> pickPdf(BuildContext context) async =>
     (await pickFiles(context, const ['pdf'])).firstOrNull;
 
+/// Extensions for photo-only pickers.
+const imageExtensions = ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif'];
+
 /// Files picked with the system picker, read into memory. A file from
 /// Google Drive or another cloud downloads first; a "Getting the file"
-/// dialog shows while it does. Empty when cancelled; on failure a message
-/// is shown and the list is empty.
-Future<List<InputFile>> pickFiles(BuildContext context, List<String> extensions) async {
+/// dialog with how much has arrived shows while it does. Only PDFs and/or
+/// images are kept, per [extensions]; null keeps any file. Empty when
+/// cancelled; on failure a message is shown and the list is empty.
+Future<List<InputFile>> pickFiles(BuildContext context, List<String>? extensions, {bool multiple = false}) async {
   final nav = Navigator.of(context, rootNavigator: true);
   final l = context.l10n;
   var showing = false, chosen = false;
+  final progress = ValueNotifier<CopyProgress>(_unknownProgress);
+  void open() {
+    if (showing || !context.mounted) return;
+    showing = true;
+    showDialog<void>(
+      context: context,
+      useRootNavigator: true,
+      barrierDismissible: false,
+      builder: (ctx) => PopScope(
+        canPop: false,
+        child: AlertDialog(
+          content: ValueListenableBuilder<CopyProgress>(
+            valueListenable: progress,
+            builder: (ctx, v, _) {
+              final share = v.share;
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.fileDownloading),
+                  const SizedBox(height: 16),
+                  // Moving until bytes arrive (Google Drive downloads the
+                  // whole file first), then how much has been read.
+                  LinearProgressIndicator(value: share),
+                  if (v.total > 0 || share != null) ...[
+                    const SizedBox(height: 8),
+                    Row(children: [
+                      Text(v.total > 0 ? AppFiles.sizeLabel(v.total) : '',
+                          style: Theme.of(ctx).textTheme.bodySmall),
+                      const Spacer(),
+                      if (share != null)
+                        Text('${(share * 100).floor()}%', style: const TextStyle(fontWeight: FontWeight.w700)),
+                    ]),
+                  ],
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
   void close() {
     if (showing) {
       showing = false;
@@ -39,54 +87,60 @@ Future<List<InputFile>> pickFiles(BuildContext context, List<String> extensions)
   try {
     // Any file can be chosen: Google Drive labels many PDFs and photos as a
     // generic binary type, which a type filter would grey out. What each
-    // file is gets decided from its content below.
-    final files = await FilePicker.pickFiles(
-      type: FileType.any,
-      onFileLoading: (status) {
-        if (status == FilePickerStatus.picking) {
-          chosen = true;
-          if (!showing && context.mounted) {
-            showing = true;
-            showDialog<void>(
-              context: context,
-              useRootNavigator: true,
-              barrierDismissible: false,
-              builder: (ctx) => PopScope(
-                canPop: false,
-                child: AlertDialog(
-                  content: Row(children: [
-                    const CircularProgressIndicator(),
-                    const SizedBox(width: 20),
-                    Expanded(child: Text(l.fileDownloading)),
-                  ]),
-                ),
-              ),
-            );
-          }
-        } else {
-          close();
-        }
-      },
-    );
-    close();
-    final wantPdf = extensions.contains('pdf');
-    final wantImage = extensions.any((e) => e != 'pdf');
+    // file is gets decided from its content below. On Android the picker
+    // hands back the document's address uncopied and it is copied below,
+    // so the download's progress can be shown.
+    const androidOptions = FilePickerAndroidOptions(
+        safOptions: AndroidSAFOptions(copyToCache: false, persistGrant: false));
+    void onLoading(FilePickerStatus status) {
+      if (status == FilePickerStatus.picking) {
+        chosen = true;
+        open();
+      }
+    }
+
+    final files = multiple
+        ? await FilePicker.pickFiles(
+            androidOptions: Platform.isAndroid ? androidOptions : const AndroidOptions(),
+            onFileLoading: onLoading)
+        : [
+            ?await FilePicker.pickFile(
+                androidOptions: Platform.isAndroid ? androidOptions : const AndroidOptions(),
+                onFileLoading: onLoading),
+          ];
+    final wantPdf = extensions == null || extensions.contains('pdf');
+    final wantImage = extensions == null || extensions.any((e) => e != 'pdf');
     final out = <InputFile>[];
     var wrongKind = 0;
     for (final f in files) {
-      final bytes = await f.xFile.readAsBytes();
+      final Uint8List bytes;
+      if (f.path == null && f.uri.scheme == 'content') {
+        open();
+        progress.value = _unknownProgress;
+        final copy = File(await _copyContent(f.uri.toString(), progress));
+        try {
+          bytes = await copy.readAsBytes();
+        } finally {
+          copy.parent.delete(recursive: true).ignore();
+        }
+      } else {
+        bytes = await f.xFile.readAsBytes();
+      }
       if (bytes.isEmpty) continue;
       final kind = fileKindOf(bytes);
-      if ((kind == FileKind.pdf && wantPdf) || (kind.isImage && wantImage)) {
+      if (extensions == null) {
+        out.add((name: kind == FileKind.unknown ? f.name : nameForContent(f.name, kind), bytes: bytes));
+      } else if ((kind == FileKind.pdf && wantPdf) || (kind.isImage && wantImage)) {
         out.add((name: nameForContent(f.name, kind), bytes: bytes));
       } else {
         debugPrint('pickFiles: ${f.name} is $kind, wanted $extensions');
         wrongKind++;
       }
     }
+    close();
     if (out.isEmpty && context.mounted) {
       if (wrongKind > 0) {
-        showSnack(context, wantImage ? l.onlyPhotosAndPdfs : l.notAPdf);
+        showSnack(context, wantImage ? (wantPdf ? l.onlyPhotosAndPdfs : l.notAnImage) : l.notAPdf);
       } else if (chosen || files.isNotEmpty) {
         showSnack(context, l.sharedFileUnreadable);
       }
@@ -97,12 +151,56 @@ Future<List<InputFile>> pickFiles(BuildContext context, List<String> extensions)
     close();
     if (context.mounted) showSnack(context, l.sharedFileUnreadable);
     return const [];
+  } finally {
+    // After the dialog's closing animation, which still listens to it.
+    Future.delayed(const Duration(seconds: 1), progress.dispose);
   }
 }
 
-/// Asks camera or gallery, returns the picked image bytes and extension.
+/// How much of a picked file has been read: [done] is -1 before the first
+/// byte, [total] -1 when the source doesn't give the size.
+typedef CopyProgress = ({int done, int total});
+
+const CopyProgress _unknownProgress = (done: -1, total: -1);
+
+extension on CopyProgress {
+  /// 0–1 once bytes are arriving and the size is known, else null.
+  double? get share => done >= 0 && total > 0 ? (done / total).clamp(0.0, 1.0) : null;
+}
+
+const _content = MethodChannel('examkit/content');
+final _copyProgress = <int, ValueNotifier<CopyProgress>>{};
+var _copyId = 0;
+var _contentListening = false;
+
+/// Copies a picked `content://` document (Google Drive, another cloud)
+/// into the cache on Android, reporting how far it has got in [progress].
+/// Returns the copy's path.
+Future<String> _copyContent(String uri, ValueNotifier<CopyProgress> progress) async {
+  if (!_contentListening) {
+    _contentListening = true;
+    _content.setMethodCallHandler((call) async {
+      if (call.method != 'progress') return;
+      final a = call.arguments as Map<Object?, Object?>;
+      final done = (a['done']! as num).toInt(), total = (a['total']! as num).toInt();
+      _copyProgress[a['id']]?.value = (done: done, total: total);
+    });
+  }
+  final id = ++_copyId;
+  _copyProgress[id] = progress;
+  try {
+    return (await _content.invokeMethod<String>('copy', {'uri': uri, 'id': id}))!;
+  } finally {
+    _copyProgress.remove(id);
+  }
+}
+
+enum _ImageFrom { camera, gallery, file }
+
+/// Asks camera, gallery or a file (Google Drive or the phone's storage),
+/// returns the picked image bytes and extension.
 Future<({Uint8List bytes, String ext})?> pickImage(BuildContext context) async {
-  final source = await showModalBottomSheet<ImageSource>(
+  final source = await showModalBottomSheet<_ImageFrom>(
     useRootNavigator: true,
     context: context,
     builder: (ctx) => SafeArea(
@@ -110,21 +208,39 @@ Future<({Uint8List bytes, String ext})?> pickImage(BuildContext context) async {
         ListTile(
           leading: const Icon(Icons.photo_camera_outlined),
           title: Text(ctx.l10n.takePhoto),
-          onTap: () => Navigator.pop(ctx, ImageSource.camera),
+          onTap: () => Navigator.pop(ctx, _ImageFrom.camera),
         ),
         ListTile(
           leading: const Icon(Icons.photo_library_outlined),
           title: Text(ctx.l10n.chooseFromGallery),
-          onTap: () => Navigator.pop(ctx, ImageSource.gallery),
+          onTap: () => Navigator.pop(ctx, _ImageFrom.gallery),
+        ),
+        ListTile(
+          leading: const Icon(Icons.folder_open_outlined),
+          title: Text(ctx.l10n.imageChooseFile),
+          onTap: () => Navigator.pop(ctx, _ImageFrom.file),
         ),
       ]),
     ),
   );
-  if (source == null) return null;
-  final file = await ImagePicker().pickImage(source: source);
-  if (file == null) return null;
-  final picked = await asReadableImage(await file.readAsBytes());
-  final ext = p.extension(file.name).toLowerCase();
+  final String name;
+  final Uint8List raw;
+  switch (source) {
+    case null:
+      return null;
+    case _ImageFrom.file:
+      if (!context.mounted) return null;
+      final f = (await pickFiles(context, imageExtensions)).firstOrNull;
+      if (f == null) return null;
+      (name, raw) = (f.name, f.bytes);
+    case _ImageFrom.camera || _ImageFrom.gallery:
+      final file = await ImagePicker()
+          .pickImage(source: source == _ImageFrom.camera ? ImageSource.camera : ImageSource.gallery);
+      if (file == null) return null;
+      (name, raw) = (file.name, await file.readAsBytes());
+  }
+  final picked = await asReadableImage(raw);
+  final ext = p.extension(name).toLowerCase();
   return (bytes: picked.bytes, ext: picked.converted || ext.isEmpty ? '.jpg' : ext);
 }
 

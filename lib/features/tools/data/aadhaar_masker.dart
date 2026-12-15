@@ -81,10 +81,7 @@ Future<List<MaskPage>> _renderPdf(Uint8List bytes, Future<String?> Function()? a
       final pixels = Uint8List.fromList(image.pixels);
       final iw = image.width, ih = image.height;
       image.dispose();
-      final jpg = await Isolate.run(() => img.encodeJpg(
-          img.Image.fromBytes(width: iw, height: ih, bytes: pixels.buffer, numChannels: 4, order: img.ChannelOrder.bgra)
-              .convert(numChannels: 3),
-          quality: 92));
+      final jpg = await _bgraToJpg(pixels, iw, ih);
       out.add(MaskPage(jpg: jpg, width: iw, height: ih, ptWidth: page.width, ptHeight: page.height));
     }
     return out;
@@ -92,6 +89,15 @@ Future<List<MaskPage>> _renderPdf(Uint8List bytes, Future<String?> Function()? a
     await doc.dispose();
   }
 }
+
+/// JPEG of a rendered page, encoded off the UI thread. Kept out of
+/// [_renderPdf]: a closure there would carry its whole context (the
+/// password callback, and through it the screen), which can't be sent to
+/// another isolate.
+Future<Uint8List> _bgraToJpg(Uint8List pixels, int w, int h) => Isolate.run(() => img.encodeJpg(
+    img.Image.fromBytes(width: w, height: h, bytes: pixels.buffer, numChannels: 4, order: img.ChannelOrder.bgra)
+        .convert(numChannels: 3),
+    quality: 92));
 
 /// The masked copy: a JPEG for a photo, a PDF (pages as pictures, without
 /// a password) for a PDF.

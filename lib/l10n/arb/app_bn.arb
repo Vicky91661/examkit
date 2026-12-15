@@ -869,6 +869,7 @@
   "sharedFileUnreadable": "এই ফাইলটি খোলা গেল না। আগে ফোনে সেভ করুন, তারপর আবার চেষ্টা করুন।",
   "fileDownloading": "ফাইল আনা হচ্ছে… Google Drive-এর ফাইল আগে ডাউনলোড হয়।",
   "docChooseFile": "ফাইল বাছুন (PDF বা ছবি)",
+  "imageChooseFile": "ফাইল বাছুন (Drive বা ফোন)",
   "jobAdvtNo": "বিজ্ঞপ্তি নং {no}",
   "jobPay": "বেতন",
   "jobTypePermanent": "স্থায়ী",

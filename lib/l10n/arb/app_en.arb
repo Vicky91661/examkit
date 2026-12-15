@@ -1548,6 +1548,7 @@
   "sharedFileUnreadable": "Could not open this file. Save it to your phone first, then try again.",
   "fileDownloading": "Getting the file… Files from Google Drive download first.",
   "docChooseFile": "Choose a file (PDF or photo)",
+  "imageChooseFile": "Choose a file (Drive or phone)",
   "jobAdvtNo": "Advt. No. {no}",
   "@jobAdvtNo": {
     "placeholders": {

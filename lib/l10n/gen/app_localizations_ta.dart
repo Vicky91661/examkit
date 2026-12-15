@@ -3077,6 +3077,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get docChooseFile => 'கோப்பைத் தேர்வு செய் (PDF அல்லது புகைப்படம்)';
 
   @override
+  String get imageChooseFile => 'கோப்பைத் தேர்வு செய் (Drive அல்லது தொலைபேசி)';
+
+  @override
   String jobAdvtNo(String no) {
     return 'விளம்பர எண் $no';
   }

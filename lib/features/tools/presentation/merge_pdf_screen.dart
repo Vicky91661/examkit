@@ -40,7 +40,7 @@ class _MergePdfScreenState extends State<MergePdfScreen> {
   }
 
   Future<void> _add() async {
-    final files = await pickFiles(context, const ['pdf']);
+    final files = await pickFiles(context, const ['pdf'], multiple: true);
     if (files.isNotEmpty) await _addAll(files);
   }
 

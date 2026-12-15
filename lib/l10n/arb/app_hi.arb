@@ -869,6 +869,7 @@
   "sharedFileUnreadable": "यह फ़ाइल नहीं खुल पाई। पहले इसे फ़ोन में सेव करें, फिर कोशिश करें।",
   "fileDownloading": "फ़ाइल लाई जा रही है… Google Drive की फ़ाइलें पहले डाउनलोड होती हैं।",
   "docChooseFile": "फ़ाइल चुनें (PDF या फ़ोटो)",
+  "imageChooseFile": "फ़ाइल चुनें (Drive या फ़ोन)",
   "jobAdvtNo": "विज्ञापन सं. {no}",
   "jobPay": "वेतन",
   "jobTypePermanent": "स्थायी",

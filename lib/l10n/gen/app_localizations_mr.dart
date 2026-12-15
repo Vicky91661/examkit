@@ -3040,6 +3040,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get docChooseFile => 'फाइल निवडा (PDF किंवा फोटो)';
 
   @override
+  String get imageChooseFile => 'फाइल निवडा (Drive किंवा फोन)';
+
+  @override
   String jobAdvtNo(String no) {
     return 'जाहिरात क्र. $no';
   }

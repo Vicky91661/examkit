@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/imaging/document_scan.dart';
+import '../../../core/imaging/readable_image.dart';
 import '../../../core/pdf/pdf_tools.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
@@ -100,9 +101,36 @@ class _ImagesToPdfScreenState extends State<ImagesToPdfScreen> {
   }
 
   Future<void> _choosePhotos() async {
-    final files = await ImagePicker().pickMultiImage();
-    if (files.isEmpty) return;
-    await _addPhotos([for (final f in files) await f.readAsBytes()]);
+    final l = context.l10n;
+    final fromFiles = await showModalBottomSheet<bool>(
+      useRootNavigator: true,
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(
+            leading: const Icon(Icons.photo_library_outlined),
+            title: Text(l.chooseFromGallery),
+            onTap: () => Navigator.pop(ctx, false),
+          ),
+          ListTile(
+            leading: const Icon(Icons.folder_open_outlined),
+            title: Text(l.imageChooseFile),
+            onTap: () => Navigator.pop(ctx, true),
+          ),
+        ]),
+      ),
+    );
+    if (fromFiles == null || !mounted) return;
+    final List<Uint8List> raw;
+    if (fromFiles) {
+      final files = await pickFiles(context, imageExtensions, multiple: true);
+      raw = [for (final f in files) (await asReadableImage(f.bytes)).bytes];
+    } else {
+      final files = await ImagePicker().pickMultiImage();
+      raw = [for (final f in files) await f.readAsBytes()];
+    }
+    if (raw.isEmpty) return;
+    await _addPhotos(raw);
   }
 
   /// Photos are cropped to the document automatically when its edges are

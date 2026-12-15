@@ -3050,6 +3050,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get docChooseFile => 'Choose a file (PDF or photo)';
 
   @override
+  String get imageChooseFile => 'Choose a file (Drive or phone)';
+
+  @override
   String jobAdvtNo(String no) {
     return 'Advt. No. $no';
   }

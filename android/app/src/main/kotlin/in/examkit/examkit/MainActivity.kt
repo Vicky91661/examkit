@@ -41,6 +41,26 @@ class MainActivity : FlutterFragmentActivity() {
                     result.notImplemented()
                 }
             }
+        // Picked documents (Google Drive and other clouds) copied into the
+        // cache here rather than by the picker, so the app can show how much
+        // has downloaded.
+        val content = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "examkit/content")
+        content.setMethodCallHandler { call, result ->
+            if (call.method != "copy") return@setMethodCallHandler result.notImplemented()
+            val uri = Uri.parse(call.argument<String>("uri") ?: return@setMethodCallHandler result.error("args", "uri", null))
+            val id = call.argument<Int>("id") ?: 0
+            thread(name = "content-copy") {
+                try {
+                    val path = copyWithProgress(uri) { done, total ->
+                        main.post { content.invokeMethod("progress", mapOf("id" to id, "done" to done, "total" to total)) }
+                    }
+                    main.post { result.success(path) }
+                } catch (e: Throwable) {
+                    Log.w(TAG, "Could not copy picked file $uri", e)
+                    main.post { result.error("copy", e.message ?: e.javaClass.simpleName, null) }
+                }
+            }
+        }
         // Files shared into the app or opened with it. The app is told once
         // it is ready ("ready" hands over anything that arrived before).
         shareChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "examkit/share").apply {
@@ -136,6 +156,58 @@ class MainActivity : FlutterFragmentActivity() {
             Log.w(TAG, "Could not copy shared file $uri", e)
             mapOf("error" to (e.message ?: e.javaClass.simpleName))
         }
+    }
+
+    /**
+     * Copies a picked document into the cache, reporting (bytes so far, or
+     * -1 before the first byte; total, or -1 when the provider doesn't say)
+     * at most every 100 ms. Returns the copy's path.
+     */
+    private fun copyWithProgress(uri: Uri, progress: (Long, Long) -> Unit): String {
+        val total = fileSize(uri)
+        val mime = try { contentResolver.getType(uri) } catch (_: Exception) { null } ?: ""
+        val dir = File(cacheDir, "picked/${System.nanoTime()}").apply { mkdirs() }
+        val target = File(dir, safeName(displayName(uri), mime))
+        // Size known, nothing read yet: Google Drive downloads the whole file
+        // inside openInputStream, so there is no progress to report until it
+        // returns.
+        progress(-1, total)
+        val input = contentResolver.openInputStream(uri) ?: throw IllegalStateException("No stream")
+        try {
+            input.use { src ->
+                FileOutputStream(target).use { out ->
+                    val buf = ByteArray(64 * 1024)
+                    var done = 0L
+                    var last = 0L
+                    while (true) {
+                        val n = src.read(buf)
+                        if (n < 0) break
+                        done += n
+                        if (done > MAX_BYTES) throw IllegalStateException("File too large")
+                        out.write(buf, 0, n)
+                        val now = System.currentTimeMillis()
+                        if (now - last > 100) {
+                            last = now
+                            progress(done, total)
+                        }
+                    }
+                    progress(done, total)
+                }
+            }
+        } catch (e: Throwable) {
+            dir.deleteRecursively()
+            throw e
+        }
+        return target.path
+    }
+
+    private fun fileSize(uri: Uri): Long = try {
+        contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { c ->
+            val i = c.getColumnIndex(OpenableColumns.SIZE)
+            if (i >= 0 && c.moveToFirst() && !c.isNull(i)) c.getLong(i) else -1L
+        } ?: -1L
+    } catch (_: Exception) {
+        -1L
     }
 
     private fun displayName(uri: Uri): String? {

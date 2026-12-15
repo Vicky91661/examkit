@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -536,9 +536,18 @@ class _PortalBrowserScreenState extends ConsumerState<PortalBrowserScreen> {
       path = choice.path;
     } else if (choice is VaultDoc) {
       path = (await ref.read(vaultRepositoryProvider).exportTemp(choice)).path;
-    } else if (choice == 'phone') {
-      final picked = await FilePicker.pickFiles();
-      path = picked.isEmpty ? null : picked.first.xFile.path;
+    } else if (choice == 'phone' && mounted) {
+      // Through the shared picker: a Google Drive file shows its download
+      // and a failure a message. Any kind of file, as the site decides.
+      final f = (await pickFiles(context, null)).firstOrNull;
+      if (f != null) {
+        final dir = Directory(p.join((await getTemporaryDirectory()).path, 'portal_upload',
+            '${DateTime.now().microsecondsSinceEpoch}'));
+        await dir.create(recursive: true);
+        final out = File(p.join(dir.path, p.basename(f.name)));
+        await out.writeAsBytes(f.bytes, flush: true);
+        path = out.path;
+      }
     }
     return path == null ? const [] : [Uri.file(path).toString()];
   }

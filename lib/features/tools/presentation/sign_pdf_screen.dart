@@ -31,6 +31,11 @@ class SignPdfScreen extends ConsumerStatefulWidget {
 
 const _defaultSpot = (x: 0.6, y: 0.82, w: 0.28);
 
+/// [inkPreview] off the UI thread. Top level on purpose: a closure made
+/// inside a State method can carry the State, which can't be sent to
+/// another isolate.
+Future<Uint8List> _inkPreviewInBackground(Uint8List sig) => Isolate.run(() => inkPreview(sig));
+
 class _SignPdfScreenState extends ConsumerState<SignPdfScreen> {
   PdfDocument? _doc;
   Uint8List? _bytes;
@@ -96,7 +101,7 @@ class _SignPdfScreenState extends ConsumerState<SignPdfScreen> {
   Future<void> _measure(Uint8List sig) async {
     if (identical(sig, _aspectOf)) return;
     _aspectOf = sig;
-    Isolate.run(() => inkPreview(sig)).then((ink) {
+    _inkPreviewInBackground(sig).then((ink) {
       if (mounted && identical(sig, _aspectOf)) setState(() => _ink = ink);
     }, onError: (_) {});
     try {

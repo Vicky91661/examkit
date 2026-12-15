@@ -3046,6 +3046,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get docChooseFile => 'फ़ाइल चुनें (PDF या फ़ोटो)';
 
   @override
+  String get imageChooseFile => 'फ़ाइल चुनें (Drive या फ़ोन)';
+
+  @override
   String jobAdvtNo(String no) {
     return 'विज्ञापन सं. $no';
   }

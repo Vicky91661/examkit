@@ -182,20 +182,14 @@ class _PhotoMakerScreenState extends ConsumerState<PhotoMakerScreen> {
     if (photo == null) return;
     if (rgb != null && _mask == null) {
       setState(() => _finding = true);
-      var unavailable = false;
       try {
         _mask = await personMask(photo, face: _face);
-      } on SegmenterUnavailable {
-        unavailable = true;
-        _mask = null;
       } catch (_) {
         _mask = null;
       }
       if (!mounted) return;
       setState(() => _finding = false);
-      if (_mask == null) {
-        return showSnack(context, unavailable ? context.l10n.bgNeedsDownload : context.l10n.bgNoPerson);
-      }
+      if (_mask == null) return showSnack(context, context.l10n.bgNoPerson);
     }
     setState(() => _background = rgb);
     _scheduleRender();

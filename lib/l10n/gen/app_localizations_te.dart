@@ -3054,6 +3054,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get docChooseFile => 'ఫైల్ ఎంచుకోండి (PDF లేదా ఫోటో)';
 
   @override
+  String get imageChooseFile => 'ఫైల్ ఎంచుకోండి (Drive లేదా ఫోన్)';
+
+  @override
   String jobAdvtNo(String no) {
     return 'ప్రకటన సం. $no';
   }
