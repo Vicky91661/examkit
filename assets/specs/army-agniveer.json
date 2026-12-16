@@ -1,0 +1,14 @@
+{ "id": "army-agniveer", "name": "Army Agniveer (GD, Technical, Clerk/SKT, Tradesman)", "body": "Indian Army", "group": "Defence",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://www.telangana.gov.in/wp-content/uploads/2026/02/Recruitment-Notification-for-AGNIVEER-2027.pdf",
+  "notes": [
+    "Checked against the official Indian Army recruitment notification for Agniveer intake, recruiting year 2027 (Army Recruiting Office Secunderabad's copy, published on telangana.gov.in). Online registration 13 Feb to 01 Apr 2026 on joinindianarmy.nic.in; online exam (CEE) June 2026. Each Army Recruiting Office issues the same notification for its area — re-check yours, and re-check when the recruiting year 2028 notification is out.",
+    "Unmarried men only. Born 01 Jul 2005 to 01 Jul 2009 (17½–22 years) for every category. There is no age relaxation.",
+    "Education by category: General Duty — 10th with 45% overall and 33% in each subject; Technical — 12th Science with Physics, Maths and English, 50% overall (or listed ITI/diploma/vocational routes); Clerk/Store Keeper Technical — 12th in any stream with 60% overall, 50% in each subject and 50% in English and Maths/Accounts; Tradesman — 10th or 8th pass with 33% in five subjects. See the notification for the exact rules and other equivalents.",
+    "Upload a recent photo on the portal — if it doesn't match your face you won't be allowed to sit the exam. The notification does not print photo or signature sizes: follow the limits on the upload page.",
+    "For the rally keep 20 passport-size colour photos on photo paper, white background, not older than 3 months — no computer prints or photocopies.",
+    "Minimum height and chest depend on your region (Southern Plains, for example); check the table in your area's notification."
+  ],
+  "age": {"cutoff": "2026-04-01", "bornNotBefore": "2005-07-01", "bornNotAfter": "2009-07-01", "relaxation": {}, "pwd": 0,
+          "label": "Agniveer RY 2027: born 01 Jul 2005 – 01 Jul 2009"},
+  "uploads": [] }

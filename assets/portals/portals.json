@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "trustedHostSuffixes": [".gov.in", ".nic.in", "ibps.in", "sbi.bank.in", "slprbassam.in", "ukssscrecruitment.in", "upprpb.in", "onlinebssc.com"],
+  "trustedHostSuffixes": [".gov.in", ".nic.in", "ibps.in", "sbi.bank.in", "slprbassam.in", "ukssscrecruitment.in", "upprpb.in", "onlinebssc.com", "navydmpr.in"],
   "portals": [
     {"id": "ssc", "name": "SSC (Staff Selection Commission)", "url": "https://ssc.gov.in/", "exams": ["ssc-cgl", "ssc-cpo-si", "ssc-chsl", "ssc-mts", "ssc-gd"]},
     {"id": "upsc", "name": "UPSC Online", "url": "https://upsconline.nic.in/", "exams": ["upsc-cse"]},
@@ -32,6 +32,10 @@
     {"id": "dsssb", "name": "DSSSB OARS (Delhi)", "url": "https://dsssbonline.nic.in/", "exams": ["dsssb"], "state": "Delhi"},
     {"id": "bpsc", "name": "BPSC Online (Bihar)", "url": "https://bpsconline.bihar.gov.in/", "exams": ["bpsc-cce"], "state": "Bihar"},
     {"id": "bssc", "name": "BSSC Online (Bihar)", "url": "https://www.onlinebssc.com/", "exams": ["bssc-inter", "bssc-cgl"], "state": "Bihar"},
-    {"id": "rpsc", "name": "RPSC Recruitment (SSO Rajasthan)", "url": "https://sso.rajasthan.gov.in/", "exams": ["rpsc-ras"], "state": "Rajasthan"}
+    {"id": "rpsc", "name": "RPSC Recruitment (SSO Rajasthan)", "url": "https://sso.rajasthan.gov.in/", "exams": ["rpsc-ras"], "state": "Rajasthan"},
+    {"id": "army", "name": "Join Indian Army (Agniveer)", "url": "https://joinindianarmy.nic.in/", "exams": ["army-agniveer"]},
+    {"id": "navy", "name": "Join Indian Navy", "url": "https://www.joinindiannavy.gov.in/", "exams": ["navy-agniveer"]},
+    {"id": "bsf", "name": "BSF Recruitment", "url": "https://rectt.bsf.gov.in/", "exams": []},
+    {"id": "itbp", "name": "ITBP Recruitment", "url": "https://recruitment.itbpolice.nic.in/", "exams": []}
   ]
 }

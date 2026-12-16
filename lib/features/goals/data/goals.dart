@@ -26,7 +26,7 @@ enum Goal {
   railways('railways', GoalGroup.government, ['rrb-ntpc', 'rrb-ntpc-ug']),
   banking('banking', GoalGroup.government, ['ibps-po', 'ibps-clerk', 'sbi-po', 'sbi-clerk']),
   police('police', GoalGroup.government, ['ssc-gd']),
-  defence('defence', GoalGroup.government, []),
+  defence('defence', GoalGroup.government, ['army-agniveer', 'navy-agniveer']),
   teaching('teaching', GoalGroup.government, ['ctet']),
   judiciary('judiciary', GoalGroup.government, []),
   stateJobs('state-jobs', GoalGroup.government, ['dsssb', 'bssc-inter', 'bssc-cgl']);

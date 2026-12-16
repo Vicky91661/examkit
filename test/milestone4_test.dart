@@ -102,7 +102,8 @@ void main() {
           expect(r.bornNotBefore!.isBefore(r.bornNotAfter!), isTrue, reason: f.path);
         }
         final maxAge = ageOn(r.bornNotBefore!, r.cutoff).years;
-        expect(maxAge, inInclusiveRange(22, 46), reason: f.path);
+        // Agniveer: the oldest eligible applicant is 20–21.
+        expect(maxAge, inInclusiveRange(20, 46), reason: f.path);
       }
       if (r.bornNotAfter != null) {
         final minAge = ageOn(r.bornNotAfter!, r.cutoff).years;

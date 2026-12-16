@@ -1,0 +1,14 @@
+{ "id": "navy-agniveer", "name": "Navy Agniveer (SSR / MR)", "body": "Indian Navy", "group": "Defence",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://www.joinindiannavy.gov.in/files/Advt_Agniveer_SSR_01_27_and_02_27_English.pdf",
+  "notes": [
+    "Checked against the official Indian Navy advertisements for Agniveer (SSR) and Agniveer (MR) 01/2027 and 02/2027 batches (INET 2026; online application 14 Mar to 06 Apr 2026 on joinindiannavy.gov.in). Re-check when the INET 2027 advertisement is out.",
+    "Unmarried men and women. Born 01 Dec 2004 to 31 Oct 2009 to apply for INET 2026; batch 01/2027 needs 01 Dec 2004 – 31 May 2009 and batch 02/2027 needs 01 May 2005 – 31 Oct 2009. There is no age relaxation.",
+    "SSR needs 12th with Maths and Physics (or a 3-year engineering diploma, or a 2-year vocational course with Physics and Maths), 50% overall. MR needs 10th (Matriculation) with 50% overall.",
+    "Photograph: recent colour passport-size photo (taken after the advertisement), 10–50 KB, light background, no headgear (except Sikhs), holding a black slate at your chest with your name and the date written in white chalk in capital letters. Take a new photo for this — your usual passport photo won't do — then shrink it with Tools › Resize photo.",
+    "A live photo is also captured by webcam during the application. Keep your appearance the same through the process.",
+    "Fee ₹550 + 18% GST, paid online."
+  ],
+  "age": {"cutoff": "2026-04-06", "bornNotBefore": "2004-12-01", "bornNotAfter": "2009-10-31", "relaxation": {}, "pwd": 0,
+          "label": "INET 2026: born 01 Dec 2004 – 31 Oct 2009 (per batch narrower)"},
+  "uploads": [] }

@@ -16,7 +16,7 @@
     {"id": "kvs", "name": "Kendriya Vidyalaya Sangathan", "group": "central", "goals": ["teaching"], "url": "https://kvsangathan.nic.in/en/recruitment/"},
     {"id": "cbse", "name": "CBSE – recruitment", "group": "central", "goals": ["teaching"], "url": "https://www.cbse.gov.in/cbsenew/recruitment.html"},
     {"id": "clat", "name": "CLAT (Consortium of NLUs)", "group": "central", "goals": ["clat"], "url": "https://consortiumofnlus.ac.in/"},
-    {"id": "navy", "name": "Indian Navy – events", "group": "central", "goals": ["defence"], "url": "https://www.joinindiannavy.gov.in/en/event/list"},
+    {"id": "navy", "name": "Indian Navy – events", "group": "central", "goals": ["defence"], "examIds": ["navy-agniveer"], "url": "https://www.joinindiannavy.gov.in/en/event/list"},
     {"id": "bsf", "name": "BSF recruitment", "group": "central", "goals": ["defence", "police"], "url": "https://rectt.bsf.gov.in/"},
     {"id": "itbp", "name": "ITBP recruitment", "group": "central", "goals": ["defence", "police"], "url": "https://recruitment.itbpolice.nic.in/"},
     {"id": "indiapost", "name": "India Post – GDS", "group": "central", "goals": ["state-jobs"], "url": "https://indiapostgdsonline.gov.in/"},
