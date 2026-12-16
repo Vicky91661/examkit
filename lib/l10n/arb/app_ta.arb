@@ -909,7 +909,6 @@
   "featRemindersTitle": "கடைசி தேதி நினைவூட்டல்கள்",
   "featRemindersSub": "நீங்கள் விண்ணப்பிக்கும் தேர்வுகளின் கடைசி தேதிகள்.",
   "showPassphrase": "கடவுச்சொற்றொடரைக் காட்டு அல்லது மறை",
-  "encryptedOnPhone": "போனில் குறியாக்கப்பட்டது",
   "filesSummary": "{count, plural, =1{1 சேமித்த கோப்பு} other{{count} சேமித்த கோப்புகள்}} · {size}",
   "searchFiles": "சேமித்த கோப்புகளைத் தேடு",
   "filterPhotos": "புகைப்படங்கள்",

@@ -3221,9 +3221,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get showPassphrase => 'கடவுச்சொற்றொடரைக் காட்டு அல்லது மறை';
 
   @override
-  String get encryptedOnPhone => 'போனில் குறியாக்கப்பட்டது';
-
-  @override
   String filesSummary(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

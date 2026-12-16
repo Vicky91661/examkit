@@ -127,6 +127,47 @@ class HeaderSubtitle extends StatelessWidget {
       );
 }
 
+/// Whether a navy app bar's [title] (after a [leading] logo this wide),
+/// [pill] and pill [buttons] fit at full size, with [iconButtons] round
+/// buttons, on this phone: its width, its text size and the language. When
+/// they don't, the pill and pill buttons show only their icon (`compact`),
+/// so the title isn't cut off.
+bool headerFits(
+  BuildContext context, {
+  required String title,
+  double leading = 0,
+  String? pill,
+  List<String> buttons = const [],
+  int iconButtons = 0,
+}) {
+  final theme = Theme.of(context);
+  final scaler = MediaQuery.textScalerOf(context);
+  final direction = Directionality.of(context);
+  double width(String text, TextStyle? style) {
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textScaler: scaler,
+      textDirection: direction,
+      maxLines: 1,
+    )..layout();
+    final w = painter.width;
+    painter.dispose();
+    return w;
+  }
+
+  // The title's spacing on both sides, and the 8 after the last button.
+  var need = 16 * 2 + 8 + leading + width(title, theme.appBarTheme.titleTextStyle ?? theme.textTheme.titleLarge);
+  // Gap, padding, icon and its gap: see [HeaderTitle] and [HeaderPill].
+  if (pill != null) need += 8 + 16 + 13 + 4 + width(pill, theme.textTheme.labelSmall);
+  // Padding, icon, its gap and the margin: see [HeaderPillButton].
+  for (final b in buttons) {
+    need += 24 + 16 + 8 + 4 + width(b, theme.textTheme.labelMedium);
+  }
+  // A round button's 48 tap target and its margin: see [HeaderIconButton].
+  need += iconButtons * 52;
+  return need + 8 <= MediaQuery.sizeOf(context).width;
+}
+
 /// A title with a small pill beside it, for a navy app bar.
 class HeaderTitle extends StatelessWidget {
   const HeaderTitle(this.title, {super.key, this.pill, this.leading});
@@ -137,42 +178,61 @@ class HeaderTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(children: [
         if (leading != null) ...[leading!, const SizedBox(width: 10)],
-        Flexible(child: Text(title, overflow: TextOverflow.ellipsis)),
-        if (pill != null) ...[const SizedBox(width: 8), Flexible(child: pill!)],
+        // The pill keeps its size and the title gets the rest: two Flexibles
+        // would each be held to half the room and both get cut off. The pill
+        // fits by going compact ([headerFits]).
+        Flexible(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis)),
+        if (pill != null) ...[const SizedBox(width: 8), pill!],
       ]);
 }
 
 /// A small pill on the navy header, e.g. "On phone".
 class HeaderPill extends StatelessWidget {
-  const HeaderPill({super.key, required this.icon, required this.label});
+  const HeaderPill({super.key, required this.icon, required this.label, this.compact = false});
   final IconData icon;
   final String label;
 
+  /// Only the icon, when the header is short of room ([headerFits]).
+  final bool compact;
+
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(color: AppColors.navyCard, borderRadius: BorderRadius.circular(999)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 13, color: AppColors.amber),
-          const SizedBox(width: 4),
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white.withValues(alpha: 0.9)),
-            ),
-          ),
-        ]),
+  Widget build(BuildContext context) {
+    if (compact) {
+      return Tooltip(
+        message: label,
+        child: Container(
+          padding: const EdgeInsets.all(5),
+          decoration: const BoxDecoration(color: AppColors.navyCard, shape: BoxShape.circle),
+          child: Icon(icon, size: 13, color: AppColors.amber, semanticLabel: label),
+        ),
       );
+    }
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(color: AppColors.navyCard, borderRadius: BorderRadius.circular(999)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: 13, color: AppColors.amber),
+        const SizedBox(width: 4),
+        Text(
+          label,
+          maxLines: 1,
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white.withValues(alpha: 0.9)),
+        ),
+      ]),
+    );
+  }
 }
 
 /// A round button on the navy header.
 class HeaderIconButton extends StatelessWidget {
-  const HeaderIconButton({super.key, required this.icon, required this.tooltip, required this.onPressed});
+  const HeaderIconButton(
+      {super.key, required this.icon, required this.tooltip, required this.onPressed, this.amber = false});
   final Widget icon;
   final String tooltip;
   final VoidCallback onPressed;
+
+  /// Amber for the header's main action (e.g. "Add").
+  final bool amber;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -183,8 +243,8 @@ class HeaderIconButton extends StatelessWidget {
           icon: icon,
           iconSize: 20,
           style: IconButton.styleFrom(
-            backgroundColor: AppColors.navyCard,
-            foregroundColor: Colors.white,
+            backgroundColor: amber ? AppColors.amber : AppColors.navyCard,
+            foregroundColor: amber ? const Color(0xFF0B1C30) : Colors.white,
             minimumSize: const Size(40, 40),
             fixedSize: const Size(40, 40),
           ),
@@ -194,16 +254,25 @@ class HeaderIconButton extends StatelessWidget {
 
 /// A pill-shaped button with a label on the navy header, e.g. "My files".
 class HeaderPillButton extends StatelessWidget {
-  const HeaderPillButton({super.key, required this.icon, required this.label, required this.onPressed, this.amber = false});
+  const HeaderPillButton(
+      {super.key, required this.icon, required this.label, required this.onPressed, this.amber = false, this.compact = false});
   final IconData icon;
   final String label;
   final VoidCallback onPressed;
+
+  /// Only the icon, like [HeaderIconButton], when the header is short of
+  /// room ([headerFits]).
+  final bool compact;
 
   /// Amber for the header's main action (e.g. "Add").
   final bool amber;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) {
+    if (compact) {
+      return HeaderIconButton(tooltip: label, onPressed: onPressed, icon: Icon(icon), amber: amber);
+    }
+    return Padding(
         padding: const EdgeInsets.only(right: 4),
         child: TextButton.icon(
           onPressed: onPressed,
@@ -219,6 +288,7 @@ class HeaderPillButton extends StatelessWidget {
           ),
         ),
       );
+  }
 }
 
 /// A readiness card on the navy header: ring, title and caption.

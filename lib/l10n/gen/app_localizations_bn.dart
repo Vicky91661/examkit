@@ -3173,9 +3173,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get showPassphrase => 'পাসফ্রেজ দেখান বা লুকান';
 
   @override
-  String get encryptedOnPhone => 'ফোনে এনক্রিপ্ট করা';
-
-  @override
   String filesSummary(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

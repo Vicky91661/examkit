@@ -33,11 +33,21 @@ class VaultScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final vault = ref.watch(vaultProvider);
     final l = context.l10n;
+    final fits = headerFits(context, title: l.navVault, pill: l.onPhone, buttons: [l.toolMyFiles]);
     return Scaffold(
       appBar: AppBar(
         // Square: the navy header continues below and curves there.
         shape: const RoundedRectangleBorder(),
-        title: HeaderTitle(l.navVault, pill: HeaderPill(icon: Icons.shield_outlined, label: l.encryptedOnPhone)),
+        title: HeaderTitle(l.navVault, pill: HeaderPill(icon: Icons.smartphone, label: l.onPhone, compact: !fits)),
+        actions: [
+          HeaderPillButton(
+            icon: Icons.folder_open_outlined,
+            label: l.toolMyFiles,
+            onPressed: () => context.go('/tools/files'),
+            compact: !fits,
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: SeamlessTop(
         child: vault.when(
@@ -79,17 +89,8 @@ class VaultScreen extends ConsumerWidget {
                   ),
                 ]),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    Card(
-                      child: RowTile(
-                        leading: const TintTile(Icons.folder_open_outlined),
-                        title: l.toolMyFiles,
-                        subtitle: l.toolMyFilesSub,
-                        trailing: Icon(Icons.arrow_forward, color: Theme.of(context).colorScheme.onSurfaceVariant),
-                        onTap: () => context.go('/tools/files'),
-                      ),
-                    ),
                     SectionHeader(
                       l.docGroupLabel(DocGroup.examUploads),
                       trailing: Text(l.vaultReadyOf(ready, uploads.length),

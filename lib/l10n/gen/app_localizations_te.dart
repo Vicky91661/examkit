@@ -3195,9 +3195,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get showPassphrase => 'పాస్‌ఫ్రేజ్ చూపించు లేదా దాచు';
 
   @override
-  String get encryptedOnPhone => 'ఫోన్‌లో ఎన్‌క్రిప్ట్ చేయబడింది';
-
-  @override
   String filesSummary(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

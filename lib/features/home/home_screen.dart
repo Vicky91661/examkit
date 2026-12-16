@@ -73,6 +73,8 @@ class HomeScreen extends ConsumerWidget {
     final vaultDone = uploads.where(vault.has).length;
     final hasForYou = openJobs.isNotEmpty || fresh.isNotEmpty;
 
+    final fits = headerFits(context,
+        title: 'ExamKit', leading: 42, pill: l.onPhone, buttons: [l.toolMyFiles], iconButtons: 1);
     return Scaffold(
       appBar: AppBar(
         // Square: the navy header continues below and curves there.
@@ -81,13 +83,14 @@ class HomeScreen extends ConsumerWidget {
         title: HeaderTitle(
           'ExamKit',
           leading: const BrandLogo(),
-          pill: HeaderPill(icon: Icons.smartphone, label: l.onPhone),
+          pill: HeaderPill(icon: Icons.smartphone, label: l.onPhone, compact: !fits),
         ),
         actions: [
           HeaderPillButton(
             icon: Icons.folder_open_outlined,
             label: l.toolMyFiles,
             onPressed: () => context.go('/tools/files'),
+            compact: !fits,
           ),
           HeaderIconButton(
             tooltip: l.language,

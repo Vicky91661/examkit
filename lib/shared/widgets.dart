@@ -390,11 +390,14 @@ class _StatusPill extends StatelessWidget {
 
 /// Full-width primary button that shows a spinner while [busy].
 class BusyButton extends StatelessWidget {
-  const BusyButton({super.key, required this.label, required this.onPressed, this.busy = false, this.icon});
+  const BusyButton({super.key, required this.label, required this.onPressed, this.busy = false, this.icon, this.leading});
   final String label;
   final VoidCallback? onPressed;
   final bool busy;
   final IconData? icon;
+
+  /// Shown instead of [icon], e.g. a brand logo.
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
@@ -405,7 +408,7 @@ class BusyButton extends StatelessWidget {
         onPressed: busy ? null : onPressed,
         icon: busy
             ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-            : Icon(icon ?? Icons.check),
+            : leading ?? Icon(icon ?? Icons.check),
         label: Text(label),
       ),
     );
@@ -542,8 +545,10 @@ class SectionHeader extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         Expanded(child: Text(title, style: theme.textTheme.titleLarge)),
-        // Flexible, so a long note can never squeeze the title away.
-        if (action == null && trailing != null) Flexible(child: trailing!),
+        // Flexible, so a long note can never squeeze the title away; its
+        // share of the row is filled, so the note sits at the right edge.
+        if (action == null && trailing != null)
+          Flexible(child: Align(alignment: AlignmentDirectional.centerEnd, child: trailing!)),
         if (action != null)
           TextButton(
             onPressed: onAction,

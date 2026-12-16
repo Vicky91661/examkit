@@ -909,7 +909,6 @@
   "featRemindersTitle": "शेवटच्या तारखेची आठवण",
   "featRemindersSub": "तुम्ही अर्ज केलेल्या परीक्षांच्या शेवटच्या तारखा.",
   "showPassphrase": "पासफ्रेज दाखवा किंवा लपवा",
-  "encryptedOnPhone": "फोनवर एन्क्रिप्टेड",
   "filesSummary": "{count, plural, =1{1 सेव्ह फाइल} other{{count} सेव्ह फाइल्स}} · {size}",
   "searchFiles": "सेव्ह फाइल्स शोधा",
   "filterPhotos": "फोटो",

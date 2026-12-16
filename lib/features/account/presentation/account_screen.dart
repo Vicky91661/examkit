@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../../shared/google_logo.dart';
 import '../../../shared/widgets.dart';
 import '../../settings/presentation/passphrase_dialog.dart';
 import '../data/account_service.dart';
@@ -77,7 +78,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
         Text(l.signInWhy),
         const SizedBox(height: 20),
       ],
-      BusyButton(label: l.signInGoogle, busy: _busy, onPressed: _signIn, icon: Icons.account_circle_outlined),
+      BusyButton(label: l.signInGoogle, busy: _busy, onPressed: _signIn, leading: const GoogleLogo()),
       const SizedBox(height: 12),
       Text(l.signInGoogleNote, style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
       if (_error != null)

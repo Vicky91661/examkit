@@ -909,7 +909,6 @@
   "featRemindersTitle": "अंतिम तिथि के रिमाइंडर",
   "featRemindersSub": "जिन परीक्षाओं में आवेदन करें, उनकी अंतिम तिथियाँ।",
   "showPassphrase": "पासफ़्रेज़ दिखाएँ या छिपाएँ",
-  "encryptedOnPhone": "फ़ोन पर एन्क्रिप्टेड",
   "filesSummary": "{count, plural, =1{1 सेव फ़ाइल} other{{count} सेव फ़ाइलें}} · {size}",
   "searchFiles": "सेव फ़ाइलें खोजें",
   "filterPhotos": "फ़ोटो",

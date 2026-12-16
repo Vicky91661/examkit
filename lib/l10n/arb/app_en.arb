@@ -1653,7 +1653,6 @@
   "featRemindersTitle": "Deadline reminders",
   "featRemindersSub": "Last dates for the exams you apply to.",
   "showPassphrase": "Show or hide passphrase",
-  "encryptedOnPhone": "Encrypted on phone",
   "filesSummary": "{count, plural, =1{1 saved file} other{{count} saved files}} · {size}",
   "@filesSummary": {
     "placeholders": {

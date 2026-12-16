@@ -5560,12 +5560,6 @@ abstract class AppLocalizations {
   /// **'Show or hide passphrase'**
   String get showPassphrase;
 
-  /// No description provided for @encryptedOnPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'Encrypted on phone'**
-  String get encryptedOnPhone;
-
   /// No description provided for @filesSummary.
   ///
   /// In en, this message translates to:

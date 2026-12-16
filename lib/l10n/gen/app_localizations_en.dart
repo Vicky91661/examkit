@@ -3192,9 +3192,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showPassphrase => 'Show or hide passphrase';
 
   @override
-  String get encryptedOnPhone => 'Encrypted on phone';
-
-  @override
   String filesSummary(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

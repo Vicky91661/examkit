@@ -909,7 +909,6 @@
   "featRemindersTitle": "শেষ তারিখের রিমাইন্ডার",
   "featRemindersSub": "যেসব পরীক্ষায় আবেদন করেন, তাদের শেষ তারিখ।",
   "showPassphrase": "পাসফ্রেজ দেখান বা লুকান",
-  "encryptedOnPhone": "ফোনে এনক্রিপ্ট করা",
   "filesSummary": "{count, plural, =1{1টি সেভ করা ফাইল} other{{count}টি সেভ করা ফাইল}} · {size}",
   "searchFiles": "সেভ করা ফাইল খুঁজুন",
   "filterPhotos": "ছবি",

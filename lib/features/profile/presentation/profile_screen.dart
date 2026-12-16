@@ -25,7 +25,14 @@ class ProfileScreen extends ConsumerWidget {
       appBar: AppBar(
         // Square: the navy header continues below and curves there.
         shape: const RoundedRectangleBorder(),
-        title: HeaderTitle(l.myProfile, pill: HeaderPill(icon: Icons.shield_outlined, label: l.encryptedOnPhone)),
+        title: HeaderTitle(
+          l.myProfile,
+          pill: HeaderPill(
+            icon: Icons.smartphone,
+            label: l.onPhone,
+            compact: !headerFits(context, title: l.myProfile, pill: l.onPhone, iconButtons: 1),
+          ),
+        ),
         actions: [
           HeaderIconButton(
             tooltip: l.settings,

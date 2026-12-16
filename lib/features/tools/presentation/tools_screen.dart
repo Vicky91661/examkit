@@ -81,10 +81,11 @@ class _ToolsScreenState extends State<ToolsScreen> {
         shape: const RoundedRectangleBorder(),
         title: Text(l.navTools),
         actions: [
-          HeaderIconButton(
-            tooltip: l.toolMyFiles,
-            icon: const Icon(Icons.folder_open_outlined),
+          HeaderPillButton(
+            icon: Icons.folder_open_outlined,
+            label: l.toolMyFiles,
             onPressed: () => context.go('/tools/files'),
+            compact: !headerFits(context, title: l.navTools, buttons: [l.toolMyFiles]),
           ),
           const SizedBox(width: 8),
         ],
