@@ -1,0 +1,17 @@
+{ "id": "bpsc-cce", "name": "BPSC CCE (Integrated Combined Competitive Exam)", "body": "BPSC", "group": "State PSC", "state": "Bihar",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-Integrated-72th-CCE-PT_BPSC-20260505-p1euvo.pdf",
+  "notes": [
+    "Checked against the official BPSC advertisement for the Integrated 72nd Combined (Preliminary) Competitive Examination (online application 07.05.2026 to 31.05.2026). Re-check when the 73rd advertisement is out.",
+    "Apply on bpsconline.bihar.gov.in after a one-time registration (OTR). Name, parents' names, gender, Aadhaar and date of birth can't be changed after OTR.",
+    "Photo: captured live by webcam — white or light background and good light.",
+    "Signature: upload both a Hindi and an English signature, each JPG/JPEG, at most 15 KB, 220 × 100 pixels. Make both with the signature tool.",
+    "Certificates (Matriculation, degree, caste, non-creamy layer, EWS, domicile, disability, age relaxation) are uploaded as PDFs of at most 100 KB each — use Tools › Compress PDF. They must be issued by the last date to apply.",
+    "Age on 01.08.2026: minimum 20, 21 or 22 depending on the post; maximum 37 (UR men), 40 (BC/EBC men and women, UR women), 42 (SC/ST); disabled candidates +10. The check below uses the lowest minimum (20). Caste and gender relaxations are only for Bihar's permanent residents."
+  ],
+  "age": {"cutoff": "2026-08-01", "bornNotBefore": "1989-08-02", "bornNotAfter": "2006-08-01", "domicile": "Bihar",
+          "relaxation": {"General (UR)|F": 3, "EWS|F": 3, "OBC (NCL)": 3, "SC": 5, "ST": 5}, "pwd": 10,
+          "label": "72nd CCE: min 20–22 (by post); max 37 (UR men), 40 (UR women, BC/EBC), 42 (SC/ST) on 01.08.2026"},
+  "uploads": [
+    { "slot": "signature", "label": "Signature (make one in Hindi, one in English)", "from": "signature", "process": "ink", "px": {"w": 220, "h": 100}, "kb": {"min": 0, "max": 15} }
+  ] }

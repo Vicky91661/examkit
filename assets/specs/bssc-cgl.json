@@ -1,0 +1,14 @@
+{ "id": "bssc-cgl", "name": "BSSC Graduate Level (4th CGL)", "body": "BSSC", "group": "State Jobs", "state": "Bihar",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://bssc.bihar.gov.in/Advertisement/0525_ADVT.pdf",
+  "notes": [
+    "Checked against the official BSSC Advertisement No. 05/25, Fourth Graduate Level Combined Competitive Examination (online registration 18.08.2025 to 17.09.2025). Re-check when the next Graduate Level advertisement is out.",
+    "Signature: scan and upload both your Hindi and English signatures. BSSC does not print photo or signature sizes in the advertisement — follow the limits on the upload page.",
+    "Keep every certificate (Matriculation, degree, caste, non-creamy layer, EWS, domicile, disability, age relaxation) ready: their numbers and dates are asked in the online form, and they must be issued by the last date to apply.",
+    "Fee: ₹540; ₹135 for SC/ST and women of Bihar and for disabled candidates.",
+    "Age on 01.08.2025: minimum 21; maximum 37 (UR men), 40 (BC/EBC men and women, UR women), 42 (SC/ST); disabled candidates +10. Caste and gender relaxations are only for Bihar's permanent residents."
+  ],
+  "age": {"cutoff": "2025-08-01", "bornNotBefore": "1988-08-02", "bornNotAfter": "2004-08-01", "domicile": "Bihar",
+          "relaxation": {"General (UR)|F": 3, "EWS|F": 3, "OBC (NCL)": 3, "SC": 5, "ST": 5}, "pwd": 10,
+          "label": "Advt. 05/25: min 21; max 37 (UR men), 40 (UR women, BC/EBC), 42 (SC/ST) on 01.08.2025"},
+  "uploads": [] }

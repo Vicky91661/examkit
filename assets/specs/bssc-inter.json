@@ -1,0 +1,14 @@
+{ "id": "bssc-inter", "name": "BSSC Inter Level (2nd Inter Level CCE)", "body": "BSSC", "group": "State Jobs", "state": "Bihar",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://bssc.bihar.gov.in/Advertisement/02_23A_Advt.pdf",
+  "notes": [
+    "Checked against the official BSSC revised Advertisement No. 02/23(A), Second Inter Level Combined Competitive Examination, and its notice of 15.12.2025 (24,492 posts; last date to apply extended to 15.01.2026). Re-check when the next Inter Level advertisement is out.",
+    "Photo: taken live through your webcam/phone camera while applying — make it clear.",
+    "Signature: scan and upload both your Hindi and English signatures. BSSC does not print sizes in the advertisement — follow the limits on the upload page.",
+    "Keep every certificate (Matriculation, qualification, caste, non-creamy layer, EWS, domicile, disability, age relaxation) ready: their numbers and dates are asked in the online form, and they must be issued by the last date to apply.",
+    "Age on 01.08.2025: minimum 18; maximum 37 (UR men), 40 (BC/EBC men and women, UR women), 42 (SC/ST); disabled candidates +10. Caste and gender relaxations are only for Bihar's permanent residents."
+  ],
+  "age": {"cutoff": "2025-08-01", "bornNotBefore": "1988-08-02", "bornNotAfter": "2007-08-01", "domicile": "Bihar",
+          "relaxation": {"General (UR)|F": 3, "EWS|F": 3, "OBC (NCL)": 3, "SC": 5, "ST": 5}, "pwd": 10,
+          "label": "Advt. 02/23(A): min 18; max 37 (UR men), 40 (UR women, BC/EBC), 42 (SC/ST) on 01.08.2025"},
+  "uploads": [] }

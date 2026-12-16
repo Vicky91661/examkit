@@ -1,0 +1,14 @@
+{ "id": "rpsc-ras", "name": "RPSC RAS/RTS (Raj. State & Sub. Services)", "body": "RPSC", "group": "State PSC", "state": "Rajasthan",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://rpsc.rajasthan.gov.in/Static/RecruitmentAdvertisements/76C02A7D61A54708AFFCDD7A2A60DBB2.pdf",
+  "notes": [
+    "Checked against the official RPSC detailed advertisement No. 02/2026-27, Rajasthan State and Subordinate Services Combined Competitive Exam 2026 (dated 27.05.2026; online application 04.06.2026 to 03.07.2026; 607 posts). Re-check when the next RAS advertisement is out.",
+    "Apply through the SSO portal (sso.rajasthan.gov.in) › Citizen Apps › Recruitment Portal, after a one-time registration (OTR) with Aadhaar/Jan Aadhaar. Name, father's name, date of birth and gender come from Aadhaar/Jan Aadhaar and can't be changed later — make sure they match your marksheets first. If your Aadhaar photo is over 3 years old, update it before applying.",
+    "Photo: captured live during OTR and fetched into the form automatically. Re-capture it on the OTR if it isn't clear.",
+    "Signature and left thumb impression: scanned and uploaded on the OTR. RPSC does not print their sizes in the advertisement — follow the limits on the upload page.",
+    "Age on 01.01.2027: 21–40, plus 1 extra year this time (no RAS advertisement in 2025), so up to 41. Rajasthan SC/ST/BC/MBC/EWS men +5, their women +10; unreserved women +5; disabled candidates +5 more. Only one relaxation applies besides disability. Category relaxations are only for Rajasthan's original residents."
+  ],
+  "age": {"cutoff": "2027-01-01", "bornNotBefore": "1986-01-02", "bornNotAfter": "2006-01-01", "domicile": "Rajasthan",
+          "relaxation": {"General (UR)|F": 5, "EWS": 5, "EWS|F": 10, "OBC (NCL)": 5, "OBC (NCL)|F": 10, "SC": 5, "SC|F": 10, "ST": 5, "ST|F": 10}, "pwd": 5,
+          "label": "RAS 2026: 21–40 (+1 year this time) on 01.01.2027"},
+  "uploads": [] }

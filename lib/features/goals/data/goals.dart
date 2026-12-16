@@ -21,7 +21,7 @@ enum Goal {
   cat('cat', GoalGroup.entrance, []),
   gate('gate', GoalGroup.entrance, []),
   upsc('upsc', GoalGroup.government, ['upsc-cse']),
-  statePsc('state-psc', GoalGroup.government, []),
+  statePsc('state-psc', GoalGroup.government, ['bpsc-cce', 'rpsc-ras']),
   ssc('ssc', GoalGroup.government, ['ssc-cgl', 'ssc-cpo-si', 'ssc-chsl', 'ssc-mts', 'ssc-gd']),
   railways('railways', GoalGroup.government, ['rrb-ntpc', 'rrb-ntpc-ug']),
   banking('banking', GoalGroup.government, ['ibps-po', 'ibps-clerk', 'sbi-po', 'sbi-clerk']),
@@ -29,7 +29,7 @@ enum Goal {
   defence('defence', GoalGroup.government, []),
   teaching('teaching', GoalGroup.government, ['ctet']),
   judiciary('judiciary', GoalGroup.government, []),
-  stateJobs('state-jobs', GoalGroup.government, ['dsssb']);
+  stateJobs('state-jobs', GoalGroup.government, ['dsssb', 'bssc-inter', 'bssc-cgl']);
 
   const Goal(this.id, this.group, this.examIds);
   final String id;
