@@ -23,7 +23,7 @@
     {"id": "esic", "name": "ESIC recruitments", "group": "central", "url": "https://www.esic.gov.in/recruitments"},
     {"id": "isro", "name": "ISRO careers", "group": "central", "url": "https://www.isro.gov.in/Careers.html", "include": "\\.pdf|recruit", "exclude": "faq"},
     {"id": "barc", "name": "BARC careers", "group": "central", "url": "https://www.barc.gov.in/careers/"},
-    {"id": "bpsc", "name": "BPSC (Bihar)", "group": "state", "state": "Bihar", "goals": ["state-psc"], "examIds": ["bpsc-cce"], "url": "https://bpsc.bihar.gov.in/"},
+    {"id": "bpsc", "name": "BPSC (Bihar)", "group": "state", "state": "Bihar", "goals": ["state-psc", "judiciary"], "examIds": ["bpsc-cce", "bpsc-bjse"], "url": "https://bpsc.bihar.gov.in/"},
     {"id": "bssc", "name": "BSSC (Bihar) – notice board", "group": "state", "state": "Bihar", "goals": ["state-jobs"], "examIds": ["bssc-inter", "bssc-cgl"], "url": "https://bssc.bihar.gov.in/NoticeBoard.htm", "insecureTls": true},
     {"id": "btsc", "name": "BTSC (Bihar)", "group": "state", "state": "Bihar", "goals": ["state-jobs"], "url": "https://btsc.bihar.gov.in/", "include": "\\.pdf|advt|notice", "exclude": "view all"},
     {"id": "bceceb", "name": "BCECEB (Bihar)", "group": "state", "state": "Bihar", "goals": ["state-jobs"], "url": "https://bceceboard.bihar.gov.in/"},

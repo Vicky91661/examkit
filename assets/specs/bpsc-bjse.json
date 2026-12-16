@@ -1,0 +1,17 @@
+{ "id": "bpsc-bjse", "name": "Bihar Judicial Service Civil Judge (Junior Division) — BJSE", "body": "BPSC", "group": "Judiciary", "state": "Bihar",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-122026-33rd-BJSE_BPSC-20260223-82eskn.pdf",
+  "notes": [
+    "Checked against the official BPSC Advertisement No. 12/2026 dated 23.02.2026 for the 33rd Bihar Judicial Services Competitive Examination (173 Civil Judge posts; online application 25.02.2026 to 18.03.2026, later extended). The preliminary exam was postponed by notice dated 25.05.2026. The notice is in Hindi. Re-check when the 34th BJSE advertisement is out.",
+    "Eligibility: a law degree recognised by the Bar Council of India, and at least three years of practice as an advocate on 23.02.2026, counted from your provisional enrolment with a State Bar Council. A certificate of practice is needed; work as a law clerk with a judge counts as practice.",
+    "Age: at least 22 on 01.08.2025, and under 35 on 01.08.2022 (born 02.08.1987 to 01.08.2003). Reserved categories (including women and disabled candidates) and unreserved women: under 40 on 01.08.2022. The advertisement doesn't say whether EWS men count as reserved here, so the check below gives them no relaxation. Relaxations are for Bihar's permanent residents. Unreserved men get at most 5 attempts.",
+    "Apply on bpsconline.bihar.gov.in after a One Time Registration (OTR). The photo is taken live by webcam.",
+    "Signature: upload one in Hindi and one in English, each at most 20 KB, 150–220 pixels wide and 250–320 pixels high, as the advertisement states. ExamKit makes them 200 × 300 pixels; make both with the signature tool.",
+    "Fee: Rs 100 for every category, plus Rs 200 biometric fee if you don't give your Aadhaar number."
+  ],
+  "age": {"cutoff": "2025-08-01", "bornNotBefore": "1987-08-02", "bornNotAfter": "2003-08-01", "domicile": "Bihar",
+          "relaxation": {"General (UR)|F": 5, "EWS|F": 5, "OBC (NCL)": 5, "SC": 5, "ST": 5}, "pwd": 5,
+          "label": "33rd BJSE: 22 on 01.08.2025; under 35 (reserved and women 40) on 01.08.2022"},
+  "uploads": [
+    { "slot": "signature", "label": "Signature (make one in Hindi, one in English)", "from": "signature", "process": "ink", "px": {"w": 200, "h": 300}, "kb": {"min": 0, "max": 20} }
+  ] }
