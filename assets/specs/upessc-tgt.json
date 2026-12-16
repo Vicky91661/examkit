@@ -1,0 +1,14 @@
+{ "id": "upessc-tgt", "name": "UP TGT (Assistant Teacher, Graduate Pay Scale) — UPESSC", "body": "UPESSC", "group": "Teaching", "state": "Uttar Pradesh",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://upessc.up.gov.in/Advertisment/a56996c0-b1df-4680-b481-d0ece973d5a0.pdf",
+  "notes": [
+    "Checked against the official UPESSC Advertisement No. 07/2026 dated 23.10.2026: 17,735 Assistant Teacher (graduate pay scale) posts in government-aided secondary schools — 16,193 in boys' and 1,542 in girls' schools. Online application 24.10.2026 to 23.11.2026; corrections until 26.11.2026; exam on 23 and 24 December 2026. The advertisement is in Hindi. Re-check when the next advertisement is out.",
+    "Qualification (by subject): a graduate degree with the subject and at least 50% marks, or a postgraduate degree with at least 45%; plus a B.Ed.; plus a pass in a state or central TET for classes 6–8. The subject-wise list is in the advertisement.",
+    "Age: at least 21 on 01.07.2026. There is no upper limit below the retirement age of 62.",
+    "Fee: General, OBC and EWS ₹1,000; SC/ST ₹500; disabled candidates ₹300. Pay level 7 (₹44,900–1,42,400).",
+    "Apply on upessc.up.gov.in after a One Time Registration (OTR). The date of birth on your High School certificate is the only one accepted. Fill the form in English.",
+    "Signature (on white paper) and passport-size photo: JPG/JPEG, 10–100 KB each. The advertisement gives no pixel size, so ExamKit does not make these images for this exam. Certificates are uploaded as PDFs of 20–200 KB."
+  ],
+  "age": {"cutoff": "2026-07-01", "bornNotAfter": "2005-07-01",
+          "label": "Advt. 07/2026: at least 21 on 01.07.2026; no upper limit below 62"},
+  "uploads": [] }

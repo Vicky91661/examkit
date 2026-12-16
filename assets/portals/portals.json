@@ -31,7 +31,7 @@
     {"id": "mahapolice", "name": "Maharashtra Police", "url": "https://www.mahapolice.gov.in/", "exams": ["mh-police-constable"], "state": "Maharashtra"},
     {"id": "dsssb", "name": "DSSSB OARS (Delhi)", "url": "https://dsssbonline.nic.in/", "exams": ["dsssb"], "state": "Delhi"},
     {"id": "bpsc", "name": "BPSC Online (Bihar)", "url": "https://bpsconline.bihar.gov.in/", "exams": ["bpsc-cce", "bpsc-bjse", "bpsc-tre"], "state": "Bihar"},
-    {"id": "upessc", "name": "UPESSC (UP teachers)", "url": "https://upessc.up.gov.in/", "exams": ["upessc-assistant-teacher", "uptet"], "state": "Uttar Pradesh"},
+    {"id": "upessc", "name": "UPESSC (UP teachers)", "url": "https://upessc.up.gov.in/", "exams": ["upessc-assistant-teacher", "upessc-tgt", "upessc-pgt", "uptet"], "state": "Uttar Pradesh"},
     {"id": "bseh", "name": "BSEH (Haryana TET)", "url": "https://bseh.org.in/home", "exams": ["htet"], "state": "Haryana"},
     {"id": "bseodisha", "name": "BSE Odisha (OTET)", "url": "https://www.bseodisha.ac.in/", "exams": ["otet"], "state": "Odisha"},
     {"id": "bssc", "name": "BSSC Online (Bihar)", "url": "https://www.onlinebssc.com/", "exams": ["bssc-inter", "bssc-cgl"], "state": "Bihar"},

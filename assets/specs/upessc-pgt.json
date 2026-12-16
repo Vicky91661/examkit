@@ -1,0 +1,17 @@
+{ "id": "upessc-pgt", "name": "UP PGT (Lecturer) — UPESSC", "body": "UPESSC", "group": "Teaching", "state": "Uttar Pradesh",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://upessc.up.gov.in/Advertisment/e4f57906-8200-4cf5-96fb-305ee54989b5.pdf",
+  "notes": [
+    "Checked against the official UPESSC Advertisement No. 06/2026 dated 15.09.2026: 2,607 Lecturer (Pravakta) posts in government-aided secondary schools — 2,329 in boys' and 278 in girls' schools. Online application 18.09.2026 to 17.10.2026; corrections until 21.10.2026; exam on 15 and 16 December 2026. The advertisement is in Hindi. Re-check when the next advertisement is out.",
+    "Qualification (by subject): a postgraduate degree in the subject plus a B.Ed. Exceptions: Physical Education needs a graduate degree plus M.P.Ed., and Fine Arts (Ranjan Kala) an art diploma. The subject-wise list is in the advertisement. Selection: 360-mark written test (120 questions, −1 for a wrong answer) plus a 40-mark interview.",
+    "Age: at least 21 on 01.07.2026. There is no upper limit below the retirement age of 62.",
+    "Fee: General, OBC and EWS ₹1,500; SC/ST ₹750; disabled candidates ₹500. Pay level 8 (₹47,600–1,51,100).",
+    "Apply on upessc.up.gov.in after a One Time Registration (OTR). The date of birth on your High School certificate is the only one accepted. Fill the form in English.",
+    "Signature: on white paper, scanned, JPG/JPEG, 10–200 KB, 140 × 110 pixels.",
+    "Photo: passport size, JPG/JPEG, 30–300 KB. The advertisement gives its size only as a 'pixel resolution between 300 and 600', not a width and height, so ExamKit does not make the photo for this exam. Certificates are uploaded as PDFs of 50–500 KB."
+  ],
+  "age": {"cutoff": "2026-07-01", "bornNotAfter": "2005-07-01",
+          "label": "Advt. 06/2026: at least 21 on 01.07.2026; no upper limit below 62"},
+  "uploads": [
+    { "slot": "signature", "label": "Signature (on white paper)", "from": "signature", "process": "ink", "px": {"w": 140, "h": 110}, "kb": {"min": 10, "max": 200} }
+  ] }
