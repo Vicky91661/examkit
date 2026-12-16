@@ -3,7 +3,7 @@
   "failStreak": 0,
   "lastChecked": "2026-12-16",
   "lastOk": "2026-12-16",
-  "links": 6
+  "links": 20
  },
  "apsc": {
   "failStreak": 0,
@@ -37,6 +37,18 @@
   "lastOk": "2026-12-16",
   "links": 135
  },
+ "bseh": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-16",
+  "lastOk": "2026-12-16",
+  "links": 6
+ },
+ "bseodisha": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-16",
+  "lastOk": "2026-12-16",
+  "links": 23
+ },
  "bsf": {
   "failStreak": 0,
   "lastChecked": "2026-12-16",
@@ -66,7 +78,7 @@
   "lastChecked": "2026-12-16",
   "lastNew": "2026-12-16",
   "lastOk": "2026-12-16",
-  "links": 90
+  "links": 91
  },
  "clat": {
   "failStreak": 0,
@@ -108,26 +120,29 @@
  "esic": {
   "failStreak": 0,
   "lastChecked": "2026-12-16",
+  "lastNew": "2026-12-16",
   "lastOk": "2026-12-16",
   "links": 16
  },
  "gpsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-16",
+  "lastNew": "2026-12-16",
   "lastOk": "2026-12-16",
-  "links": 80
+  "links": 81
  },
  "hcraj": {
   "failStreak": 0,
   "lastChecked": "2026-12-16",
   "lastOk": "2026-12-16",
-  "links": 29
+  "links": 42
  },
  "hpsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-16",
+  "lastNew": "2026-12-16",
   "lastOk": "2026-12-16",
-  "links": 25
+  "links": 26
  },
  "hssc": {
   "failStreak": 0,
@@ -173,6 +188,12 @@
   "lastOk": "2026-12-16",
   "links": 14
  },
+ "jssc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-16",
+  "lastOk": "2026-12-16",
+  "links": 4
+ },
  "kpsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-16",
@@ -183,11 +204,12 @@
   "failStreak": 0,
   "lastChecked": "2026-12-16",
   "lastOk": "2026-12-16",
-  "links": 33
+  "links": 9
  },
  "mahapolice": {
-  "failStreak": 0,
+  "failStreak": 1,
   "lastChecked": "2026-12-16",
+  "lastError": "<urlopen error timed out>",
   "lastOk": "2026-12-16",
   "links": 38
  },
@@ -196,7 +218,7 @@
   "lastChecked": "2026-12-16",
   "lastNew": "2026-12-16",
   "lastOk": "2026-12-16",
-  "links": 30
+  "links": 33
  },
  "navy": {
   "failStreak": 0,
@@ -232,8 +254,9 @@
  "rpsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-16",
+  "lastNew": "2026-12-16",
   "lastOk": "2026-12-16",
-  "links": 313
+  "links": 321
  },
  "rrb": {
   "failStreak": 0,
@@ -244,20 +267,23 @@
  "rssb": {
   "failStreak": 0,
   "lastChecked": "2026-12-16",
+  "lastNew": "2026-12-16",
   "lastOk": "2026-12-16",
   "links": 10
  },
  "sbi": {
   "failStreak": 0,
   "lastChecked": "2026-12-16",
+  "lastNew": "2026-12-16",
   "lastOk": "2026-12-16",
-  "links": 347
+  "links": 349
  },
  "slprb-assam": {
   "failStreak": 0,
   "lastChecked": "2026-12-16",
+  "lastNew": "2026-12-16",
   "lastOk": "2026-12-16",
-  "links": 63
+  "links": 64
  },
  "ssc": {
   "failStreak": 0,
@@ -272,6 +298,12 @@
   "lastOk": "2026-12-16",
   "links": 566
  },
+ "tntrb": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-16",
+  "lastOk": "2026-12-16",
+  "links": 5
+ },
  "tnusrb": {
   "failStreak": 0,
   "lastChecked": "2026-12-16",
@@ -284,17 +316,30 @@
   "lastOk": "2026-12-16",
   "links": 21
  },
- "uksssc": {
+ "ukpsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-16",
   "lastOk": "2026-12-16",
-  "links": 20
+  "links": 14
+ },
+ "uksssc": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-16",
+  "lastNew": "2026-12-16",
+  "lastOk": "2026-12-16",
+  "links": 21
  },
  "upessc": {
   "failStreak": 0,
   "lastChecked": "2026-12-16",
   "lastOk": "2026-12-16",
   "links": 6
+ },
+ "upessc-adverts": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-16",
+  "lastOk": "2026-12-16",
+  "links": 14
  },
  "uppbpb": {
   "failStreak": 0,
@@ -306,7 +351,7 @@
   "failStreak": 0,
   "lastChecked": "2026-12-16",
   "lastOk": "2026-12-16",
-  "links": 9
+  "links": 8
  },
  "wbssc": {
   "failStreak": 0,
