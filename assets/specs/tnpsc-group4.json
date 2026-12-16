@@ -1,0 +1,18 @@
+{ "id": "tnpsc-group4", "name": "TNPSC Group IV (CCSE-IV)", "body": "TNPSC", "group": "State PSC", "state": "Tamil Nadu",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://apply.tnpscexams.in/notification?app_id=UElZMDAwMDAwMQ==",
+  "notes": [
+    "Checked against TNPSC Notification No. 11/2026 (Combined Civil Services Examination – IV, Group IV Services), dated 06.10.2026, English PDF linked from the apply portal's notification page: apply 06.10.2026 to 08.11.2026, exam 10.01.2027. Re-check when the next Group IV notification is out.",
+    "Apply on apply.tnpscexams.in after a One Time Registration (OTR). The same photo and signature rules apply to Group I and Group II/IIA.",
+    "Photo: colour, passport size, white background, taken in a studio on or after the notification date — no phone photos or selfies. Your name and the date of photography must be printed at the bottom. 4.5 × 3.5 cm (170 × 130 pixels): face 3.0 cm (115 px), name/date strip 1.5 cm (55 px). 200 DPI, 20–50 KB, saved as Photograph.jpg.",
+    "Signature: draw a 6.0 × 2.0 cm box on white paper and sign inside it in blue or black ink, scan at 200 DPI and crop to the box (230 × 75 pixels), 10–20 KB, saved as Signature.jpg.",
+    "Age on 01.07.2026 (Others): minimum 18 (21 for VAO, 25 for Executive Officer Gr. IV), maximum 30 for most posts. BC/BCM/MBC: 32; SC/SC(A)/ST: 35. Benchmark disability: 40 (Others). Some posts (Steno Typist 3672, Senior Lab Assistant) have no maximum age limit.",
+    "BC/MBC/SC/ST candidates who hold a qualification higher than the minimum have no maximum age limit. Only Tamil Nadu's communities count for these concessions; candidates from other states are treated as Others."
+  ],
+  "age": {"cutoff": "2026-07-01", "bornNotBefore": "1996-07-02", "bornNotAfter": "2008-07-01", "domicile": "Tamil Nadu",
+          "relaxation": {"OBC (NCL)": 2, "SC": 5, "ST": 5}, "pwd": 10,
+          "label": "Group IV 2026: 18–30 (Others), 32 (BC/MBC), 35 (SC/ST) on 01.07.2026; VAO min 21"},
+  "uploads": [
+    { "slot": "photo", "label": "Photograph (with name and date)", "from": "photo", "process": "photo", "px": {"w": 130, "h": 170}, "kb": {"min": 20, "max": 50}, "dateStrip": true },
+    { "slot": "signature", "label": "Signature (inside a 6 × 2 cm box)", "from": "signature", "process": "ink", "px": {"w": 230, "h": 75}, "kb": {"min": 10, "max": 20} }
+  ] }

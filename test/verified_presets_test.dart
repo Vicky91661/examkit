@@ -18,7 +18,7 @@ void main() {
       expect(url.scheme, 'https');
       // Official hosts only: government domains, or the recruiting body's own site.
       expect(
-          RegExp(r'(\.gov\.in|\.nic\.in|^www\.ibps\.in|^sbi\.bank\.in|^slprbassam\.in|^ukssscrecruitment\.in)$').hasMatch(url.host),
+          RegExp(r'(\.gov\.in|\.nic\.in|^www\.ibps\.in|^sbi\.bank\.in|^slprbassam\.in|^ukssscrecruitment\.in|^apply\.tnpscexams\.in)$').hasMatch(url.host),
           isTrue,
           reason: url.host);
       final notes = (j['notes'] as List).cast<String>();

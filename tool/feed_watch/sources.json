@@ -48,9 +48,9 @@
     {"id": "mahapolice", "name": "Maharashtra Police", "group": "state", "state": "Maharashtra", "goals": ["police"], "url": "https://www.mahapolice.gov.in/", "exclude": "external_links", "examIds": ["mh-police-constable"]},
     {"id": "apsc", "name": "APSC (Assam)", "group": "state", "state": "Assam", "goals": ["state-psc"], "url": "https://apsc.nic.in/", "examIds": ["apsc-cce"]},
     {"id": "slprb-assam", "name": "SLPRB Assam", "group": "state", "state": "Assam", "goals": ["police"], "url": "https://slprbassam.in/", "insecureTls": true, "examIds": ["as-police-constable", "as-police-si"]},
-    {"id": "tnpsc", "name": "TNPSC (Tamil Nadu)", "group": "state", "state": "Tamil Nadu", "goals": ["state-psc"], "url": "https://www.tnpsc.gov.in/English/Notification.aspx"},
+    {"id": "tnpsc", "name": "TNPSC (Tamil Nadu)", "group": "state", "state": "Tamil Nadu", "goals": ["state-psc"], "examIds": ["tnpsc-group4"], "url": "https://www.tnpsc.gov.in/English/Notification.aspx"},
     {"id": "tnusrb", "name": "TNUSRB (Tamil Nadu)", "group": "state", "state": "Tamil Nadu", "goals": ["police"], "url": "https://www.tnusrb.tn.gov.in/", "insecureTls": true, "examIds": ["tn-police-constable", "tn-police-si"]},
-    {"id": "kpsc", "name": "KPSC (Karnataka)", "group": "state", "state": "Karnataka", "goals": ["state-psc"], "url": "https://kpsc.kar.nic.in/", "insecureTls": true},
+    {"id": "kpsc", "name": "KPSC (Karnataka)", "group": "state", "state": "Karnataka", "goals": ["state-psc"], "examIds": ["kpsc-kas"], "url": "https://kpsc.kar.nic.in/", "insecureTls": true},
     {"id": "wbssc", "name": "WBSSC (West Bengal)", "group": "state", "state": "West Bengal", "goals": ["teaching"], "url": "https://www.westbengalssc.com/"}
   ],
   "manual_checks": [

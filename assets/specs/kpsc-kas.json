@@ -1,0 +1,14 @@
+{ "id": "kpsc-kas", "name": "KPSC Gazetted Probationers (KAS) Group A & B", "body": "KPSC", "group": "State PSC", "state": "Karnataka",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://demo.karnataka.gov.in/kpsc2/public/uploads/notification%20GP%202026_1785564344.pdf",
+  "notes": [
+    "Checked against the official KPSC notification for 319 Gazetted Probationers Group A & B posts, 2026-27 (dated 31.07.2026; apply 01.08.2026 to 31.08.2026, extended to 07.09.2026 by corrigendum dated 31.08.2026). The notice is in Kannada. Re-check when the next Gazetted Probationers notification is out.",
+    "Apply only on kpsconline.karnataka.gov.in after a One Time Registration (OTR); the details you enter are reused for all future KPSC notifications.",
+    "Photo and signature: a recent passport-size photo of at most 200 KB and a signature of at most 70 KB, both JPEG/JPG. KPSC gives no pixel size, so there's no preset here — resize with the photo and signature tools and check the KB limits.",
+    "Age on the last date to apply: minimum 21; maximum 40 (General Merit), 43 (Category 2A/2B/3A/3B), 45 (SC/ST/Category-1). For this recruitment only, every category gets a one-time 5 extra years (G.O. dated 29.01.2026), so the check below uses 45, 48 and 50. Disabled candidates and widows: +10; ex-servicemen: years of service + 3.",
+    "Attempts: General Merit 5; Category 1, 2A, 2B, 3A, 3B 7; SC/ST unlimited. Each preliminary exam taken counts as one attempt. Category relaxations are only for Karnataka's reserved categories."
+  ],
+  "age": {"cutoff": "2026-08-31", "bornNotBefore": "1981-09-01", "bornNotAfter": "2005-08-31", "domicile": "Karnataka",
+          "relaxation": {"OBC (NCL)": 3, "SC": 5, "ST": 5}, "pwd": 10,
+          "label": "GP 2026-27: 21 to 45 (GM), 48 (2A–3B), 50 (SC/ST/Cat-1) incl. one-time +5, on 31.08.2026"},
+  "uploads": [] }

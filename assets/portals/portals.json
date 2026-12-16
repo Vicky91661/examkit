@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "trustedHostSuffixes": [".gov.in", ".nic.in", "ibps.in", "sbi.bank.in", "slprbassam.in", "ukssscrecruitment.in", "upprpb.in", "onlinebssc.com", "navydmpr.in"],
+  "trustedHostSuffixes": [".gov.in", ".nic.in", "ibps.in", "sbi.bank.in", "slprbassam.in", "ukssscrecruitment.in", "upprpb.in", "onlinebssc.com", "navydmpr.in", "tnpscexams.in"],
   "portals": [
     {"id": "ssc", "name": "SSC (Staff Selection Commission)", "url": "https://ssc.gov.in/", "exams": ["ssc-cgl", "ssc-cpo-si", "ssc-chsl", "ssc-mts", "ssc-gd"]},
     {"id": "upsc", "name": "UPSC Online", "url": "https://upsconline.nic.in/", "exams": ["upsc-cse"]},
@@ -36,6 +36,8 @@
     {"id": "army", "name": "Join Indian Army (Agniveer)", "url": "https://joinindianarmy.nic.in/", "exams": ["army-agniveer"]},
     {"id": "navy", "name": "Join Indian Navy", "url": "https://www.joinindiannavy.gov.in/", "exams": ["navy-agniveer"]},
     {"id": "bsf", "name": "BSF Recruitment", "url": "https://rectt.bsf.gov.in/", "exams": []},
-    {"id": "itbp", "name": "ITBP Recruitment", "url": "https://recruitment.itbpolice.nic.in/", "exams": []}
+    {"id": "itbp", "name": "ITBP Recruitment", "url": "https://recruitment.itbpolice.nic.in/", "exams": []},
+    {"id": "tnpsc", "name": "TNPSC Apply", "url": "https://apply.tnpscexams.in/", "exams": ["tnpsc-group4"], "state": "Tamil Nadu"},
+    {"id": "kpsc", "name": "KPSC Online", "url": "https://kpsconline.karnataka.gov.in/", "exams": ["kpsc-kas"], "state": "Karnataka"}
   ]
 }
