@@ -41,7 +41,7 @@
     {"id": "hssc", "name": "HSSC (Haryana)", "group": "state", "state": "Haryana", "goals": ["state-jobs", "police"], "url": "https://hssc.gov.in/publicNotice", "include": "/file/[0-9a-f-]+/publicNotice", "examIds": ["hr-police-constable"]},
     {"id": "hpsc", "name": "HPSC (Haryana)", "group": "state", "state": "Haryana", "goals": ["state-psc"], "url": "https://hpsc.gov.in/"},
     {"id": "psssb", "name": "PSSSB (Punjab)", "group": "state", "state": "Punjab", "goals": ["state-jobs"], "url": "https://sssb.punjab.gov.in/"},
-    {"id": "dsssb", "name": "DSSSB (Delhi)", "group": "state", "state": "Delhi", "goals": ["state-jobs", "teaching"], "url": "https://dsssb.delhi.gov.in/"},
+    {"id": "dsssb", "name": "DSSSB (Delhi)", "group": "state", "state": "Delhi", "goals": ["state-jobs", "teaching"], "examIds": ["dsssb"], "url": "https://dsssb.delhi.gov.in/"},
     {"id": "uksssc", "name": "UKSSSC (Uttarakhand)", "group": "state", "state": "Uttarakhand", "goals": ["state-jobs", "police"], "url": "https://sssc.uk.gov.in/", "examIds": ["uk-police-si", "uk-police-constable"]},
     {"id": "gpsc", "name": "GPSC (Gujarat)", "group": "state", "state": "Gujarat", "goals": ["state-psc"], "url": "https://gpsc.gujarat.gov.in/"},
     {"id": "ojas", "name": "OJAS Gujarat", "group": "state", "state": "Gujarat", "goals": ["state-jobs", "police"], "url": "https://ojas.gujarat.gov.in/", "examIds": ["gj-police-lrd", "gj-police-psi"]},

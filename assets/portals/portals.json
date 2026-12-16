@@ -28,6 +28,7 @@
     {"id": "apsc", "name": "APSC", "url": "https://apsc.nic.in/", "exams": ["apsc-cce"], "state": "Assam"},
     {"id": "uksssc", "name": "UKSSSC Recruitment", "url": "https://ukssscrecruitment.in/", "exams": ["uk-police-constable", "uk-police-si"], "state": "Uttarakhand"},
     {"id": "kerala-psc", "name": "Kerala PSC Thulasi", "url": "https://thulasi.psc.kerala.gov.in/", "exams": ["kerala-psc-otr"], "state": "Kerala"},
-    {"id": "mahapolice", "name": "Maharashtra Police", "url": "https://www.mahapolice.gov.in/", "exams": ["mh-police-constable"], "state": "Maharashtra"}
+    {"id": "mahapolice", "name": "Maharashtra Police", "url": "https://www.mahapolice.gov.in/", "exams": ["mh-police-constable"], "state": "Maharashtra"},
+    {"id": "dsssb", "name": "DSSSB OARS (Delhi)", "url": "https://dsssbonline.nic.in/", "exams": ["dsssb"], "state": "Delhi"}
   ]
 }

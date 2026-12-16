@@ -29,7 +29,7 @@ enum Goal {
   defence('defence', GoalGroup.government, []),
   teaching('teaching', GoalGroup.government, ['ctet']),
   judiciary('judiciary', GoalGroup.government, []),
-  stateJobs('state-jobs', GoalGroup.government, []);
+  stateJobs('state-jobs', GoalGroup.government, ['dsssb']);
 
   const Goal(this.id, this.group, this.examIds);
   final String id;

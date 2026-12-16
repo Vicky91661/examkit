@@ -1,0 +1,13 @@
+{ "id": "dsssb", "name": "DSSSB (Delhi) – all posts", "body": "DSSSB", "group": "State Jobs", "state": "Delhi",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/final_advt_06_2026_j_e_electrical_mts_1.pdf",
+  "notes": [
+    "Checked against the official DSSSB Vacancy Notice / Advertisement No. 06/2026 (dated 06/11/2026). Each advertisement covers many post codes; read yours on dsssb.delhi.gov.in.",
+    "Apply on the OARS portal (dsssbonline.nic.in). Register once; later posts are applied for from the same account.",
+    "Age limits differ by post code (for example 18–27 or 18–32): check the table for your post in the advertisement. ExamKit does not run an age check for DSSSB.",
+    "The application asks for a photograph, signature, left thumb impression and right thumb impression. DSSSB does not print their sizes in the advertisement — follow the limits shown on the upload page.",
+    "Photograph: recent colour photo, plain white or off-white background, full face, front view, eyes open. Keep a printed copy: the Board may ask for the same photo later.",
+    "Registration: if you don't give your Aadhaar number, upload a photo ID (PAN, Voter ID, Driving Licence or Passport) as JPG/JPEG, 15–60 KB, at least 300×200 pixels for PAN/DL, 200×300 for Voter ID, 450×350 for Passport.",
+    "Class X roll number: enter digits only (12CSC0204 becomes 120204) and no leading zeros."
+  ],
+  "uploads": [] }
