@@ -27,7 +27,7 @@
     {"id": "bssc", "name": "BSSC (Bihar) – notice board", "group": "state", "state": "Bihar", "goals": ["state-jobs"], "examIds": ["bssc-inter", "bssc-cgl"], "url": "https://bssc.bihar.gov.in/NoticeBoard.htm", "insecureTls": true},
     {"id": "btsc", "name": "BTSC (Bihar)", "group": "state", "state": "Bihar", "goals": ["state-jobs"], "url": "https://btsc.bihar.gov.in/", "include": "\\.pdf|advt|notice", "exclude": "view all"},
     {"id": "bceceb", "name": "BCECEB (Bihar)", "group": "state", "state": "Bihar", "goals": ["state-jobs"], "url": "https://bceceboard.bihar.gov.in/"},
-    {"id": "bpssc", "name": "BPSSC (Bihar Police SI)", "group": "state", "state": "Bihar", "goals": ["police"], "url": "https://bpssc.bihar.gov.in/", "examIds": ["br-police-si"]},
+    {"id": "bpssc", "name": "BPSSC (Bihar Police SI)", "group": "state", "state": "Bihar", "goals": ["police"], "url": "https://bpssc.bihar.gov.in/", "examIds": ["br-police-si"], "insecureTls": true},
     {"id": "csbc", "name": "CSBC (Bihar Constable)", "group": "state", "state": "Bihar", "goals": ["police"], "url": "https://csbc.bihar.gov.in/", "examIds": ["br-police-constable"]},
     {"id": "uppbpb", "name": "UP Police Recruitment Board", "group": "state", "state": "Uttar Pradesh", "goals": ["police"], "url": "https://uppbpb.gov.in/", "examIds": ["up-police-si"]},
     {"id": "upessc", "name": "UPESSC (UP teachers)", "group": "state", "state": "Uttar Pradesh", "goals": ["teaching"], "url": "https://upessc.up.gov.in/"},

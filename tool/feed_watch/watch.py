@@ -202,10 +202,14 @@ def notice_links(source: dict, body: str) -> list[dict]:
     return out
 
 
-def _context(insecure: bool = False) -> ssl.SSLContext:
+def _context(insecure: bool = False, tls12: bool = False) -> ssl.SSLContext:
     # Some state servers still need legacy TLS renegotiation.
     ctx = ssl.create_default_context()
     ctx.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
+    if tls12:
+        # A few state servers (MPPSC, PSSSB) reset the connection when offered
+        # TLS 1.3 but answer a TLS 1.2 handshake.
+        ctx.maximum_version = ssl.TLSVersion.TLSv1_2
     if insecure:
         # Only for sources marked "insecureTls" (incomplete certificate chains
         # or old ciphers on a few state sites). Their links are flagged in the
@@ -227,11 +231,27 @@ def fetch(url: str, source: dict | None = None, timeout: int = 30) -> str:
             headers[k] = str(v)
     headers["Accept-Encoding"] = "gzip, deflate"
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout, context=_context(bool(source.get("insecureTls")))) as r:
+    insecure = bool(source.get("insecureTls"))
+    try:
+        r = urllib.request.urlopen(req, timeout=timeout, context=_context(insecure))
+    except urllib.error.URLError as e:
+        if not _tls13_refused(e):
+            raise
+        r = urllib.request.urlopen(req, timeout=timeout, context=_context(insecure, tls12=True))
+    with r:
         raw = r.read(MAX_BYTES)
         charset = r.headers.get_content_charset() or "utf-8"
         encoding = (r.headers.get("Content-Encoding") or "").lower()
     return decompress(raw, encoding).decode(charset, errors="replace")
+
+
+def _tls13_refused(e: urllib.error.URLError) -> bool:
+    """The server dropped the TLS 1.3 handshake (reset, or a handshake error
+    other than a bad certificate): worth one more try capped at TLS 1.2."""
+    reason = e.reason
+    if isinstance(reason, ConnectionResetError):
+        return True
+    return isinstance(reason, ssl.SSLError) and not isinstance(reason, ssl.SSLCertVerificationError)
 
 
 MAX_BYTES = 5_000_000

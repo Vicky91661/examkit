@@ -216,5 +216,15 @@ class CheckFeed(unittest.TestCase):
         self.assertIsNone(check_feed.version_problem({**changed, "version": 4}, live))
 
 
+class TlsFallback(unittest.TestCase):
+    def test_reset_or_handshake_error_retries_with_tls12(self):
+        import ssl
+        self.assertTrue(watch._tls13_refused(urllib.error.URLError(ConnectionResetError(54, "reset"))))
+        self.assertTrue(watch._tls13_refused(urllib.error.URLError(ssl.SSLError(1, "handshake failure"))))
+        self.assertFalse(watch._tls13_refused(urllib.error.URLError(ssl.SSLCertVerificationError(1, "expired"))))
+        self.assertFalse(watch._tls13_refused(urllib.error.URLError(TimeoutError("timed out"))))
+        self.assertEqual(watch._context(tls12=True).maximum_version, ssl.TLSVersion.TLSv1_2)
+
+
 if __name__ == "__main__":
     unittest.main()
