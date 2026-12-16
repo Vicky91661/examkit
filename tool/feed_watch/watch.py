@@ -61,12 +61,17 @@ ALLOWED_HEADERS = {"origin", "referer", "accept", "accept-language", "x-requeste
 
 
 class _Links(HTMLParser):
-    def __init__(self) -> None:
+    # A link's surrounding text starts afresh at each of these.
+    _BLOCKS = {"td", "th", "li", "p", "div", "tr", "dd", "dt", "h1", "h2", "h3", "h4", "h5", "h6"}
+
+    def __init__(self, text_before: bool = False) -> None:
         super().__init__(convert_charrefs=True)
+        self._text_before = text_before
         self.links: list[tuple[str, str]] = []
         self._href: str | None = None
         self._label = ""
         self._text: list[str] = []
+        self._before: list[str] = []
 
     def handle_starttag(self, tag, attrs):
         if tag == "a":
@@ -74,16 +79,28 @@ class _Links(HTMLParser):
             self._href = a.get("href")
             self._label = a.get("aria-label") or a.get("title") or ""
             self._text = []
+        elif tag in self._BLOCKS:
+            self._before = []
 
     def handle_data(self, data):
         if self._href is not None:
             self._text.append(data)
+        else:
+            self._before.append(data)
 
     def handle_endtag(self, tag):
         if tag == "a" and self._href is not None:
             text = " ".join(" ".join(self._text).split())
             # Icon-only links ("download" images) are named by aria-label/title.
-            self.links.append((self._href, text or " ".join(self._label.split())))
+            text = text or " ".join(self._label.split())
+            # Sources marked "linkText": "before" (Allahabad HC's recruitment
+            # list) put the description in the same table cell, then a bare
+            # "PDF" link: the description names it. Other sites put dates or
+            # file sizes there, so this is only on where it was checked.
+            before = " ".join(" ".join(self._before).split()).strip(" -:|")
+            if self._text_before and (not text or _VAGUE.match(text)) and len(before) > 3:
+                text = before[-200:]
+            self.links.append((self._href, text))
             self._href = None
 
 
@@ -92,9 +109,9 @@ def _clean_url(url: str) -> str:
     return urllib.parse.quote(url, safe=":/?&=%#+,;~@!$'()*")
 
 
-def links_in(html: str, base: str) -> list[tuple[str, str]]:
+def links_in(html: str, base: str, text_before: bool = False) -> list[tuple[str, str]]:
     """(absolute url, link text) for every <a href> in the page."""
-    p = _Links()
+    p = _Links(text_before)
     p.feed(html)
     out = []
     for href, text in p.links:
@@ -183,7 +200,7 @@ def notice_links(source: dict, body: str) -> list[dict]:
         candidates = json_links(source, body)
         default_include = "."
     else:
-        candidates = links_in(body, source["url"])
+        candidates = links_in(body, source["url"], source.get("linkText") == "before")
         # Also ".pdf/<id>?t=…", as some portals (SBI) serve their documents.
         default_include = r"\.pdf($|[?/#])"
     include = re.compile(source.get("include") or default_include, re.I)

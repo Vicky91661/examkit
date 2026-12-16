@@ -15,7 +15,7 @@
     {"id": "csbc", "name": "CSBC (Bihar Constable)", "url": "https://csbc.bihar.gov.in/", "exams": ["br-police-constable"], "state": "Bihar"},
     {"id": "upprpb-otr", "name": "UP Police OTR (upprpb.in)", "url": "https://www.upprpb.in/", "exams": ["up-police-si"], "state": "Uttar Pradesh"},
     {"id": "uppbpb", "name": "UP Police Recruitment Board", "url": "https://uppbpb.gov.in/", "exams": [], "state": "Uttar Pradesh"},
-    {"id": "uppsc", "name": "UPPSC", "url": "https://uppsc.up.nic.in/", "exams": ["uppsc-pcs"], "state": "Uttar Pradesh"},
+    {"id": "uppsc", "name": "UPPSC", "url": "https://uppsc.up.nic.in/", "exams": ["uppsc-pcs", "uppsc-pcs-j"], "state": "Uttar Pradesh"},
     {"id": "mpesb", "name": "MP Employee Selection Board", "url": "https://esb.mp.gov.in/", "exams": ["mp-police-constable", "mp-police-asi"], "state": "Madhya Pradesh"},
     {"id": "mponline", "name": "MP Online", "url": "https://www.mponline.gov.in/portal/", "exams": [], "state": "Madhya Pradesh"},
     {"id": "mppsc", "name": "MPPSC", "url": "https://mppsc.mp.gov.in/", "exams": ["mppsc-sse"], "state": "Madhya Pradesh"},

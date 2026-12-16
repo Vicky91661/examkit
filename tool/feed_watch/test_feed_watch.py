@@ -45,6 +45,15 @@ class NoticeLinks(unittest.TestCase):
                '<a href="/t.pdf">E-Tender for canteen</a>'
         self.assertEqual(watch.notice_links(SRC, page), [{"url": "https://www.board.gov.in/a.pdf", "text": "Advt 7 of 2027"}])
 
+    def test_vague_link_named_by_the_text_before_it_in_the_cell(self):
+        page = ("<table><tr><td>1.</td><td><font>Advertisement for Peon, Bijnor</font>&nbsp;"
+                "<a href='/event/e_1.pdf'><b>PDF</b></a></td><td>15/12/2026</td></tr>"
+                "<tr><td>2.</td><td><a href='/event/e_2.pdf'>PDF</a></td></tr></table>")
+        self.assertEqual([x["text"] for x in watch.notice_links({**SRC, "linkText": "before"}, page)],
+                         ["Advertisement for Peon, Bijnor", "e 2 (PDF)"])
+        # Off by default: other sites put dates or sizes before their links.
+        self.assertEqual([x["text"] for x in watch.notice_links(SRC, page)], ["e 1 (PDF)", "e 2 (PDF)"])
+
     def test_pdf_links_with_a_path_after_the_name(self):
         page = '<a href="/documents/1/ADV_SCO_33.pdf/4f1d?t=17">Advt SCO 33</a><a href="/x.pdfx">Not a pdf</a>'
         self.assertEqual([f["text"] for f in watch.notice_links(SRC, page)], ["Advt SCO 33"])

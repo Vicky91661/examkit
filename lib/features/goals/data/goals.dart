@@ -39,7 +39,7 @@ enum Goal {
   ]),
   defence('defence', GoalGroup.government, ['army-agniveer', 'navy-agniveer']),
   teaching('teaching', GoalGroup.government, ['ctet']),
-  judiciary('judiciary', GoalGroup.government, []),
+  judiciary('judiciary', GoalGroup.government, ['uppsc-pcs-j']),
   stateJobs('state-jobs', GoalGroup.government, ['dsssb', 'bssc-inter', 'bssc-cgl', 'uk-graduate-level']);
 
   const Goal(this.id, this.group, this.examIds);

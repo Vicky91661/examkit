@@ -1,6 +1,6 @@
 {
-  "version": 13,
-  "updated": "2026-12-14",
+  "version": 14,
+  "updated": "2026-12-16",
   "notices": [
     {
       "id": "up-police-constable-2026-application",
@@ -256,6 +256,7 @@
     },
     {
       "id": "uppsc-pcs-j-2026-a6",
+      "examId": "uppsc-pcs-j",
       "exam": "UP Judicial Service Civil Judge (Junior Division) 2026",
       "year": 2026,
       "kind": "notification",
@@ -267,9 +268,14 @@
         "correctionTill": "2026-12-28"
       },
       "sourceUrl": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx",
-      "note": "Application and fee: 20-11-2026 to 21-12-2026. Fee reconciliation and changes to the form till 28-12-2026. Apply with your UPPSC OTR number.",
+      "note": "Application and fee: 20-11-2026 to 21-12-2026. Fee reconciliation and changes to the form till 28-12-2026. Apply with your UPPSC OTR number. New in 2026: you must be an enrolled advocate with at least one year of practice, not only an LL.B.",
       "job": {
         "org": "Uttar Pradesh Public Service Commission",
+        "posts": 365,
+        "advtNo": "A-6/E-1/2026",
+        "type": "permanent",
+        "pay": "Level-10 (Rs 77,840–1,36,520)",
+        "fee": "General / EWS / OBC: Rs 125. SC / ST / ex-servicemen: Rs 65. PwD: Rs 25.",
         "applyFrom": "2026-11-20",
         "applyUrl": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx",
         "state": "Uttar Pradesh",

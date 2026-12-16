@@ -97,6 +97,7 @@ For each link in the issue:
 | `include` / `exclude` | Regular expressions on the link or its text. Default: PDF links (`links`) or every item (`json`). Tenders, RTI and annual reports are always skipped. |
 | `json` | For `json`: `{"items": "data", "title": "{headline}", "link": "https://…/{attachments.0.path}"}`. `items` is the path to the list; `{field.path}` takes a value from each item (backslashes become slashes). Items without the link's fields are skipped. |
 | `headers` | Extra request headers, for data addresses that only answer their own site: only `Origin`, `Referer`, `Accept`, `Accept-Language`, `X-Requested-With`. |
+| `linkText` | `"before"`: when a link's own text is vague ("PDF", "Click here"), name it by the text before it in the same table cell or list item (Allahabad HC's recruitment list). Off by default: on most sites that text is a date or a file size. Not on the admin form; kept when the source is edited there. |
 | `insecureTls` | Read an official site whose certificate chain is broken. Its links are marked in the issue; still check that each opens on the official site. |
 | `active` | `false` pauses the page. |
 | `group`, `state`, `goals`, `examIds` | For people: central or state, which state, and the goals and exam presets to pre-fill when adding a notice from this page. |

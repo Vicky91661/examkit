@@ -1,0 +1,33 @@
+{
+  "id": "uppsc-pcs-j",
+  "name": "UP Judicial Service Civil Judge (Junior Division) — PCS-J",
+  "body": "UPPSC",
+  "group": "Judiciary",
+  "state": "Uttar Pradesh",
+  "specVersion": 1,
+  "lastVerified": "2026-12-16",
+  "verified": true,
+  "sourceUrl": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx",
+  "notes": [
+    "Checked against the official UPPSC Advt. No. A-6/E-1/2026 dated 20/11/2026 (365 posts, Pay Level-10) — open it from the Notifications page with View Advertisement. Apply 20/11/2026 to 21/12/2026; corrections and fee reconciliation till 28/12/2026.",
+    "One Time Registration (otr.pariksha.nic.in) is compulsory, at least 72 hours before applying; the photo and signature go into the OTR. The advertisement gives no file sizes, so ExamKit does not generate them for this exam.",
+    "Eligibility changed in 2026: besides an LL.B., you must be enrolled as an advocate under the Advocates Act, 1961 and have at least one year of legal practice on the date of the advertisement (Supreme Court judgment of 21.08.2026). Practice from passing the LL.B. up to 21.08.2026 is counted without a certificate of practice.",
+    "Age 22–35 on 01.07.2027 (born 02.07.1992 to 01.07.2005). SC, ST and OBC of U.P. and skilled players of U.P.: +5 years. Persons with disabilities: +15 years (born on or after 02.07.1977). Ex-army officers of U.P.: +3 years plus service.",
+    "Candidates who were eligible by age in 2023, 2024 or 2025 stay eligible (born on or after 02.07.1989). At most four attempts. Government employees may apply but get no age relaxation.",
+    "Fee (preliminary): General, EWS and OBC Rs 125; SC, ST and ex-servicemen Rs 65; persons with disabilities Rs 25 (all including the Rs 25 online processing fee)."
+  ],
+  "age": {
+    "cutoff": "2027-07-01",
+    "bornNotBefore": "1992-07-02",
+    "bornNotAfter": "2005-07-01",
+    "domicile": "Uttar Pradesh",
+    "relaxation": {
+      "OBC (NCL)": 5,
+      "SC": 5,
+      "ST": 5
+    },
+    "pwd": 15,
+    "label": "PCS-J 2026: 22–35 on 01.07.2027"
+  },
+  "uploads": []
+}
