@@ -49,5 +49,11 @@ jobs:
           git add tool/feed_watch/seen.json tool/feed_watch/health.json
           if ! git diff --cached --quiet; then
             git commit -m "feed-watch: record notices seen $(date -u +%F)"
-            git push
+            # main can move during the check (the admin page, other pushes):
+            # only this job writes seen.json and health.json, so rebase and retry.
+            for i in 1 2 3; do
+              git pull --rebase -q origin main && git push && exit 0
+              sleep 10
+            done
+            exit 1
           fi
