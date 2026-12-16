@@ -57,7 +57,7 @@ class _JobsScreenState extends ConsumerState<JobsScreen> {
     final l = context.l10n;
     final feed = ref.watch(feedProvider).value;
     final profile = ref.watch(profileProvider).value ?? const <String, String>{};
-    final home = (profile['domicileState'] ?? profile['state'] ?? '').trim().toLowerCase();
+    final home = homeStateOf(profile).toLowerCase();
     final now = DateTime.now();
     final notices = feed?.notices ?? const <Notice>[];
     final goals = ref.watch(goalsProvider).value ?? const <Goal>{};

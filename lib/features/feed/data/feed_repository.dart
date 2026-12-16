@@ -9,7 +9,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/storage/app_files.dart';
 import '../../../core/storage/data_changes.dart';
+import '../../exams/data/exam_repository.dart';
 import '../../goals/data/goals.dart';
+import '../../profile/data/profile_repository.dart';
 import '../../tracker/data/application.dart';
 import '../../tracker/data/tracker_repository.dart';
 import 'notice.dart';
@@ -153,10 +155,20 @@ Set<String> effectiveFollowing(Set<String> explicit, List<Application> apps) => 
         if (!a.finished && a.examId != null) a.examId!,
     };
 
-final followingProvider = Provider<Set<String>>((ref) => effectiveFollowing(
-      {...?ref.watch(followProvider).value, ...goalExamIds(ref.watch(goalsProvider).value ?? const {})},
-      ref.watch(trackerProvider).value ?? const [],
-    ));
+final followingProvider = Provider<Set<String>>((ref) {
+  final goals = goalExamIds(
+    ref.watch(goalsProvider).value ?? const {},
+    examStates: {
+      for (final e in ref.watch(examListProvider).value ?? const [])
+        if (e.state != null) e.id: e.state!,
+    },
+    homeState: homeStateOf(ref.watch(profileProvider).value ?? const {}),
+  );
+  return effectiveFollowing(
+    {...?ref.watch(followProvider).value, ...goals},
+    ref.watch(trackerProvider).value ?? const [],
+  );
+});
 
 /// New notices for followed exams (unseen, published in the last 30 days).
 final newNoticesProvider = Provider<List<Notice>>((ref) {

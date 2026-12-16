@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:examkit/features/account/data/account_service.dart';
@@ -48,6 +49,41 @@ void main() {
 
     test('goals follow their catalog exams', () {
       expect(goalExamIds({Goal.jee, Goal.banking}), {'nta-jee-main', 'ibps-po', 'ibps-clerk', 'sbi-po', 'sbi-clerk'});
+    });
+
+    group('state exams follow the student\'s own state', () {
+      const states = {'bpsc-cce': 'Bihar', 'rpsc-ras': 'Rajasthan', 'br-police-si': 'Bihar', 'up-police-si': 'Uttar Pradesh'};
+
+      test('only the home state\'s exams, plus every all-India one', () {
+        final ids = goalExamIds({Goal.statePsc, Goal.police}, examStates: states, homeState: 'bihar ');
+        expect(ids, containsAll(['bpsc-cce', 'br-police-si', 'ssc-gd', 'ssc-cpo-si']));
+        expect(ids, isNot(contains('rpsc-ras')));
+        expect(ids, isNot(contains('up-police-si')));
+      });
+
+      test('no state in the profile follows every exam', () {
+        expect(goalExamIds({Goal.police}, examStates: states), containsAll(['br-police-si', 'up-police-si', 'ssc-gd']));
+      });
+
+      test('an exam whose state is not known yet is followed', () {
+        expect(goalExamIds({Goal.statePsc}, homeState: 'Bihar'), containsAll(['bpsc-cce', 'rpsc-ras']));
+      });
+
+      test('home state: domicile first, then address state', () {
+        expect(homeStateOf({'domicileState': 'Bihar', 'state': 'Delhi'}), 'Bihar');
+        expect(homeStateOf({'state': ' Delhi '}), 'Delhi');
+        expect(homeStateOf(const {}), '');
+      });
+    });
+
+    test('every goal exam is in the catalog', () {
+      final catalog = {
+        for (final f in (jsonDecode(File('assets/specs/index.json').readAsStringSync())['exams'] as List))
+          (jsonDecode(File('assets/specs/$f').readAsStringSync()) as Map)['id'],
+      };
+      for (final g in Goal.values) {
+        expect(catalog, containsAll(g.examIds), reason: g.id);
+      }
     });
 
     test('not asked yet is null; saved goals load back', () async {

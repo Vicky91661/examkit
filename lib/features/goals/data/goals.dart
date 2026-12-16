@@ -28,7 +28,15 @@ enum Goal {
   ssc('ssc', GoalGroup.government, ['ssc-cgl', 'ssc-cpo-si', 'ssc-chsl', 'ssc-mts', 'ssc-gd']),
   railways('railways', GoalGroup.government, ['rrb-ntpc', 'rrb-ntpc-ug']),
   banking('banking', GoalGroup.government, ['ibps-po', 'ibps-clerk', 'sbi-po', 'sbi-clerk']),
-  police('police', GoalGroup.government, ['ssc-gd']),
+  // State police exams are followed only for the student's own state (see goalExamIds).
+  police('police', GoalGroup.government, [
+    'ssc-gd', 'ssc-cpo-si',
+    'br-police-si', 'br-police-constable', 'up-police-si',
+    'mp-police-constable', 'mp-police-asi', 'tn-police-si', 'tn-police-constable',
+    'hr-police-constable', 'gj-police-lrd', 'gj-police-psi',
+    'wb-police-constable', 'wb-police-si', 'as-police-constable', 'as-police-si',
+    'uk-police-si', 'uk-police-constable', 'mh-police-constable',
+  ]),
   defence('defence', GoalGroup.government, ['army-agniveer', 'navy-agniveer']),
   teaching('teaching', GoalGroup.government, ['ctet']),
   judiciary('judiciary', GoalGroup.government, []),
@@ -56,8 +64,21 @@ Set<Goal> goalsOf(Notice n) => {
 List<Notice> forGoals(List<Notice> jobs, Set<Goal> goals) =>
     goals.isEmpty ? jobs : [for (final n in jobs) if (goalsOf(n).any(goals.contains)) n];
 
-/// Catalog exams followed because of [goals].
-Set<String> goalExamIds(Set<Goal> goals) => {for (final g in goals) ...g.examIds};
+/// Catalog exams followed because of [goals]. An exam of one state (its
+/// `state` in [examStates]) is followed only when it is the student's
+/// [homeState]; with no home state set, every one is, so nothing is missed.
+Set<String> goalExamIds(Set<Goal> goals, {Map<String, String> examStates = const {}, String homeState = ''}) {
+  final home = homeState.trim().toLowerCase();
+  return {
+    for (final g in goals)
+      for (final id in g.examIds)
+        if (home.isEmpty || (examStates[id]?.trim().toLowerCase() ?? home) == home) id,
+  };
+}
+
+/// The student's own state from the Master Profile: domicile state, else
+/// the state of their address; '' when neither is filled in.
+String homeStateOf(Map<String, String> profile) => (profile['domicileState'] ?? profile['state'] ?? '').trim();
 
 const _goalsKey = 'goals';
 
