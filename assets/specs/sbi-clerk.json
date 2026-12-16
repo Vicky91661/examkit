@@ -1,0 +1,19 @@
+{ "id": "sbi-clerk", "name": "SBI Clerk (Junior Associate)", "body": "SBI", "group": "Banking",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://sbi.bank.in/webfiles/uploads/files_2627/08/JA_2026_Detailed_Advt_Eng.pdf",
+  "notes": [
+    "Checked against the official SBI Junior Associates (Customer Support & Sales) advertisement CRPD/CR/2026-27/17 (registration 11.08.2026 to 31.08.2026). Re-check when the next advertisement is out.",
+    "A live photograph is also captured through webcam or mobile phone during registration.",
+    "Signature and declaration must not be in CAPITAL LETTERS.",
+    "Declaration (English): \"I, ____ (Name of the candidate), Date of Birth ____ hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required. The signature, photograph and left thumb impression is of mine.\"",
+    "No left thumb? The right-hand thumb impression may be used.",
+    "You apply for one State/UT only and must know its local language (tested unless your 10th/12th marksheet shows you studied it).",
+    "Age 20–28 on 01.04.2026. OBC +3, SC/ST +5, PwBD +10 (OBC +13, SC/ST +15), ex-servicemen, widows/divorced women and SBI trained apprentices per the advertisement."
+  ],
+  "age": {"cutoff": "2026-04-01", "bornNotBefore": "1998-04-02", "bornNotAfter": "2006-04-01", "label": "JA 2026-27: 20–28 years on 01.04.2026"},
+  "uploads": [
+    { "slot": "photo", "label": "Photograph", "from": "photo", "process": "photo", "px": {"w": 200, "h": 230}, "kb": {"min": 20, "max": 50} },
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "px": {"w": 140, "h": 60}, "kb": {"min": 10, "max": 20} },
+    { "slot": "left_thumb", "label": "Left thumb impression", "from": "leftThumb", "process": "ink", "px": {"w": 240, "h": 240}, "kb": {"min": 20, "max": 50} },
+    { "slot": "declaration", "label": "Handwritten declaration", "from": "declaration", "process": "ink", "px": {"w": 800, "h": 400}, "kb": {"min": 50, "max": 100} }
+  ] }

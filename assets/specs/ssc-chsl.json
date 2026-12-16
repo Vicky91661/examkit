@@ -1,0 +1,14 @@
+{ "id": "ssc-chsl", "name": "SSC CHSL (10+2)", "body": "SSC", "group": "SSC & Railways",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsle_2026.pdf",
+  "notes": [
+    "Checked against the official SSC Combined Higher Secondary (10+2) Level Examination 2026 notice (published 07.09.2026). Re-check when the CHSL 2027 notice is out.",
+    "SSC does not take an uploaded photo: the form captures it live. Good light, plain background, camera at eye level, face fully inside the frame; no cap, mask or glasses. Do not point the camera at an old photo — such applications are rejected.",
+    "Signature: JPEG/JPG, 10–20 KB, about 6.0 cm × 2.0 cm. Blurred or tiny signatures are rejected.",
+    "Aadhaar-based authentication is offered. Without it, One-Time Registration asks for proof of name, date of birth, address and gender, and a photograph.",
+    "Age 18–27 on 01-08-2026. SC/ST +5, OBC +3, PwBD +10 (OBC +13, SC/ST +15), ex-servicemen and others per the notice."
+  ],
+  "age": {"cutoff": "2026-08-01", "bornNotBefore": "1999-08-02", "bornNotAfter": "2008-08-01", "label": "CHSL 2026: 18–27 years on 01-08-2026"},
+  "uploads": [
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "cm": {"w": 6.0, "h": 2.0}, "dpi": 100, "kb": {"min": 10, "max": 20} }
+  ] }

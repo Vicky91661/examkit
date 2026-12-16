@@ -1,0 +1,19 @@
+{ "id": "ibps-clerk", "name": "IBPS Clerk (CSA)", "body": "IBPS", "group": "Banking",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf",
+  "notes": [
+    "Checked against the official IBPS CRP CSA-XVI notification (dated 01.08.2026) and its corrigendum of 29.09.2026. Re-check when the CRP CSA-XVII notification is out.",
+    "A live photograph is also captured with your webcam/phone camera during the application.",
+    "Signature must not be in capital letters; sign in black ink.",
+    "Declaration (English, not capitals): \"I, ____ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.\"",
+    "Also upload your 10th certificate (and Clause K(ix) certificate if applicable) as a PDF, A4, up to 500 KB — use Tools › Compress PDF.",
+    "Age 20–28 on 01.08.2026. SC/ST +5, OBC (NCL) +3, PwBD +10, ex-servicemen and widows/divorced women per the notification."
+  ],
+  "age": {"cutoff": "2026-08-01", "bornNotBefore": "1998-08-02", "bornNotAfter": "2006-08-01",
+          "label": "CRP CSA-XVI: 20–28 years as on 01.08.2026"},
+  "uploads": [
+    { "slot": "photo", "label": "Photograph", "from": "photo", "process": "photo", "px": {"w": 200, "h": 230}, "kb": {"min": 20, "max": 50} },
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "px": {"w": 140, "h": 60}, "kb": {"min": 10, "max": 20} },
+    { "slot": "left_thumb", "label": "Left thumb impression", "from": "leftThumb", "process": "ink", "px": {"w": 240, "h": 240}, "kb": {"min": 20, "max": 50} },
+    { "slot": "declaration", "label": "Handwritten declaration", "from": "declaration", "process": "ink", "px": {"w": 800, "h": 400}, "kb": {"min": 50, "max": 100} }
+  ] }

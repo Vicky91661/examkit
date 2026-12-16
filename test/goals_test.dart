@@ -47,7 +47,7 @@ void main() {
     });
 
     test('goals follow their catalog exams', () {
-      expect(goalExamIds({Goal.jee, Goal.banking}), {'nta-jee-main', 'ibps-po', 'sbi-po'});
+      expect(goalExamIds({Goal.jee, Goal.banking}), {'nta-jee-main', 'ibps-po', 'ibps-clerk', 'sbi-po', 'sbi-clerk'});
     });
 
     test('not asked yet is null; saved goals load back', () async {

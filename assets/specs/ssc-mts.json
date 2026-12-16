@@ -1,0 +1,14 @@
+{ "id": "ssc-mts", "name": "SSC MTS & Havaldar", "body": "SSC", "group": "SSC & Railways",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_mts_2025.pdf",
+  "notes": [
+    "Checked against the official SSC Multi-Tasking (Non-Technical) Staff and Havaldar (CBIC & CBN) Examination 2025 notice (published 26-06-2025), the latest one out. Re-check when the MTS 2026 notice is out: dates and the age cut-off will move.",
+    "No photo upload: the form captures a live photo. Good light, plain background, camera at eye level, face fully inside the frame; no cap, mask, glasses or earphones. Do not point the camera at an old photo — such applications are rejected.",
+    "Signature: JPEG/JPG, 10–20 KB, about 6.0 cm × 2.0 cm. Blurred or tiny signatures are rejected.",
+    "Age on 01-08-2025: 18–25 for MTS; 18–27 for Havaldar and a few MTS posts. The check below uses the wider window (18–27); confirm the limit for your post in the notice. SC/ST +5, OBC +3, PwBD +10 (OBC +13, SC/ST +15).",
+    "Havaldar also has a physical test (walking, height and chest)."
+  ],
+  "age": {"cutoff": "2025-08-01", "bornNotBefore": "1998-08-02", "bornNotAfter": "2007-08-01", "label": "MTS 2025: 18–27 years on 01-08-2025 (widest; MTS posts mostly 18–25)"},
+  "uploads": [
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "cm": {"w": 6.0, "h": 2.0}, "dpi": 100, "kb": {"min": 10, "max": 20} }
+  ] }

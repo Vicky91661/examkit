@@ -1,0 +1,15 @@
+{ "id": "ssc-gd", "name": "SSC GD Constable (CAPFs, SSF, Assam Rifles)", "body": "SSC", "group": "SSC & Railways",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf",
+  "notes": [
+    "Checked against the official SSC notice for Constable (GD) in CAPFs and SSF, and Rifleman (GD) in Assam Rifles Examination 2026 (published 01.12.2025). Re-check when the GD 2027 notice is out.",
+    "No photo upload: the form captures a live photo. Good light, plain background, camera at eye level, face fully inside the frame; no cap, mask or glasses. Do not point the camera at an old photo — such forms are rejected.",
+    "Signature: JPEG, 10–20 KB, about 6.0 cm × 2.0 cm. Blurred or tiny signatures are rejected.",
+    "Age 18–23 on 01-01-2026. SC/ST +5, OBC +3, ex-servicemen and 1984 riot victims' dependants per the notice. There is no relaxation for disability.",
+    "Vacancies are allotted by State/UT: keep your domicile certificate ready for document verification."
+  ],
+  "age": {"cutoff": "2026-01-01", "bornNotBefore": "2003-01-02", "bornNotAfter": "2008-01-01", "pwd": 0,
+          "label": "GD 2026: 18–23 years on 01-01-2026"},
+  "uploads": [
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "cm": {"w": 6.0, "h": 2.0}, "dpi": 100, "kb": {"min": 10, "max": 20} }
+  ] }

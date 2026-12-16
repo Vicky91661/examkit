@@ -1,0 +1,15 @@
+{ "id": "rrb-ntpc-ug", "name": "RRB NTPC (Undergraduate, 12th pass)", "body": "RRB", "group": "SSC & Railways",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://www.rrbapply.gov.in/assets/forms/CEN_07_2026_NTPC_UG.pdf",
+  "notes": [
+    "Checked against the official RRB CEN No. 07/2026, Non-Technical Popular Categories (Under Graduate) (applications 15.10.2026 to 13.11.2026). Re-check when the next NTPC CEN is out.",
+    "No photo upload: the form captures a live photo. Plain white background, dark plain clothes covering shoulders and chest, camera at eye level, head filling at least half the photo, eyes open; no cap, mask or glasses. Never photograph an old printed or digital photo.",
+    "Signature: black ink on white paper, in running handwriting — not block or capital letters. JPG/JPEG, 30–49 KB, at least 140 × 60 pixels, scanned at 100 DPI or more; it sits centred in a 35 mm × 20 mm box.",
+    "SC/ST candidates asking for a free train pass also upload their SC/ST certificate as a PDF.",
+    "Age 18–30 on 01.01.2027 (born 02.01.1997 to 01.01.2009). OBC-NCL +3, SC/ST +5; PwBD and ex-servicemen per the CEN. Only the largest single relaxation applies."
+  ],
+  "age": {"cutoff": "2027-01-01", "bornNotBefore": "1997-01-02", "bornNotAfter": "2009-01-01",
+          "label": "NTPC UG CEN 07/2026: 18–30 years on 01.01.2027"},
+  "uploads": [
+    { "slot": "signature", "label": "Signature", "from": "signature", "process": "ink", "cm": {"w": 3.5, "h": 2.0}, "dpi": 200, "kb": {"min": 30, "max": 49} }
+  ] }
