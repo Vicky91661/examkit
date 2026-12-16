@@ -1,0 +1,12 @@
+{ "id": "otet", "name": "OTET (Odisha TET)", "body": "BSE Odisha", "group": "Teaching", "state": "Odisha",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://bseodisha.ac.in/testotett2026/paper1/Step%20by%20Step%20Instruction.pdf",
+  "notes": [
+    "Checked against the Board of Secondary Education, Odisha's step-by-step instructions and eligibility sheet for OTET 2027. Registration 14.12.2026 to 28.12.2026 (midnight); the fee must be paid online by 11:45 pm on 28.12.2026. Re-check for the next OTET.",
+    "Paper I is for classes 1–5 and Paper II for classes 6–8. Log in through the link for Paper I only, Paper II only, or both papers. Those taking both sit them at one centre; the centre is chosen by the Board, not by your district.",
+    "Eligibility (Paper I, Category A): Higher Secondary with at least 50% and the 2-year D.El.Ed./CT, or one of the other combinations in the eligibility sheet. Final-year trainees can apply. There is no age limit.",
+    "Fee: SC/ST ₹600 for one paper, ₹900 for both; everyone else ₹900 for one paper, ₹1,400 for both. Fees are not refunded.",
+    "Register with your own mobile number and e-mail; each can be used only once. Nothing can be changed after Final Submit.",
+    "Photo and certificates are uploaded as JPG/JPEG/PNG 'within the specified size', but the instructions don't give the size, so ExamKit does not make these images for this exam — follow the limits on the upload page."
+  ],
+  "uploads": [] }

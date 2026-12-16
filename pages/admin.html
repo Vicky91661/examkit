@@ -1005,8 +1005,10 @@ function sourceProblems(src, all) {
   }
   if (src.kind === 'json') {
     const j = src.json;
-    if (!j || typeof j !== 'object' || typeof j.link !== 'string' || !/^https:\/\//.test(j.link))
-      out.push(`${id}: JSON reading needs at least "link": "https://…{field}"`);
+    const linkOk = j && typeof j === 'object' && typeof j.link === 'string' && /^https:\/\//.test(j.link);
+    const htmlOk = j && typeof j === 'object' && typeof j.html === 'string' && j.html !== '';
+    if (!linkOk && !htmlOk)
+      out.push(`${id}: JSON reading needs at least "link": "https://…{field}" (or "html": "<field holding a link>")`);
   } else if (src.json) out.push(`${id}: JSON reading is only for data addresses`);
   if (src.headers !== undefined) {
     if (typeof src.headers !== 'object' || Array.isArray(src.headers)) out.push(`${id}: headers must be an object`);

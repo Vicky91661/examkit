@@ -12,6 +12,8 @@ A source is read one of two ways:
     RRB). "json" says where the list is and how to build each item's title
     and link, e.g. {"items": "data", "title": "{headline}",
     "link": "https://ssc.gov.in/api/attachment/{attachments.0.path}"}.
+    When each item holds a ready-made <a href> instead, {"items": "",
+    "html": "title"} reads the links out of that field (UPESSC).
 
 Usage:
   python3 tool/feed_watch/watch.py [--sources FILE] [--state FILE]
@@ -156,11 +158,21 @@ def _fill(template: str, item) -> str | None:
 def json_links(source: dict, body: str) -> list[tuple[str, str]]:
     """(url, title) for each item of a JSON source."""
     spec = source["json"]
-    items = _path(json.loads(body), spec.get("items", ""))
+    data = json.loads(body)
+    if isinstance(data, str):
+        # Some ASP.NET pages (UPESSC) send their JSON again inside a string.
+        data = json.loads(data)
+    items = _path(data, spec.get("items", ""))
     if not isinstance(items, list):
         raise ValueError(f"no list at '{spec.get('items', '')}' in the response")
     out = []
     for item in items:
+        if spec.get("html"):
+            # The field holds a ready-made <a href> (UPESSC's advert list).
+            frag = _path(item, spec["html"])
+            if isinstance(frag, str):
+                out.extend(links_in(frag, source["url"]))
+            continue
         link = _fill(spec["link"], item)
         if not link:
             continue

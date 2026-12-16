@@ -1,0 +1,13 @@
+{ "id": "htet", "name": "HTET (Haryana TET)", "body": "BSEH", "group": "Teaching", "state": "Haryana",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://bseh.org.in/uploads/files/733d8143f215c7a47ab33a5e8971b39a.pdf",
+  "notes": [
+    "Checked against the Board of School Education Haryana's press note of 18.11.2026 and the HTET-2026 Information Bulletin (on htet2026.org, the application site linked from bseh.org.in). Applications ran 18.11.2026 to 27.11.2026, corrections 28–29.11.2026. Exam: Level 3 (PGT) on 26.12.2026, Levels 1 (PRT) and 2 (TGT) on 27.12.2026. Re-check when the next HTET is announced.",
+    "Three levels: Level 1 for classes 1–5, Level 2 for classes 6–8, Level 3 for PGT. There is no age limit.",
+    "Enter your name, parents' names and date of birth exactly as on your Class 10 certificate.",
+    "Photo: latest coloured photo with a white background, face at least 60% of the frame, JPG only, 3.5 cm × 4.5 cm, 20–50 KB. It is matched against you at the exam centre.",
+    "Signature: JPG, 10–20 KB. Thumb impression: JPG, 10–30 KB. The bulletin does not give their dimensions, so ExamKit makes only the photo for this exam."
+  ],
+  "uploads": [
+    { "slot": "photo", "label": "Photograph (white background)", "from": "photo", "process": "photo", "cm": {"w": 3.5, "h": 4.5}, "dpi": 200, "kb": {"min": 20, "max": 50} }
+  ] }

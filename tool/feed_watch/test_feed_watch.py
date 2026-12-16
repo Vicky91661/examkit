@@ -115,6 +115,18 @@ class JsonSources(unittest.TestCase):
         src = {**self.SSC, "json": {**self.SSC["json"], "link": "https://mirror.example.com/{headline}"}}
         self.assertEqual(watch.notice_links(src, self.BODY), [])
 
+    def test_html_field_in_double_encoded_json(self):
+        # UPESSC: a JSON string holding JSON, each title a ready-made link.
+        src = {"id": "upessc", "name": "UPESSC", "kind": "json", "url": "https://upessc.up.gov.in/Home/Get_Advertisments",
+               "json": {"items": "", "html": "title"}}
+        items = [{"title": '<a href="/Advertisment/a1.pdf" target="_blank">\r\n <b>10/2026 UP-TET form</b></a>',
+                  "url": '<a href="https://apply.example.org/">Click Here</a>'},
+                 {"title": '<a href="https://mirror.example.com/x.pdf">Copy</a>'},
+                 {"title": None}]
+        body = json.dumps(json.dumps(items))
+        self.assertEqual(watch.notice_links(src, body),
+                         [{"url": "https://upessc.up.gov.in/Advertisment/a1.pdf", "text": "10/2026 UP-TET form"}])
+
 
 class Run(unittest.TestCase):
     def test_first_run_is_a_baseline_then_only_new_links(self):

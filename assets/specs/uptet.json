@@ -1,0 +1,12 @@
+{ "id": "uptet", "name": "UPTET (Uttar Pradesh TET)", "body": "UPESSC", "group": "Teaching", "state": "Uttar Pradesh",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://upessc.up.gov.in/Advertisment/52a659bd-63ae-4890-a78e-4f1378a21f3a.pdf",
+  "notes": [
+    "Checked against the official UPESSC Advertisement No. 10/2026 (UP-TET 2026), dated 24.11.2026. Online registration (OTR) and application from 24.11.2026; last date for the fee 23.12.2026; corrections until 27.12.2026; exam on 26 and 27 February 2027. The advertisement is in Hindi. Re-check when the next advertisement is out.",
+    "Two levels: Primary (classes 1–5) and Upper Primary (classes 6–8). You can apply for one or both. There is no age limit.",
+    "Qualification for Primary: a graduate degree plus a two-year D.El.Ed./B.T.C. (or one of the other teacher-training courses listed), passed or in progress. Upper Primary has its own list in the advertisement.",
+    "Fee per level: General, OBC and EWS ₹1,000; SC/ST ₹500; disabled candidates ₹300. Pay by card or net banking.",
+    "Apply through UPESSC's One Time Registration (OTR). The date of birth on your High School certificate is the only one accepted. Fill the form in English.",
+    "Photo (passport size) and signature must be JPG/JPEG, and certificates PDFs. The advertisement does not give pixel or KB limits, so ExamKit does not make these images for this exam — follow the limits on the OTR upload page."
+  ],
+  "uploads": [] }
