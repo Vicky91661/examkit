@@ -166,7 +166,8 @@ class AppLocalizationsMr extends AppLocalizations {
   String get couldNotLoadExams => 'परीक्षा लोड झाल्या नाहीत.';
 
   @override
-  String get searchExams => 'परीक्षा किंवा संस्था शोधा (उदा. IBPS, NTA)';
+  String get searchExams =>
+      'परीक्षा, संस्था किंवा राज्य शोधा (उदा. SSC CGL, बिहार)';
 
   @override
   String get noExamFound =>
@@ -3225,4 +3226,77 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get fillUndoKeptDropdowns =>
       'पूर्ववत केले. ड्रॉप-डाउनमधील निवडी तशाच आहेत: गरज असल्यास स्वतः बदला.';
+
+  @override
+  String get examsFilterState => 'राज्य';
+
+  @override
+  String get examsFilterCategory => 'प्रकार';
+
+  @override
+  String get examsAllCategories => 'सर्व प्रकार';
+
+  @override
+  String get examsFilterMyGoals => 'माझी उद्दिष्टे';
+
+  @override
+  String get examsFilterAgeFits => 'माझ्या वयात बसणाऱ्या';
+
+  @override
+  String get examsFilterSizes => 'फोटो व सही साइज';
+
+  @override
+  String get examsStateHint =>
+      'त्या राज्याच्या परीक्षा आणि अखिल भारतीय परीक्षा दिसतील.';
+
+  @override
+  String examsShowing(int shown, int total) {
+    return '$total पैकी $shown परीक्षा';
+  }
+
+  @override
+  String get examsClearFilters => 'फिल्टर काढा';
+
+  @override
+  String get examsHowTo => 'कसे शोधावे';
+
+  @override
+  String get examsTipTitle => '3 टप्प्यांत तुमची परीक्षा शोधा';
+
+  @override
+  String get examsTipStep1 =>
+      'शोध बॉक्समध्ये परीक्षेचे किंवा संस्थेचे नाव लिहा, उदा. SSC CGL, BPSC किंवा teacher.';
+
+  @override
+  String get examsTipStep2 =>
+      'तुमचे राज्य आणि प्रकार निवडा, किंवा फक्त तुम्ही तयारी करत असलेल्या परीक्षा पाहण्यासाठी माझी उद्दिष्टे दाबा.';
+
+  @override
+  String get examsTipStep3 =>
+      'ज्या परीक्षांसाठी तुमचे वय कमी किंवा जास्त आहे त्या लपवण्यासाठी माझ्या वयात बसणाऱ्या दाबा. यासाठी प्रोफाइलमधील जन्मतारीख वापरली जाते.';
+
+  @override
+  String get examsTipOpen =>
+      'मग परीक्षा उघडून तिच्या तारखा, वयोमर्यादा आणि फोटो व सहीचे साइज पाहा.';
+
+  @override
+  String get examsNoMatch =>
+      'तुमच्या शोधाशी व फिल्टरशी जुळणारी परीक्षा नाही. छोटा शब्द लिहा किंवा फिल्टर काढा.';
+
+  @override
+  String get examsNeedDob =>
+      'माझ्या वयात बसणाऱ्या वापरण्यासाठी प्रोफाइलमध्ये तुमची जन्मतारीख भरा.';
+
+  @override
+  String get examsNeedGoals =>
+      'माझी उद्दिष्टे वापरण्यासाठी तुम्ही कशाची तयारी करत आहात ते निवडा.';
+
+  @override
+  String get examsAgeFits => 'वय बसते';
+
+  @override
+  String get examsAgeOver => 'वय जास्त';
+
+  @override
+  String get examsAgeUnder => 'वय कमी';
 }

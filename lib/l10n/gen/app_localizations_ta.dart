@@ -166,7 +166,8 @@ class AppLocalizationsTa extends AppLocalizations {
   String get couldNotLoadExams => 'தேர்வுகளை ஏற்ற முடியவில்லை.';
 
   @override
-  String get searchExams => 'தேர்வு அல்லது அமைப்பைத் தேடு (எ.கா. IBPS, NTA)';
+  String get searchExams =>
+      'தேர்வு, அமைப்பு அல்லது மாநிலத்தைத் தேடு (எ.கா. SSC CGL, பீகார்)';
 
   @override
   String get noExamFound =>
@@ -3265,4 +3266,77 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get fillUndoKeptDropdowns =>
       'செயல்தவிர்க்கப்பட்டது. கீழ்தோன்றும் பட்டியல் தேர்வுகள் மாறவில்லை: தேவைப்பட்டால் நீங்களே மாற்றுங்கள்.';
+
+  @override
+  String get examsFilterState => 'மாநிலம்';
+
+  @override
+  String get examsFilterCategory => 'வகை';
+
+  @override
+  String get examsAllCategories => 'எல்லா வகைகளும்';
+
+  @override
+  String get examsFilterMyGoals => 'என் இலக்குகள்';
+
+  @override
+  String get examsFilterAgeFits => 'என் வயதுக்கு ஏற்றவை';
+
+  @override
+  String get examsFilterSizes => 'புகைப்பட & கையொப்ப அளவுகள்';
+
+  @override
+  String get examsStateHint =>
+      'அந்த மாநிலத் தேர்வுகளும் அகில இந்தியத் தேர்வுகளும் தெரியும்.';
+
+  @override
+  String examsShowing(int shown, int total) {
+    return '$total இல் $shown தேர்வுகள்';
+  }
+
+  @override
+  String get examsClearFilters => 'வடிகட்டிகளை நீக்கு';
+
+  @override
+  String get examsHowTo => 'எப்படித் தேடுவது';
+
+  @override
+  String get examsTipTitle => '3 படிகளில் உங்கள் தேர்வைக் கண்டறியுங்கள்';
+
+  @override
+  String get examsTipStep1 =>
+      'தேடல் பெட்டியில் தேர்வு அல்லது அமைப்பின் பெயரை உள்ளிடுங்கள், எ.கா. SSC CGL, BPSC அல்லது teacher.';
+
+  @override
+  String get examsTipStep2 =>
+      'உங்கள் மாநிலத்தையும் வகையையும் தேர்ந்தெடுங்கள், அல்லது நீங்கள் தயாராகும் தேர்வுகளை மட்டும் காண என் இலக்குகள் என்பதைத் தட்டுங்கள்.';
+
+  @override
+  String get examsTipStep3 =>
+      'உங்கள் வயது குறைவாகவோ அதிகமாகவோ உள்ள தேர்வுகளை மறைக்க என் வயதுக்கு ஏற்றவை என்பதைத் தட்டுங்கள். இது உங்கள் சுயவிவரத்தில் உள்ள பிறந்த தேதியைப் பயன்படுத்துகிறது.';
+
+  @override
+  String get examsTipOpen =>
+      'பிறகு ஒரு தேர்வைத் திறந்து அதன் தேதிகள், வயது வரம்பு, புகைப்பட மற்றும் கையொப்ப அளவுகளைப் பாருங்கள்.';
+
+  @override
+  String get examsNoMatch =>
+      'உங்கள் தேடலுக்கும் வடிகட்டிகளுக்கும் பொருந்தும் தேர்வு இல்லை. சிறிய சொல்லை முயலுங்கள், அல்லது வடிகட்டிகளை நீக்குங்கள்.';
+
+  @override
+  String get examsNeedDob =>
+      'என் வயதுக்கு ஏற்றவை பயன்படுத்த சுயவிவரத்தில் உங்கள் பிறந்த தேதியைச் சேர்க்கவும்.';
+
+  @override
+  String get examsNeedGoals =>
+      'என் இலக்குகள் பயன்படுத்த நீங்கள் எதற்குத் தயாராகிறீர்கள் என்பதைத் தேர்ந்தெடுங்கள்.';
+
+  @override
+  String get examsAgeFits => 'வயது பொருந்தும்';
+
+  @override
+  String get examsAgeOver => 'வயது அதிகம்';
+
+  @override
+  String get examsAgeUnder => 'வயது குறைவு';
 }

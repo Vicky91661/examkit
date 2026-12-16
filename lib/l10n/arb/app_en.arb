@@ -87,7 +87,7 @@
   "homeUploadsReady": "photo, signature, thumb, declaration",
   "quickTools": "Quick tools",
   "couldNotLoadExams": "Could not load exams.",
-  "searchExams": "Search exam or body (e.g. IBPS, NTA)",
+  "searchExams": "Search exam, body or state (e.g. SSC CGL, Bihar)",
   "noExamFound": "No exam found. For any other size, use Tools → Resize photo.",
   "uploadsCount": "{count, plural, =1{1 upload} other{{count} uploads}}",
   "@uploadsCount": {
@@ -1674,5 +1674,36 @@
   "viewPdf": "View PDF",
   "viewPhoto": "View photo",
   "fileUseActions": "Edit or use this file",
-  "fillUndoKeptDropdowns": "Undone. Drop-down choices were kept: change them yourself if needed."
+  "fillUndoKeptDropdowns": "Undone. Drop-down choices were kept: change them yourself if needed.",
+  "examsFilterState": "State",
+  "examsFilterCategory": "Category",
+  "examsAllCategories": "All categories",
+  "examsFilterMyGoals": "My goals",
+  "examsFilterAgeFits": "Age fits me",
+  "examsFilterSizes": "Photo & sign sizes",
+  "examsStateHint": "You will see that state's exams and the all-India exams.",
+  "examsShowing": "{shown} of {total} exams",
+  "examsClearFilters": "Clear filters",
+  "examsHowTo": "How to find",
+  "examsTipTitle": "Find your exam in 3 steps",
+  "examsTipStep1": "Type the exam or body name in the search box, e.g. SSC CGL, BPSC or teacher.",
+  "examsTipStep2": "Pick your State and a Category, or tap My goals to see only the exams you are preparing for.",
+  "examsTipStep3": "Tap Age fits me to hide exams you are too young or too old for. It uses the date of birth in your Profile.",
+  "examsTipOpen": "Then open an exam to see its dates, age limits and photo and signature sizes.",
+  "examsNoMatch": "No exam matches your search and filters. Try a shorter word, or clear the filters.",
+  "examsNeedDob": "Add your date of birth in Profile to use Age fits me.",
+  "examsNeedGoals": "Choose what you are preparing for to use My goals.",
+  "examsAgeFits": "Age fits",
+  "examsAgeOver": "Over age",
+  "examsAgeUnder": "Under age",
+  "@examsShowing": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

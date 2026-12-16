@@ -385,7 +385,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchExams.
   ///
   /// In en, this message translates to:
-  /// **'Search exam or body (e.g. IBPS, NTA)'**
+  /// **'Search exam, body or state (e.g. SSC CGL, Bihar)'**
   String get searchExams;
 
   /// No description provided for @noExamFound.
@@ -5631,6 +5631,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undone. Drop-down choices were kept: change them yourself if needed.'**
   String get fillUndoKeptDropdowns;
+
+  /// No description provided for @examsFilterState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get examsFilterState;
+
+  /// No description provided for @examsFilterCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get examsFilterCategory;
+
+  /// No description provided for @examsAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get examsAllCategories;
+
+  /// No description provided for @examsFilterMyGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'My goals'**
+  String get examsFilterMyGoals;
+
+  /// No description provided for @examsFilterAgeFits.
+  ///
+  /// In en, this message translates to:
+  /// **'Age fits me'**
+  String get examsFilterAgeFits;
+
+  /// No description provided for @examsFilterSizes.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo & sign sizes'**
+  String get examsFilterSizes;
+
+  /// No description provided for @examsStateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You will see that state\'s exams and the all-India exams.'**
+  String get examsStateHint;
+
+  /// No description provided for @examsShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total} exams'**
+  String examsShowing(int shown, int total);
+
+  /// No description provided for @examsClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get examsClearFilters;
+
+  /// No description provided for @examsHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'How to find'**
+  String get examsHowTo;
+
+  /// No description provided for @examsTipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your exam in 3 steps'**
+  String get examsTipTitle;
+
+  /// No description provided for @examsTipStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the exam or body name in the search box, e.g. SSC CGL, BPSC or teacher.'**
+  String get examsTipStep1;
+
+  /// No description provided for @examsTipStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your State and a Category, or tap My goals to see only the exams you are preparing for.'**
+  String get examsTipStep2;
+
+  /// No description provided for @examsTipStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Age fits me to hide exams you are too young or too old for. It uses the date of birth in your Profile.'**
+  String get examsTipStep3;
+
+  /// No description provided for @examsTipOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Then open an exam to see its dates, age limits and photo and signature sizes.'**
+  String get examsTipOpen;
+
+  /// No description provided for @examsNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No exam matches your search and filters. Try a shorter word, or clear the filters.'**
+  String get examsNoMatch;
+
+  /// No description provided for @examsNeedDob.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your date of birth in Profile to use Age fits me.'**
+  String get examsNeedDob;
+
+  /// No description provided for @examsNeedGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what you are preparing for to use My goals.'**
+  String get examsNeedGoals;
+
+  /// No description provided for @examsAgeFits.
+  ///
+  /// In en, this message translates to:
+  /// **'Age fits'**
+  String get examsAgeFits;
+
+  /// No description provided for @examsAgeOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over age'**
+  String get examsAgeOver;
+
+  /// No description provided for @examsAgeUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'Under age'**
+  String get examsAgeUnder;
 }
 
 class _AppLocalizationsDelegate

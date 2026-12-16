@@ -166,7 +166,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get couldNotLoadExams => 'Could not load exams.';
 
   @override
-  String get searchExams => 'Search exam or body (e.g. IBPS, NTA)';
+  String get searchExams => 'Search exam, body or state (e.g. SSC CGL, Bihar)';
 
   @override
   String get noExamFound =>
@@ -3236,4 +3236,77 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get fillUndoKeptDropdowns =>
       'Undone. Drop-down choices were kept: change them yourself if needed.';
+
+  @override
+  String get examsFilterState => 'State';
+
+  @override
+  String get examsFilterCategory => 'Category';
+
+  @override
+  String get examsAllCategories => 'All categories';
+
+  @override
+  String get examsFilterMyGoals => 'My goals';
+
+  @override
+  String get examsFilterAgeFits => 'Age fits me';
+
+  @override
+  String get examsFilterSizes => 'Photo & sign sizes';
+
+  @override
+  String get examsStateHint =>
+      'You will see that state\'s exams and the all-India exams.';
+
+  @override
+  String examsShowing(int shown, int total) {
+    return '$shown of $total exams';
+  }
+
+  @override
+  String get examsClearFilters => 'Clear filters';
+
+  @override
+  String get examsHowTo => 'How to find';
+
+  @override
+  String get examsTipTitle => 'Find your exam in 3 steps';
+
+  @override
+  String get examsTipStep1 =>
+      'Type the exam or body name in the search box, e.g. SSC CGL, BPSC or teacher.';
+
+  @override
+  String get examsTipStep2 =>
+      'Pick your State and a Category, or tap My goals to see only the exams you are preparing for.';
+
+  @override
+  String get examsTipStep3 =>
+      'Tap Age fits me to hide exams you are too young or too old for. It uses the date of birth in your Profile.';
+
+  @override
+  String get examsTipOpen =>
+      'Then open an exam to see its dates, age limits and photo and signature sizes.';
+
+  @override
+  String get examsNoMatch =>
+      'No exam matches your search and filters. Try a shorter word, or clear the filters.';
+
+  @override
+  String get examsNeedDob =>
+      'Add your date of birth in Profile to use Age fits me.';
+
+  @override
+  String get examsNeedGoals =>
+      'Choose what you are preparing for to use My goals.';
+
+  @override
+  String get examsAgeFits => 'Age fits';
+
+  @override
+  String get examsAgeOver => 'Over age';
+
+  @override
+  String get examsAgeUnder => 'Under age';
 }

@@ -508,15 +508,19 @@ class SmallPillButton extends StatelessWidget {
 
 /// A search field for the navy header.
 class HeaderSearch extends StatelessWidget {
-  const HeaderSearch({super.key, required this.hint, required this.onChanged});
+  const HeaderSearch({super.key, required this.hint, required this.onChanged, this.controller});
   final String hint;
   final ValueChanged<String> onChanged;
+
+  /// Lets the screen clear the text (e.g. "Clear filters").
+  final TextEditingController? controller;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final soft = Colors.white.withValues(alpha: 0.7);
     return TextField(
+      controller: controller,
       onChanged: onChanged,
       style: theme.textTheme.bodyLarge?.copyWith(color: Colors.white),
       cursorColor: AppColors.amber,

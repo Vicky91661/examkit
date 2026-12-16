@@ -166,7 +166,8 @@ class AppLocalizationsTe extends AppLocalizations {
   String get couldNotLoadExams => 'పరీక్షలను లోడ్ చేయలేకపోయాం.';
 
   @override
-  String get searchExams => 'పరీక్ష లేదా సంస్థను వెతకండి (ఉదా. IBPS, NTA)';
+  String get searchExams =>
+      'పరీక్ష, సంస్థ లేదా రాష్ట్రం వెతకండి (ఉదా. SSC CGL, బీహార్)';
 
   @override
   String get noExamFound =>
@@ -3239,4 +3240,77 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get fillUndoKeptDropdowns =>
       'రద్దు చేయబడింది. డ్రాప్-డౌన్ ఎంపికలు అలాగే ఉన్నాయి: అవసరమైతే మీరే మార్చండి.';
+
+  @override
+  String get examsFilterState => 'రాష్ట్రం';
+
+  @override
+  String get examsFilterCategory => 'విభాగం';
+
+  @override
+  String get examsAllCategories => 'అన్ని విభాగాలు';
+
+  @override
+  String get examsFilterMyGoals => 'నా లక్ష్యాలు';
+
+  @override
+  String get examsFilterAgeFits => 'నా వయసుకు సరిపడేవి';
+
+  @override
+  String get examsFilterSizes => 'ఫోటో & సంతకం సైజులు';
+
+  @override
+  String get examsStateHint =>
+      'ఆ రాష్ట్ర పరీక్షలు మరియు అఖిల భారత పరీక్షలు కనిపిస్తాయి.';
+
+  @override
+  String examsShowing(int shown, int total) {
+    return '$total లో $shown పరీక్షలు';
+  }
+
+  @override
+  String get examsClearFilters => 'ఫిల్టర్లు తీసివేయండి';
+
+  @override
+  String get examsHowTo => 'ఎలా వెతకాలి';
+
+  @override
+  String get examsTipTitle => '3 దశల్లో మీ పరీక్షను కనుగొనండి';
+
+  @override
+  String get examsTipStep1 =>
+      'సెర్చ్ బాక్స్‌లో పరీక్ష లేదా సంస్థ పేరు టైప్ చేయండి, ఉదా. SSC CGL, BPSC లేదా teacher.';
+
+  @override
+  String get examsTipStep2 =>
+      'మీ రాష్ట్రం మరియు విభాగం ఎంచుకోండి, లేదా మీరు సిద్ధమవుతున్న పరీక్షలు మాత్రమే చూడటానికి నా లక్ష్యాలు నొక్కండి.';
+
+  @override
+  String get examsTipStep3 =>
+      'మీ వయసు తక్కువ లేదా ఎక్కువ ఉన్న పరీక్షలను దాచడానికి నా వయసుకు సరిపడేవి నొక్కండి. ఇది మీ ప్రొఫైల్‌లోని పుట్టిన తేదీని ఉపయోగిస్తుంది.';
+
+  @override
+  String get examsTipOpen =>
+      'తర్వాత పరీక్షను తెరిచి దాని తేదీలు, వయోపరిమితి, ఫోటో మరియు సంతకం సైజులు చూడండి.';
+
+  @override
+  String get examsNoMatch =>
+      'మీ వెతుకులాట మరియు ఫిల్టర్లకు సరిపోయే పరీక్ష లేదు. చిన్న పదం ప్రయత్నించండి, లేదా ఫిల్టర్లు తీసివేయండి.';
+
+  @override
+  String get examsNeedDob =>
+      'నా వయసుకు సరిపడేవి ఉపయోగించడానికి ప్రొఫైల్‌లో మీ పుట్టిన తేదీ జోడించండి.';
+
+  @override
+  String get examsNeedGoals =>
+      'నా లక్ష్యాలు ఉపయోగించడానికి మీరు దేనికి సిద్ధమవుతున్నారో ఎంచుకోండి.';
+
+  @override
+  String get examsAgeFits => 'వయసు సరిపోతుంది';
+
+  @override
+  String get examsAgeOver => 'వయసు ఎక్కువ';
+
+  @override
+  String get examsAgeUnder => 'వయసు తక్కువ';
 }
