@@ -38,7 +38,7 @@ enum Goal {
     'uk-police-si', 'uk-police-constable', 'mh-police-constable',
   ]),
   defence('defence', GoalGroup.government, ['army-agniveer', 'navy-agniveer']),
-  teaching('teaching', GoalGroup.government, ['ctet', 'bpsc-tre', 'upessc-assistant-teacher', 'upessc-tgt', 'upessc-pgt', 'uptet', 'htet', 'otet']),
+  teaching('teaching', GoalGroup.government, ['ctet', 'bpsc-tre', 'upessc-assistant-teacher', 'upessc-tgt', 'upessc-pgt', 'upessc-principal', 'upessc-headmaster', 'uptet', 'htet', 'otet']),
   judiciary('judiciary', GoalGroup.government, ['uppsc-pcs-j', 'bpsc-bjse']),
   stateJobs('state-jobs', GoalGroup.government, ['dsssb', 'bssc-inter', 'bssc-cgl', 'uk-graduate-level']);
 

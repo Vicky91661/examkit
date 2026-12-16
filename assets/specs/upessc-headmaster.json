@@ -1,0 +1,15 @@
+{ "id": "upessc-headmaster", "name": "UP Headmaster, High School — UPESSC", "body": "UPESSC", "group": "Teaching", "state": "Uttar Pradesh",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://upessc.up.gov.in/Advertisment/223f4426-7f7f-44bd-af92-891bd662cabb.pdf",
+  "notes": [
+    "Checked against the official UPESSC Advertisement No. 09/2026 dated 23.10.2026: 1,172 Headmaster posts in government-aided high schools — 1,037 in boys' and 135 in girls' schools (including posts from 2019–20 and 2021–22 added under the High Court's order of 15.04.2026). Online application 23.10.2026 to 22.11.2026; corrections until 25.11.2026; exam on 07.01.2027. The advertisement is in Hindi. Re-check when the next advertisement is out.",
+    "All posts are unreserved. Fee: ₹1,500 for every category. Pay level 10 (₹56,100–1,77,500).",
+    "Qualification: a postgraduate degree with at least 50% marks; a B.Ed. or B.P.Ed.; and at least 4 years' teaching as a Lecturer or Assistant Teacher in classes 9–12 of a recognised institution, or 4 years as Headmaster of a junior high school, certified by the competent authority.",
+    "Age: at least 30 on 01.07.2026. There is no upper limit below the retirement age of 62.",
+    "Selection: 360-mark written test (120 objective questions) plus a 40-mark interview.",
+    "Apply on upessc.up.gov.in after a One Time Registration (OTR). The date of birth on your High School certificate is the only one accepted. Fill the form in English.",
+    "Signature (on white paper) and passport-size photo: JPG/JPEG, 10–100 KB each. The advertisement gives no pixel size, so ExamKit does not make these images for this exam. Certificates are uploaded as PDFs of 20–200 KB."
+  ],
+  "age": {"cutoff": "2026-07-01", "bornNotAfter": "1996-07-01",
+          "label": "Advt. 09/2026: at least 30 on 01.07.2026; no upper limit below 62"},
+  "uploads": [] }
