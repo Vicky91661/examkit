@@ -103,7 +103,13 @@ For each link in the issue:
 
 How SSC, UPSC, RRB and IBPS are read: SSC's notice board through its data address (`ssc.gov.in/api/general-website/portal/records`, PDFs at `ssc.gov.in/api/attachment/…`); UPSC through its server-rendered **Active examinations** page; RRB's centralised notices (CEN) through `api.recruitmentrrb.in` (needs the `Origin` header of rrbapply.gov.in); IBPS through its recruitment page's registration links (this also covers the SBI, RBI and other recruitments IBPS runs).
 
-A page seen for the first time, or whose address or patterns changed, is only recorded (a baseline), so it never floods an issue. A page that fails or shows no links is listed in the next issue under "Pages that could not be checked", and `health.json` counts its failures in a row; the **Sources** tab lists the failing ones first under **Failing**. GitHub's runners are outside India, so a site that works from an Indian connection can still fail there: if a page keeps failing, move it to `manual_checks`.
+A page seen for the first time, or whose address or patterns changed, is only recorded (a baseline), so it never floods an issue. A page that fails or shows no links is listed in the next issue under "Pages that could not be checked", and `health.json` counts its failures in a row; the **Sources** tab lists the failing ones first under **Failing**. GitHub's own runners are outside India, and many state sites block or ignore them, so **Watch official notices** and **Try a notice source** run on a self-hosted runner in India (labels `self-hosted, macOS, examkit-india`; see below). If a page still keeps failing from there, move it to `manual_checks`.
+
+### The runner in India
+
+The two watcher workflows need a machine on an Indian connection with `python3`, `git` and `gh` in its `PATH`. Today that's the maintainer's Mac, with the runner in `~/actions-runner`, started as a login service (`./svc.sh status`). Checks only run while that Mac is awake and logged in; GitHub holds a waiting run for up to 24 hours. To move it to another machine: in the repository, **Settings → Actions → Runners → New self-hosted runner**, then `./config.sh --url https://github.com/<owner>/<repo> --token <token> --labels examkit-india --unattended` and `./svc.sh install && ./svc.sh start`.
+
+The repository is public, so keep **Settings → Actions → General → Approval for running fork pull request workflows from contributors** on **Require approval for all external contributors**, and never point a `pull_request` workflow at this runner: code from someone else's pull request would run on that machine.
 
 Locally:
 ```

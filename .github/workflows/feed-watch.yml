@@ -18,14 +18,12 @@ concurrency:
 
 jobs:
   watch:
-    runs-on: ubuntu-latest
+    # Indian government sites block or ignore GitHub's own runners (outside
+    # India), so this runs on the maintainer's Mac (see tool/feed_watch/README.md).
+    runs-on: [self-hosted, macOS, examkit-india]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
 
       - name: Check official pages
         run: python3 -I tool/feed_watch/watch.py
