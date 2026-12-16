@@ -1,0 +1,17 @@
+{ "id": "bpsc-tre", "name": "Bihar School Teacher (BPSC TRE 4.0)", "body": "BPSC", "group": "Teaching", "state": "Bihar",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-152026-TRE-4.0_BPSC-20260922-dbsf04.pdf",
+  "notes": [
+    "Checked against the official BPSC Advertisement No. 15/2026 dated 22.09.2026 for the fourth phase of the School Teacher Recruitment Exam (TRE 4.0): 32,388 posts in Bihar's Education Department (classes 1–5, 6–8, 9–10 and 11–12). It replaced Advertisement 14/2026. Online application 25.09.2026 to 26.10.2026. The notice is in Hindi. Re-check for the exam date and the next phase.",
+    "The required degree, teacher training and teacher eligibility test differ by class group and subject: check the advertisement for the posts you want. Apply once and list the class groups in order of priority.",
+    "Age: minimum 18 for classes 1–8 and 21 for classes 9–12, on 01.08.2026. Maximum on 01.08.2024: 37 (unreserved men), 40 (BC/EBC men and women, unreserved women), 42 (SC/ST men and women, transgender). Disabled candidates: 10 more years. Ex-servicemen: 3 years plus service, up to 57. Teachers already working in panchayat and municipal bodies have no maximum age.",
+    "The check below uses the classes 1–8 minimum (18). Reservation and relaxations are for Bihar's permanent residents.",
+    "Apply on bpsconline.bihar.gov.in after a One Time Registration (OTR). The photo is taken live by webcam.",
+    "Signature: upload one in Hindi and one in English, each at most 20 KB, 150–220 pixels wide and 250–320 pixels high, as the advertisement states. ExamKit makes them 200 × 300 pixels; make both with the signature tool."
+  ],
+  "age": {"cutoff": "2026-08-01", "bornNotBefore": "1987-08-02", "bornNotAfter": "2008-08-01", "domicile": "Bihar",
+          "relaxation": {"General (UR)|F": 3, "EWS|F": 3, "OBC (NCL)": 3, "SC": 5, "ST": 5}, "pwd": 10,
+          "label": "TRE 4.0: min 18 (classes 1–8) / 21 (9–12) on 01.08.2026; max 37–42 on 01.08.2024"},
+  "uploads": [
+    { "slot": "signature", "label": "Signature (make one in Hindi, one in English)", "from": "signature", "process": "ink", "px": {"w": 200, "h": 300}, "kb": {"min": 0, "max": 20} }
+  ] }

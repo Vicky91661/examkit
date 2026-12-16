@@ -1,0 +1,17 @@
+{ "id": "upessc-assistant-teacher", "name": "UP Assistant Teacher, Primary (Urban) — UPESSC", "body": "UPESSC", "group": "Teaching", "state": "Uttar Pradesh",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://upessc.up.gov.in/Notice/4f85-4bbd-4ae9-d8e5-869d.pdf",
+  "notes": [
+    "Checked against the official UPESSC Advertisement No. 05/2026 dated 15.09.2026: 11,508 Assistant Teacher posts in urban primary schools of the Basic Education Council and 897 Assistant Teacher (attached primary) posts in aided schools. Online application 16.09.2026 to 15.10.2026; exam held 03–04 December 2026. The notice is in Hindi. Re-check when the next advertisement is out.",
+    "Qualification: a graduate degree plus a recognised teacher-training qualification (B.T.C. / D.El.Ed. or one listed in the advertisement), and a pass in a state or central teacher eligibility test for classes 1–5 (UPTET or CTET).",
+    "Age on 01.07.2026: Assistant Teacher (Urban) 21–40. SC, ST and OBC of U.P.: +5 years. Disabled candidates of U.P.: +15 years. Ex-servicemen: service plus 3 years. Shiksha Mitras: up to 60. The aided-school post has a minimum of 21 and no maximum below the retirement age of 62.",
+    "Apply on upessc.up.gov.in after a One Time Registration (OTR). The date of birth on your High School certificate is the only one accepted. Fill the form in English.",
+    "Signature: on white paper, scanned, JPG/JPEG, 10–200 KB, 140 × 110 pixels.",
+    "Photo: passport size, JPG/JPEG, 30–300 KB. The advertisement gives its size only as a 'pixel resolution between 300 and 600', not a width and height, so ExamKit does not make the photo for this exam. Certificates are uploaded as PDFs of 50–500 KB."
+  ],
+  "age": {"cutoff": "2026-07-01", "bornNotBefore": "1986-07-02", "bornNotAfter": "2005-07-01", "domicile": "Uttar Pradesh",
+          "relaxation": {"OBC (NCL)": 5, "SC": 5, "ST": 5}, "pwd": 15,
+          "label": "Advt. 05/2026: 21–40 on 01.07.2026"},
+  "uploads": [
+    { "slot": "signature", "label": "Signature (on white paper)", "from": "signature", "process": "ink", "px": {"w": 140, "h": 110}, "kb": {"min": 10, "max": 200} }
+  ] }
