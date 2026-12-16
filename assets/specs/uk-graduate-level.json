@@ -1,0 +1,15 @@
+{ "id": "uk-graduate-level", "name": "UKSSSC Graduate Level (Group C)", "body": "UKSSSC", "group": "State Jobs", "state": "Uttarakhand",
+  "specVersion": 1, "lastVerified": "2026-12-16", "verified": true,
+  "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011736894850.pdf",
+  "notes": [
+    "Checked against the official UKSSSC Advertisement No. 87/2026 dated 01 December 2026 (293 graduate-level Group C posts: Assistant Review Officer, Revenue Sub-Inspector (Patwari / Lekhpal), Assistant Social Welfare Officer, Assistant Minority Welfare Officer, Hostel Superintendent, Office Assistant III, Village Panchayat Development Officer, Weaving Teacher, Salesperson and Supervisor). It is hosted on the government S3WaaS server linked from sssc.uk.gov.in — the copy linked on ukssscrecruitment.in was missing (404) on 16.12.2026.",
+    "Apply on ukssscrecruitment.in from 11 December 2026 to 10 January 2027; corrections 13–15 January 2027; written exam by 23 May 2027. Register afresh for each advertisement, using your Aadhaar number (one application per Aadhaar).",
+    "Photo: taken live with the camera during the application, with face detection — no photo file to upload.",
+    "Signature: 150 × 100 px (W × H), JPG/JPEG. Left thumb impression: 150 × 100 px, JPG/JPEG. The advertisement gives no KB limit, so ExamKit does not make these files for this exam yet.",
+    "Age on 01.07.2026: 21–42 for most posts. Revenue Sub-Inspector (Patwari): 21–28 (born 02.07.1998 to 01.07.2005). Revenue Sub-Inspector (Lekhpal): 21–35 (born 02.07.1991 to 01.07.2005). The check below uses 21–42.",
+    "Relaxations are for candidates of Uttarakhand only: SC/ST/OBC 5 years, disabled candidates 10 years, dependants of freedom fighters 5 years; ex-servicemen may deduct their service. Supervisor posts are for women only. Patwari/Lekhpal also have a physical test, and Assistant Review Officer / Office Assistant posts a typing test."
+  ],
+  "age": {"cutoff": "2026-07-01", "bornNotBefore": "1984-07-02", "bornNotAfter": "2005-07-01", "domicile": "Uttarakhand",
+          "relaxation": {"OBC (NCL)": 5, "SC": 5, "ST": 5}, "pwd": 10,
+          "label": "Advt. 87/2026: 21–42 on 01.07.2026 (Patwari 28, Lekhpal 35); +5 SC/ST/OBC of Uttarakhand"},
+  "uploads": [] }

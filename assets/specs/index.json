@@ -46,7 +46,8 @@
     "mh-police-constable.json",
     "apsc-cce.json",
     "kerala-psc-otr.json",
-    "uk-police-constable.json"
+    "uk-police-constable.json",
+    "uk-graduate-level.json"
   ],
   "defaultFields": [
     {

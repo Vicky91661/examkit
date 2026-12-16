@@ -26,7 +26,7 @@
     {"id": "wbprb", "name": "WB Police Recruitment Board", "url": "https://prb.wb.gov.in/", "exams": ["wb-police-constable", "wb-police-si"], "state": "West Bengal"},
     {"id": "slprb-assam", "name": "SLPRB Assam", "url": "https://slprbassam.in/", "exams": ["as-police-constable", "as-police-si"], "state": "Assam"},
     {"id": "apsc", "name": "APSC", "url": "https://apsc.nic.in/", "exams": ["apsc-cce"], "state": "Assam"},
-    {"id": "uksssc", "name": "UKSSSC Recruitment", "url": "https://ukssscrecruitment.in/", "exams": ["uk-police-constable", "uk-police-si"], "state": "Uttarakhand"},
+    {"id": "uksssc", "name": "UKSSSC Recruitment", "url": "https://ukssscrecruitment.in/", "exams": ["uk-police-constable", "uk-police-si", "uk-graduate-level"], "state": "Uttarakhand"},
     {"id": "kerala-psc", "name": "Kerala PSC Thulasi", "url": "https://thulasi.psc.kerala.gov.in/", "exams": ["kerala-psc-otr"], "state": "Kerala"},
     {"id": "mahapolice", "name": "Maharashtra Police", "url": "https://www.mahapolice.gov.in/", "exams": ["mh-police-constable"], "state": "Maharashtra"},
     {"id": "dsssb", "name": "DSSSB OARS (Delhi)", "url": "https://dsssbonline.nic.in/", "exams": ["dsssb"], "state": "Delhi"},
