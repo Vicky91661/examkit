@@ -21,7 +21,10 @@ enum Goal {
   cat('cat', GoalGroup.entrance, []),
   gate('gate', GoalGroup.entrance, []),
   upsc('upsc', GoalGroup.government, ['upsc-cse']),
-  statePsc('state-psc', GoalGroup.government, ['bpsc-cce', 'rpsc-ras', 'tnpsc-group4', 'kpsc-kas']),
+  statePsc('state-psc', GoalGroup.government, [
+    'bpsc-cce', 'rpsc-ras', 'tnpsc-group4', 'kpsc-kas',
+    'uppsc-pcs', 'mppsc-sse', 'cgpsc-sse', 'apsc-cce', 'kerala-psc-otr',
+  ]),
   ssc('ssc', GoalGroup.government, ['ssc-cgl', 'ssc-cpo-si', 'ssc-chsl', 'ssc-mts', 'ssc-gd']),
   railways('railways', GoalGroup.government, ['rrb-ntpc', 'rrb-ntpc-ug']),
   banking('banking', GoalGroup.government, ['ibps-po', 'ibps-clerk', 'sbi-po', 'sbi-clerk']),
