@@ -117,6 +117,7 @@ extension Labels on AppLocalizations {
         Goal.defence => goalDefence,
         Goal.teaching => goalTeaching,
         Goal.judiciary => goalJudiciary,
+        Goal.agriculture => goalAgriculture,
         Goal.stateJobs => goalStateJobs,
       };
 

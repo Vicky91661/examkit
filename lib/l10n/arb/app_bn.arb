@@ -727,6 +727,7 @@
   "goalDefence": "প্রতিরক্ষা (NDA, CDS, অগ্নিবীর)",
   "goalTeaching": "শিক্ষকতা (TET, CTET)",
   "goalJudiciary": "বিচার বিভাগ (PCS-J)",
+  "goalAgriculture": "কৃষি (ICAR, ASRB)",
   "goalStateJobs": "অন্যান্য রাজ্য সরকারি চাকরি",
   "homeHello": "নমস্কার, {name}",
   "homeHelloAnon": "নমস্কার!",

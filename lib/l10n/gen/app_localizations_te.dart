@@ -2566,6 +2566,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get goalJudiciary => 'న్యాయవ్యవస్థ (PCS-J)';
 
   @override
+  String get goalAgriculture => 'వ్యవసాయం (ICAR, ASRB)';
+
+  @override
   String get goalStateJobs => 'ఇతర రాష్ట్ర ప్రభుత్వ ఉద్యోగాలు';
 
   @override

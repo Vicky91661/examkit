@@ -2548,6 +2548,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get goalJudiciary => 'বিচার বিভাগ (PCS-J)';
 
   @override
+  String get goalAgriculture => 'কৃষি (ICAR, ASRB)';
+
+  @override
   String get goalStateJobs => 'অন্যান্য রাজ্য সরকারি চাকরি';
 
   @override

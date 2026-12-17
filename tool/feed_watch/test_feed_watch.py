@@ -247,5 +247,13 @@ class TlsFallback(unittest.TestCase):
         self.assertEqual(watch._context(tls12=True).maximum_version, ssl.TLSVersion.TLSv1_2)
 
 
+class Session(unittest.TestCase):
+    def test_session_page_must_be_on_the_same_host(self):
+        self.assertEqual(watch.session_url("https://asrb.gov.in/", "https://asrb.gov.in/arsexamination"),
+                         "https://asrb.gov.in/")
+        with self.assertRaises(ValueError):
+            watch.session_url("https://example.com/", "https://asrb.gov.in/arsexamination")
+
+
 if __name__ == "__main__":
     unittest.main()

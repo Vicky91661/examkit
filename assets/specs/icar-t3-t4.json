@@ -1,0 +1,16 @@
+{ "id": "icar-t3-t4", "name": "ICAR Technical Assistant (T-3) & Senior Technical Assistant (T-4) — ASRB", "body": "ASRB", "group": "Agriculture & Research",
+  "specVersion": 1, "lastVerified": "2026-12-17", "verified": true,
+  "sourceUrl": "https://asrb.gov.in/UserDocs/__/__3b2453ea-e7b2-4e40-85ed-406a5459a35b_NotificationofCentralizedExamination2026forthepostsofT3T4inICAR.pdf",
+  "notes": [
+    "Checked against the official ASRB notification F. No. 2(2)/2025-Exam dated 11 November 2026 (Centralized Combined Examination 2026): 1,393 posts — 1,254 Technical Assistant (T-3) in ICAR institutes and 139 Senior Technical Assistant (T-4) in ICAR's Krishi Vigyan Kendras. Online application 18.11.2026 to 17.12.2026 (11:59 PM), fee by the same time; correction window 18–20 December 2026. Preliminary CBT in February 2027; Mains date to be announced. Re-check when the next notification is out.",
+    "Pay: T-3 at Level 5 (₹29,200–92,300), T-4 at Level 6 (₹35,400–1,12,400). Selection: a qualifying Preliminary CBT, then an objective Mains CBT; 15 candidates per vacancy go to the Mains. There is no interview.",
+    "Qualification: a graduation degree in the subject of the chosen functional group, completed by 17.12.2026 (the subject list is in Annexure VIII). You may apply for T-3, T-4 or both, but in only one functional group.",
+    "Age: 21 to 30 on 17.12.2026 (the closing date). Upper limit +5 years SC/ST, +3 OBC (non-creamy layer), +10 PwBD (added to the category relaxation), +3 ex-servicemen after deducting military service. ICAR's own in-service technical staff may be up to 40 (UR).",
+    "Fee per post (T-3 or T-4; double for both): General ₹300; EWS/OBC ₹150; SC, ST, PwBD, women, transgender and ex-servicemen nil. Paid on bharatkosh.gov.in, and the receipt is uploaded in the form.",
+    "Apply only through the link on asrb.gov.in after a One Time Registration (OTR). Name as on the Class 10 certificate.",
+    "Uploads, as stated: photo (white background, no spectacles, face at least 2/3 of the picture) JPG up to 200 KB; signature in black or blue ink on white paper, JPG up to 100 KB; each certificate JPG up to 100 KB; plus a scanned photo ID. The notification gives no pixel or centimetre size, so ExamKit does not make the photo and signature for this exam."
+  ],
+  "age": {"cutoff": "2026-12-17", "bornNotBefore": "1995-12-18", "bornNotAfter": "2005-12-17",
+          "relaxation": {"SC": 5, "ST": 5, "OBC (NCL)": 3}, "pwd": 10,
+          "label": "2026: 21–30 on 17.12.2026; +3 OBC, +5 SC/ST, +10 PwBD"},
+  "uploads": [] }

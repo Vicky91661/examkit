@@ -76,7 +76,7 @@ For each link in the issue:
      }
    }
    ```
-   - `job.goals` (required): who the job is for, so it shows under the student's goals. One or more of `jee`, `neet`, `neet-pg`, `cuet`, `clat`, `cat`, `gate`, `upsc`, `state-psc`, `ssc`, `railways`, `banking`, `police`, `defence`, `teaching`, `judiciary`, `state-jobs` (see `lib/features/goals/data/goals.dart`).
+   - `job.goals` (required): who the job is for, so it shows under the student's goals. One or more of `jee`, `neet`, `neet-pg`, `cuet`, `clat`, `cat`, `gate`, `upsc`, `state-psc`, `ssc`, `railways`, `banking`, `police`, `defence`, `teaching`, `judiciary`, `agriculture`, `state-jobs` (see `lib/features/goals/data/goals.dart`).
    - `job.advtNo`, `job.type` (`permanent`, `contract` or `apprentice`) and `job.pay` are optional; copy them as the notice prints them.
    - A corrigendum or date extension is its own notice with `"updates": "<id of the original notice>"` (usually `kind` `dates` or `correction`, with only the changed dates). The app applies its dates to the original, so the job shows the new last date and says it was updated. Point it at the original advertisement, not at an earlier update. A notice that others update can't be removed while they point at it.
    - `kind`: `calendar`, `notification`, `dates`, `correction`, `admitCard`, `answerKey`, `result` or `other`.

@@ -2584,6 +2584,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get goalJudiciary => 'நீதித்துறை (PCS-J)';
 
   @override
+  String get goalAgriculture => 'வேளாண்மை (ICAR, ASRB)';
+
+  @override
   String get goalStateJobs => 'பிற மாநில அரசு வேலைகள்';
 
   @override

@@ -23,6 +23,7 @@ IconData goalIcon(Goal g) => switch (g) {
       Goal.police => Icons.local_police_outlined,
       Goal.defence => Icons.military_tech_outlined,
       Goal.teaching => Icons.menu_book_outlined,
+      Goal.agriculture => Icons.agriculture_outlined,
     };
 
 /// "What are you preparing for?": one or more goals, grouped like the

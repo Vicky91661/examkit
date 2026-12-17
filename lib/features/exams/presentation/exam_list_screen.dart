@@ -282,24 +282,21 @@ class _ExamListScreenState extends ConsumerState<ExamListScreen> {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
-            // On narrow phones the buttons go onto a second line.
-            Flexible(
-              flex: 2,
-              child: Wrap(alignment: WrapAlignment.end, children: [
-                if (filter.isActive)
-                  TextButton.icon(
-                    onPressed: _clearAll,
-                    icon: const Icon(Icons.filter_alt_off_outlined, size: 18),
-                    label: Text(l.examsClearFilters),
-                  ),
-                if (!_showTip)
-                  TextButton.icon(
-                    onPressed: () => _setTip(true),
-                    icon: const Icon(Icons.help_outline, size: 18),
-                    label: Text(l.examsHowTo),
-                  ),
-              ]),
-            ),
+            if (filter.isActive)
+              TextButton.icon(
+                onPressed: _clearAll,
+                style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+                icon: const Icon(Icons.filter_alt_off_outlined, size: 18),
+                label: Text(l.examsClearFilters),
+              ),
+            // A small icon keeps the row on one line, even with big text.
+            if (!_showTip)
+              IconButton(
+                onPressed: () => _setTip(true),
+                tooltip: l.examsHowTo,
+                icon: const Icon(Icons.help_outline),
+                color: Theme.of(context).colorScheme.primary,
+              ),
           ]),
         ),
         if (filtered.isEmpty)

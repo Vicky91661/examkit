@@ -15,6 +15,9 @@ A source is read one of two ways:
     When each item holds a ready-made <a href> instead, {"items": "",
     "html": "title"} reads the links out of that field (UPESSC).
 
+"session": a page on the same host to open first, for sites whose notice
+page only opens once a session cookie is set (ASRB).
+
 Usage:
   python3 tool/feed_watch/watch.py [--sources FILE] [--state FILE]
                                    [--health FILE] [--out DIR] [--only ID]
@@ -33,6 +36,7 @@ import argparse
 import concurrent.futures
 import datetime as dt
 import hashlib
+import http.cookiejar
 import json
 import re
 import ssl
@@ -259,19 +263,44 @@ def fetch(url: str, source: dict | None = None, timeout: int = 30) -> str:
         if k.lower() in ALLOWED_HEADERS:
             headers[k] = str(v)
     headers["Accept-Encoding"] = "gzip, deflate"
-    req = urllib.request.Request(url, headers=headers)
     insecure = bool(source.get("insecureTls"))
-    try:
-        r = urllib.request.urlopen(req, timeout=timeout, context=_context(insecure))
-    except urllib.error.URLError as e:
-        if not _tls13_refused(e):
-            raise
-        r = urllib.request.urlopen(req, timeout=timeout, context=_context(insecure, tls12=True))
+    # Cookies live only for this one fetch.
+    jar = http.cookiejar.CookieJar()
+
+    def open_(u: str, tls12: bool = False):
+        opener = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(jar),
+            urllib.request.HTTPSHandler(context=_context(insecure, tls12)))
+        return opener.open(urllib.request.Request(u, headers=headers), timeout=timeout)
+
+    def get(u: str):
+        try:
+            return open_(u)
+        except urllib.error.URLError as e:
+            if not _tls13_refused(e):
+                raise
+            return open_(u, tls12=True)
+
+    session = source.get("session")
+    if session:
+        # Some pages (ASRB) only open after their home page has set a session
+        # cookie; without it they redirect to an error page.
+        session_url(session, url)
+        with get(session) as r:
+            r.read(MAX_BYTES)
+    r = get(url)
     with r:
         raw = r.read(MAX_BYTES)
         charset = r.headers.get_content_charset() or "utf-8"
         encoding = (r.headers.get("Content-Encoding") or "").lower()
     return decompress(raw, encoding).decode(charset, errors="replace")
+
+
+def session_url(session: str, url: str) -> str:
+    """A "session" page must be on the same host as the page it opens."""
+    if urllib.parse.urlsplit(session).hostname != urllib.parse.urlsplit(url).hostname:
+        raise ValueError(f"session page {session} is not on the same host as {url}")
+    return session
 
 
 def _tls13_refused(e: urllib.error.URLError) -> bool:

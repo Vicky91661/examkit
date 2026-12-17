@@ -2561,6 +2561,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalJudiciary => 'Judiciary (PCS-J)';
 
   @override
+  String get goalAgriculture => 'Agriculture (ICAR, ASRB)';
+
+  @override
   String get goalStateJobs => 'Other state govt jobs';
 
   @override

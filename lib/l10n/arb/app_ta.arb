@@ -727,6 +727,7 @@
   "goalDefence": "பாதுகாப்புப் படை (NDA, CDS, அக்னிவீர்)",
   "goalTeaching": "ஆசிரியர் (TET, CTET)",
   "goalJudiciary": "நீதித்துறை (PCS-J)",
+  "goalAgriculture": "வேளாண்மை (ICAR, ASRB)",
   "goalStateJobs": "பிற மாநில அரசு வேலைகள்",
   "homeHello": "வணக்கம், {name}",
   "homeHelloAnon": "வணக்கம்!",

@@ -1320,6 +1320,7 @@
   "goalDefence": "Defence (NDA, CDS, Agniveer)",
   "goalTeaching": "Teaching (TET, CTET)",
   "goalJudiciary": "Judiciary (PCS-J)",
+  "goalAgriculture": "Agriculture (ICAR, ASRB)",
   "goalStateJobs": "Other state govt jobs",
   "homeHello": "Hello, {name}",
   "@homeHello": {

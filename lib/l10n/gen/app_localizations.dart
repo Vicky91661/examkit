@@ -4468,6 +4468,12 @@ abstract class AppLocalizations {
   /// **'Judiciary (PCS-J)'**
   String get goalJudiciary;
 
+  /// No description provided for @goalAgriculture.
+  ///
+  /// In en, this message translates to:
+  /// **'Agriculture (ICAR, ASRB)'**
+  String get goalAgriculture;
+
   /// No description provided for @goalStateJobs.
   ///
   /// In en, this message translates to:
