@@ -1,7 +1,31 @@
 {
-  "version": 18,
+  "version": 19,
   "updated": "2026-12-17",
   "notices": [
+    {
+      "id": "nesac-project-scientist-c-research-scientist-jrf-project-associate-202",
+      "exam": "NESAC Project Scientist-C, Research Scientist, JRF & Project Associate 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Advt No. NESAC/RMT-TEMP/WI-03/2026: Walk-in interview for 12 temporary posts",
+      "published": "2026-12-17",
+      "dates": {
+        "lastDate": "2027-01-08"
+      },
+      "sourceUrl": "https://www.isro.gov.in/NESACRecruitment25.html",
+      "job": {
+        "org": "North Eastern Space Applications Centre (NESAC), Department of Space",
+        "posts": 12,
+        "applyUrl": "https://nesac.gov.in/category/career/",
+        "fee": "Not stated (walk-in interview)",
+        "advtNo": "NESAC/RMT-TEMP/WI-03/2026",
+        "pay": "PSC-C: Rs 67,000; RS: Rs 56,100; JRF: Rs 37,000; PA-II: Rs 35,000; PA-I: Rs 31,000 /month (+ applicable HRA & medical for self)",
+        "goals": [
+          "gate",
+          "state-jobs"
+        ]
+      }
+    },
     {
       "id": "icar-asrb-2026-t-3-t-4-application",
       "exam": "ICAR ASRB 2026 T-3 & T-4",
