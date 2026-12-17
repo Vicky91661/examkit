@@ -1707,5 +1707,34 @@
         "type": "int"
       }
     }
-  }
+  },
+  "appNextPlanned": "Form not submitted yet",
+  "appNextPlannedBody": "Continue where you left off. Log in with your registration number: most websites keep a half-filled form.",
+  "appNextPlannedNoLink": "ExamKit doesn't have this form's link. Open the official website from the notice and log in to continue.",
+  "appClosedOn": "Applications closed on {date}",
+  "@appClosedOn": {"placeholders": {"date": {"type": "String"}}},
+  "appContinue": "Continue application",
+  "appMarkSubmitted": "I've submitted it",
+  "appNextApplied": "Form submitted",
+  "appNextAppliedBody": "Keep your application number and confirmation page here, so you can find them on exam day.",
+  "appAddConfirmation": "Add confirmation page",
+  "appOpenWebsite": "Open the website",
+  "appNextAdmitCard": "Admit card is out",
+  "appNextAdmitCardBody": "Keep your admit card here and check the exam centre and reporting time.",
+  "appAddAdmitCard": "Add admit card",
+  "appNextAppeared": "Exam given",
+  "appNextAppearedBody": "Next come the answer key and the result. You'll be reminded on their dates.",
+  "appNextResult": "Result is out",
+  "appNextResultBody": "Note your result below, for your own record.",
+  "appAddDate": "Add a date",
+  "appNoDates": "No dates yet. Add them from the notification and you'll be reminded before each one.",
+  "profileActivity": "Your activity",
+  "profileAppsNone": "Track the exams you apply for",
+  "profileFilesSub": "Photos, signatures and PDFs you made",
+  "profileVaultSub": "Your original documents, kept on this phone",
+  "profileNoticesSub": "Official notices for the exams you follow",
+  "appDaysLeft": "{days, plural, =0{Last day to apply: today} =1{1 day left to apply} other{{days} days left to apply}}",
+  "@appDaysLeft": {"placeholders": {"days": {"type": "int"}}},
+  "profileAppsSub": "{active} in progress · {done} finished",
+  "@profileAppsSub": {"placeholders": {"active": {"type": "int"}, "done": {"type": "int"}}}
 }

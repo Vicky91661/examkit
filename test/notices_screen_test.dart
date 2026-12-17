@@ -114,6 +114,8 @@ void main() {
     expect(find.text('Official dates'), findsOneWidget);
     expect(find.textContaining('yours: 1 Feb 2027'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Use official dates'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Use official dates'));
     await tester.pumpAndSettle();
     expect(tracker.apps.single.dates, {

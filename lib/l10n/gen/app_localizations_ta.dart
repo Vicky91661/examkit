@@ -3346,4 +3346,105 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get examsAgeUnder => 'வயது குறைவு';
+
+  @override
+  String get appNextPlanned => 'படிவம் இன்னும் சமர்ப்பிக்கப்படவில்லை';
+
+  @override
+  String get appNextPlannedBody =>
+      'விட்ட இடத்திலிருந்து தொடருங்கள். பதிவு எண்ணுடன் உள்நுழையுங்கள்: பெரும்பாலான இணையதளங்கள் பாதி நிரப்பிய படிவத்தை வைத்திருக்கும்.';
+
+  @override
+  String get appNextPlannedNoLink =>
+      'இந்தப் படிவத்தின் இணைப்பு ExamKit-இடம் இல்லை. அறிவிப்பிலிருந்து அதிகாரப்பூர்வ இணையதளத்தைத் திறந்து உள்நுழைந்து தொடருங்கள்.';
+
+  @override
+  String appClosedOn(String date) {
+    return 'விண்ணப்பங்கள் $date அன்று முடிந்தன';
+  }
+
+  @override
+  String get appContinue => 'விண்ணப்பத்தைத் தொடருங்கள்';
+
+  @override
+  String get appMarkSubmitted => 'சமர்ப்பித்துவிட்டேன்';
+
+  @override
+  String get appNextApplied => 'படிவம் சமர்ப்பிக்கப்பட்டது';
+
+  @override
+  String get appNextAppliedBody =>
+      'விண்ணப்ப எண்ணையும் உறுதிப்படுத்தல் பக்கத்தையும் இங்கே வைத்திருங்கள், தேர்வு நாளில் எளிதாகக் கிடைக்கும்.';
+
+  @override
+  String get appAddConfirmation => 'உறுதிப்படுத்தல் பக்கத்தைச் சேர்';
+
+  @override
+  String get appOpenWebsite => 'இணையதளத்தைத் திற';
+
+  @override
+  String get appNextAdmitCard => 'அனுமதி அட்டை வெளியானது';
+
+  @override
+  String get appNextAdmitCardBody =>
+      'அனுமதி அட்டையை இங்கே வைத்து, தேர்வு மையம் மற்றும் வருகை நேரத்தைச் சரிபாருங்கள்.';
+
+  @override
+  String get appAddAdmitCard => 'அனுமதி அட்டையைச் சேர்';
+
+  @override
+  String get appNextAppeared => 'தேர்வு எழுதப்பட்டது';
+
+  @override
+  String get appNextAppearedBody =>
+      'அடுத்து விடைக்குறிப்பும் முடிவும் வரும். அந்தத் தேதிகளில் நினைவூட்டப்படும்.';
+
+  @override
+  String get appNextResult => 'முடிவு வெளியானது';
+
+  @override
+  String get appNextResultBody =>
+      'உங்கள் பதிவுக்காக முடிவைக் கீழே குறித்துக்கொள்ளுங்கள்.';
+
+  @override
+  String get appAddDate => 'தேதியைச் சேர்';
+
+  @override
+  String get appNoDates =>
+      'இன்னும் தேதிகள் இல்லை. அறிவிப்பிலிருந்து சேர்த்தால், ஒவ்வொன்றுக்கும் முன் நினைவூட்டப்படும்.';
+
+  @override
+  String get profileActivity => 'உங்கள் செயல்பாடு';
+
+  @override
+  String get profileAppsNone =>
+      'நீங்கள் விண்ணப்பிக்கும் தேர்வுகளைக் கண்காணியுங்கள்';
+
+  @override
+  String get profileFilesSub =>
+      'நீங்கள் உருவாக்கிய புகைப்படங்கள், கையொப்பங்கள், PDF-கள்';
+
+  @override
+  String get profileVaultSub => 'உங்கள் அசல் ஆவணங்கள், இந்த ஃபோனிலேயே';
+
+  @override
+  String get profileNoticesSub =>
+      'நீங்கள் பின்தொடரும் தேர்வுகளின் அதிகாரப்பூர்வ அறிவிப்புகள்';
+
+  @override
+  String appDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'விண்ணப்பிக்க $days நாட்கள் உள்ளன',
+      one: 'விண்ணப்பிக்க 1 நாள் உள்ளது',
+      zero: 'விண்ணப்பிக்க கடைசி நாள்: இன்று',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String profileAppsSub(int active, int done) {
+    return '$active நடப்பில் · $done முடிந்தவை';
+  }
 }

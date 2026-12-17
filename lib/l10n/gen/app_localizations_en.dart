@@ -3316,4 +3316,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get examsAgeUnder => 'Under age';
+
+  @override
+  String get appNextPlanned => 'Form not submitted yet';
+
+  @override
+  String get appNextPlannedBody =>
+      'Continue where you left off. Log in with your registration number: most websites keep a half-filled form.';
+
+  @override
+  String get appNextPlannedNoLink =>
+      'ExamKit doesn\'t have this form\'s link. Open the official website from the notice and log in to continue.';
+
+  @override
+  String appClosedOn(String date) {
+    return 'Applications closed on $date';
+  }
+
+  @override
+  String get appContinue => 'Continue application';
+
+  @override
+  String get appMarkSubmitted => 'I\'ve submitted it';
+
+  @override
+  String get appNextApplied => 'Form submitted';
+
+  @override
+  String get appNextAppliedBody =>
+      'Keep your application number and confirmation page here, so you can find them on exam day.';
+
+  @override
+  String get appAddConfirmation => 'Add confirmation page';
+
+  @override
+  String get appOpenWebsite => 'Open the website';
+
+  @override
+  String get appNextAdmitCard => 'Admit card is out';
+
+  @override
+  String get appNextAdmitCardBody =>
+      'Keep your admit card here and check the exam centre and reporting time.';
+
+  @override
+  String get appAddAdmitCard => 'Add admit card';
+
+  @override
+  String get appNextAppeared => 'Exam given';
+
+  @override
+  String get appNextAppearedBody =>
+      'Next come the answer key and the result. You\'ll be reminded on their dates.';
+
+  @override
+  String get appNextResult => 'Result is out';
+
+  @override
+  String get appNextResultBody =>
+      'Note your result below, for your own record.';
+
+  @override
+  String get appAddDate => 'Add a date';
+
+  @override
+  String get appNoDates =>
+      'No dates yet. Add them from the notification and you\'ll be reminded before each one.';
+
+  @override
+  String get profileActivity => 'Your activity';
+
+  @override
+  String get profileAppsNone => 'Track the exams you apply for';
+
+  @override
+  String get profileFilesSub => 'Photos, signatures and PDFs you made';
+
+  @override
+  String get profileVaultSub => 'Your original documents, kept on this phone';
+
+  @override
+  String get profileNoticesSub => 'Official notices for the exams you follow';
+
+  @override
+  String appDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left to apply',
+      one: '1 day left to apply',
+      zero: 'Last day to apply: today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String profileAppsSub(int active, int done) {
+    return '$active in progress · $done finished';
+  }
 }

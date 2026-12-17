@@ -9,13 +9,19 @@ import 'package:intl/intl.dart';
 import '../../../core/storage/app_files.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../../shared/design.dart';
 import '../../../shared/widgets.dart';
 import '../../autofill/data/portals.dart';
 import '../../autofill/presentation/portal_list_screen.dart';
+import '../../feed/data/feed_repository.dart';
+import '../../feed/data/job.dart';
 import '../../feed/presentation/notices_screen.dart';
+import '../../profile/data/profile_repository.dart';
+import '../../profile/data/profile_schema.dart';
 import '../../vault/data/vault_repository.dart';
 import '../../vault/presentation/vault_screen.dart' show pickDocument;
 import '../data/application.dart';
+import '../data/continue_link.dart';
 import '../data/tracker_repository.dart';
 
 /// One application: status, numbers, fee, dates, files and notes. Every
@@ -84,9 +90,9 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
     if (d != null) _update(app.withDate(k, d));
   }
 
-  Future<void> _addFile() async {
+  Future<void> _addFile([FileKind? preset]) async {
     final l = context.l10n;
-    final kind = await showModalBottomSheet<FileKind>(
+    final kind = preset ?? await showModalBottomSheet<FileKind>(
       useRootNavigator: true,
       context: context,
       showDragHandle: true,
@@ -131,6 +137,49 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
     }
   }
 
+  /// Back to the form; afterwards, asks whether it was submitted.
+  Future<void> _continue(ContinueLink link) async {
+    _flush();
+    await context.push(browseLocation(link.url, link.title, examId: _app!.examId));
+    if (!mounted || _app!.status != AppStatus.planned) return;
+    final l = context.l10n;
+    final submitted = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.applyDidSubmit),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.applyNotYet)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.applyYesSubmitted)),
+        ],
+      ),
+    );
+    if (submitted == true && mounted) _update(_app!.copyWith(status: AppStatus.applied));
+  }
+
+  /// Dates not shown yet, to pick one and set it.
+  Future<void> _addDate(List<KeyDate> hidden) async {
+    final l = context.l10n;
+    final k = await showModalBottomSheet<KeyDate>(
+      useRootNavigator: true,
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            for (final k in hidden)
+              ListTile(
+                leading: const Icon(Icons.event_outlined),
+                title: Text(l.keyDateLabel(k)),
+                onTap: () => Navigator.pop(ctx, k),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (k != null && mounted) await _pickDate(k);
+  }
+
   Future<void> _delete() async {
     final l = context.l10n;
     final ok = await showDialog<bool>(
@@ -167,9 +216,12 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
     }
     final lang = Localizations.localeOf(context).languageCode;
     final fmt = DateFormat('EEE, d MMM yyyy', lang);
-    final portal = app.examId == null ? null : ref.watch(portalCatalogProvider).value?.forExam(app.examId!);
+    final link = continueLink(app, ref.watch(feedProvider).value, ref.watch(portalCatalogProvider).value);
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
+
+    final shownDates = [for (final k in KeyDate.values) if (app.dates[k] != null || app.isRelevant(k)) k];
+    final hiddenDates = [for (final k in KeyDate.values) if (!shownDates.contains(k)) k];
 
     Widget section(String title) => Padding(
       padding: const EdgeInsets.fromLTRB(4, 20, 4, 6),
@@ -248,14 +300,15 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
                   ],
                   onChanged: (y) => y == null ? null : _update(app.copyWith(year: y)),
                 ),
-                const Spacer(),
-                if (portal != null)
-                  FilledButton.tonalIcon(
-                    onPressed: () => context.push(browseLocation(portal.url, portal.name, examId: app.examId)),
-                    icon: const Icon(Icons.open_in_browser, size: 18),
-                    label: Text(l.openPortal),
-                  ),
               ],
+            ),
+            _NextStep(
+              app: app,
+              link: link,
+              today: today,
+              onContinue: link == null ? null : () => _continue(link),
+              onSubmitted: () => _update(app.copyWith(status: AppStatus.applied)),
+              onAddFile: _addFile,
             ),
             OfficialDatesCard(app: app, onApply: _update),
             section(l.applicationStatus),
@@ -308,7 +361,13 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
             ],
             section(l.importantDates),
             Text(l.importantDatesHelp, style: theme.textTheme.bodySmall),
-            for (final k in KeyDate.values)
+            // The dates that matter now, and any already set; the rest via "Add a date".
+            if (shownDates.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Text(l.appNoDates, style: theme.textTheme.bodyMedium),
+              ),
+            for (final k in shownDates)
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 dense: true,
@@ -339,6 +398,15 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
                         onPressed: () => _update(app.withDate(k, null)),
                       ),
                 onTap: () => _pickDate(k),
+              ),
+            if (hiddenDates.isNotEmpty)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  onPressed: () => _addDate(hiddenDates),
+                  icon: const Icon(Icons.add),
+                  label: Text(l.appAddDate),
+                ),
               ),
             if (app.status.index >= AppStatus.appeared.index) ...[
               section(l.kdResult),
@@ -387,5 +455,152 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
         ),
       ),
     );
+  }
+}
+
+/// What to do next for this application, with the actions for it. An
+/// unfinished form gets "Continue application" and "I've submitted it".
+class _NextStep extends ConsumerWidget {
+  const _NextStep({
+    required this.app,
+    required this.link,
+    required this.today,
+    required this.onContinue,
+    required this.onSubmitted,
+    required this.onAddFile,
+  });
+  final Application app;
+  final ContinueLink? link;
+  final DateTime today;
+  final VoidCallback? onContinue;
+  final VoidCallback onSubmitted;
+  final void Function([FileKind?]) onAddFile;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final has = {for (final f in app.files) f.kind};
+    final openSite = link == null
+        ? null
+        : OutlinedButton.icon(
+            onPressed: onContinue,
+            icon: const Icon(Icons.open_in_browser, size: 18),
+            label: Text(l.appOpenWebsite),
+          );
+
+    final (IconData icon, Tint tint, String title, String body, List<Widget> actions, List<Widget> extra) = switch (app.status) {
+      AppStatus.planned => (
+          Icons.edit_note,
+          Tint.amber,
+          l.appNextPlanned,
+          link == null ? l.appNextPlannedNoLink : l.appNextPlannedBody,
+          [
+            if (onContinue != null)
+              FilledButton.icon(onPressed: onContinue, icon: const Icon(Icons.play_arrow), label: Text(l.appContinue)),
+            OutlinedButton.icon(onPressed: onSubmitted, icon: const Icon(Icons.check), label: Text(l.appMarkSubmitted)),
+          ],
+          _plannedExtra(context, ref),
+        ),
+      AppStatus.applied => (
+          Icons.task_alt,
+          Tint.green,
+          l.appNextApplied,
+          l.appNextAppliedBody,
+          [
+            if (!has.contains(FileKind.confirmation))
+              FilledButton.tonalIcon(
+                onPressed: () => onAddFile(FileKind.confirmation),
+                icon: const Icon(Icons.task_outlined, size: 18),
+                label: Text(l.appAddConfirmation),
+              ),
+            ?openSite,
+          ],
+          const <Widget>[],
+        ),
+      AppStatus.admitCard => (
+          Icons.badge_outlined,
+          Tint.indigo,
+          l.appNextAdmitCard,
+          l.appNextAdmitCardBody,
+          [
+            if (!has.contains(FileKind.admitCard))
+              FilledButton.tonalIcon(
+                onPressed: () => onAddFile(FileKind.admitCard),
+                icon: const Icon(Icons.badge_outlined, size: 18),
+                label: Text(l.appAddAdmitCard),
+              ),
+            ?openSite,
+          ],
+          const <Widget>[],
+        ),
+      AppStatus.appeared => (Icons.hourglass_bottom, Tint.blue, l.appNextAppeared, l.appNextAppearedBody, [?openSite], const <Widget>[]),
+      AppStatus.result => (Icons.emoji_events_outlined, Tint.green, l.appNextResult, l.appNextResultBody, const <Widget>[], const <Widget>[]),
+    };
+
+    return Card(
+      margin: const EdgeInsets.only(top: 8),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              TintTile(icon, tint: tint),
+              const SizedBox(width: 12),
+              Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
+            ]),
+            const SizedBox(height: 8),
+            Text(body, style: theme.textTheme.bodyMedium),
+            ...extra,
+            if (actions.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Wrap(spacing: 8, runSpacing: 8, children: actions),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Deadline, autofill and profile notes for an unfinished form.
+  List<Widget> _plannedExtra(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final last = app.dates[KeyDate.lastDate];
+    final profile = ref.watch(profileProvider).value ?? const <String, String>{};
+    final missing = [
+      for (final k in missingForApply(profile))
+        if (profileFieldByKey(k) case final f?) l.fieldLabel(f),
+    ];
+    Widget note(IconData icon, String text, {Color? color, Widget? action}) => Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Row(children: [
+            Icon(icon, size: 18, color: color ?? theme.colorScheme.outline),
+            const SizedBox(width: 8),
+            Expanded(child: Text(text, style: theme.textTheme.bodySmall?.copyWith(color: color))),
+            ?action,
+          ]),
+        );
+    return [
+      if (last != null)
+        last.isBefore(today)
+            ? note(Icons.event_busy, l.appClosedOn(DateFormat('d MMM yyyy', Localizations.localeOf(context).languageCode).format(last)),
+                color: theme.colorScheme.error)
+            : Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: StatusChip(
+                  l.appDaysLeft(last.difference(today).inDays),
+                  tint: last.difference(today).inDays <= 3 ? Tint.rose : Tint.amber,
+                ),
+              ),
+      if (link != null && !link!.canFill) note(Icons.keyboard_outlined, l.applyNoAutofill),
+      if (missing.isNotEmpty)
+        note(
+          Icons.info_outline,
+          l.applyProfileMissing(missing.join(', ')),
+          action: TextButton(onPressed: () => context.go('/profile'), child: Text(l.applyFillProfile)),
+        ),
+    ];
   }
 }

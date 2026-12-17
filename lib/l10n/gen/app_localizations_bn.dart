@@ -3298,4 +3298,102 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get examsAgeUnder => 'বয়স কম';
+
+  @override
+  String get appNextPlanned => 'ফর্ম এখনও জমা হয়নি';
+
+  @override
+  String get appNextPlannedBody =>
+      'যেখানে থেমেছিলেন সেখান থেকে চালিয়ে যান। রেজিস্ট্রেশন নম্বর দিয়ে লগ ইন করুন: বেশিরভাগ ওয়েবসাইট অর্ধেক পূরণ করা ফর্ম রেখে দেয়।';
+
+  @override
+  String get appNextPlannedNoLink =>
+      'ExamKit-এর কাছে এই ফর্মের লিংক নেই। বিজ্ঞপ্তি থেকে সরকারি ওয়েবসাইট খুলুন এবং লগ ইন করে চালিয়ে যান।';
+
+  @override
+  String appClosedOn(String date) {
+    return 'আবেদন $date তারিখে বন্ধ হয়েছে';
+  }
+
+  @override
+  String get appContinue => 'আবেদন চালিয়ে যান';
+
+  @override
+  String get appMarkSubmitted => 'আমি জমা দিয়েছি';
+
+  @override
+  String get appNextApplied => 'ফর্ম জমা হয়েছে';
+
+  @override
+  String get appNextAppliedBody =>
+      'আবেদন নম্বর আর কনফার্মেশন পেজ এখানে রাখুন, যাতে পরীক্ষার দিন সহজে পান।';
+
+  @override
+  String get appAddConfirmation => 'কনফার্মেশন পেজ যোগ করুন';
+
+  @override
+  String get appOpenWebsite => 'ওয়েবসাইট খুলুন';
+
+  @override
+  String get appNextAdmitCard => 'অ্যাডমিট কার্ড প্রকাশিত';
+
+  @override
+  String get appNextAdmitCardBody =>
+      'অ্যাডমিট কার্ড এখানে রাখুন এবং পরীক্ষাকেন্দ্র ও রিপোর্টিং সময় দেখে নিন।';
+
+  @override
+  String get appAddAdmitCard => 'অ্যাডমিট কার্ড যোগ করুন';
+
+  @override
+  String get appNextAppeared => 'পরীক্ষা দেওয়া হয়েছে';
+
+  @override
+  String get appNextAppearedBody =>
+      'এরপর উত্তরপত্র আর ফলাফল আসবে। সেই তারিখগুলোতে আপনাকে মনে করিয়ে দেওয়া হবে।';
+
+  @override
+  String get appNextResult => 'ফলাফল প্রকাশিত';
+
+  @override
+  String get appNextResultBody => 'নিজের রেকর্ডের জন্য নিচে ফলাফল লিখে রাখুন।';
+
+  @override
+  String get appAddDate => 'তারিখ যোগ করুন';
+
+  @override
+  String get appNoDates =>
+      'এখনও কোনো তারিখ নেই। বিজ্ঞপ্তি থেকে তারিখ যোগ করুন, প্রতিটির আগে মনে করিয়ে দেওয়া হবে।';
+
+  @override
+  String get profileActivity => 'আপনার কার্যকলাপ';
+
+  @override
+  String get profileAppsNone =>
+      'যেসব পরীক্ষায় আবেদন করেন, সেগুলো ট্র্যাক করুন';
+
+  @override
+  String get profileFilesSub => 'আপনার তৈরি ছবি, স্বাক্ষর আর PDF';
+
+  @override
+  String get profileVaultSub => 'আপনার আসল নথি, এই ফোনেই রাখা';
+
+  @override
+  String get profileNoticesSub => 'আপনার অনুসরণ করা পরীক্ষার সরকারি বিজ্ঞপ্তি';
+
+  @override
+  String appDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'আবেদনের জন্য $days দিন বাকি',
+      one: 'আবেদনের জন্য 1 দিন বাকি',
+      zero: 'আবেদনের শেষ দিন: আজ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String profileAppsSub(int active, int done) {
+    return '$active চলছে · $done শেষ';
+  }
 }

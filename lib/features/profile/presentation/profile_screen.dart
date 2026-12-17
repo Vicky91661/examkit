@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../autofill/data/saved_answers.dart';
 import '../../../l10n/l10n.dart';
@@ -11,14 +12,39 @@ import '../../../shared/widgets.dart';
 import '../../account/data/account_service.dart';
 import '../../account/data/cloud_backup.dart';
 import '../../goals/data/goals.dart';
+import '../../tracker/data/tracker_repository.dart';
 import '../data/profile_repository.dart';
 import '../data/profile_schema.dart';
 
-class ProfileScreen extends ConsumerWidget {
+class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends ConsumerState<ProfileScreen> {
+  static const _detailsKey = 'profileDetailsOpen';
+
+  /// "Your details" open or folded; null until read (then: open while the
+  /// profile is incomplete, unless the student chose otherwise).
+  bool? _detailsOpen;
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((p) {
+      if (mounted && p.containsKey(_detailsKey)) setState(() => _detailsOpen = p.getBool(_detailsKey));
+    });
+  }
+
+  void _toggleDetails(bool open) {
+    setState(() => _detailsOpen = !open);
+    SharedPreferences.getInstance().then((p) => p.setBool(_detailsKey, !open));
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final profile = ref.watch(profileProvider);
     final l = context.l10n;
     return Scaffold(
@@ -52,6 +78,8 @@ class ProfileScreen extends ConsumerWidget {
           final cloudOn = ref.watch(cloudBackupProvider).enabled;
           final goals = ref.watch(goalsProvider).value ?? const <Goal>{};
           final name = (values['fullName'] ?? '').trim();
+          final detailsOpen = _detailsOpen ?? pct < 1;
+          final apps = ref.watch(trackerProvider).value ?? const [];
           final account = signedIn == null ? '' : accountLabel(signedIn);
           return SeamlessTop(
             child: ListView(
@@ -127,11 +155,33 @@ class ProfileScreen extends ConsumerWidget {
                         subtitle: l.ocrProfileCardSub,
                         onTap: () => context.push('/ocr'),
                       ),
-                      SectionHeader(
-                        l.profileDetails,
-                        trailing: Text(l.profileTapToEdit, style: theme.textTheme.labelMedium),
+                      // Folds away so what's below is reachable without scrolling.
+                      Semantics(
+                        button: true,
+                        expanded: detailsOpen,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(AppRadius.md),
+                          onTap: () => _toggleDetails(detailsOpen),
+                          child: SectionHeader(
+                            l.profileDetails,
+                            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                              Text(
+                                detailsOpen ? l.profileTapToEdit : l.fieldsOf(profileFilled(values), allProfileFields.length),
+                                style: theme.textTheme.labelMedium,
+                              ),
+                              AnimatedRotation(
+                                turns: detailsOpen ? 0.5 : 0,
+                                duration: const Duration(milliseconds: 200),
+                                child: const Icon(Icons.expand_more),
+                              ),
+                            ]),
+                          ),
+                        ),
                       ),
-                      GroupCard(children: [
+                      AnimatedSize(
+                        duration: const Duration(milliseconds: 200),
+                        alignment: Alignment.topCenter,
+                        child: !detailsOpen ? const SizedBox(width: double.infinity) : GroupCard(children: [
                         for (var i = 0; i < profileSections.length; i++)
                           Builder(
                             builder: (context) {
@@ -145,6 +195,35 @@ class ProfileScreen extends ConsumerWidget {
                               );
                             },
                           ),
+                      ])),
+                      SectionHeader(l.profileActivity),
+                      GroupCard(children: [
+                        RowTile(
+                          leading: const TintTile(Icons.assignment_outlined, tint: Tint.teal),
+                          title: l.myApplications,
+                          subtitle: apps.isEmpty
+                              ? l.profileAppsNone
+                              : l.profileAppsSub(apps.where((a) => !a.finished).length, apps.where((a) => a.finished).length),
+                          onTap: () => context.push('/exams/applications'),
+                        ),
+                        RowTile(
+                          leading: const TintTile(Icons.campaign_outlined, tint: Tint.violet),
+                          title: l.notices,
+                          subtitle: l.profileNoticesSub,
+                          onTap: () => context.push('/exams/notices'),
+                        ),
+                        RowTile(
+                          leading: const TintTile(Icons.folder_open_outlined, tint: Tint.blue),
+                          title: l.toolMyFiles,
+                          subtitle: l.profileFilesSub,
+                          onTap: () => context.go('/tools/files'),
+                        ),
+                        RowTile(
+                          leading: const TintTile(Icons.lock_outline, tint: Tint.green),
+                          title: l.navVault,
+                          subtitle: l.profileVaultSub,
+                          onTap: () => context.go('/vault'),
+                        ),
                       ]),
                       SectionHeader(l.profileMore),
                       GroupCard(children: [

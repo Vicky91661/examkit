@@ -3306,4 +3306,103 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get examsAgeUnder => 'वय कमी';
+
+  @override
+  String get appNextPlanned => 'फॉर्म अजून सबमिट झाला नाही';
+
+  @override
+  String get appNextPlannedBody =>
+      'जिथे थांबलात तिथून पुढे सुरू ठेवा. नोंदणी क्रमांकाने लॉग इन करा: बहुतेक वेबसाइट अर्धवट भरलेला फॉर्म जपून ठेवतात.';
+
+  @override
+  String get appNextPlannedNoLink =>
+      'ExamKit कडे या फॉर्मची लिंक नाही. सूचनेतून अधिकृत वेबसाइट उघडा आणि लॉग इन करून पुढे सुरू ठेवा.';
+
+  @override
+  String appClosedOn(String date) {
+    return 'अर्ज $date रोजी बंद झाले';
+  }
+
+  @override
+  String get appContinue => 'अर्ज पुढे सुरू ठेवा';
+
+  @override
+  String get appMarkSubmitted => 'मी सबमिट केला';
+
+  @override
+  String get appNextApplied => 'फॉर्म सबमिट झाला';
+
+  @override
+  String get appNextAppliedBody =>
+      'तुमचा अर्ज क्रमांक आणि पुष्टी पान इथे ठेवा, म्हणजे परीक्षेच्या दिवशी सहज सापडतील.';
+
+  @override
+  String get appAddConfirmation => 'पुष्टी पान जोडा';
+
+  @override
+  String get appOpenWebsite => 'वेबसाइट उघडा';
+
+  @override
+  String get appNextAdmitCard => 'प्रवेशपत्र आले';
+
+  @override
+  String get appNextAdmitCardBody =>
+      'तुमचे प्रवेशपत्र इथे ठेवा आणि परीक्षा केंद्र व हजर होण्याची वेळ तपासा.';
+
+  @override
+  String get appAddAdmitCard => 'प्रवेशपत्र जोडा';
+
+  @override
+  String get appNextAppeared => 'परीक्षा दिली';
+
+  @override
+  String get appNextAppearedBody =>
+      'पुढे उत्तरतालिका आणि निकाल येतील. त्या तारखांना तुम्हाला आठवण करून दिली जाईल.';
+
+  @override
+  String get appNextResult => 'निकाल लागला';
+
+  @override
+  String get appNextResultBody => 'तुमच्या नोंदीसाठी निकाल खाली लिहून ठेवा.';
+
+  @override
+  String get appAddDate => 'तारीख जोडा';
+
+  @override
+  String get appNoDates =>
+      'अजून तारखा नाहीत. अधिसूचनेतून तारखा जोडा, प्रत्येक तारखेआधी आठवण करून दिली जाईल.';
+
+  @override
+  String get profileActivity => 'तुमची हालचाल';
+
+  @override
+  String get profileAppsNone =>
+      'ज्या परीक्षांसाठी अर्ज करता त्यांचा मागोवा घ्या';
+
+  @override
+  String get profileFilesSub => 'तुम्ही बनवलेले फोटो, सह्या आणि PDF';
+
+  @override
+  String get profileVaultSub => 'तुमची मूळ कागदपत्रे, याच फोनवर';
+
+  @override
+  String get profileNoticesSub =>
+      'तुम्ही फॉलो करत असलेल्या परीक्षांच्या अधिकृत सूचना';
+
+  @override
+  String appDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'अर्जासाठी $days दिवस बाकी',
+      one: 'अर्जासाठी 1 दिवस बाकी',
+      zero: 'अर्जाचा शेवटचा दिवस: आज',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String profileAppsSub(int active, int done) {
+    return '$active सुरू · $done पूर्ण';
+  }
 }

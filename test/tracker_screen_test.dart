@@ -78,6 +78,15 @@ void main() {
       ];
   });
 
+  testWidgets('an unsubmitted form says so and can be marked submitted', (tester) async {
+    await pump(tester);
+    expect(find.text('Form not submitted yet'), findsOneWidget);
+    await tester.tap(find.text("I've submitted it"));
+    await tester.pumpAndSettle();
+    expect(repo.apps.single.status, AppStatus.applied);
+    expect(find.text('Form not submitted yet'), findsNothing);
+  });
+
   testWidgets('status, fee and typed numbers are saved', (tester) async {
     await pump(tester);
     expect(find.text('Typed Exam'), findsOneWidget);
@@ -93,6 +102,8 @@ void main() {
     expect(repo.apps.single.applicationNo, 'APP-42');
 
     await scrollTo(tester, find.widgetWithText(SwitchListTile, 'Fee paid'));
+    await tester.ensureVisible(find.widgetWithText(SwitchListTile, 'Fee paid'));
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(SwitchListTile, 'Fee paid'));
     await tester.pumpAndSettle();
     expect(repo.apps.single.feePaid, isTrue);

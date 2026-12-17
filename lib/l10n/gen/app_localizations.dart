@@ -5769,6 +5769,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Under age'**
   String get examsAgeUnder;
+
+  /// No description provided for @appNextPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Form not submitted yet'**
+  String get appNextPlanned;
+
+  /// No description provided for @appNextPlannedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue where you left off. Log in with your registration number: most websites keep a half-filled form.'**
+  String get appNextPlannedBody;
+
+  /// No description provided for @appNextPlannedNoLink.
+  ///
+  /// In en, this message translates to:
+  /// **'ExamKit doesn\'t have this form\'s link. Open the official website from the notice and log in to continue.'**
+  String get appNextPlannedNoLink;
+
+  /// No description provided for @appClosedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Applications closed on {date}'**
+  String appClosedOn(String date);
+
+  /// No description provided for @appContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue application'**
+  String get appContinue;
+
+  /// No description provided for @appMarkSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve submitted it'**
+  String get appMarkSubmitted;
+
+  /// No description provided for @appNextApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Form submitted'**
+  String get appNextApplied;
+
+  /// No description provided for @appNextAppliedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your application number and confirmation page here, so you can find them on exam day.'**
+  String get appNextAppliedBody;
+
+  /// No description provided for @appAddConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add confirmation page'**
+  String get appAddConfirmation;
+
+  /// No description provided for @appOpenWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the website'**
+  String get appOpenWebsite;
+
+  /// No description provided for @appNextAdmitCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Admit card is out'**
+  String get appNextAdmitCard;
+
+  /// No description provided for @appNextAdmitCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your admit card here and check the exam centre and reporting time.'**
+  String get appNextAdmitCardBody;
+
+  /// No description provided for @appAddAdmitCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Add admit card'**
+  String get appAddAdmitCard;
+
+  /// No description provided for @appNextAppeared.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam given'**
+  String get appNextAppeared;
+
+  /// No description provided for @appNextAppearedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Next come the answer key and the result. You\'ll be reminded on their dates.'**
+  String get appNextAppearedBody;
+
+  /// No description provided for @appNextResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Result is out'**
+  String get appNextResult;
+
+  /// No description provided for @appNextResultBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Note your result below, for your own record.'**
+  String get appNextResultBody;
+
+  /// No description provided for @appAddDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a date'**
+  String get appAddDate;
+
+  /// No description provided for @appNoDates.
+  ///
+  /// In en, this message translates to:
+  /// **'No dates yet. Add them from the notification and you\'ll be reminded before each one.'**
+  String get appNoDates;
+
+  /// No description provided for @profileActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Your activity'**
+  String get profileActivity;
+
+  /// No description provided for @profileAppsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Track the exams you apply for'**
+  String get profileAppsNone;
+
+  /// No description provided for @profileFilesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos, signatures and PDFs you made'**
+  String get profileFilesSub;
+
+  /// No description provided for @profileVaultSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your original documents, kept on this phone'**
+  String get profileVaultSub;
+
+  /// No description provided for @profileNoticesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Official notices for the exams you follow'**
+  String get profileNoticesSub;
+
+  /// No description provided for @appDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Last day to apply: today} =1{1 day left to apply} other{{days} days left to apply}}'**
+  String appDaysLeft(int days);
+
+  /// No description provided for @profileAppsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{active} in progress · {done} finished'**
+  String profileAppsSub(int active, int done);
 }
 
 class _AppLocalizationsDelegate
