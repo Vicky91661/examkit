@@ -1,362 +1,361 @@
 {
  "allahabadhc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 20
  },
  "apsc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastOk": "2026-12-17",
   "links": 26
  },
  "barc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 2
  },
  "bceceb": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastOk": "2026-12-17",
   "links": 409
  },
  "bpsc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 10
  },
  "bpssc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 135
  },
  "bseh": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 6
  },
  "bseodisha": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 23
  },
  "bsf": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 1
  },
  "bssc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 838
  },
  "btsc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 5
  },
  "cbse": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 152
  },
  "cgpsc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastOk": "2026-12-17",
   "links": 91
  },
  "clat": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 1
  },
  "csbc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 184
  },
  "csirnet": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 15
  },
  "ctet": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 13
  },
  "cuet": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 13
  },
  "dsssb": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastOk": "2026-12-17",
   "links": 10
  },
  "esic": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastOk": "2026-12-17",
   "links": 16
  },
  "gpsc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastOk": "2026-12-17",
   "links": 81
  },
  "hcraj": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 42
  },
  "hpsc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastOk": "2026-12-17",
   "links": 26
  },
  "hssc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastOk": "2026-12-17",
   "links": 10
  },
  "ibps": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
-  "links": 10
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
+  "links": 9
  },
  "indiapost": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 152
  },
  "isro": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastOk": "2026-12-17",
   "links": 17
  },
  "itbp": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 2
  },
  "jee-main": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 19
  },
  "jpsc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 14
  },
  "jssc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 4
  },
  "kpsc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 47
  },
  "kvs": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 9
  },
  "mahapolice": {
-  "failStreak": 1,
-  "lastChecked": "2026-12-16",
-  "lastError": "<urlopen error timed out>",
-  "lastOk": "2026-12-16",
+  "failStreak": 0,
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 38
  },
  "mppsc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
-  "links": 33
+  "lastOk": "2026-12-17",
+  "links": 31
  },
  "navy": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 2
  },
  "neet-ug": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 49
  },
  "nta": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
-  "links": 881
+  "lastOk": "2026-12-17",
+  "links": 879
  },
  "ojas": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 14
  },
  "psssb": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 45
  },
  "rpsc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastOk": "2026-12-17",
   "links": 321
  },
  "rrb": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 2
  },
  "rssb": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastNew": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 10
  },
  "sbi": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastOk": "2026-12-17",
   "links": 349
  },
  "slprb-assam": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastNew": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 64
  },
  "ssc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastOk": "2026-12-17",
   "links": 10
  },
  "tnpsc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 566
  },
  "tntrb": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 5
  },
  "tnusrb": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 41
  },
  "ugcnet": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 21
  },
  "ukpsc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 14
  },
  "uksssc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastOk": "2026-12-17",
   "links": 21
  },
  "upessc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 6
  },
  "upessc-adverts": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 14
  },
  "uppbpb": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
-  "links": 4
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
+  "links": 3
  },
  "upsc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 8
  },
  "wbssc": {
   "failStreak": 0,
-  "lastChecked": "2026-12-16",
-  "lastOk": "2026-12-16",
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
   "links": 27
  }
 }
