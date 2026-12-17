@@ -13,6 +13,12 @@
   "lastOk": "2026-12-17",
   "links": 26
  },
+ "asrb": {
+  "failStreak": 0,
+  "lastChecked": "2026-12-17",
+  "lastOk": "2026-12-17",
+  "links": 26
+ },
  "barc": {
   "failStreak": 0,
   "lastChecked": "2026-12-17",
@@ -22,9 +28,9 @@
  "bceceb": {
   "failStreak": 0,
   "lastChecked": "2026-12-17",
-  "lastNew": "2026-12-16",
+  "lastNew": "2026-12-17",
   "lastOk": "2026-12-17",
-  "links": 409
+  "links": 413
  },
  "bpsc": {
   "failStreak": 0,
@@ -35,8 +41,9 @@
  "bpssc": {
   "failStreak": 0,
   "lastChecked": "2026-12-17",
+  "lastNew": "2026-12-17",
   "lastOk": "2026-12-17",
-  "links": 135
+  "links": 136
  },
  "bseh": {
   "failStreak": 0,
@@ -65,14 +72,16 @@
  "btsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-17",
+  "lastNew": "2026-12-17",
   "lastOk": "2026-12-17",
   "links": 5
  },
  "cbse": {
   "failStreak": 0,
   "lastChecked": "2026-12-17",
+  "lastNew": "2026-12-17",
   "lastOk": "2026-12-17",
-  "links": 152
+  "links": 153
  },
  "cgpsc": {
   "failStreak": 0,
@@ -114,23 +123,23 @@
  "dsssb": {
   "failStreak": 0,
   "lastChecked": "2026-12-17",
-  "lastNew": "2026-12-16",
+  "lastNew": "2026-12-17",
   "lastOk": "2026-12-17",
   "links": 10
  },
  "esic": {
   "failStreak": 0,
   "lastChecked": "2026-12-17",
-  "lastNew": "2026-12-16",
+  "lastNew": "2026-12-17",
   "lastOk": "2026-12-17",
-  "links": 16
+  "links": 17
  },
  "gpsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-17",
-  "lastNew": "2026-12-16",
+  "lastNew": "2026-12-17",
   "lastOk": "2026-12-17",
-  "links": 81
+  "links": 86
  },
  "hcraj": {
   "failStreak": 0,
@@ -169,7 +178,7 @@
   "lastChecked": "2026-12-17",
   "lastNew": "2026-12-16",
   "lastOk": "2026-12-17",
-  "links": 17
+  "links": 15
  },
  "itbp": {
   "failStreak": 0,
@@ -198,8 +207,9 @@
  "kpsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-17",
+  "lastNew": "2026-12-17",
   "lastOk": "2026-12-17",
-  "links": 47
+  "links": 48
  },
  "kvs": {
   "failStreak": 0,
@@ -223,8 +233,9 @@
  "navy": {
   "failStreak": 0,
   "lastChecked": "2026-12-17",
+  "lastNew": "2026-12-17",
   "lastOk": "2026-12-17",
-  "links": 2
+  "links": 3
  },
  "neet-ug": {
   "failStreak": 0,
@@ -242,14 +253,15 @@
  "ojas": {
   "failStreak": 0,
   "lastChecked": "2026-12-17",
+  "lastNew": "2026-12-17",
   "lastOk": "2026-12-17",
-  "links": 14
+  "links": 15
  },
  "psssb": {
   "failStreak": 0,
   "lastChecked": "2026-12-17",
   "lastOk": "2026-12-17",
-  "links": 45
+  "links": 44
  },
  "rpsc": {
   "failStreak": 0,
@@ -283,12 +295,12 @@
   "lastChecked": "2026-12-17",
   "lastNew": "2026-12-17",
   "lastOk": "2026-12-17",
-  "links": 64
+  "links": 65
  },
  "ssc": {
   "failStreak": 0,
   "lastChecked": "2026-12-17",
-  "lastNew": "2026-12-16",
+  "lastNew": "2026-12-17",
   "lastOk": "2026-12-17",
   "links": 10
  },
@@ -344,8 +356,9 @@
  "uppbpb": {
   "failStreak": 0,
   "lastChecked": "2026-12-17",
+  "lastNew": "2026-12-17",
   "lastOk": "2026-12-17",
-  "links": 3
+  "links": 4
  },
  "upsc": {
   "failStreak": 0,
