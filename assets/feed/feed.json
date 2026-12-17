@@ -1,7 +1,29 @@
 {
-  "version": 14,
-  "updated": "2026-12-16",
+  "version": 15,
+  "updated": "2026-12-17",
   "notices": [
+    {
+      "id": "icar-asrb-2026-t-3-t-4-application",
+      "exam": "ICAR ASRB 2026 T-3 & T-4",
+      "year": 2026,
+      "kind": "notification",
+      "title": "T-3 & T-4",
+      "published": "2026-12-17",
+      "dates": {
+        "lastDate": "2026-12-17",
+        "feeLastDate": "2026-12-17"
+      },
+      "sourceUrl": "https://asrb.gov.in/UserDocs/__/__3b2453ea-e7b2-4e40-85ed-406a5459a35b_NotificationofCentralizedExamination2026forthepostsofT3T4inICAR.pdf",
+      "job": {
+        "org": "AGRICULTURAL SCIENTISTS RECRUITMENT BOARD",
+        "posts": 185,
+        "applyUrl": "https://apps.cbexams.com/AsrbT3T4jkljReg2026/Default.aspx",
+        "goals": [
+          "gate",
+          "agriculture"
+        ]
+      }
+    },
     {
       "id": "up-police-constable-2026-application",
       "exam": "UP Police Constable 2026",
