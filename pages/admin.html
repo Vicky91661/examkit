@@ -72,8 +72,21 @@
   .item:first-child { border-top: 0; }
   .item .title { font-weight: 600; word-break: break-word; }
   .done .title { text-decoration: line-through; color: var(--quiet); }
-  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 12px 20px; border-radius: 10px; max-width: 92%; z-index: 9; }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 12px 20px; border-radius: 10px; max-width: 92%; z-index: 9; pointer-events: none; }
   #status { font-size: 15px; }
+  .tools { margin-top: 8px; gap: 6px 14px; }
+  .hint { color: var(--quiet); font-size: 13px; margin-top: 2px; }
+  input.filled { outline: 2px solid var(--good); }
+  #pasteBox { background: #f0f4fb; border-radius: 10px; padding: 4px 12px 10px; margin: 8px 0; }
+  #pasteBox > summary { color: var(--ink); }
+  .found { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; margin: 8px 0; font-size: 14px; }
+  .found .from { grid-column: 1 / -1; color: var(--quiet); font-size: 13px; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .found select { padding: 6px 8px; font-size: 14px; }
+  .att { border-left: 4px solid var(--line); padding-left: 12px; }
+  .att.l0 { border-color: var(--bad); } .att.l1 { border-color: var(--amber); } .att.l2 { border-color: #9db3d8; }
+  .tools label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 400; font-size: 14px; color: var(--quiet); }
+  .tools select { width: auto; padding: 6px 8px; font-size: 14px; color: var(--ink); }
+  .tools label.checks { margin: 0; }
   .backbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; align-items: center; padding: 8px 0; margin-bottom: 6px;
              background: var(--bg); border-bottom: 1px solid var(--line); }
   .backbar button { font-weight: 600; }
@@ -116,12 +129,14 @@
 <div id="app" class="hidden">
   <nav>
     <button data-tab="queue" class="on">New to check <span class="count" id="countQueue"></span></button>
+    <button data-tab="attention">Needs attention <span class="count" id="countAttention"></span></button>
     <button data-tab="fix">Fix apply links <span class="count" id="countFix"></span></button>
     <button data-tab="notices">All jobs &amp; notices</button>
     <button data-tab="edit">Add new</button>
     <button data-tab="sources">Websites we watch <span class="count" id="countSources"></span></button>
   </nav>
   <main>
+    <div class="card note hidden" id="drafts"></div>
     <div class="card row" id="status"></div>
 
     <!-- New to check -->
@@ -129,12 +144,30 @@
       <div class="card">
         <h2>New documents found on official websites</h2>
         <p class="muted">The computer checks official websites every 6 hours and lists new documents here. For each one: <b>open it</b> and read it. If it is about a job, a date change, an admit card, answer key or result that students need, click <b>Add to app</b>. If not (tenders, transfers, old results…), click <b>Not needed</b>.</p>
+        <div class="row"><input id="qSearch" type="search" class="grow" placeholder="Search the documents or the website name"></div>
+        <div class="row tools">
+          <label>Website <select id="qSource"><option value="">All websites</option></select></label>
+          <label>Sort <select id="qSort">
+            <option value="new">Newest found first</option><option value="old">Oldest found first</option><option value="site">By website</option>
+          </select></label>
+          <label class="checks"><input type="checkbox" id="qHideDone"> Hide done</label>
+        </div>
+        <div class="row"><span class="muted small grow" id="qCount"></span><button class="danger hidden" id="qBulk"></button></div>
         <div id="issues">Loading…</div>
       </div>
       <div class="card">
         <h2>Websites to check yourself</h2>
         <p class="muted">The computer can't read these websites. Open them every 2–3 days and use <b>Add new</b> for anything new.</p>
         <div id="manual"></div>
+      </div>
+    </section>
+
+    <!-- Needs attention -->
+    <section id="attention" class="hidden">
+      <div class="card">
+        <h2>Needs attention</h2>
+        <p class="muted">Things to look at, most urgent first: unfinished forms, jobs closing soon with a bad apply link, websites that stopped working, planned dates that have passed, and closed jobs with no admit card, answer key or result yet.</p>
+        <div id="attentionList"></div>
       </div>
     </section>
 
@@ -149,12 +182,23 @@
 
     <!-- All -->
     <section id="notices" class="hidden">
-      <div class="card row">
-        <input id="search" class="grow" placeholder="Search: exam, organisation, title…">
-        <select id="filter" style="width:auto">
-          <option value="">Everything</option><option value="open">Jobs open now</option>
-          <option value="jobs">All jobs</option><option value="closed">Closed jobs</option><option value="other">Other notices</option>
-        </select>
+      <div class="card">
+        <div class="row">
+          <input id="search" type="search" class="grow" placeholder="Search: exam, organisation, state, advt no…">
+        </div>
+        <div class="row tools">
+          <label>Show <select id="filter">
+            <option value="">Everything</option><option value="open">Jobs open now</option><option value="upcoming">Jobs opening soon</option>
+            <option value="jobs">All jobs</option><option value="closed">Closed jobs</option><option value="other">Other notices</option>
+          </select></label>
+          <label>State <select id="stateFilter"><option value="">All states</option><option value="-">Central / all-India</option></select></label>
+          <label>Sort <select id="sort">
+            <option value="published">Newest notice first</option><option value="lastSoon">Last date: soonest first</option>
+            <option value="lastLate">Last date: latest first</option><option value="exam">Exam name A–Z</option>
+            <option value="posts">Most posts first</option>
+          </select></label>
+        </div>
+        <div class="row"><span class="muted small grow" id="listCount"></span><button class="link hidden" id="listClear">Clear search and filters</button></div>
       </div>
       <div id="list"></div>
     </section>
@@ -167,6 +211,7 @@
       </div>
       <div class="card">
         <h2 id="formTitle">Add a job or notice</h2>
+        <div id="draftNote" class="note hidden"></div>
         <div id="fromIssue" class="note hidden"></div>
         <ul class="errors hidden" id="errors"></ul>
 
@@ -181,9 +226,10 @@
           <h3><span class="n">2</span> What is this notice about?</h3>
           <div class="choices" id="kinds"></div>
           <div id="updatesBox" class="hidden">
-            <label>Which earlier notice does it change?</label>
+            <label>Which job or notice does it update?</label>
             <select id="f_updates"><option value="">Not in the app / not sure</option></select>
-            <p class="muted small">Pick the original job notice. The app will then show the new dates on that job.</p>
+            <p class="muted small">Pick the original job. The exam name and year are copied from it, its current dates are shown in step 4, and the app adds the new dates to that job. Its organisation, fee and apply link stay on the original, so you don't fill them again.</p>
+            <p class="check ok hidden" id="updatesCopied"></p>
           </div>
         </div>
 
@@ -203,6 +249,11 @@
 
         <div class="step">
           <h3><span class="n">4</span> <span>Dates <span class="muted small">(fill only the dates the document gives)</span></span></h3>
+          <details id="pasteBox"><summary><b>Paste dates from the notice</b> (quicker than the calendar)</summary>
+            <p class="muted small">Copy the lines with dates from the notice and paste them here, e.g. <i>Last date for online application: 17.12.2026</i> or <i>परीक्षा तिथि: 5 फरवरी 2027</i>. Check what was found, change any box, then press <b>Fill these dates</b>.</p>
+            <textarea id="pasteDates" placeholder="Last date for online application: 17.12.2026&#10;Correction window: 18.12.2026 to 20.12.2026"></textarea>
+            <div id="pasteFound"></div>
+          </details>
           <div class="grid" id="dates"></div>
           <div class="checks" id="tentativeBox"><label><input type="checkbox" id="f_tentative"> These dates are only planned and may change</label></div>
         </div>
@@ -288,12 +339,18 @@
         <h2>Websites we watch</h2>
         <p class="muted">The computer checks these official websites every 6 hours. If one shows <span class="tag bad">not working</span> for several checks, the website has probably changed: tell the app owner, or open <b>Change</b> and <b>Test</b> a new address.</p>
         <div class="row">
-          <input id="srcSearch" class="grow" placeholder="Search by name or state">
-          <select id="srcFilter" style="width:auto">
+          <input id="srcSearch" type="search" class="grow" placeholder="Search by name, state, goal or exam">
+          <button class="primary" id="srcAdd">Add a website</button>
+        </div>
+        <div class="row tools">
+          <label>Show <select id="srcFilter">
             <option value="">All</option><option value="problems">Not working</option><option value="paused">Paused</option>
             <option value="central">Central govt</option><option value="state">State govt</option>
-          </select>
-          <button class="primary" id="srcAdd">Add a website</button>
+          </select></label>
+          <label>Sort <select id="srcSort">
+            <option value="problems">Problems first</option><option value="name">Name A–Z</option>
+            <option value="state">State A–Z</option><option value="lastNew">Latest new document first</option>
+          </select></label>
         </div>
         <p class="muted" id="srcSummary"></p>
       </div>
@@ -535,8 +592,17 @@ function yearsBetween(from, to) { // completed years
   if (b.getUTCMonth() < a.getUTCMonth() || (b.getUTCMonth() === a.getUTCMonth() && b.getUTCDate() < a.getUTCDate())) y--;
   return y;
 }
+/** Later notices that update [id] (date changes, admit card…), oldest first. */
+function updatesOf(id, except = null) {
+  return feed.notices.filter(x => x.updates === id && x.id !== id && x.id !== except).sort((a, b) => byText(a.published, b.published));
+}
+/** A notice's dates as the app shows them: later updates win (Feed.parse). */
+function currentDates(n, except = null) {
+  return Object.assign({}, n.dates || {}, ...updatesOf(n.id, except).map(u => u.dates || {}));
+}
+
 function jobStatus(n) {
-  const t = today(), from = n.job?.applyFrom, last = n.dates?.lastDate;
+  const t = today(), from = n.job?.applyFrom, last = currentDates(n).lastDate;
   if (from && t < from) return 'upcoming';
   if (last && t > last) return 'closed';
   return 'open';
@@ -571,65 +637,120 @@ async function renderStatus() {
 const ITEM = /^- \[( |x)\] \[(.*)\]\((https?:\/\/[^\s)]+)\)(?: \(exams: ([^)]*)\))?\s*$/;
 const NOT_CHECKED = 'Pages that could not be checked';
 
+let queueItems = null; // documents in the open watcher reports, read once per refresh
+
 async function renderQueue() {
-  const box = $('issues'); box.textContent = 'Loading…';
+  $('issues').textContent = 'Loading…';
   const issues = await gh(`/repos/${repo}/issues?labels=feed-watch&state=open&per_page=50`);
-  box.replaceChildren();
-  const known = new Set(feed.notices.map(n => n.sourceUrl));
-  let left = 0;
+  const items = [];
   for (const issue of issues) {
-    const lines = (issue.body || '').split('\n');
     let section = '';
-    const group = el('div');
-    group.append(el('p', 'muted small', `Found on ${fmtDate(issue.created_at.slice(0, 10))}`));
-    lines.forEach(line => {
-      if (line.startsWith('## ')) { section = line.slice(3); return; }
+    for (const line of (issue.body || '').split('\n')) {
+      if (line.startsWith('## ')) { section = line.slice(3); continue; }
       const m = line.match(ITEM);
-      if (!m || section === NOT_CHECKED) return;
+      if (!m || section === NOT_CHECKED) continue;
       const [, mark, text, url, exams] = m;
-      const done = mark === 'x', inApp = known.has(url);
-      if (!done) left++;
-      const item = el('div', 'item' + (done ? ' done' : ''));
-      item.append(el('div', 'title', text || url));
       const page = sources.sources.find(x => x.name === section);
-      item.append(el('div', 'muted small', `From: ${section}${page?.state ? ' · ' + page.state : ''}`));
-      const row = el('div', 'row');
-      row.style.marginTop = '6px';
-      const open = link(url, 'Open the document ↗'); open.className = 'btn';
-      row.append(open);
-      if (inApp) row.append(el('span', 'tag ok', 'already in the app'));
-      if (!done) {
-        const add = el('button', 'primary', 'Add to app');
-        add.onclick = () => openForm(null, { sourceUrl: url, examIds: (exams || '').split(',').map(s => s.trim()).filter(Boolean),
-          title: text, issue: issue.number, source: section, goals: page?.goals,
-          state: page?.group === 'state' ? page.state : undefined });
-        const skip = el('button', null, inApp ? 'Mark as done' : 'Not needed');
-        skip.onclick = () => { skip.disabled = true; tick(issue.number, url).then(() => { renderQueue().catch(showErr); }).catch(showErr); };
-        row.append(add, skip);
-      } else row.append(el('span', 'tag', 'done'));
-      item.append(row);
-      group.append(item);
-    });
-    box.append(group);
+      items.push({ issue: issue.number, found: issue.created_at.slice(0, 10), order: items.length, section, page,
+        text, url, exams: (exams || '').split(',').map(s => s.trim()).filter(Boolean), done: mark === 'x' });
+    }
   }
+  queueItems = items;
+  drawQueue();
+}
+
+const QUEUE_SORTS = {
+  new: (a, b) => byText(b.found, a.found) || a.order - b.order,
+  old: (a, b) => byText(a.found, b.found) || a.order - b.order,
+  site: (a, b) => byText(a.section, b.section) || byText(b.found, a.found) || a.order - b.order,
+};
+
+function drawQueue() {
+  if (!queueItems) return;
+  const box = $('issues'); box.replaceChildren();
+  const left = queueItems.filter(i => !i.done).length;
   $('countQueue').textContent = left || '';
-  if (!left) box.replaceChildren(el('p', 'good', '✓ Nothing new to check. Well done!'));
+  // Websites in this list, with how many documents each has left.
+  const sel = $('qSource'), keep = sel.value;
+  const perSite = {};
+  for (const i of queueItems) perSite[i.section] = (perSite[i.section] || 0) + (i.done ? 0 : 1);
+  sel.replaceChildren(el('option', null, 'All websites')); sel.options[0].value = '';
+  for (const s of Object.keys(perSite).sort(byText)) { const o = el('option', null, `${s} (${perSite[s]})`); o.value = s; sel.append(o); }
+  sel.value = [...sel.options].some(o => o.value === keep) ? keep : '';
+  applyWanted(sel);
+  $('qBulk').classList.add('hidden');
+  if (!left) { $('qCount').textContent = ''; box.append(el('p', 'good', '✓ Nothing new to check. Well done!')); return; }
+
+  const q = $('qSearch').value, site = sel.value, hideDone = $('qHideDone').checked;
+  const shown = queueItems.filter(i => (!site || i.section === site) && (!hideDone || !i.done) &&
+      matches(q, [i.text, i.section, i.page?.state, hostOf(i.url), i.exams.join(' ')]))
+    .sort(QUEUE_SORTS[$('qSort').value] || QUEUE_SORTS.new);
+  const filtered = !!(q.trim() || site || hideDone);
+  $('qCount').textContent = `${left} left to check` + (filtered ? ` · showing ${shown.length} of ${queueItems.length}` : '');
+  if (!shown.length) box.append(el('p', 'muted', 'Nothing matches. Try fewer words, or pick All websites.'));
+  // Clearing many at once only after narrowing the list, so nothing is cleared by accident.
+  const todo = shown.filter(i => !i.done), bulk = $('qBulk');
+  bulk.classList.toggle('hidden', !((site || q.trim()) && todo.length > 1));
+  bulk.textContent = `Mark all ${todo.length} shown as not needed`;
+  bulk.onclick = () => markAllNotNeeded(todo, site);
+  const known = new Set(feed.notices.map(n => n.sourceUrl));
+  for (const i of shown) {
+    const inApp = known.has(i.url);
+    const item = el('div', 'item' + (i.done ? ' done' : ''));
+    item.append(el('div', 'title', i.text || i.url));
+    item.append(el('div', 'muted small', `From: ${i.section}${i.page?.state ? ' · ' + i.page.state : ''} · found ${fmtDate(i.found)}`));
+    const row = el('div', 'row');
+    row.style.marginTop = '6px';
+    const open = link(i.url, 'Open the document ↗'); open.className = 'btn';
+    row.append(open);
+    if (inApp) row.append(el('span', 'tag ok', 'already in the app'));
+    if (!i.done) {
+      const add = el('button', 'primary', 'Add to app');
+      add.onclick = () => openForm(null, { sourceUrl: i.url, examIds: i.exams,
+        title: i.text, issue: i.issue, source: i.section, goals: i.page?.goals,
+        state: i.page?.group === 'state' ? i.page.state : undefined });
+      const skip = el('button', null, inApp ? 'Mark as done' : 'Not needed');
+      skip.onclick = () => { skip.disabled = true; tick(i.issue, i.url).then(() => { renderQueue().catch(showErr); }).catch(showErr); };
+      row.append(add, skip);
+    } else row.append(el('span', 'tag', 'done'));
+    item.append(row);
+    box.append(item);
+  }
 }
 
 /** Ticks the "- [ ]" line for [url] in the issue (re-reading it first so
  *  nothing someone else changed is lost), and closes the issue when every
  *  line is done. */
-async function tick(number, url) {
+async function tick(number, url) { return tickMany(number, [url]); }
+
+/** Ticks several documents of one report with a single change. */
+async function tickMany(number, urls) {
   const issue = await gh(`/repos/${repo}/issues/${number}`);
   const lines = (issue.body || '').split('\n');
-  const i = lines.findIndex(l => l.startsWith('- [ ]') && l.includes(`](${url})`));
-  if (i >= 0) {
-    lines[i] = lines[i].replace('- [ ]', '- [x]');
+  let changed = false;
+  for (const url of urls) {
+    const i = lines.findIndex(l => l.startsWith('- [ ]') && l.includes(`](${url})`));
+    if (i >= 0) { lines[i] = lines[i].replace('- [ ]', '- [x]'); changed = true; }
+  }
+  if (changed) {
     await gh(`/repos/${repo}/issues/${number}`, { method: 'PATCH', body: JSON.stringify({ body: lines.join('\n') }) });
   }
   if (!lines.some(l => l.startsWith('- [ ]'))) {
     await gh(`/repos/${repo}/issues/${number}`, { method: 'PATCH', body: JSON.stringify({ state: 'closed' }) });
   }
+}
+
+async function markAllNotNeeded(items, site) {
+  const where = site ? ` from ${site}` : '';
+  if (!confirm(`Mark ${items.length} documents${where} as not needed?\n\nDo this only when you have looked at the list and they are old or not about jobs (for example after a website redesign). They will not be added to the app.`)) return;
+  const bulk = $('qBulk'); bulk.disabled = true; bulk.textContent = 'Marking…';
+  const byIssue = new Map();
+  for (const i of items) byIssue.set(i.issue, [...(byIssue.get(i.issue) || []), i.url]);
+  try {
+    for (const [number, urls] of byIssue) await tickMany(number, urls);
+    toast(`Marked ${items.length} documents as not needed.`);
+  } catch (e) { showErr(e); }
+  finally { bulk.disabled = false; renderQueue().catch(showErr); }
 }
 
 function renderManual() {
@@ -642,10 +763,68 @@ function renderManual() {
   }
 }
 
+// ---------------------------------------------------------------- needs attention
+const ATTENTION_DAYS = { closingSoon: 3, siteDown: 7, waitingNews: 14 };
+
+/** What needs a person, most urgent first (level 0 = today). */
+function attentionItems() {
+  const t = today(), out = [];
+  const d = drafts();
+  for (const k of Object.keys(d)) {
+    out.push({ level: 0, title: `Unfinished form: ${d[k].label}`, why: `Not published yet (${ago(d[k].savedAt)}).`,
+      actions: [['Continue', () => continueDraft(k)]] });
+  }
+  for (const n of feed.notices) {
+    if (!n.job) continue;
+    const cur = currentDates(n), s = jobStatus(n), later = updatesOf(n.id);
+    const had = k => cur[k] || later.some(u => u.kind === k);
+    if (s !== 'closed' && cur.lastDate && cur.lastDate <= addDays(t, ATTENTION_DAYS.closingSoon) && needsApplyFix(n)) {
+      out.push({ level: 0, title: n.exam, why: `Closes on ${fmtDate(cur.lastDate)} and its apply link needs fixing.`,
+        actions: [['Fix the link', () => openForm(n.id)]] });
+    }
+    if (s === 'closed' && cur.lastDate && cur.lastDate <= addDays(t, -ATTENTION_DAYS.waitingNews) && !had('admitCard') && !had('answerKey') && !had('result')) {
+      out.push({ level: 2, title: n.exam, why: `Applications closed on ${fmtDate(cur.lastDate)}. No admit card, answer key or result added yet: check the website for news.`,
+        site: siteOf(n.job.applyUrl || n.sourceUrl), actions: [['Add an update', () => openForm(null, { updates: n.id, kind: 'admitCard' })]] });
+    }
+  }
+  for (const n of feed.notices) {
+    // Planned dates the app still shows as planned, now in the past.
+    if (!n.tentative || updatesOf(n.id).some(u => Object.keys(u.dates || {}).length)) continue;
+    const past = Object.values(currentDates(n)).filter(v => v < t).sort();
+    if (past.length) out.push({ level: 1, title: n.exam, why: `Its planned dates have passed (${fmtDate(past[past.length - 1])}). Check whether the real dates were announced.`,
+      site: siteOf(n.sourceUrl), actions: [['Add an update', () => openForm(null, { updates: n.id, kind: 'dates' })]] });
+  }
+  for (const x of sources.sources || []) {
+    const h = health[x.id];
+    if (x.active === false || !h || !h.failStreak) continue;
+    if (h.lastOk && h.lastOk > addDays(t, -ATTENTION_DAYS.siteDown)) continue;
+    out.push({ level: 1, title: x.name, why: `The computer can't read this website ${h.lastOk ? `since ${fmtDate(h.lastOk)}` : 'since it was added'}${h.lastError ? `: ${h.lastError}` : ''}. Check it yourself meanwhile, and tell the app owner.`,
+      site: x.kind !== 'json' ? x.url : '', actions: [['Change', () => { show('sources'); openSourceForm(x.id); }]] });
+  }
+  return out.sort((a, b) => a.level - b.level || byText(a.title, b.title));
+}
+
+function renderAttention() {
+  if (!feed) return;
+  const items = attentionItems(), box = $('attentionList');
+  $('countAttention').textContent = items.filter(i => i.level < 2).length || '';
+  box.replaceChildren();
+  if (!items.length) { box.append(el('p', 'good', '✓ Nothing needs attention.')); return; }
+  for (const i of items) {
+    const item = el('div', `item att l${i.level}`);
+    item.append(el('div', 'title', i.title), el('div', 'muted small', i.why));
+    const row = el('div', 'row'); row.style.marginTop = '6px';
+    for (const [label, act] of i.actions) { const b = el('button', 'primary', label); b.onclick = act; row.append(b); }
+    if (i.site) { const a = link(i.site, 'Open website ↗'); a.className = 'btn'; row.append(a); }
+    item.append(row); box.append(item);
+  }
+}
+
 // ---------------------------------------------------------------- fix apply links
 function renderFix() {
   const box = $('fixList'); box.replaceChildren();
-  const items = feed.notices.filter(needsApplyFix);
+  // The job closing soonest needs its link first.
+  const items = feed.notices.filter(needsApplyFix).sort((a, b) => byText(a.dates?.lastDate || '9999', b.dates?.lastDate || '9999'));
   $('countFix').textContent = items.length || '';
   if (!items.length) { box.append(el('div', 'card good', '✓ Every open job has a good apply link.')); return; }
   for (const n of items) {
@@ -704,19 +883,85 @@ function renderFix() {
   }
 }
 function siteOf(u) { try { return new URL(u).origin + '/'; } catch (_) { return ''; } }
+function hostOf(u) { try { return new URL(u).hostname; } catch (_) { return ''; } }
+
+// ---------------------------------------------------------------- search and sort
+/** Every word of [q] appears somewhere in [fields], in any order and case:
+ *  "bihar si 2026" finds "Bihar Police SI … 2026". */
+function matches(q, fields) {
+  const words = (q || '').toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const hay = fields.filter(x => x !== undefined && x !== null && x !== '').join(' ').toLowerCase();
+  return words.every(w => hay.includes(w));
+}
+const byText = (a, b) => String(a ?? '').localeCompare(String(b ?? ''), 'en', { sensitivity: 'base', numeric: true });
+
+// Sort and filter choices are remembered on this device (they hold no personal data).
+const LIST_PREFS = ['filter', 'stateFilter', 'sort', 'qSource', 'qSort', 'qHideDone', 'srcFilter', 'srcSort'];
+function savePrefs() {
+  const p = {};
+  for (const id of LIST_PREFS) p[id] = $(id).type === 'checkbox' ? $(id).checked : $(id).value;
+  localStorage.setItem('ek_listPrefs', JSON.stringify(p));
+}
+function loadPrefs() {
+  let p = {};
+  try { p = JSON.parse(localStorage.getItem('ek_listPrefs') || '{}') || {}; } catch (_) {}
+  for (const id of LIST_PREFS) {
+    if (!(id in p)) continue;
+    const x = $(id);
+    if (x.type === 'checkbox') x.checked = !!p[id];
+    else if (x.tagName !== 'SELECT' || [...x.options].some(o => o.value === p[id])) x.value = p[id];
+    else x.dataset.want = p[id]; // options filled in later (states, websites)
+  }
+}
+/** Selects a remembered value once the options it needs exist. */
+function applyWanted(sel) {
+  const w = sel.dataset.want;
+  if (w !== undefined && [...sel.options].some(o => o.value === w)) { sel.value = w; delete sel.dataset.want; }
+}
 
 // ---------------------------------------------------------------- all notices
+const NOTICE_SORTS = {
+  published: (a, b) => byText(b.published, a.published),
+  // Notices without a last date go to the end either way.
+  lastSoon: (a, b) => byText(a.dates?.lastDate || '9999', b.dates?.lastDate || '9999'),
+  lastLate: (a, b) => byText(b.dates?.lastDate || '0000', a.dates?.lastDate || '0000'),
+  exam: (a, b) => byText(a.exam, b.exam) || byText(b.published, a.published),
+  posts: (a, b) => (b.job?.posts || 0) - (a.job?.posts || 0),
+};
+
+function fillStateFilter() {
+  const s = $('stateFilter');
+  const states = [...new Set(feed.notices.map(n => n.job?.state).filter(Boolean))].sort(byText);
+  if (s.options.length !== states.length + 2) {
+    const keep = s.value;
+    while (s.options.length > 2) s.remove(2);
+    for (const st of states) { const o = el('option', null, st); o.value = st; s.append(o); }
+    s.value = [...s.options].some(o => o.value === keep) ? keep : '';
+  }
+  applyWanted(s);
+}
+
 function renderList() {
-  const q = $('search').value.trim().toLowerCase(), f = $('filter').value;
+  fillStateFilter();
+  const q = $('search').value, f = $('filter').value, st = $('stateFilter').value;
   const box = $('list'); box.replaceChildren();
   const items = feed.notices.filter(n => {
+    const s = n.job ? jobStatus(n) : null;
     if (f === 'jobs' && !n.job) return false;
-    if (f === 'open' && !(n.job && jobStatus(n) !== 'closed')) return false;
-    if (f === 'closed' && !(n.job && jobStatus(n) === 'closed')) return false;
+    if (f === 'open' && s !== 'open') return false;
+    if (f === 'upcoming' && s !== 'upcoming') return false;
+    if (f === 'closed' && s !== 'closed') return false;
     if (f === 'other' && n.job) return false;
-    return !q || [n.id, n.exam, n.title, n.job?.org, n.job?.state].some(s => (s || '').toLowerCase().includes(q));
-  });
-  if (!items.length) box.append(el('p', 'muted', 'Nothing matches.'));
+    if (st === '-' && n.job?.state) return false;
+    if (st && st !== '-' && n.job?.state !== st) return false;
+    return matches(q, [n.id, n.exam, n.title, n.examId, n.year, n.note, n.job?.org, n.job?.state, n.job?.advtNo,
+      n.job?.qualification, s && STATUS_TEXT[s], (KINDS.find(k => k[0] === n.kind) || [])[1], hostOf(n.sourceUrl)]);
+  }).sort(NOTICE_SORTS[$('sort').value] || NOTICE_SORTS.published);
+  const filtered = !!(q.trim() || f || st);
+  $('listCount').textContent = filtered ? `Showing ${items.length} of ${feed.notices.length}` : `${feed.notices.length} jobs and notices`;
+  $('listClear').classList.toggle('hidden', !filtered);
+  if (!items.length) box.append(el('p', 'muted', 'Nothing matches. Try fewer words, or clear the filters.'));
   for (const n of items) {
     const card = el('div', 'card');
     const top = el('div', 'row');
@@ -734,6 +979,11 @@ function renderList() {
     const edit = el('button', null, 'Check / change'); edit.onclick = () => openForm(n.id);
     const doc = link(n.sourceUrl, 'Document ↗'); doc.className = 'btn';
     row.append(edit, doc);
+    if (!n.updates) {
+      const upd = el('button', null, 'Add an update'); upd.title = 'A date change, admit card, answer key or result for this exam';
+      upd.onclick = () => openForm(null, { updates: n.id, kind: 'dates' });
+      row.append(upd);
+    }
     card.append(row);
     box.append(card);
   }
@@ -749,7 +999,9 @@ function buildFormChrome() {
   const dates = $('dates');
   for (const [k, label] of DATE_KEYS) {
     const d = el('div'); d.append(el('label', null, label));
-    const i = el('input'); i.type = 'date'; i.id = 'd_' + k; d.append(i); dates.append(d);
+    const i = el('input'); i.type = 'date'; i.id = 'd_' + k; d.append(i);
+    const h = el('div', 'hint'); h.id = 'h_' + k; d.append(h); // the job's current date, for updates
+    dates.append(d);
   }
   const goals = $('goals'), sgoals = $('s_goals');
   for (const g of GOALS) {
@@ -771,8 +1023,12 @@ function buildFormChrome() {
   document.querySelectorAll('#edit input, #edit select, #edit textarea').forEach(x => {
     x.addEventListener('input', preview); x.addEventListener('change', preview);
     // Ticking "I compared…" alone is not a change worth warning about.
-    if (x.id !== 'f_checked') { x.addEventListener('input', () => { dirty = true; }); x.addEventListener('change', () => { dirty = true; }); }
+    if (x.id !== 'f_checked') for (const ev of ['input', 'change']) x.addEventListener(ev, () => { dirty = true; scheduleDraft(); });
+    x.addEventListener('input', () => x.classList.remove('filled'));
   });
+  $('f_updates').addEventListener('change', originalChanged);
+  let pasteTimer = null;
+  $('pasteDates').addEventListener('input', () => { clearTimeout(pasteTimer); pasteTimer = setTimeout(parsePasted, 250); });
 }
 function preview() {
   try { $('preview').textContent = JSON.stringify(readForm(), null, 2); } catch (e) { $('preview').textContent = e.message; }
@@ -788,9 +1044,11 @@ function applyCheckUpdate() {
   $('applyConfirmBox').classList.toggle('hidden', c.level !== 'warn');
 }
 const kind = () => document.querySelector('input[name=kind]:checked')?.value || '';
+// Notices that usually add to a job already in the app.
+const UPDATE_KINDS = ['dates', 'correction', 'admitCard', 'answerKey', 'result', 'other'];
 function kindChanged() {
   const k = kind();
-  $('updatesBox').classList.toggle('hidden', !(k === 'dates' || k === 'correction' || $('f_updates').value));
+  $('updatesBox').classList.toggle('hidden', !(UPDATE_KINDS.includes(k) || $('f_updates').value));
   const old = editing ? feed.notices.find(x => x.id === editing) : null;
   $('jobBox').classList.toggle('hidden', !(k === 'notification' || old?.job));
   if (!editing && k === 'calendar') $('f_tentative').checked = true;
@@ -823,7 +1081,7 @@ function fillExamIds() {
   for (const id of examIds) { const o = el('option', null, id); o.value = id; s.append(o); }
 }
 
-function openForm(id, seed = null) {
+function openForm(id, seed = null, opts = {}) {
   editing = id; fromIssue = seed?.issue ? seed : null;
   const n = id ? feed.notices.find(x => x.id === id) : null;
   $('formTitle').textContent = n ? `Check / change: ${n.exam}` : 'Add a job or notice';
@@ -833,15 +1091,13 @@ function openForm(id, seed = null) {
   $('f_checked').checked = false;
   const v = (k, x) => { $(k).value = x ?? ''; };
   v('f_sourceUrl', n?.sourceUrl ?? seed?.sourceUrl); setHref($('openSource'), $('f_sourceUrl').value);
-  document.querySelectorAll('input[name=kind]').forEach(r => { r.checked = r.value === (n?.kind ?? 'notification'); });
-  const up = $('f_updates'); up.replaceChildren(el('option', null, 'Not in the app / not sure')); up.options[0].value = '';
-  for (const x of feed.notices) {
-    if (x.id === n?.id || x.updates) continue;
-    const o = el('option', null, `${x.exam} — ${x.title} (${fmtDate(x.published)})`); o.value = x.id; up.append(o);
-  }
-  v('f_updates', n?.updates);
+  document.querySelectorAll('input[name=kind]').forEach(r => { r.checked = r.value === (n?.kind ?? seed?.kind ?? 'notification'); });
+  fillOriginals(n, seed);
+  v('f_updates', n?.updates ?? seed?.updates);
   v('f_exam', n?.exam); v('f_year', n?.year ?? new Date().getFullYear());
   v('f_examId', n?.examId ?? (seed?.examIds?.length === 1 ? seed.examIds[0] : ''));
+  // Values the page filled itself may be replaced when an original job is picked.
+  for (const id of ['f_exam', 'f_year', 'f_examId']) { if (n) delete $(id).dataset.auto; else $(id).dataset.auto = $(id).value; }
   v('f_published', n?.published ?? today()); v('f_id', n?.id); $('f_id').disabled = !!n; delete $('f_id').dataset.touched;
   v('f_title', n?.title); v('f_note', n?.note);
   $('f_tentative').checked = !!n?.tentative; $('f_noTracker').checked = n?.applyToTracker === false;
@@ -871,16 +1127,256 @@ function openForm(id, seed = null) {
       el('div', 'small', 'Open the document in step 1, then fill in only what it says.'));
     fi.classList.remove('hidden');
   } else fi.classList.add('hidden');
+  $('pasteDates').value = ''; $('pasteFound').replaceChildren(); $('pasteBox').open = false;
+  $('updatesCopied').classList.add('hidden');
+  document.querySelectorAll('#edit .filled').forEach(x => x.classList.remove('filled'));
   kindChanged(); applyCheckUpdate(); updateSiteLink();
+  if (!n && $('f_updates').value) originalChanged();
+  else showCurrentDates(feed.notices.find(x => x.id === $('f_updates').value), n?.id);
   $('preview').textContent = '';
+  // Unpublished changes from earlier, kept on this device.
+  draftKey = keyFor(id, seed); draftSeed = seed;
+  const dr = drafts()[draftKey];
+  if (dr && opts.restore) restoreDraft(dr);
+  else if (dr) offerDraft(dr);
+  else $('draftNote').classList.add('hidden');
   if (current !== 'edit') returnTo = current;
   $('back').textContent = `← Back to ${TAB_NAMES[returnTo] || 'the list'}`;
   $('backWhere').textContent = n ? `${n.exam} — ${n.title}` : '';
-  formOpen = true; dirty = false;
+  formOpen = true; dirty = !!(dr && opts.restore);
   // Opening another form from the form replaces it in the history.
   if (current === 'edit') { history.replaceState({ tab: 'edit' }, '', '#edit'); show('edit', { push: false }); }
   else show('edit');
   window.scrollTo(0, 0);
+}
+
+// ---------------------------------------------------------------- "same exam, new update"
+/** The jobs an update can belong to. The likely ones (same exam page or same
+ *  website as the document) come first. */
+function fillOriginals(n, seed) {
+  const up = $('f_updates');
+  up.replaceChildren(el('option', null, 'Not in the app / not sure')); up.options[0].value = '';
+  const host = hostOf(seed?.sourceUrl || n?.sourceUrl || '');
+  const ids = new Set(seed?.examIds || (n?.examId ? [n.examId] : []));
+  const originals = feed.notices.filter(x => x.id !== n?.id && !x.updates).sort((a, b) => byText(b.published, a.published));
+  const likely = originals.filter(x => (x.examId && ids.has(x.examId)) || (host && hostOf(x.sourceUrl) === host));
+  const add = (box, x) => { const o = el('option', null, `${x.exam} — ${x.title} (${fmtDate(x.published)})`); o.value = x.id; box.append(o); };
+  if (likely.length) {
+    const g1 = el('optgroup'); g1.label = 'Probably this one (same exam or website)'; likely.forEach(x => add(g1, x));
+    const g2 = el('optgroup'); g2.label = 'Everything else'; originals.filter(x => !likely.includes(x)).forEach(x => add(g2, x));
+    up.append(g1, g2);
+  } else originals.forEach(x => add(up, x));
+}
+
+/** An original job was picked: copy what the update shares with it. */
+function originalChanged() {
+  kindChanged();
+  const o = feed.notices.find(x => x.id === $('f_updates').value);
+  showCurrentDates(o, editing);
+  const note = $('updatesCopied');
+  if (!o || editing) { note.classList.add('hidden'); return; }
+  const copied = [];
+  for (const [id, val, what] of [['f_exam', o.exam, 'exam name'], ['f_year', o.year, 'year'], ['f_examId', o.examId, 'exam page']]) {
+    const x = $(id), now = x.value.trim();
+    if (val === undefined || val === null || val === '') continue;
+    if (!now || x.dataset.auto === now) { x.value = val; x.dataset.auto = String(val); copied.push(what); }
+  }
+  note.textContent = copied.length
+    ? `✓ Copied from "${o.exam}": ${copied.join(', ')}. Its current dates are shown under each date in step 4. Fill only what this document changes or adds.`
+    : `Its current dates are shown under each date in step 4. Fill only what this document changes or adds.`;
+  note.classList.remove('hidden');
+  suggestId(); preview();
+}
+
+/** Under each date box: the job's date as the app shows it now. */
+function showCurrentDates(o, except = null) {
+  const cur = o ? currentDates(o, except) : {};
+  for (const [k] of DATE_KEYS) $('h_' + k).textContent = cur[k] ? `Now in the app: ${fmtDate(cur[k])}` : '';
+}
+
+// ---------------------------------------------------------------- drafts
+// A half-filled form is kept on this device as you type, so a reload, a
+// closed tab or a Back press never loses work. Only job details are kept.
+const DRAFTS_KEY = 'ek_drafts';
+let draftKey = null, draftSeed = null, draftTimer = null;
+
+function drafts() { try { return JSON.parse(localStorage.getItem(DRAFTS_KEY) || '{}') || {}; } catch (_) { return {}; } }
+function putDrafts(d) {
+  if (Object.keys(d).length) localStorage.setItem(DRAFTS_KEY, JSON.stringify(d)); else localStorage.removeItem(DRAFTS_KEY);
+  renderDrafts(); renderAttention();
+}
+function keyFor(id, seed) { return id ? 'edit:' + id : 'new:' + (seed?.sourceUrl || (seed?.updates ? 'update:' + seed.updates : '')); }
+
+function formSnapshot() {
+  const fields = {};
+  document.querySelectorAll('#edit input[id], #edit select[id], #edit textarea[id]').forEach(x => {
+    if (x.id === 'f_checked' || x.id === 'pasteDates') return;
+    fields[x.id] = x.type === 'checkbox' ? x.checked : x.value;
+  });
+  return { fields, kind: kind(), goals: [...document.querySelectorAll('.goal:checked')].map(c => c.value) };
+}
+function scheduleDraft() { clearTimeout(draftTimer); draftTimer = setTimeout(saveDraftNow, 400); }
+function saveDraftNow() {
+  clearTimeout(draftTimer);
+  if (!formOpen || !dirty || !draftKey || !feed) return;
+  const d = drafts();
+  d[draftKey] = { ...formSnapshot(), editing, seed: draftSeed, savedAt: new Date().toISOString(),
+    label: $('f_exam').value.trim() || $('f_title').value.trim() || 'New job or notice' };
+  // Keep the 10 newest.
+  for (const k of Object.keys(d).sort((a, b) => byText(d[b].savedAt, d[a].savedAt)).slice(10)) delete d[k];
+  putDrafts(d);
+}
+function dropDraft(key = draftKey) {
+  clearTimeout(draftTimer);
+  const d = drafts();
+  if (key && key in d) { delete d[key]; putDrafts(d); }
+}
+function restoreDraft(dr) {
+  for (const [id, val] of Object.entries(dr.fields || {})) {
+    const x = $(id); if (!x || id === 'f_id' && editing) continue;
+    if (x.type === 'checkbox') x.checked = !!val; else x.value = val;
+  }
+  document.querySelectorAll('input[name=kind]').forEach(r => { r.checked = r.value === dr.kind; });
+  document.querySelectorAll('.goal').forEach(c => { c.checked = (dr.goals || []).includes(c.value); });
+  $('jobFields').classList.toggle('hidden', !$('f_isJob').checked);
+  $('applyStep').classList.toggle('hidden', !$('f_isJob').checked);
+  setHref($('openSource'), $('f_sourceUrl').value.trim());
+  kindChanged(); applyCheckUpdate(); updateSiteLink();
+  showCurrentDates(feed.notices.find(x => x.id === $('f_updates').value), editing);
+  $('draftNote').classList.add('hidden');
+  dirty = true; preview();
+}
+function ago(iso) {
+  const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`;
+}
+/** On a form that has a draft: continue it, or start again. */
+function offerDraft(dr) {
+  const box = $('draftNote');
+  const go = el('button', 'primary', 'Continue where you left off');
+  go.onclick = () => restoreDraft(dr);
+  const fresh = el('button', null, 'Start again');
+  fresh.onclick = () => { dropDraft(); box.classList.add('hidden'); };
+  const row = el('div', 'row'); row.style.marginTop = '6px'; row.append(go, fresh);
+  box.replaceChildren(el('b', null, `You didn't publish your changes to this form (${ago(dr.savedAt)}).`), row);
+  box.classList.remove('hidden');
+}
+/** The box at the top of the page listing unfinished forms. */
+function renderDrafts() {
+  const box = $('drafts'), d = drafts(), keys = Object.keys(d).sort((a, b) => byText(d[b].savedAt, d[a].savedAt));
+  box.classList.toggle('hidden', !keys.length || current === 'edit');
+  box.replaceChildren(el('b', null, keys.length === 1 ? 'You have an unfinished form' : `You have ${keys.length} unfinished forms`));
+  for (const k of keys) {
+    const dr = d[k], row = el('div', 'row'); row.style.marginTop = '6px';
+    row.append(el('span', 'grow', `${dr.label} · ${dr.editing ? 'changes to a published notice' : 'not published yet'} · ${ago(dr.savedAt)}`));
+    const go = el('button', 'primary', 'Continue'); go.onclick = () => continueDraft(k);
+    const del = el('button', null, 'Discard');
+    del.onclick = () => { if (confirm(`Discard the unfinished form "${dr.label}"?`)) dropDraft(k); };
+    row.append(go, del); box.append(row);
+  }
+}
+function continueDraft(k) {
+  const dr = drafts()[k];
+  if (!dr) return;
+  if (dr.editing && !feed.notices.some(x => x.id === dr.editing)) {
+    dropDraft(k); return toast('That notice has been removed from the app, so its draft was discarded.');
+  }
+  openForm(dr.editing || null, dr.seed || null, { restore: true });
+}
+
+// ---------------------------------------------------------------- paste dates
+const HINDI_MONTHS = { 'जनवरी': 1, 'फरवरी': 2, 'फ़रवरी': 2, 'मार्च': 3, 'अप्रैल': 4, 'अप्रेल': 4, 'मई': 5, 'जून': 6, 'जुलाई': 7, 'अगस्त': 8,
+  'सितंबर': 9, 'सितम्बर': 9, 'अक्टूबर': 10, 'अक्तूबर': 10, 'नवंबर': 11, 'नवम्बर': 11, 'दिसंबर': 12, 'दिसम्बर': 12 };
+const LATIN_MONTH = /^(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t(ember)?)?|oct(ober)?|nov(ember)?|dec(ember)?)$/;
+function monthOf(w) {
+  const s = w.toLowerCase().replace(/\.$/, '');
+  if (LATIN_MONTH.test(s)) return ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(s.slice(0, 3)) + 1;
+  return HINDI_MONTHS[w] || 0;
+}
+function isoOf(y, m, d) {
+  if (y < 100) y += 2000;
+  if (y < 2000 || y > 2100) return null;
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? t.toISOString().slice(0, 10) : null;
+}
+/** Dates in one line of a notice, in order: 17.12.2026, 17-12-26,
+ *  17th December 2026, December 17, 2026, 17 दिसंबर 2026, 2026-12-17. */
+function datesIn(line) {
+  const out = [], used = [];
+  const take = (re, f) => {
+    for (const m of line.matchAll(re)) {
+      const a = m.index, b = a + m[0].length;
+      if (used.some(([x, y]) => a < y && b > x)) continue;
+      const iso = f(m);
+      if (iso) { out.push({ iso, at: a }); used.push([a, b]); }
+    }
+  };
+  take(/(?<!\d)(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/g, m => isoOf(+m[1], +m[2], +m[3]));
+  take(/(?<!\d)(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{4}|\d{2})(?!\d)/g, m => isoOf(+m[3], +m[2], +m[1]));
+  take(/(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\s*(?:of\s+)?([A-Za-z]{3,9}\.?|[ऀ-ॿ]+),?\s*(\d{4})(?!\d)/g, m => monthOf(m[2]) && isoOf(+m[3], monthOf(m[2]), +m[1]));
+  take(/([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s*(\d{4})(?!\d)/g, m => monthOf(m[1]) && isoOf(+m[3], monthOf(m[1]), +m[2]));
+  return out.sort((a, b) => a.at - b.at);
+}
+/** Which box each date of a line probably belongs in, from its words. */
+function guessTargets(line, count) {
+  const s = line.toLowerCase(), has = re => re.test(s);
+  const applying = /apply|application|registration|online form|आवेदन|पंजीकरण/;
+  if (has(/correction|modif|edit window|corrigend|संशोधन|सुधार/))
+    return count >= 2 ? ['correctionFrom', 'correctionTill'] : [has(/till|upto|up to|last|end|अंतिम/) ? 'correctionTill' : 'correctionFrom'];
+  if (has(/admit|call letter|hall ticket|प्रवेश पत्र|प्रवेश-पत्र/)) return ['admitCard'];
+  if (has(/answer key|उत्तर कुंजी/)) return ['answerKey'];
+  if (has(/result|परिणाम/)) return ['result'];
+  if (has(/fee|payment|शुल्क|भुगतान/) && !has(applying)) return count >= 2 ? Array(count - 1).fill('').concat('feeLastDate') : ['feeLastDate'];
+  if (has(/exam|cbt|written test|test date|परीक्षा/) && !has(applying)) return ['examDate'];
+  if (has(applying) || has(/last date|closing date|अंतिम तिथि|अंतिम तारीख/)) {
+    if (count >= 2) return ['applyFrom', 'lastDate'];
+    return [has(/start|commence|open|begin|प्रारंभ|आरंभ|शुरू/) && !has(/last|clos|अंतिम/) ? 'applyFrom' : 'lastDate'];
+  }
+  return [];
+}
+const PASTE_TARGETS = [...DATE_KEYS, ['applyFrom', 'Applications start on (job details)']];
+
+function parsePasted() {
+  const box = $('pasteFound'); box.replaceChildren();
+  const text = $('pasteDates').value;
+  if (!text.trim()) return;
+  const grid = el('div', 'found');
+  let n = 0;
+  for (const line of text.split(/\n+/)) {
+    const found = datesIn(line);
+    if (!found.length) continue;
+    const guess = guessTargets(line, found.length);
+    grid.append(el('div', 'from', `“${line.trim()}”`));
+    found.forEach((f, i) => {
+      const s = el('select'); s.dataset.iso = f.iso;
+      s.append(new Option('— skip this date —', ''));
+      for (const [k, label] of PASTE_TARGETS) s.append(new Option(label, k));
+      s.value = guess[i] || '';
+      grid.append(el('b', null, fmtDate(f.iso)), s);
+      n++;
+    });
+  }
+  if (!n) { box.append(el('p', 'muted small', 'No dates found yet. These are understood: 17.12.2026, 17-12-2026, 17/12/26, 17th December 2026, December 17, 2026 and 17 दिसंबर 2026.')); return; }
+  const fill = el('button', 'primary', 'Fill these dates'); fill.type = 'button'; fill.onclick = fillPasted;
+  box.append(el('p', 'muted small', `Found ${n} date${n > 1 ? 's' : ''}. Check where each one goes; pick "skip" for any you don't need.`), grid, fill);
+}
+function fillPasted() {
+  const picks = [...document.querySelectorAll('#pasteFound select')].filter(s => s.value);
+  if (!picks.length) return toast('Choose where at least one date goes first.');
+  const seen = new Set();
+  for (const s of picks) {
+    if (seen.has(s.value)) return toast(`Two dates are set for "${PASTE_TARGETS.find(t => t[0] === s.value)[1]}". Pick one, and skip the other.`);
+    seen.add(s.value);
+  }
+  let filled = 0, skipped = 0;
+  for (const s of picks) {
+    if (s.value === 'applyFrom' && $('jobFields').closest('.hidden')) { skipped++; continue; }
+    const box = $(s.value === 'applyFrom' ? 'f_applyFrom' : 'd_' + s.value);
+    box.value = s.dataset.iso; box.classList.add('filled'); filled++;
+  }
+  dirty = true; scheduleDraft(); preview();
+  toast(`Filled ${filled} date${filled === 1 ? '' : 's'} (marked in green). Check them against the notice.` +
+    (skipped ? ' "Applications start on" is only for job notices, so it was skipped.' : ''));
 }
 
 /** The notice as it will be saved. Keeps fields this page doesn't edit. */
@@ -966,7 +1462,7 @@ async function save() {
     }, `${editing ? 'edit' : 'add'} ${n.id}`);
     if (fromIssue) { try { await tick(fromIssue.issue, fromIssue.sourceUrl); } catch (_) {} }
     toast(`Published. The app gets it in about 5 minutes (version ${version}).`);
-    closeForm({ ask: false });
+    closeForm({ discard: true, ask: false });
     refreshViews();
   } catch (e) { showErrors(String(e.message).split('\n')); }
   finally { $('save').disabled = false; }
@@ -979,7 +1475,7 @@ async function removeNotice() {
   try {
     const version = await commitFeed(f => { f.notices = f.notices.filter(x => x.id !== id); }, `remove ${id}`);
     toast(`Removed (version ${version}).`);
-    closeForm({ ask: false }); refreshViews();
+    closeForm({ discard: true, ask: false }); refreshViews();
   } catch (e) { showErrors([e.message]); }
 }
 
@@ -1046,8 +1542,15 @@ function healthOf(src) {
   return { cls: 'tag ok', text: 'working' };
 }
 
+const SOURCE_SORTS = {
+  problems: (a, b) => (health[b.id]?.failStreak || 0) - (health[a.id]?.failStreak || 0) || byText(a.name, b.name),
+  name: (a, b) => byText(a.name, b.name),
+  state: (a, b) => byText(a.group === 'state' ? a.state : '', b.group === 'state' ? b.state : '') || byText(a.name, b.name),
+  lastNew: (a, b) => byText(health[b.id]?.lastNew || '', health[a.id]?.lastNew || '') || byText(a.name, b.name),
+};
+
 function renderSources() {
-  const q = $('srcSearch').value.trim().toLowerCase(), f = $('srcFilter').value;
+  const q = $('srcSearch').value, f = $('srcFilter').value;
   const box = $('srcList'); box.replaceChildren();
   const all = sources.sources || [];
   const failing = all.filter(x => x.active !== false && (health[x.id]?.failStreak || 0) >= 3);
@@ -1057,9 +1560,11 @@ function renderSources() {
     if (f === 'problems' && !(x.active !== false && (health[x.id]?.failStreak || 0) > 0)) return false;
     if (f === 'paused' && x.active !== false) return false;
     if ((f === 'central' || f === 'state') && (x.group || 'central') !== f) return false;
-    return !q || [x.id, x.name, x.state, x.url].some(v => (v || '').toLowerCase().includes(q));
-  }).sort((a, b) => (health[b.id]?.failStreak || 0) - (health[a.id]?.failStreak || 0));
-  if (!items.length) box.append(el('p', 'muted', 'Nothing matches.'));
+    return matches(q, [x.id, x.name, x.state, x.group === 'state' ? 'state' : 'central', x.url,
+      (x.goals || []).map(g => `${g} ${GOAL_NAMES[g] || ''}`).join(' '), (x.examIds || []).join(' ')]);
+  }).sort(SOURCE_SORTS[$('srcSort').value] || SOURCE_SORTS.problems);
+  if (q.trim() || f) $('srcSummary').textContent += ` · showing ${items.length}`;
+  if (!items.length) box.append(el('p', 'muted', 'Nothing matches. Try fewer words, or show All.'));
   for (const x of items) {
     const h = health[x.id] || {}, st = healthOf(x);
     const card = el('div', 'card');
@@ -1211,8 +1716,8 @@ function link(href, text) {
 // ---------------------------------------------------------------- moving between views
 // Every view is a step in the browser history, so the phone's or browser's
 // Back button returns to the previous view instead of leaving the page.
-const TABS = ['queue', 'fix', 'notices', 'edit', 'sources'];
-const TAB_NAMES = { queue: 'New to check', fix: 'Fix apply links', notices: 'All jobs & notices', sources: 'Websites we watch' };
+const TABS = ['queue', 'attention', 'fix', 'notices', 'edit', 'sources'];
+const TAB_NAMES = { queue: 'New to check', attention: 'Needs attention', fix: 'Fix apply links', notices: 'All jobs & notices', sources: 'Websites we watch' };
 let current = 'queue';
 let returnTo = 'queue';  // the view the form was opened from
 let formOpen = false, dirty = false;
@@ -1224,34 +1729,43 @@ function show(tab, { push = true } = {}) {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   current = tab;
   if (push) history.pushState({ tab }, '', '#' + tab);
+  renderDrafts();
   // Back on a list lands where you were, not at the top.
   if (tab !== 'edit') requestAnimationFrame(() => window.scrollTo(0, scrollAt[tab] || 0));
 }
 
-/** Leave the form for the view it was opened from. */
-function closeForm({ ask = true } = {}) {
-  if (ask && dirty && !confirm('Leave without publishing? Your changes on this form will be lost.')) return;
-  dirty = false; formOpen = false; editing = null; fromIssue = null;
+/** Leaving the form keeps unpublished changes as a draft. */
+function keepAsDraft() {
+  if (!formOpen || !dirty) return;
+  saveDraftNow();
+  toast('Your changes are kept as a draft on this device. Continue them from the box at the top of the page.');
+}
+function leaveForm() { dirty = false; formOpen = false; editing = null; fromIssue = null; draftKey = null; }
+
+/** Leave the form for the view it was opened from. Back keeps a draft;
+ *  [discard] (Cancel) throws the changes away, after asking. Publishing and
+ *  removing pass [ask]: false. */
+function closeForm({ discard = false, ask = true } = {}) {
+  if (discard) {
+    if (ask && dirty && !confirm('Discard your changes on this form?')) return;
+    dropDraft();
+  } else keepAsDraft();
+  leaveForm();
   // The form is the newest history step: going back also tidies the history.
   if (history.state?.tab === 'edit') history.back(); else show(returnTo);
 }
 
 window.addEventListener('popstate', e => {
   const tab = TABS.includes(e.state?.tab) ? e.state.tab : 'queue';
-  if (current === 'edit' && tab !== 'edit' && dirty) {
-    if (!confirm('Leave without publishing? Your changes on this form will be lost.')) {
-      history.pushState({ tab: 'edit' }, '', '#edit'); // stay on the form
-      return;
-    }
-  }
+  if (current === 'edit' && tab !== 'edit') { keepAsDraft(); leaveForm(); }
   if (tab === 'edit' && !formOpen) { history.replaceState({ tab: returnTo }, '', '#' + returnTo); show(returnTo, { push: false }); return; }
-  if (tab !== 'edit') { dirty = false; formOpen = false; editing = null; fromIssue = null; }
   show(tab, { push: false });
 });
 
-// Closing the tab or reloading with unsaved changes asks first.
-window.addEventListener('beforeunload', e => { if (current === 'edit' && dirty) { e.preventDefault(); e.returnValue = ''; } });
-function refreshViews() { renderStatus(); renderList(); renderFix(); renderSources(); renderQueue().catch(showErr); }
+// A reload or a closed tab: the draft is saved straight away.
+window.addEventListener('pagehide', saveDraftNow);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveDraftNow(); });
+function refreshViews() { renderStatus(); renderList(); renderFix(); renderSources(); renderAttention(); renderDrafts(); renderQueue().catch(showErr); }
 
 async function start() {
   await loadFeed();
@@ -1303,31 +1817,41 @@ function signOut() {
 }
 
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
-  if (current === 'edit' && dirty && !confirm('Leave without publishing? Your changes on this form will be lost.')) return;
+  if (current === 'edit') keepAsDraft();
   if (b.dataset.tab === 'edit') return openForm(null);
-  dirty = false; formOpen = false; editing = null; fromIssue = null;
+  leaveForm();
   show(b.dataset.tab);
 });
 $('signin').onclick = signIn;
 $('token').addEventListener('keydown', e => { if (e.key === 'Enter') signIn(); });
 $('signout').onclick = signOut;
 $('save').onclick = save;
-$('cancel').onclick = () => closeForm();
+$('cancel').onclick = () => closeForm({ discard: true });
 $('back').onclick = () => closeForm();
 $('remove').onclick = removeNotice;
-$('search').oninput = renderList;
-$('filter').onchange = renderList;
 $('f_id').addEventListener('input', () => { $('f_id').dataset.touched = '1'; });
-$('f_updates').addEventListener('change', kindChanged);
-$('srcSearch').oninput = renderSources;
-$('srcFilter').onchange = renderSources;
 $('srcAdd').onclick = () => openSourceForm(null);
 $('s_save').onclick = saveSource;
 $('s_try').onclick = trySource;
 $('s_remove').onclick = removeSource;
 $('s_cancel').onclick = () => { $('srcForm').classList.add('hidden'); editingSource = null; };
 $('s_kind').onchange = () => $('s_jsonBox').classList.toggle('hidden', $('s_kind').value !== 'json');
+// Search, filter and sort: lists redraw as you type; choices are remembered.
+for (const [ids, draw] of [[['search', 'filter', 'stateFilter', 'sort'], () => renderList()],
+                           [['qSearch', 'qSource', 'qSort', 'qHideDone'], () => drawQueue()],
+                           [['srcSearch', 'srcFilter', 'srcSort'], () => renderSources()]]) {
+  for (const id of ids) $(id).addEventListener($(id).type === 'search' ? 'input' : 'change', () => {
+    if (id === 'stateFilter' || id === 'qSource') delete $(id).dataset.want; // a choice made now wins
+    if (feed) draw();
+    savePrefs();
+  });
+}
+$('listClear').onclick = () => {
+  $('search').value = ''; $('filter').value = ''; $('stateFilter').value = '';
+  savePrefs(); renderList(); $('search').focus();
+};
 buildFormChrome();
+loadPrefs();
 
 $('repo').value = store().getItem('ek_repo') || localStorage.getItem('ek_repo') || guessRepo() || 'Vicky91661/examkit';
 $('remember').checked = localStorage.getItem('ek_remember') === '1';
