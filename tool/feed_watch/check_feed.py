@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -22,6 +23,9 @@ from pathlib import Path
 
 JOB_TYPES = ("permanent", "contract", "apprentice")
 
+# Feed.parse's host check: a plain, lower-case host name with at least one dot.
+HOST = re.compile(r"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$")
+
 
 def problems(feed: dict) -> list[str]:
     out = []
@@ -29,6 +33,13 @@ def problems(feed: dict) -> list[str]:
         out.append("version must be a whole number")
     if not isinstance(feed.get("updated"), str):
         out.append("updated must be a date (YYYY-MM-DD)")
+    hosts = feed.get("applyHosts", [])
+    if not isinstance(hosts, list):
+        out.append("applyHosts must be a list of website names")
+    else:
+        for h in hosts:
+            if not isinstance(h, str) or not HOST.match(h):
+                out.append(f'applyHosts: "{h}" must be a website name like apps.example.com (small letters, no https:// or /)')
     ids = set()
     all_ids = {n.get("id") for n in feed.get("notices", [])}
     for n in feed.get("notices", []):

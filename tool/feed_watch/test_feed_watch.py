@@ -228,6 +228,12 @@ class CheckFeed(unittest.TestCase):
                      "updates must be", "job.type", "job.pay"]:
             self.assertIn(want, p)
 
+    def test_apply_hosts(self):
+        self.assertEqual(check_feed.problems({**self.FEED, "applyHosts": ["apps.cbexams.com"]}), [])
+        for bad in ["https://apps.cbexams.com", "Apps.Cbexams.com", "cbexams.com/x", "localhost", "", 5]:
+            self.assertTrue(check_feed.problems({**self.FEED, "applyHosts": [bad]}), bad)
+        self.assertTrue(check_feed.problems({**self.FEED, "applyHosts": "apps.cbexams.com"}))
+
     def test_version_must_rise_when_content_changes(self):
         live = dict(self.FEED)
         self.assertIsNone(check_feed.version_problem(self.FEED, None), "first publish")

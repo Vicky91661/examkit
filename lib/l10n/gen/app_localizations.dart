@@ -4228,6 +4228,12 @@ abstract class AppLocalizations {
   /// **'Make kit'**
   String get applyMakeKit;
 
+  /// No description provided for @applyNoAutofill.
+  ///
+  /// In en, this message translates to:
+  /// **'ExamKit can\'t fill in this website\'s form. Keep your profile open and type your details yourself.'**
+  String get applyNoAutofill;
+
   /// No description provided for @applyOtrNote.
   ///
   /// In en, this message translates to:

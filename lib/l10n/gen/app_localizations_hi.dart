@@ -2424,6 +2424,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get applyMakeKit => 'किट बनाएँ';
 
   @override
+  String get applyNoAutofill =>
+      'ExamKit इस वेबसाइट का फ़ॉर्म नहीं भर सकता। अपनी प्रोफ़ाइल खुली रखें और विवरण ख़ुद भरें।';
+
+  @override
   String get applyOtrNote =>
       'इस सूचना के लिए पहले वन टाइम रजिस्ट्रेशन (OTR) ज़रूरी है। उसी साइट पर रजिस्टर करें, फिर आवेदन करें।';
 

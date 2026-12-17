@@ -142,14 +142,15 @@ void main() {
       expect(() => Notice.fromJson(n({'org': 'B', 'qualification': 'phd'})), throwsFormatException);
     });
 
-    test('every bundled job applies on a trusted official host', () {
+    test('every bundled job applies on a trusted official host or a listed application site', () {
       final feed = Feed.parse(File('assets/feed/feed.json').readAsStringSync());
       final catalog = PortalCatalog.fromJson(
           jsonDecode(File('assets/portals/portals.json').readAsStringSync()) as Map<String, dynamic>);
       final jobs = [for (final n in feed.notices) if (n.job != null) n];
       expect(jobs, isNotEmpty);
       for (final n in jobs) {
-        expect(catalog.isTrusted(Uri.parse(n.job!.applyUrl!)), isTrue, reason: n.id);
+        final u = Uri.parse(n.job!.applyUrl!);
+        expect(catalog.isTrusted(u) || feed.allowsApply(u), isTrue, reason: n.id);
         expect(n.dates[KeyDate.lastDate], isNotNull, reason: n.id);
       }
     });
@@ -193,6 +194,43 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Job next'), findsOneWidget);
     expect(find.textContaining('Opens '), findsOneWidget);
+  });
+
+  testWidgets('Apply on an application site listed in the feed: shown, without autofill', (tester) async {
+    final feed = Feed(
+      version: 1,
+      updated: DateTime.now(),
+      applyHosts: const {'apps.example.com'},
+      notices: [
+        job('listed', last: DateTime.now().add(const Duration(days: 10)), applyUrl: 'https://apps.example.com/Reg/Default.aspx'),
+        job('other', last: DateTime.now().add(const Duration(days: 10)), applyUrl: 'https://other.example.com/'),
+      ],
+    );
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        feedRepositoryProvider.overrideWithValue(_FixedFeed(feed)),
+        trackerRepositoryProvider.overrideWithValue(_MemTracker()),
+        profileRepositoryProvider.overrideWithValue(_MemProfile({'dob': '2002-08-15'})),
+        portalCatalogProvider.overrideWith((ref) async => const PortalCatalog([], ['.gov.in'])),
+      ],
+      child: const MaterialApp(
+        locale: Locale('en'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        home: JobsScreen(),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    // Only the listed site gets Apply.
+    expect(find.text('Apply'), findsOneWidget);
+    await tester.tap(find.text('Apply'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining("ExamKit can't fill in this website's form"), findsOneWidget);
   });
 
   trackTests();

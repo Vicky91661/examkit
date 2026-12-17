@@ -2432,6 +2432,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get applyMakeKit => 'కిట్ తయారు చేయండి';
 
   @override
+  String get applyNoAutofill =>
+      'ExamKit ఈ వెబ్‌సైట్ ఫారమ్‌ను నింపలేదు. మీ ప్రొఫైల్‌ను తెరిచి ఉంచి, వివరాలను మీరే నమోదు చేయండి.';
+
+  @override
   String get applyOtrNote =>
       'ఈ ప్రకటనకు ముందుగా వన్ టైమ్ రిజిస్ట్రేషన్ (OTR) అవసరం. అదే సైట్‌లో నమోదు చేసి, తర్వాత దరఖాస్తు చేయండి.';
 

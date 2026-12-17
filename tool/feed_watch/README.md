@@ -82,7 +82,7 @@ For each link in the issue:
    - `kind`: `calendar`, `notification`, `dates`, `correction`, `admitCard`, `answerKey`, `result` or `other`.
    - `dates` keys: `lastDate`, `feeLastDate`, `correctionFrom`, `correctionTill`, `admitCard`, `examDate`, `answerKey`, `result`.
    - `job` only for notices that open applications. Leave out any value the document doesn't state clearly. `qualification` is the minimum level (`c10`, `c12`, `ug`, `pg`); leave it out when students who are still appearing may apply. `age` takes the preset format (`cutoff`, `bornNotBefore`, `bornNotAfter`, `relaxation`) for exams without a preset.
-   - `applyUrl` must be on a host in `assets/portals/portals.json` → `trustedHostSuffixes`, or the app hides Apply and `test/jobs_test.dart` fails.
+   - `applyUrl` must be on a host in `assets/portals/portals.json` → `trustedHostSuffixes` (built into the app; ExamKit may also fill in the student's details there), or on an exact website name listed in the feed's top-level `applyHosts` (e.g. `["apps.cbexams.com"]`; Apply only, no filling, and it reaches phones without an app update). Otherwise the app hides Apply and `test/jobs_test.dart` fails. The admin page's "Allow Apply on …" button adds to `applyHosts`.
 3. Raise `"version"` by one and set `"updated"` to today.
 4. Run `python3 -I tool/feed_watch/check_feed.py assets/feed/feed.json` and `flutter test test/feed_test.dart test/jobs_test.dart`, then push to `main`. Close the issue.
 

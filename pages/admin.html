@@ -306,6 +306,7 @@
             </div>
             <input id="f_applyUrl" spellcheck="false" placeholder="https://…/registration">
             <div id="applyCheck" class="check hidden"></div>
+            <p class="row hidden" id="allowHostBox"><button id="allowHost" type="button"></button></p>
             <div class="checks hidden" id="applyConfirmBox"><label><input type="checkbox" id="f_applyConfirm"> I checked: students really start on this page</label></div>
             <p class="row"><button id="testApply" type="button">Test the link ↗</button></p>
           </div>
@@ -531,20 +532,34 @@ const HOME_PATHS = ['', '/index.html', '/index.htm', '/index.php', '/index.aspx'
   '/home.aspx', '/en', '/hi', '/en/home', '/hi/home', '/english', '/hindi'];
 
 /** How good an apply link is: ok, warn (home page or a PDF), bad, missing. */
-function applyLinkCheck(u) {
+// ---------------------------------------------------------------- application sites
+// Apply shows on the official portals built into the app (portals.json,
+// which also allows filling in the student's details), and on the exact
+// websites listed in the feed's "applyHosts" (Apply only, no filling). A
+// website added there reaches phones with the feed, without an app update.
+const HOST_RE = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/; // Feed.parse's rule
+let allowedHost = null; // a website allowed in the form being filled, added when it is published
+
+/** Only what is published: for lists and checks outside the open form. */
+function feedSites() { return new Set(feed?.applyHosts || []); }
+function applySites(f = feed) { return new Set([...(f?.applyHosts || []), ...(allowedHost ? [allowedHost] : [])]); }
+function canApplyOn(u, sites = applySites()) { const h = httpsHost(u); return !!h && (isTrusted(u) || sites.has(h)); }
+
+function applyLinkCheck(u, sites = applySites()) {
   if (!u) return { level: 'missing', text: 'No apply link yet: students will not see an Apply button.' };
   const host = httpsHost(u);
   if (!host) return { level: 'bad', text: 'The link must start with https://' };
-  if (!isTrusted(u)) return { level: 'bad', text: `"${host}" is not on the list of official websites the app trusts, so the app would hide the Apply button. Ask the app owner to add this website, or leave the link empty.` };
+  if (!canApplyOn(u, sites)) return { level: 'bad', unknownHost: host, text: `The app doesn't know "${host}" yet, so it would hide the Apply button. If the notice or the official website sends students there to apply, press "Allow Apply on ${host}" below. Otherwise leave the link empty.` };
+  const noFill = isTrusted(u) ? '' : ' ExamKit can open this website but won\'t fill in students\' details there.';
   const x = new URL(u), path = x.pathname.toLowerCase().replace(/\/+$/, '');
   if (/\.pdf$/.test(path)) return { level: 'warn', text: 'This is a document (PDF), not the page where students apply.' };
   if (!x.search && HOME_PATHS.includes(path)) return { level: 'warn', text: 'This is the website\'s home page. Students would have to search for the apply button. Please paste the registration / apply page instead.' };
-  return { level: 'ok', text: 'Looks good. Tap "Test the link" to make sure it opens the registration / apply page.' };
+  return { level: 'ok', text: 'Looks good. Tap "Test the link" to make sure it opens the registration / apply page.' + noFill };
 }
-const needsApplyFix = n => n.job && jobStatus(n) !== 'closed' && !n.job.applyUrlChecked && applyLinkCheck(n.job.applyUrl).level !== 'ok';
+const needsApplyFix = n => n.job && jobStatus(n) !== 'closed' && !n.job.applyUrlChecked && applyLinkCheck(n.job.applyUrl, feedSites()).level !== 'ok';
 
 /** The same rules as check_feed.py and the app's parser (Feed.parse), in plain words. */
-function noticeProblems(n) {
+function noticeProblems(n, sites = applySites()) {
   const out = [], name = n.exam || n.id || 'This notice';
   if (!/^[a-z0-9][a-z0-9-]*$/.test(n.id || '')) out.push(`${name}: the short name (More options) may use only small letters, numbers and -`);
   if (!n.exam) out.push('Step 3: write the exam name.');
@@ -561,8 +576,8 @@ function noticeProblems(n) {
     if (!j.org) out.push('Step 5: write the recruiting organisation.');
     if (!Array.isArray(j.goals) || !j.goals.length) out.push('Step 5: tick at least one box under "Who should see this job?".');
     if (!d.lastDate) out.push('Step 4: a job needs the last date to apply.');
-    if (j.applyUrl !== undefined && !isTrusted(j.applyUrl))
-      out.push(`Step 6: ${applyLinkCheck(j.applyUrl).text}`);
+    if (j.applyUrl !== undefined && !canApplyOn(j.applyUrl, sites))
+      out.push(`Step 6: ${applyLinkCheck(j.applyUrl, sites).text}`);
     if (j.applyFrom && !isDate(j.applyFrom)) out.push('Step 5: "Applications start on" is not a date.');
     if (j.applyFrom && d.lastDate && j.applyFrom > d.lastDate) out.push('Step 5: applications start after the last date to apply.');
     if (j.qualification && !['c10', 'c12', 'ug', 'pg'].includes(j.qualification)) out.push('Step 5: unknown education level.');
@@ -575,12 +590,15 @@ function noticeProblems(n) {
 }
 function feedProblems(f) {
   const out = [], seen = new Set(), ids = new Set((f.notices || []).map(n => n.id));
+  const sites = new Set(f.applyHosts || []);
+  if (f.applyHosts !== undefined && !Array.isArray(f.applyHosts)) out.push('applyHosts must be a list of website names.');
+  for (const h of f.applyHosts || []) if (typeof h !== 'string' || !HOST_RE.test(h)) out.push(`"${h}" is not a website name like apps.example.com.`);
   for (const n of f.notices || []) {
     if (seen.has(n.id)) out.push(`${n.id}: two notices have this short name`);
     seen.add(n.id);
     if (n.updates !== undefined && (n.updates === n.id || !ids.has(n.updates)))
       out.push(`"${n.exam}" changes a notice that is not in the app any more. (A notice that other notices change can't be removed.)`);
-    out.push(...noticeProblems(n));
+    out.push(...noticeProblems(n, sites));
   }
   return out;
 }
@@ -831,7 +849,7 @@ function renderFix() {
     const card = el('div', 'card');
     card.append(el('h3', null, n.exam));
     card.append(el('div', 'muted small', `${n.job.org} · last date ${fmtDate(n.dates?.lastDate)} · ${STATUS_TEXT[jobStatus(n)]}`));
-    const check = applyLinkCheck(n.job.applyUrl);
+    const check = applyLinkCheck(n.job.applyUrl, feedSites());
     const now = el('div', `check ${check.level}`);
     now.append(el('div', null, check.text));
     if (n.job.applyUrl) { const a = link(n.job.applyUrl, 'Now: ' + n.job.applyUrl); a.className = 'small'; now.append(a); }
@@ -852,8 +870,11 @@ function renderFix() {
     const test = el('button', null, 'Test the link ↗');
     const save = el('button', 'primary', 'Save');
     const update = () => {
-      const c = applyLinkCheck(input.value.trim());
-      live.className = `check ${c.level}`; live.textContent = c.text;
+      const c = applyLinkCheck(input.value.trim(), feedSites());
+      live.className = `check ${c.level}`;
+      live.textContent = c.unknownHost
+        ? `The app doesn't know "${c.unknownHost}" yet, so it would hide the Apply button. If students really apply there, use "Open the full form" and press "Allow Apply on ${c.unknownHost}" in step 6.`
+        : c.text;
       live.classList.toggle('hidden', !input.value.trim() || input.value.trim() === (n.job.applyUrl || ''));
       confirmBox.classList.toggle('hidden', c.level !== 'warn');
       save.disabled = !(c.level === 'ok' || (c.level === 'warn' && cc.checked));
@@ -861,7 +882,7 @@ function renderFix() {
     input.oninput = update; cc.onchange = update;
     test.onclick = () => { const u = input.value.trim(); if (httpsHost(u)) window.open(u, '_blank', 'noopener,noreferrer'); };
     save.onclick = async () => {
-      const url = input.value.trim(), c = applyLinkCheck(url);
+      const url = input.value.trim(), c = applyLinkCheck(url, feedSites());
       save.disabled = true;
       try {
         const v = await commitFeed(f => {
@@ -1018,6 +1039,12 @@ function buildFormChrome() {
   for (const id of ['f_exam', 'f_year']) $(id).addEventListener('input', suggestId);
   $('f_sourceUrl').addEventListener('input', () => { setHref($('openSource'), $('f_sourceUrl').value.trim()); updateSiteLink(); });
   $('f_applyUrl').addEventListener('input', () => { $('f_applyConfirm').checked = false; applyCheckUpdate(); updateSiteLink(); });
+  $('allowHost').onclick = () => {
+    const host = httpsHost($('f_applyUrl').value.trim());
+    if (!host || !HOST_RE.test(host)) return toast('This link has no website name the app can use.');
+    if (!confirm(`Allow the Apply button on ${host}?\n\nDo this only when the official notice or the official website sends students to ${host} to apply.\n\nStudents can open it from the app, but ExamKit will not fill in their details there. It is added to the app when you publish.`)) return;
+    allowedHost = host; dirty = true; scheduleDraft(); applyCheckUpdate(); preview();
+  };
   $('testApply').onclick = () => { const u = $('f_applyUrl').value.trim(); if (httpsHost(u)) window.open(u, '_blank', 'noopener,noreferrer'); else toast('Paste a link starting with https:// first.'); };
   $('suggestTitle').onclick = () => { $('f_title').value = suggestTitle(); preview(); };
   document.querySelectorAll('#edit input, #edit select, #edit textarea').forEach(x => {
@@ -1042,6 +1069,8 @@ function applyCheckUpdate() {
   const c = applyLinkCheck($('f_applyUrl').value.trim());
   const box = $('applyCheck'); box.className = `check ${c.level}`; box.textContent = c.text;
   $('applyConfirmBox').classList.toggle('hidden', c.level !== 'warn');
+  $('allowHostBox').classList.toggle('hidden', !c.unknownHost);
+  if (c.unknownHost) $('allowHost').textContent = `Allow Apply on ${c.unknownHost}`;
 }
 const kind = () => document.querySelector('input[name=kind]:checked')?.value || '';
 // Notices that usually add to a job already in the app.
@@ -1111,7 +1140,7 @@ function openForm(id, seed = null, opts = {}) {
   v('f_fee', j?.fee); v('f_qualification', j?.qualification); v('f_state', j?.state ?? seed?.state); $('f_otr').checked = !!j?.otr;
   v('f_advtNo', j?.advtNo); v('f_type', j?.type); v('f_pay', j?.pay);
   // A document found on a registration page (e.g. IBPS) is itself the apply link.
-  const seedApply = seed?.sourceUrl && !/\.pdf($|\?)/i.test(seed.sourceUrl) && isTrusted(seed.sourceUrl) ? seed.sourceUrl : '';
+  const seedApply = seed?.sourceUrl && !/\.pdf($|\?)/i.test(seed.sourceUrl) && canApplyOn(seed.sourceUrl) ? seed.sourceUrl : '';
   v('f_applyUrl', j?.applyUrl ?? seedApply); $('f_applyConfirm').checked = !!j?.applyUrlChecked;
   const pageGoals = seed?.goals || [];
   document.querySelectorAll('.goal').forEach(c => { c.checked = (j?.goals || pageGoals).includes(c.value); });
@@ -1127,6 +1156,7 @@ function openForm(id, seed = null, opts = {}) {
       el('div', 'small', 'Open the document in step 1, then fill in only what it says.'));
     fi.classList.remove('hidden');
   } else fi.classList.add('hidden');
+  allowedHost = null;
   $('pasteDates').value = ''; $('pasteFound').replaceChildren(); $('pasteBox').open = false;
   $('updatesCopied').classList.add('hidden');
   document.querySelectorAll('#edit .filled').forEach(x => x.classList.remove('filled'));
@@ -1220,7 +1250,7 @@ function saveDraftNow() {
   clearTimeout(draftTimer);
   if (!formOpen || !dirty || !draftKey || !feed) return;
   const d = drafts();
-  d[draftKey] = { ...formSnapshot(), editing, seed: draftSeed, savedAt: new Date().toISOString(),
+  d[draftKey] = { ...formSnapshot(), editing, seed: draftSeed, allowedHost, savedAt: new Date().toISOString(),
     label: $('f_exam').value.trim() || $('f_title').value.trim() || 'New job or notice' };
   // Keep the 10 newest.
   for (const k of Object.keys(d).sort((a, b) => byText(d[b].savedAt, d[a].savedAt)).slice(10)) delete d[k];
@@ -1238,6 +1268,7 @@ function restoreDraft(dr) {
   }
   document.querySelectorAll('input[name=kind]').forEach(r => { r.checked = r.value === dr.kind; });
   document.querySelectorAll('.goal').forEach(c => { c.checked = (dr.goals || []).includes(c.value); });
+  allowedHost = dr.allowedHost || null;
   $('jobFields').classList.toggle('hidden', !$('f_isJob').checked);
   $('applyStep').classList.toggle('hidden', !$('f_isJob').checked);
   setHref($('openSource'), $('f_sourceUrl').value.trim());
@@ -1455,11 +1486,14 @@ async function save() {
   $('errors').classList.add('hidden');
   $('save').disabled = true;
   try {
+    // A website allowed in step 6 joins the feed's application sites, if this job uses it.
+    const addSite = allowedHost && n.job?.applyUrl && httpsHost(n.job.applyUrl) === allowedHost && !isTrusted(n.job.applyUrl) ? allowedHost : null;
     const version = await commitFeed(f => {
       const i = f.notices.findIndex(x => x.id === n.id);
       if (editing) { if (i < 0) throw new Error('Someone else removed this notice. Tap Refresh.'); f.notices[i] = n; }
       else f.notices.unshift(n);
-    }, `${editing ? 'edit' : 'add'} ${n.id}`);
+      if (addSite && !(f.applyHosts || []).includes(addSite)) f.applyHosts = [...(f.applyHosts || []), addSite].sort();
+    }, `${editing ? 'edit' : 'add'} ${n.id}${addSite ? `, allow Apply on ${addSite}` : ''}`);
     if (fromIssue) { try { await tick(fromIssue.issue, fromIssue.sourceUrl); } catch (_) {} }
     toast(`Published. The app gets it in about 5 minutes (version ${version}).`);
     closeForm({ discard: true, ask: false });

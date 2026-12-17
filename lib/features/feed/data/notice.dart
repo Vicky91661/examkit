@@ -120,10 +120,24 @@ class Notice {
 }
 
 class Feed {
-  const Feed({required this.version, required this.updated, required this.notices});
+  const Feed({required this.version, required this.updated, required this.notices, this.applyHosts = const {}});
   final int version;
   final DateTime updated;
   final List<Notice> notices;
+
+  /// Exact website names (e.g. "apps.cbexams.com") where a job's Apply
+  /// button may show, besides the trusted portals bundled in the app. Exact
+  /// names only, so a broad ending like "co.in" can't let in other sites.
+  /// They come with the feed so a new application site works without an app
+  /// update. They only open a link: filling in the student's details is
+  /// still limited to the bundled list (PortalCatalog.isTrusted).
+  final Set<String> applyHosts;
+
+  /// A plain host name: letters, digits and hyphens, at least one dot.
+  static final _hostPattern = RegExp(r'^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$');
+
+  /// [uri] is https on one of [applyHosts].
+  bool allowsApply(Uri? uri) => uri != null && uri.scheme == 'https' && applyHosts.contains(uri.host.toLowerCase());
 
   static final empty = Feed(version: 0, updated: DateTime.utc(1970), notices: const []);
 
@@ -158,10 +172,16 @@ class Feed {
           n,
     ];
     notices.sort((a, b) => b.published.compareTo(a.published));
+    final hosts = <String>{};
+    for (final h in (j['applyHosts'] as List<dynamic>? ?? const [])) {
+      if (h is! String || !_hostPattern.hasMatch(h)) throw FormatException('applyHosts: "$h" is not a host name');
+      hosts.add(h);
+    }
     return Feed(
       version: (j['version'] as num).toInt(),
       updated: DateTime.parse(j['updated'] as String),
       notices: notices,
+      applyHosts: hosts,
     );
   }
 

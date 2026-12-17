@@ -118,6 +118,22 @@ void main() {
       );
     });
 
+    test('applyHosts: exact website names only', () {
+      String withHosts(Object hosts) =>
+          jsonEncode({'version': 2, 'updated': '2026-12-01', 'notices': [raw('a', 'https://x.gov.in/a.pdf')], 'applyHosts': hosts});
+      final f = Feed.parse(withHosts(['apps.cbexams.com']));
+      expect(f.allowsApply(Uri.parse('https://apps.cbexams.com/Reg/Default.aspx')), isTrue);
+      expect(f.allowsApply(Uri.parse('https://APPS.cbexams.com/x')), isTrue);
+      // Not the parent, not a sub-site, not plain http.
+      expect(f.allowsApply(Uri.parse('https://cbexams.com/')), isFalse);
+      expect(f.allowsApply(Uri.parse('https://evil.apps.cbexams.com/')), isFalse);
+      expect(f.allowsApply(Uri.parse('http://apps.cbexams.com/')), isFalse);
+      expect(Feed.parse(feedJson([raw('a', 'https://x.gov.in/a.pdf')])).applyHosts, isEmpty);
+      for (final bad in ['https://apps.cbexams.com', 'Apps.Cbexams.com', 'cbexams.com/x', 'localhost', '', 5]) {
+        expect(() => Feed.parse(withHosts([bad])), throwsFormatException, reason: '$bad');
+      }
+    });
+
     test('unknown kinds and date names are tolerated', () {
       final n = Feed.parse(feedJson([
         {...raw('a', 'https://x.gov.in/a.pdf'), 'kind': 'somethingNew'},

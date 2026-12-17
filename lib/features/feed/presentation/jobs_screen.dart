@@ -201,8 +201,11 @@ class JobCard extends ConsumerWidget {
     final left = daysLeft(n, now);
     final last = n.dates[KeyDate.lastDate];
     final fit = jobFit(n, profile, presetAge: exam?.ageRule);
-    final canApply =
-        status == JobStatus.open && job.applyUrl != null && (catalog?.isTrusted(Uri.tryParse(job.applyUrl!)) ?? false);
+    final applyUri = job.applyUrl == null ? null : Uri.tryParse(job.applyUrl!);
+    final feed = ref.watch(feedProvider).value;
+    final canApply = status == JobStatus.open &&
+        applyUri != null &&
+        ((catalog?.isTrusted(applyUri) ?? false) || (feed?.allowsApply(applyUri) ?? false));
 
     final statusText = switch (status) {
       JobStatus.upcoming => l.jobOpensOn(fmt.format(job.applyFrom!)),
@@ -345,7 +348,14 @@ Future<void> startApplication(BuildContext context, WidgetRef ref, Notice n, Exa
     context: context,
     showDragHandle: true,
     isScrollControlled: true,
-    builder: (ctx) => _ApplySheet(notice: n, exam: exam, missing: missingForApply(profile), kitReady: kit?.isNotEmpty),
+    builder: (ctx) => _ApplySheet(
+      notice: n,
+      exam: exam,
+      missing: missingForApply(profile),
+      kitReady: kit?.isNotEmpty,
+      // Details are filled in only on the portals bundled in the app.
+      canFill: ref.read(portalCatalogProvider).value?.isTrusted(Uri.tryParse(job.applyUrl!)) ?? false,
+    ),
   );
   if (go != true || !context.mounted) return;
 
@@ -393,8 +403,17 @@ Future<Application> trackJob(WidgetRef ref, Notice n, {required bool submitted})
 }
 
 class _ApplySheet extends StatelessWidget {
-  const _ApplySheet({required this.notice, required this.exam, required this.missing, required this.kitReady});
+  const _ApplySheet({
+    required this.notice,
+    required this.exam,
+    required this.missing,
+    required this.kitReady,
+    this.canFill = true,
+  });
   final Notice notice;
+
+  /// False on application sites ExamKit can open but not fill in.
+  final bool canFill;
   final ExamSpec? exam;
   final List<String> missing;
 
@@ -454,6 +473,12 @@ class _ApplySheet extends StatelessWidget {
                         },
                         child: Text(l.applyMakeKit),
                       ),
+              ),
+            if (!canFill)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.keyboard_outlined, color: theme.colorScheme.tertiary),
+                title: Text(l.applyNoAutofill),
               ),
             if (notice.job!.otr)
               ListTile(

@@ -2450,6 +2450,10 @@ class AppLocalizationsTa extends AppLocalizations {
   String get applyMakeKit => 'கிட் உருவாக்கு';
 
   @override
+  String get applyNoAutofill =>
+      'ExamKit இந்த இணையதளத்தின் படிவத்தை நிரப்ப முடியாது. உங்கள் சுயவிவரத்தைத் திறந்து வைத்து, விவரங்களை நீங்களே உள்ளிடுங்கள்.';
+
+  @override
   String get applyOtrNote =>
       'இந்த அறிவிப்புக்கு முதலில் ஒருமுறைப் பதிவு (OTR) தேவை. அதே தளத்தில் பதிவு செய்து, பின் விண்ணப்பிக்கவும்.';
 
