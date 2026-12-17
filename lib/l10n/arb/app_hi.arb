@@ -969,5 +969,18 @@
   "profileVaultSub": "आपके मूल दस्तावेज़, इसी फ़ोन पर",
   "profileNoticesSub": "आपकी फ़ॉलो की गई परीक्षाओं के आधिकारिक नोटिस",
   "appDaysLeft": "{days, plural, =0{आवेदन का आख़िरी दिन: आज} =1{आवेदन के लिए 1 दिन बचा} other{आवेदन के लिए {days} दिन बचे}}",
-  "profileAppsSub": "{active} चल रहे · {done} पूरे"
+  "profileAppsSub": "{active} चल रहे · {done} पूरे",
+  "fTehsil": "तहसील / तालुका / मंडल",
+  "fPostOffice": "डाकघर",
+  "fPoliceStation": "थाना",
+  "fAreaType": "ग्रामीण या शहरी क्षेत्र",
+  "fSchool": "स्कूल का नाम",
+  "fCollege": "कॉलेज / संस्थान",
+  "fSubject": "विषय / विशेषज्ञता",
+  "fPassingMonth": "उत्तीर्ण होने का महीना",
+  "fPassingYearDegree": "उत्तीर्ण होने का वर्ष (पढ़ाई जारी हो तो अपेक्षित)",
+  "optRural": "ग्रामीण",
+  "optUrban": "शहरी",
+  "docSignatureHindi": "हिंदी में हस्ताक्षर",
+  "docSignatureHindiHint": "कुछ राज्यों के फ़ॉर्म ही माँगते हैं। सादे सफ़ेद कागज़ पर काले पेन से हिंदी में हस्ताक्षर करें"
 }

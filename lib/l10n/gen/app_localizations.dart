@@ -5925,6 +5925,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{active} in progress · {done} finished'**
   String profileAppsSub(int active, int done);
+
+  /// No description provided for @fTehsil.
+  ///
+  /// In en, this message translates to:
+  /// **'Tehsil / taluk / mandal'**
+  String get fTehsil;
+
+  /// No description provided for @fPostOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Post office'**
+  String get fPostOffice;
+
+  /// No description provided for @fPoliceStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Police station'**
+  String get fPoliceStation;
+
+  /// No description provided for @fAreaType.
+  ///
+  /// In en, this message translates to:
+  /// **'Rural or urban area'**
+  String get fAreaType;
+
+  /// No description provided for @fSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School name'**
+  String get fSchool;
+
+  /// No description provided for @fCollege.
+  ///
+  /// In en, this message translates to:
+  /// **'College / institute'**
+  String get fCollege;
+
+  /// No description provided for @fSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject / specialisation'**
+  String get fSubject;
+
+  /// No description provided for @fPassingMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Passing month'**
+  String get fPassingMonth;
+
+  /// No description provided for @fPassingYearDegree.
+  ///
+  /// In en, this message translates to:
+  /// **'Passing year (expected, if still studying)'**
+  String get fPassingYearDegree;
+
+  /// No description provided for @optRural.
+  ///
+  /// In en, this message translates to:
+  /// **'Rural'**
+  String get optRural;
+
+  /// No description provided for @optUrban.
+  ///
+  /// In en, this message translates to:
+  /// **'Urban'**
+  String get optUrban;
+
+  /// No description provided for @docSignatureHindi.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature in Hindi'**
+  String get docSignatureHindi;
+
+  /// No description provided for @docSignatureHindiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only some state forms ask for it. Sign in Hindi on plain white paper with a black pen'**
+  String get docSignatureHindiHint;
 }
 
 class _AppLocalizationsDelegate

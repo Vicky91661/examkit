@@ -115,18 +115,49 @@ const _helpers = r'''
       for (var j = 0; j < rs.length; j++) if (rs[j].name === el.name) same++;
       if (same >= 2) break;
     }
-    return box ? textBefore(box) : '';
+    if (!box) return '';
+    // The question inside the same box, before the first choice.
+    for (var c = box.firstElementChild; c; c = c.nextElementSibling) {
+      if (hasControl(c)) break;
+      var q = ownText(c);
+      if (q && q.length < 200) return q;
+    }
+    return textBefore(box);
+  }
+  // The headings a field sits under, nearest first, joined by " | " (at
+  // most two): "Grading System | Matriculation / Secondary (10th)". A
+  // heading may be nested in a header block before the field's box
+  // (number badge, title, subtitle), or be a sibling earlier in a flat form.
+  var HEADS = 'legend, h1, h2, h3, h4, h5, h6, caption, [role=heading], .card-header, .card-title, .panel-heading, .panel-title, .section-title, .heading';
+  function headingIn(n) {
+    if (!n || n.nodeType !== 1 || hasControl(n)) return '';
+    if (n.matches(HEADS) || /(^|[\s_-])(title|heading|header|caption)([\s_-]|$)/i.test(typeof n.className === 'string' ? n.className : '')) {
+      return clean(n.textContent);
+    }
+    var h = n.querySelector(HEADS);
+    return h ? clean(h.textContent) : '';
   }
   function contextOf(el) {
+    var found = [];
     var node = el;
-    for (var i = 0; i < 10 && node; i++, node = node.parentElement) {
-      var h = node.querySelector(':scope > legend, :scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > caption, :scope > .card-header, :scope > .panel-heading');
-      if (h && !h.contains(el)) return clean(h.textContent);
-      var prev = node.previousElementSibling;
-      if (prev && /^(H[1-6]|LEGEND|STRONG|B)$/.test(prev.tagName)) return clean(prev.textContent);
-      if (prev && prev.matches && prev.matches('.card-header, .panel-heading, .section-title, .heading')) return clean(prev.textContent);
+    for (var i = 0; i < 12 && node && found.length < 2; i++, node = node.parentElement) {
+      if (node.tagName === 'BODY') break;
+      var t = '';
+      var p = node.previousElementSibling;
+      for (var k = 0; k < 15 && p && !t; k++, p = p.previousElementSibling) t = headingIn(p);
+      // Styled text standing in for a heading, right before the box.
+      var q = node.previousElementSibling;
+      if (!t && node !== el && q && !hasControl(q)) {
+        var b = q.querySelector('strong, b, [class*="font-bold"], [class*="font-semibold"], [class*="fw-bold"]');
+        if (b && clean(q.textContent).length < 140) t = clean(b.textContent);
+      }
+      if (!t && node !== el) {
+        var own = node.querySelector(':scope > legend, :scope > caption');
+        if (own && !own.contains(el)) t = clean(own.textContent);
+      }
+      if (t && found.indexOf(t) < 0) found.push(t);
     }
-    return '';
+    return found.join(' | ').slice(0, 200);
   }
 
   // Custom dropdowns: SSC's app-dropdown, Angular Material mat-select,

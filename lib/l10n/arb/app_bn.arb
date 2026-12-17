@@ -969,5 +969,18 @@
   "profileVaultSub": "আপনার আসল নথি, এই ফোনেই রাখা",
   "profileNoticesSub": "আপনার অনুসরণ করা পরীক্ষার সরকারি বিজ্ঞপ্তি",
   "appDaysLeft": "{days, plural, =0{আবেদনের শেষ দিন: আজ} =1{আবেদনের জন্য 1 দিন বাকি} other{আবেদনের জন্য {days} দিন বাকি}}",
-  "profileAppsSub": "{active} চলছে · {done} শেষ"
+  "profileAppsSub": "{active} চলছে · {done} শেষ",
+  "fTehsil": "তহসিল / তালুক / মণ্ডল",
+  "fPostOffice": "ডাকঘর",
+  "fPoliceStation": "থানা",
+  "fAreaType": "গ্রামীণ না শহুরে এলাকা",
+  "fSchool": "স্কুলের নাম",
+  "fCollege": "কলেজ / প্রতিষ্ঠান",
+  "fSubject": "বিষয় / বিশেষীকরণ",
+  "fPassingMonth": "পাসের মাস",
+  "fPassingYearDegree": "পাসের বছর (পড়া চললে প্রত্যাশিত)",
+  "optRural": "গ্রামীণ",
+  "optUrban": "শহুরে",
+  "docSignatureHindi": "হিন্দিতে স্বাক্ষর",
+  "docSignatureHindiHint": "শুধু কিছু রাজ্যের ফর্মে লাগে। সাদা কাগজে কালো কলমে হিন্দিতে সই করুন"
 }

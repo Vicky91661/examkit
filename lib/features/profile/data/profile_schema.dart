@@ -19,6 +19,12 @@ class ProfileSection {
   final List<ProfileField> fields;
 }
 
+/// Months as forms list them; stored in English like other choices.
+const monthOptions = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
 /// The Master Profile: every field the common exam forms ask for, typed once.
 /// Dates are stored as yyyy-MM-dd and formatted per portal by FieldMap
 /// transforms.
@@ -53,9 +59,13 @@ const profileSections = <ProfileSection>[
     ProfileField('addrLine1', 'House / street'),
     ProfileField('addrLine2', 'Locality / village'),
     ProfileField('city', 'City / town'),
+    ProfileField('tehsil', 'Tehsil / taluk / mandal'),
     ProfileField('district', 'District'),
     ProfileField('state', 'State'),
     ProfileField('pin', 'PIN code', kind: FieldKind.number),
+    ProfileField('postOffice', 'Post office'),
+    ProfileField('policeStation', 'Police station'),
+    ProfileField('areaType', 'Rural or urban area', kind: FieldKind.choice, options: ['Rural', 'Urban']),
   ]),
   ProfileSection('category', 'Category & reservation', [
     ProfileField('category', 'Category',
@@ -75,26 +85,36 @@ const profileSections = <ProfileSection>[
   ProfileSection('class10', 'Class 10', [
     ProfileField('c10Board', 'Board'),
     ProfileField('c10Roll', 'Roll number'),
+    ProfileField('c10School', 'School name'),
     ProfileField('c10Year', 'Passing year', kind: FieldKind.number),
+    ProfileField('c10Month', 'Passing month', kind: FieldKind.choice, options: monthOptions),
     ProfileField('c10Percent', 'Percentage / CGPA'),
   ]),
   ProfileSection('class12', 'Class 12', [
     ProfileField('c12Board', 'Board'),
     ProfileField('c12Roll', 'Roll number'),
+    ProfileField('c12School', 'School name'),
     ProfileField('c12Year', 'Passing year', kind: FieldKind.number),
+    ProfileField('c12Month', 'Passing month', kind: FieldKind.choice, options: monthOptions),
     ProfileField('c12Percent', 'Percentage / CGPA'),
     ProfileField('c12Stream', 'Stream / subjects'),
   ]),
   ProfileSection('graduation', 'Graduation', [
     ProfileField('ugDegree', 'Degree'),
+    ProfileField('ugSubject', 'Subject / specialisation'),
+    ProfileField('ugCollege', 'College / institute'),
     ProfileField('ugUniversity', 'University'),
-    ProfileField('ugYear', 'Passing year', kind: FieldKind.number),
+    ProfileField('ugYear', 'Passing year (expected, if still studying)', kind: FieldKind.number),
+    ProfileField('ugMonth', 'Passing month', kind: FieldKind.choice, options: monthOptions),
     ProfileField('ugPercent', 'Percentage / CGPA'),
   ]),
   ProfileSection('postGraduation', 'Post-graduation', [
     ProfileField('pgDegree', 'Degree'),
+    ProfileField('pgSubject', 'Subject / specialisation'),
+    ProfileField('pgCollege', 'College / institute'),
     ProfileField('pgUniversity', 'University'),
-    ProfileField('pgYear', 'Passing year', kind: FieldKind.number),
+    ProfileField('pgYear', 'Passing year (expected, if still studying)', kind: FieldKind.number),
+    ProfileField('pgMonth', 'Passing month', kind: FieldKind.choice, options: monthOptions),
     ProfileField('pgPercent', 'Percentage / CGPA'),
   ]),
   ProfileSection('physical', 'Physical', [

@@ -969,5 +969,18 @@
   "profileVaultSub": "तुमची मूळ कागदपत्रे, याच फोनवर",
   "profileNoticesSub": "तुम्ही फॉलो करत असलेल्या परीक्षांच्या अधिकृत सूचना",
   "appDaysLeft": "{days, plural, =0{अर्जाचा शेवटचा दिवस: आज} =1{अर्जासाठी 1 दिवस बाकी} other{अर्जासाठी {days} दिवस बाकी}}",
-  "profileAppsSub": "{active} सुरू · {done} पूर्ण"
+  "profileAppsSub": "{active} सुरू · {done} पूर्ण",
+  "fTehsil": "तहसील / तालुका / मंडळ",
+  "fPostOffice": "पोस्ट ऑफिस",
+  "fPoliceStation": "पोलीस ठाणे",
+  "fAreaType": "ग्रामीण की शहरी भाग",
+  "fSchool": "शाळेचे नाव",
+  "fCollege": "महाविद्यालय / संस्था",
+  "fSubject": "विषय / विशेषीकरण",
+  "fPassingMonth": "उत्तीर्ण महिना",
+  "fPassingYearDegree": "उत्तीर्ण वर्ष (शिक्षण सुरू असल्यास अपेक्षित)",
+  "optRural": "ग्रामीण",
+  "optUrban": "शहरी",
+  "docSignatureHindi": "हिंदीत स्वाक्षरी",
+  "docSignatureHindiHint": "फक्त काही राज्यांचे फॉर्म मागतात. साध्या पांढऱ्या कागदावर काळ्या पेनने हिंदीत सही करा"
 }

@@ -54,14 +54,14 @@ class HomeScreen extends ConsumerWidget {
     final signedIn = ref.watch(currentUidProvider) != null;
     final backupDismissed = ref.watch(_backupBannerDismissedProvider).value ?? true;
     final pct = profileCompleteness(profile);
-    final uploads = DocType.inGroup(DocGroup.examUploads).toList();
+    final uploads = DocType.essentialUploads.toList();
     final now = DateTime.now();
     final lapsing = [
       for (final t in DocType.values)
         if (vault.isOutdated(t, now) || vault.expiresSoon(t, now)) (t, vault.expiresOn(t)!, vault.isOutdated(t, now)),
     ];
     final fmt = DateFormat('d MMM yyyy', Localizations.localeOf(context).languageCode);
-    final upcoming = upcomingDates(ref.watch(trackerProvider).value ?? const [], now, days: 30);
+    final upcoming = sameDayGroups(upcomingDates(ref.watch(trackerProvider).value ?? const [], now, days: 30));
     final fresh = ref.watch(newNoticesProvider);
     final goals = ref.watch(goalsProvider).value ?? const <Goal>{};
     final openJobs = forGoals([
@@ -217,12 +217,14 @@ class HomeScreen extends ConsumerWidget {
                     Card(
                       child: Column(
                         children: [
-                          for (final (i, u) in upcoming.take(3).indexed) ...[
+                          for (final (i, group) in upcoming.take(3).indexed)
+                            if (group.first case final u) ...[
                             if (i > 0) const Divider(indent: 72),
                             ListTile(
                               leading: _DateChip(date: u.date, urgent: u.daysFrom(now) <= 3),
                               title: Text(u.app.examName, maxLines: 1, overflow: TextOverflow.ellipsis),
-                              subtitle: Text('${l.keyDateLabel(u.kind)} · ${l.inDays(u.daysFrom(now))}'),
+                              subtitle: Text(
+                                  [for (final g in group) l.keyDateLabel(g.kind), l.inDays(u.daysFrom(now))].join(' · ')),
                               trailing: const Icon(Icons.chevron_right),
                               onTap: () => context.push('/exams/applications/${u.app.id}'),
                             ),

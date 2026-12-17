@@ -3405,4 +3405,45 @@ class AppLocalizationsMr extends AppLocalizations {
   String profileAppsSub(int active, int done) {
     return '$active सुरू · $done पूर्ण';
   }
+
+  @override
+  String get fTehsil => 'तहसील / तालुका / मंडळ';
+
+  @override
+  String get fPostOffice => 'पोस्ट ऑफिस';
+
+  @override
+  String get fPoliceStation => 'पोलीस ठाणे';
+
+  @override
+  String get fAreaType => 'ग्रामीण की शहरी भाग';
+
+  @override
+  String get fSchool => 'शाळेचे नाव';
+
+  @override
+  String get fCollege => 'महाविद्यालय / संस्था';
+
+  @override
+  String get fSubject => 'विषय / विशेषीकरण';
+
+  @override
+  String get fPassingMonth => 'उत्तीर्ण महिना';
+
+  @override
+  String get fPassingYearDegree =>
+      'उत्तीर्ण वर्ष (शिक्षण सुरू असल्यास अपेक्षित)';
+
+  @override
+  String get optRural => 'ग्रामीण';
+
+  @override
+  String get optUrban => 'शहरी';
+
+  @override
+  String get docSignatureHindi => 'हिंदीत स्वाक्षरी';
+
+  @override
+  String get docSignatureHindiHint =>
+      'फक्त काही राज्यांचे फॉर्म मागतात. साध्या पांढऱ्या कागदावर काळ्या पेनने हिंदीत सही करा';
 }

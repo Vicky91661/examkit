@@ -5,8 +5,10 @@ import 'package:examkit/l10n/labels.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('only the four exam upload sources are image-only', () {
+  test('only the exam upload sources are image-only; the Hindi signature is optional', () {
     expect(DocType.values.where((t) => t.imageOnly).toSet(),
+        {DocType.photo, DocType.signature, DocType.signatureHindi, DocType.leftThumb, DocType.declaration});
+    expect(DocType.essentialUploads.toSet(),
         {DocType.photo, DocType.signature, DocType.leftThumb, DocType.declaration});
   });
 

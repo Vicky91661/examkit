@@ -3396,4 +3396,44 @@ class AppLocalizationsBn extends AppLocalizations {
   String profileAppsSub(int active, int done) {
     return '$active চলছে · $done শেষ';
   }
+
+  @override
+  String get fTehsil => 'তহসিল / তালুক / মণ্ডল';
+
+  @override
+  String get fPostOffice => 'ডাকঘর';
+
+  @override
+  String get fPoliceStation => 'থানা';
+
+  @override
+  String get fAreaType => 'গ্রামীণ না শহুরে এলাকা';
+
+  @override
+  String get fSchool => 'স্কুলের নাম';
+
+  @override
+  String get fCollege => 'কলেজ / প্রতিষ্ঠান';
+
+  @override
+  String get fSubject => 'বিষয় / বিশেষীকরণ';
+
+  @override
+  String get fPassingMonth => 'পাসের মাস';
+
+  @override
+  String get fPassingYearDegree => 'পাসের বছর (পড়া চললে প্রত্যাশিত)';
+
+  @override
+  String get optRural => 'গ্রামীণ';
+
+  @override
+  String get optUrban => 'শহুরে';
+
+  @override
+  String get docSignatureHindi => 'হিন্দিতে স্বাক্ষর';
+
+  @override
+  String get docSignatureHindiHint =>
+      'শুধু কিছু রাজ্যের ফর্মে লাগে। সাদা কাগজে কালো কলমে হিন্দিতে সই করুন';
 }

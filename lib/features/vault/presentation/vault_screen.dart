@@ -55,7 +55,8 @@ class VaultScreen extends ConsumerWidget {
           error: (e, _) => Center(child: Text('$e')),
           data: (docs) {
             final uploads = DocType.inGroup(DocGroup.examUploads).toList();
-            final ready = uploads.where(docs.has).length;
+            final essential = DocType.essentialUploads.toList();
+            final ready = essential.where(docs.has).length;
             final certs = DocType.values.where((t) => t.group != DocGroup.examUploads).toList();
             final certsAdded = certs.where(docs.has).length;
             return ListView(
@@ -69,9 +70,9 @@ class VaultScreen extends ConsumerWidget {
                       Expanded(
                         child: HeaderStat(
                           label: l.docGroupExamUploads,
-                          ring: ready / uploads.length,
-                          ringLabel: '$ready/${uploads.length}',
-                          value: ready >= uploads.length ? l.statReady : l.statLeft(uploads.length - ready),
+                          ring: ready / essential.length,
+                          ringLabel: '$ready/${essential.length}',
+                          value: ready >= essential.length ? l.statReady : l.statLeft(essential.length - ready),
                           caption: l.homeUploadsReady,
                         ),
                       ),
@@ -93,7 +94,7 @@ class VaultScreen extends ConsumerWidget {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     SectionHeader(
                       l.docGroupLabel(DocGroup.examUploads),
-                      trailing: Text(l.vaultReadyOf(ready, uploads.length),
+                      trailing: Text(l.vaultReadyOf(ready, essential.length),
                           style: Theme.of(context).textTheme.labelMedium),
                     ),
                     GroupCard(children: [
@@ -183,14 +184,14 @@ class _DocCard extends ConsumerWidget {
 
 IconData _uploadIcon(DocType t) => switch (t) {
       DocType.photo => Icons.portrait_outlined,
-      DocType.signature => Icons.draw_outlined,
+      DocType.signature || DocType.signatureHindi => Icons.draw_outlined,
       DocType.leftThumb => Icons.fingerprint,
       _ => Icons.edit_note,
     };
 
 Tint _uploadTint(DocType t) => switch (t) {
       DocType.photo => Tint.teal,
-      DocType.signature => Tint.violet,
+      DocType.signature || DocType.signatureHindi => Tint.violet,
       _ => Tint.grey,
     };
 

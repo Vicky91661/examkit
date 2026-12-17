@@ -3418,4 +3418,44 @@ class AppLocalizationsTe extends AppLocalizations {
   String profileAppsSub(int active, int done) {
     return '$active కొనసాగుతున్నాయి · $done పూర్తయ్యాయి';
   }
+
+  @override
+  String get fTehsil => 'తహసీల్ / తాలూకా / మండలం';
+
+  @override
+  String get fPostOffice => 'పోస్ట్ ఆఫీస్';
+
+  @override
+  String get fPoliceStation => 'పోలీస్ స్టేషన్';
+
+  @override
+  String get fAreaType => 'గ్రామీణ లేదా పట్టణ ప్రాంతం';
+
+  @override
+  String get fSchool => 'పాఠశాల పేరు';
+
+  @override
+  String get fCollege => 'కళాశాల / సంస్థ';
+
+  @override
+  String get fSubject => 'సబ్జెక్టు / స్పెషలైజేషన్';
+
+  @override
+  String get fPassingMonth => 'ఉత్తీర్ణత నెల';
+
+  @override
+  String get fPassingYearDegree => 'ఉత్తీర్ణత సంవత్సరం (చదువుతుంటే అంచనా)';
+
+  @override
+  String get optRural => 'గ్రామీణ';
+
+  @override
+  String get optUrban => 'పట్టణ';
+
+  @override
+  String get docSignatureHindi => 'హిందీలో సంతకం';
+
+  @override
+  String get docSignatureHindiHint =>
+      'కొన్ని రాష్ట్రాల ఫారాలు మాత్రమే అడుగుతాయి. తెల్ల కాగితంపై నల్ల పెన్‌తో హిందీలో సంతకం చేయండి';
 }

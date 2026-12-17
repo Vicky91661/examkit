@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import '../../exams/data/exam_spec.dart';
 import '../../profile/data/boards.dart';
 import '../../profile/data/profile_repository.dart';
+import '../../profile/data/profile_schema.dart';
 import 'saved_answers.dart';
 
 /// One fillable control found on a portal page by [collectScript].
@@ -133,6 +134,7 @@ const _never = [
   'user id', 'userid', 'login', 'search', 'registration number', 'registration no', 'application number',
   'application no', 'roll no of', 'transaction', 'amount', 'cvv', 'card number', 'account number', 'ifsc',
   'upi', 'pan number', 'pan no', 'passport', 'voter', 'driving', 'otr', 'pass code', 'pin code of bank',
+  'enrolment', 'enrollment', 'student id', 'serial no', 'serial number', 'certificate no', 'certificate number',
   'कैप्चा', 'पासवर्ड',
 ];
 
@@ -142,6 +144,9 @@ class _Rule {
   final List<String> phrases;
   final List<String> not;
 }
+
+/// "State of University", "District of school": not the student's address.
+const _institutions = ['university', 'college', 'institute', 'institution', 'school', 'board'];
 
 const _relatives = ['father', 'mother', 'guardian', 'spouse', 'husband', 'wife', 'parent', 'पिता', 'माता', 'पति', 'अभिभावक'];
 
@@ -175,6 +180,7 @@ const _rules = <_Rule>[
   _Rule('gender', ['gender', 'sex', 'लिंग']),
   _Rule('maritalStatus', ['marital', 'वैवाहिक']),
   _Rule('nationality', ['nationality', 'राष्ट्रीयता']),
+  _Rule('citizenIndia', ['citizen of india', 'indian citizen', 'भारत के नागरिक', 'भारतीय नागरिक']),
   _Rule('religion', ['religion', 'धर्म'], not: ['minority']),
   _Rule('highestQualification', [
     'highest qualification', 'highest educational qualification', 'highest level of education',
@@ -190,10 +196,14 @@ const _rules = <_Rule>[
   _Rule('addrLine1', ['address line 1', 'address 1', 'house', 'flat', 'street', 'building', 'address', 'पता'],
       not: ['email', 'mail', 'ip address', 'line 2', 'line 3']),
   _Rule('pin', ['pin', 'pincode', 'pin code', 'postal code', 'zip', 'पिन']),
-  _Rule('city', ['city', 'town', 'शहर', 'नगर'], not: ['district']),
-  _Rule('district', ['district', 'जिला', 'जनपद'], not: ['sub district']),
+  _Rule('city', ['city', 'town', 'शहर', 'नगर'], not: ['district', ..._institutions]),
+  _Rule('district', ['district', 'जिला', 'जनपद'], not: ['sub district', ..._institutions]),
+  _Rule('tehsil', ['tehsil', 'tahsil', 'taluk', 'taluka', 'mandal', 'sub district', 'तहसील', 'तालुका']),
+  _Rule('postOffice', ['post office', 'डाकघर', 'पोस्ट ऑफिस']),
+  _Rule('policeStation', ['police station', 'thana', 'थाना']),
+  _Rule('areaType', ['rural or urban', 'urban or rural', 'rural urban', 'area type', 'type of area', 'ग्रामीण या शहरी']),
   _Rule('domicileState', ['domicile', 'मूल निवास', 'अधिवास']),
-  _Rule('state', ['state', 'राज्य'], not: ['domicile', 'statement', 'status', 'मूल निवास', 'board']),
+  _Rule('state', ['state', 'राज्य'], not: ['domicile', 'statement', 'status', 'मूल निवास', 'board', ..._institutions]),
   _Rule('pwd', ['pwd', 'pwbd', 'disability', 'disabled', 'divyang', 'handicap', 'benchmark', 'दिव्यांग', 'विकलांग'],
       not: ['type', 'percentage', 'nature', 'certificate', 'scribe']),
   _Rule('pwdType', ['type of disability', 'nature of disability', 'disability type', 'percentage of disability']),
@@ -215,13 +225,24 @@ const _levels = {
   'ug': ['graduation', 'graduate', 'bachelor', 'ug', 'degree', 'स्नातक'],
 };
 
+// First match wins, so "Passing Month" is a month, "Awarding University /
+// Institute" a university and "Degree Status" a status.
 const _attributes = [
   ('Board', ['board', 'बोर्ड']),
   ('University', ['university', 'विश्वविद्यालय']),
+  ('School', ['school', 'college', 'institute', 'institution', 'विद्यालय', 'महाविद्यालय']),
   ('Roll', ['roll', 'रोल', 'अनुक्रमांक']),
+  ('Month', ['month', 'महीना', 'माह']),
   ('Year', ['year', 'passing', 'वर्ष']),
-  ('Percent', ['percentage', 'percent', 'marks', 'cgpa', 'grade', 'प्रतिशत', 'अंक']),
-  ('Stream', ['stream', 'subject', 'संकाय', 'विषय']),
+  ('Scheme', ['grading system', 'evaluation scheme', 'evaluation scale', 'grading scheme', 'marking scheme',
+      'result type', 'marks type', 'percentage or cgpa', 'cgpa or percentage']),
+  ('Percent', ['percentage', 'percent', 'marks', 'cgpa', 'gpa', 'grade', 'प्रतिशत', 'अंक']),
+  ('Stream', ['stream', 'subject', 'specialization', 'specialisation', 'discipline', 'branch', 'major',
+      'संकाय', 'विषय']),
+  // Not a bare "status": "Marital Status" may follow the education part.
+  // "Degree Awarded / Pursuing" is the degree's name, so not "pursuing".
+  ('Status', ['degree status', 'course status', 'result status', 'qualification status', 'completed or appearing',
+      'appearing or completed', 'passed or appearing']),
   ('Degree', ['degree name', 'name of degree', 'course', 'degree']),
 ];
 
@@ -251,7 +272,7 @@ String? matchProfileKey(FormFieldInfo f, {String? level}) {
   if (isPrivateField(f)) return null;
   final label = normalize(f.label);
   final meta = normalize('${f.name} ${f.placeholder}');
-  final ctx = normalize(f.context);
+  final ctx = f.context;
   final all = '$label $meta';
   // Aadhaar: only the last 4 digits are kept, so only a 4-digit box fits.
   if (_isAadhaar(all)) return 'aadhaarLast4';
@@ -282,8 +303,9 @@ String? matchProfileKey(FormFieldInfo f, {String? level}) {
   return best;
 }
 
+/// [ctx] may hold several headings, nearest first, joined by "|".
 String? _levelIn(String label, String meta, String ctx) {
-  for (final source in [label, meta, ctx]) {
+  for (final source in [label, meta, for (final c in ctx.split('|')) normalize(c)]) {
     for (final e in _levels.entries) {
       if (e.value.any((p) => _hasPhrase(source, normalize(p)))) return e.key;
     }
@@ -293,7 +315,7 @@ String? _levelIn(String label, String meta, String ctx) {
 
 /// The education level a field names itself, if any.
 String? educationLevelOf(FormFieldInfo f) =>
-    _levelIn(normalize(f.label), normalize('${f.name} ${f.placeholder}'), normalize(f.context));
+    _levelIn(normalize(f.label), normalize('${f.name} ${f.placeholder}'), f.context);
 
 /// Whether a field asks for a board, roll number, year, marks… of some level.
 bool isEducationDetail(FormFieldInfo f) {
@@ -305,8 +327,16 @@ String? _educationKey(String label, String meta, String ctx, String? inherited) 
   final level = _levelIn(label, meta, ctx) ?? inherited;
   if (level == null) return null;
   final own = '$label $meta';
+  // "Date of birth" month and year lists that follow the education part.
+  if (_hasPhrase(own, 'birth') || _hasPhrase(own, 'dob')) return null;
   for (final (attr, words) in _attributes) {
     if (!words.any((w) => _hasPhrase(own, normalize(w)))) continue;
+    // "State of University": where it is, which the profile doesn't keep.
+    // ("Board (State / Central)" is still the board.)
+    if ((attr == 'University' || attr == 'School') &&
+        ['state', 'district', 'city', 'location of'].any((w) => _hasPhrase(label, w))) {
+      return null;
+    }
     final key = switch ((level, attr)) {
       ('c10' || 'c12', 'Board' || 'University') => '${level}Board',
       ('ug' || 'pg', 'Board' || 'University') => '${level}University',
@@ -314,6 +344,12 @@ String? _educationKey(String label, String meta, String ctx, String? inherited) 
       (_, 'Year') => '${level}Year',
       (_, 'Percent') => '${level}Percent',
       ('c12', 'Stream') => 'c12Stream',
+      ('ug' || 'pg', 'Stream') => '${level}Subject',
+      ('c10' || 'c12', 'School') => '${level}School',
+      ('ug' || 'pg', 'School') => '${level}College',
+      (_, 'Month') => '${level}Month',
+      (_, 'Scheme') => '${level}Scheme',
+      ('ug' || 'pg', 'Status') => '${level}Status',
       ('ug' || 'pg', 'Degree') => '${level}Degree',
       _ => null,
     };
@@ -323,7 +359,17 @@ String? _educationKey(String label, String meta, String ctx, String? inherited) 
 }
 
 /// Other ways portals write the Master Profile's fixed choices.
-const _choiceSynonyms = <String, List<String>>{
+final _choiceSynonyms = <String, List<String>>{
+  for (var i = 0; i < 12; i++)
+    monthOptions[i]: [monthOptions[i].substring(0, 3).toLowerCase(), '${i + 1}', '${i + 1}'.padLeft(2, '0')],
+  'Rural': ['rural', 'village', 'ग्रामीण'],
+  'Urban': ['urban', 'city', 'town', 'शहरी'],
+  // Derived from the marks: up to 10 is a CGPA.
+  'CGPA': ['cgpa', 'gpa', 'grade', 'grades', 'grade point', 'cgpa 10 point scale', 'sgpa', 'ogpa'],
+  'Percentage': ['percentage', 'percent', 'marks', 'marks percentage', 'marks and percentage'],
+  // Derived from the passing year.
+  'Completed': ['completed', 'complete', 'awarded', 'passed', 'completed awarded'],
+  'Appearing': ['appearing', 'pursuing', 'result awaited', 'final year', 'appearing result awaited', 'studying'],
   'Male': ['male', 'm', 'पुरुष'],
   'Female': ['female', 'f', 'महिला', 'स्त्री'],
   'Transgender': ['transgender', 'third gender', 'other', 'others', 't', 'tg', 'ट्रांसजेंडर', 'उभयलिंगी'],
@@ -452,6 +498,25 @@ String dateFormatFor(FormFieldInfo f, String? examTransform) {
 String profileValue(Map<String, String> p, String key) {
   final v = p[key]?.trim() ?? '';
   if (v.isNotEmpty) return v;
+  if (key == 'citizenIndia') {
+    final n = normalize(p['nationality'] ?? '');
+    return n == 'indian' || n == 'india' ? 'Yes' : '';
+  }
+  final derived = RegExp(r'^(c10|c12|ug|pg)(Scheme|Status)$').firstMatch(key);
+  if (derived != null) {
+    final level = derived[1]!;
+    if (derived[2] == 'Scheme') {
+      final marks = double.tryParse((p['${level}Percent'] ?? '').replaceAll('%', '').trim());
+      if (marks == null) return '';
+      return marks <= 10 ? 'CGPA' : 'Percentage';
+    }
+    final year = int.tryParse((p['${level}Year'] ?? '').trim());
+    if (year == null) return '';
+    final now = DateTime.now();
+    final month = monthOptions.indexOf(p['${level}Month'] ?? '') + 1; // 0 when unknown
+    final done = year < now.year || (year == now.year && month > 0 && month <= now.month);
+    return done ? 'Completed' : 'Appearing';
+  }
   if (key == 'highestQualification') {
     bool has(String level) => ['Degree', 'University', 'Year', 'Percent', 'Board', 'Roll']
         .any((a) => (p['$level$a'] ?? '').trim().isNotEmpty);
@@ -598,6 +663,11 @@ FillPlan planFill(List<FormFieldInfo> fields, Map<String, String> profile,
       continue;
     }
 
+    // A CGPA in a percentage box, or the other way round, is wrong.
+    if (key.endsWith('Percent') && _marksMismatch(f, raw)) {
+      unsure.add(shown);
+      continue;
+    }
     var text = raw;
     if (key == 'dob') {
       final d = DateTime.tryParse(raw);
@@ -617,4 +687,13 @@ FillPlan planFill(List<FormFieldInfo> fields, Map<String, String> profile,
     }
   }
   return FillPlan(actions, unsure);
+}
+
+bool _marksMismatch(FormFieldInfo f, String raw) {
+  final value = double.tryParse(raw.replaceAll('%', '').trim());
+  if (value == null) return false;
+  final own = normalize('${f.label} ${f.placeholder}');
+  final cgpaBox = ['cgpa', 'gpa', 'grade point', 'out of 10'].any((w) => _hasPhrase(own, w));
+  final percentBox = !cgpaBox && ['percentage', 'percent'].any((w) => _hasPhrase(own, w));
+  return (value <= 10 && percentBox) || (value > 10 && cgpaBox);
 }

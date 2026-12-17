@@ -3447,4 +3447,45 @@ class AppLocalizationsTa extends AppLocalizations {
   String profileAppsSub(int active, int done) {
     return '$active நடப்பில் · $done முடிந்தவை';
   }
+
+  @override
+  String get fTehsil => 'வட்டம் / தாலுகா / மண்டல்';
+
+  @override
+  String get fPostOffice => 'அஞ்சல் அலுவலகம்';
+
+  @override
+  String get fPoliceStation => 'காவல் நிலையம்';
+
+  @override
+  String get fAreaType => 'கிராமப்புறம் அல்லது நகர்ப்புறம்';
+
+  @override
+  String get fSchool => 'பள்ளியின் பெயர்';
+
+  @override
+  String get fCollege => 'கல்லூரி / நிறுவனம்';
+
+  @override
+  String get fSubject => 'பாடம் / சிறப்புப் பிரிவு';
+
+  @override
+  String get fPassingMonth => 'தேர்ச்சி மாதம்';
+
+  @override
+  String get fPassingYearDegree =>
+      'தேர்ச்சி ஆண்டு (படித்துக்கொண்டிருந்தால் எதிர்பார்க்கும்)';
+
+  @override
+  String get optRural => 'கிராமப்புறம்';
+
+  @override
+  String get optUrban => 'நகர்ப்புறம்';
+
+  @override
+  String get docSignatureHindi => 'இந்தியில் கையொப்பம்';
+
+  @override
+  String get docSignatureHindiHint =>
+      'சில மாநிலப் படிவங்கள் மட்டுமே கேட்கும். வெள்ளைத் தாளில் கருப்பு பேனாவால் இந்தியில் கையொப்பமிடுங்கள்';
 }

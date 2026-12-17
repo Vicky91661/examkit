@@ -5,6 +5,8 @@ enum DocType {
   // Images that exam upload files are generated from.
   photo(DocGroup.examUploads),
   signature(DocGroup.examUploads),
+  // Some state forms (UP, MP, Rajasthan…) also ask for the signature in Hindi.
+  signatureHindi(DocGroup.examUploads),
   leftThumb(DocGroup.examUploads),
   declaration(DocGroup.examUploads),
   // Certificates kept ready to view, share or shrink (photo or PDF).
@@ -28,6 +30,12 @@ enum DocType {
 
   const DocType(this.group);
   final DocGroup group;
+
+  /// Only some forms ask for it, so it doesn't count toward "ready".
+  bool get optional => this == signatureHindi;
+
+  /// The exam upload sources every student should have.
+  static Iterable<DocType> get essentialUploads => inGroup(DocGroup.examUploads).where((t) => !t.optional);
 
   /// Exam upload sources must be images; certificates may also be PDFs.
   bool get imageOnly => group == DocGroup.examUploads;

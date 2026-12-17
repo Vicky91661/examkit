@@ -1712,7 +1712,13 @@
   "appNextPlannedBody": "Continue where you left off. Log in with your registration number: most websites keep a half-filled form.",
   "appNextPlannedNoLink": "ExamKit doesn't have this form's link. Open the official website from the notice and log in to continue.",
   "appClosedOn": "Applications closed on {date}",
-  "@appClosedOn": {"placeholders": {"date": {"type": "String"}}},
+  "@appClosedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "appContinue": "Continue application",
   "appMarkSubmitted": "I've submitted it",
   "appNextApplied": "Form submitted",
@@ -1734,7 +1740,35 @@
   "profileVaultSub": "Your original documents, kept on this phone",
   "profileNoticesSub": "Official notices for the exams you follow",
   "appDaysLeft": "{days, plural, =0{Last day to apply: today} =1{1 day left to apply} other{{days} days left to apply}}",
-  "@appDaysLeft": {"placeholders": {"days": {"type": "int"}}},
+  "@appDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "profileAppsSub": "{active} in progress · {done} finished",
-  "@profileAppsSub": {"placeholders": {"active": {"type": "int"}, "done": {"type": "int"}}}
+  "@profileAppsSub": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "fTehsil": "Tehsil / taluk / mandal",
+  "fPostOffice": "Post office",
+  "fPoliceStation": "Police station",
+  "fAreaType": "Rural or urban area",
+  "fSchool": "School name",
+  "fCollege": "College / institute",
+  "fSubject": "Subject / specialisation",
+  "fPassingMonth": "Passing month",
+  "fPassingYearDegree": "Passing year (expected, if still studying)",
+  "optRural": "Rural",
+  "optUrban": "Urban",
+  "docSignatureHindi": "Signature in Hindi",
+  "docSignatureHindiHint": "Only some state forms ask for it. Sign in Hindi on plain white paper with a black pen"
 }

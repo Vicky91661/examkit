@@ -142,6 +142,11 @@ void main() {
     expect(u.map((x) => (x.app.id, x.kind)), [('b', KeyDate.feeLastDate), ('a', KeyDate.lastDate)]);
     expect(u.first.daysFrom(now), 0);
     expect(upcomingDates([a, b], now, days: 5).length, 1);
+    final sameDay = a.withDate(KeyDate.feeLastDate, a.dates[KeyDate.lastDate]!);
+    expect([for (final g in sameDayGroups(upcomingDates([sameDay, b], now))) g.map((x) => x.kind).toList()], [
+      [KeyDate.feeLastDate],
+      [KeyDate.lastDate, KeyDate.feeLastDate],
+    ]);
   });
 
   test('list order: next date first, undated next, finished last', () {

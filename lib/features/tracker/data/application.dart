@@ -226,6 +226,23 @@ List<UpcomingDate> upcomingDates(List<Application> apps, DateTime now, {int? day
   return out;
 }
 
+/// [upcomingDates] with an application's dates on the same day together
+/// ("Last date to apply · Last date for fee"), in the same order.
+List<List<UpcomingDate>> sameDayGroups(List<UpcomingDate> dates) {
+  final out = <List<UpcomingDate>>[];
+  final byKey = <String, List<UpcomingDate>>{};
+  for (final u in dates) {
+    final key = '${u.app.id}|${u.date.year}-${u.date.month}-${u.date.day}';
+    final group = byKey[key];
+    if (group != null) {
+      group.add(u);
+    } else {
+      out.add(byKey[key] = [u]);
+    }
+  }
+  return out;
+}
+
 /// Unfinished applications first, by their next date (none last), then
 /// finished ones, newest first.
 List<Application> sortedApplications(List<Application> apps, DateTime now) {

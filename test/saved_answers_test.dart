@@ -131,6 +131,14 @@ void main() {
       expect(matchUpload(box('हस्ताक्षर'), uploads)!.slot, 'signature');
     });
 
+    test('a Hindi signature box gets the Hindi signature, never the English one', () {
+      final withHindi = [...uploads, UploadSlot(slot: 'sig_hi', label: 'sig_hi', from: DocType.signatureHindi, spec: spec)];
+      expect(matchUpload(box('Signature (Hindi)'), withHindi)!.slot, 'sig_hi');
+      expect(matchUpload(box('हिंदी में हस्ताक्षर'), withHindi)!.slot, 'sig_hi');
+      expect(matchUpload(box('Signature (English)'), withHindi)!.slot, 'signature');
+      expect(matchUpload(box('Signature (Hindi)'), uploads), isNull);
+    });
+
     test('unclear, already chosen, or not a JPEG box: nothing', () {
       expect(matchUpload(box('Photo and signature'), uploads), isNull);
       expect(matchUpload(box('Caste certificate'), uploads), isNull);

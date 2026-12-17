@@ -3414,4 +3414,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String profileAppsSub(int active, int done) {
     return '$active in progress · $done finished';
   }
+
+  @override
+  String get fTehsil => 'Tehsil / taluk / mandal';
+
+  @override
+  String get fPostOffice => 'Post office';
+
+  @override
+  String get fPoliceStation => 'Police station';
+
+  @override
+  String get fAreaType => 'Rural or urban area';
+
+  @override
+  String get fSchool => 'School name';
+
+  @override
+  String get fCollege => 'College / institute';
+
+  @override
+  String get fSubject => 'Subject / specialisation';
+
+  @override
+  String get fPassingMonth => 'Passing month';
+
+  @override
+  String get fPassingYearDegree => 'Passing year (expected, if still studying)';
+
+  @override
+  String get optRural => 'Rural';
+
+  @override
+  String get optUrban => 'Urban';
+
+  @override
+  String get docSignatureHindi => 'Signature in Hindi';
+
+  @override
+  String get docSignatureHindiHint =>
+      'Only some state forms ask for it. Sign in Hindi on plain white paper with a black pen';
 }
