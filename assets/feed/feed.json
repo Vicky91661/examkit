@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 18,
   "updated": "2026-12-17",
   "notices": [
     {
@@ -329,11 +329,12 @@
         "org": "Uttarakhand Subordinate Service Selection Commission",
         "posts": 1694,
         "applyFrom": "2026-11-25",
-        "applyUrl": "https://sssc.uk.gov.in/",
+        "applyUrl": "https://ukssscrecruitment.in/",
         "state": "Uttarakhand",
         "goals": [
           "police"
-        ]
+        ],
+        "applyUrlChecked": true
       }
     },
     {
