@@ -74,6 +74,10 @@
   .done .title { text-decoration: line-through; color: var(--quiet); }
   #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 12px 20px; border-radius: 10px; max-width: 92%; z-index: 9; }
   #status { font-size: 15px; }
+  .backbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; align-items: center; padding: 8px 0; margin-bottom: 6px;
+             background: var(--bg); border-bottom: 1px solid var(--line); }
+  .backbar button { font-weight: 600; }
+  .backbar .where { color: var(--quiet); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -157,6 +161,10 @@
 
     <!-- Add / edit -->
     <section id="edit" class="hidden">
+      <div class="backbar">
+        <button id="back">← Back</button>
+        <span class="where grow" id="backWhere"></span>
+      </div>
       <div class="card">
         <h2 id="formTitle">Add a job or notice</h2>
         <div id="fromIssue" class="note hidden"></div>
@@ -762,6 +770,8 @@ function buildFormChrome() {
   $('suggestTitle').onclick = () => { $('f_title').value = suggestTitle(); preview(); };
   document.querySelectorAll('#edit input, #edit select, #edit textarea').forEach(x => {
     x.addEventListener('input', preview); x.addEventListener('change', preview);
+    // Ticking "I compared…" alone is not a change worth warning about.
+    if (x.id !== 'f_checked') { x.addEventListener('input', () => { dirty = true; }); x.addEventListener('change', () => { dirty = true; }); }
   });
 }
 function preview() {
@@ -863,7 +873,13 @@ function openForm(id, seed = null) {
   } else fi.classList.add('hidden');
   kindChanged(); applyCheckUpdate(); updateSiteLink();
   $('preview').textContent = '';
-  show('edit');
+  if (current !== 'edit') returnTo = current;
+  $('back').textContent = `← Back to ${TAB_NAMES[returnTo] || 'the list'}`;
+  $('backWhere').textContent = n ? `${n.exam} — ${n.title}` : '';
+  formOpen = true; dirty = false;
+  // Opening another form from the form replaces it in the history.
+  if (current === 'edit') { history.replaceState({ tab: 'edit' }, '', '#edit'); show('edit', { push: false }); }
+  else show('edit');
   window.scrollTo(0, 0);
 }
 
@@ -950,9 +966,7 @@ async function save() {
     }, `${editing ? 'edit' : 'add'} ${n.id}`);
     if (fromIssue) { try { await tick(fromIssue.issue, fromIssue.sourceUrl); } catch (_) {} }
     toast(`Published. The app gets it in about 5 minutes (version ${version}).`);
-    const back = fromIssue ? 'queue' : 'notices';
-    editing = null; fromIssue = null;
-    show(back);
+    closeForm({ ask: false });
     refreshViews();
   } catch (e) { showErrors(String(e.message).split('\n')); }
   finally { $('save').disabled = false; }
@@ -965,7 +979,7 @@ async function removeNotice() {
   try {
     const version = await commitFeed(f => { f.notices = f.notices.filter(x => x.id !== id); }, `remove ${id}`);
     toast(`Removed (version ${version}).`);
-    editing = null; show('notices'); refreshViews();
+    closeForm({ ask: false }); refreshViews();
   } catch (e) { showErrors([e.message]); }
 }
 
@@ -1194,10 +1208,49 @@ function link(href, text) {
   if (/^https?:\/\//.test(href || '')) a.href = href; // never javascript: or other schemes
   return a;
 }
-function show(tab) {
-  for (const s of ['queue', 'fix', 'notices', 'edit', 'sources']) $(s).classList.toggle('hidden', s !== tab);
+// ---------------------------------------------------------------- moving between views
+// Every view is a step in the browser history, so the phone's or browser's
+// Back button returns to the previous view instead of leaving the page.
+const TABS = ['queue', 'fix', 'notices', 'edit', 'sources'];
+const TAB_NAMES = { queue: 'New to check', fix: 'Fix apply links', notices: 'All jobs & notices', sources: 'Websites we watch' };
+let current = 'queue';
+let returnTo = 'queue';  // the view the form was opened from
+let formOpen = false, dirty = false;
+const scrollAt = {};      // where each list was scrolled to
+
+function show(tab, { push = true } = {}) {
+  if (current !== 'edit') scrollAt[current] = window.scrollY;
+  for (const s of TABS) $(s).classList.toggle('hidden', s !== tab);
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  current = tab;
+  if (push) history.pushState({ tab }, '', '#' + tab);
+  // Back on a list lands where you were, not at the top.
+  if (tab !== 'edit') requestAnimationFrame(() => window.scrollTo(0, scrollAt[tab] || 0));
 }
+
+/** Leave the form for the view it was opened from. */
+function closeForm({ ask = true } = {}) {
+  if (ask && dirty && !confirm('Leave without publishing? Your changes on this form will be lost.')) return;
+  dirty = false; formOpen = false; editing = null; fromIssue = null;
+  // The form is the newest history step: going back also tidies the history.
+  if (history.state?.tab === 'edit') history.back(); else show(returnTo);
+}
+
+window.addEventListener('popstate', e => {
+  const tab = TABS.includes(e.state?.tab) ? e.state.tab : 'queue';
+  if (current === 'edit' && tab !== 'edit' && dirty) {
+    if (!confirm('Leave without publishing? Your changes on this form will be lost.')) {
+      history.pushState({ tab: 'edit' }, '', '#edit'); // stay on the form
+      return;
+    }
+  }
+  if (tab === 'edit' && !formOpen) { history.replaceState({ tab: returnTo }, '', '#' + returnTo); show(returnTo, { push: false }); return; }
+  if (tab !== 'edit') { dirty = false; formOpen = false; editing = null; fromIssue = null; }
+  show(tab, { push: false });
+});
+
+// Closing the tab or reloading with unsaved changes asks first.
+window.addEventListener('beforeunload', e => { if (current === 'edit' && dirty) { e.preventDefault(); e.returnValue = ''; } });
 function refreshViews() { renderStatus(); renderList(); renderFix(); renderSources(); renderQueue().catch(showErr); }
 
 async function start() {
@@ -1215,6 +1268,11 @@ async function start() {
   if ($('f_examId').options.length === 1) fillExamIds();
   renderManual();
   refreshViews();
+  // A reload keeps the view you were on (a half-filled form can't be kept).
+  const want = location.hash.slice(1);
+  const first = TABS.includes(want) && want !== 'edit' ? want : 'queue';
+  history.replaceState({ tab: first }, '', '#' + first);
+  show(first, { push: false });
 }
 
 async function signIn() {
@@ -1245,13 +1303,17 @@ function signOut() {
 }
 
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
-  if (b.dataset.tab === 'edit') openForm(null); else show(b.dataset.tab);
+  if (current === 'edit' && dirty && !confirm('Leave without publishing? Your changes on this form will be lost.')) return;
+  if (b.dataset.tab === 'edit') return openForm(null);
+  dirty = false; formOpen = false; editing = null; fromIssue = null;
+  show(b.dataset.tab);
 });
 $('signin').onclick = signIn;
 $('token').addEventListener('keydown', e => { if (e.key === 'Enter') signIn(); });
 $('signout').onclick = signOut;
 $('save').onclick = save;
-$('cancel').onclick = () => show(editing ? 'notices' : 'queue');
+$('cancel').onclick = () => closeForm();
+$('back').onclick = () => closeForm();
 $('remove').onclick = removeNotice;
 $('search').oninput = renderList;
 $('filter').onchange = renderList;
