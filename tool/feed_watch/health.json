@@ -2,16 +2,16 @@
  "allahabadhc": {
   "failStreak": 0,
   "lastChecked": "2026-12-18",
-  "lastNew": "2026-12-17",
+  "lastNew": "2026-12-18",
   "lastOk": "2026-12-18",
   "links": 20
  },
  "apsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-18",
-  "lastNew": "2026-12-16",
+  "lastNew": "2026-12-18",
   "lastOk": "2026-12-18",
-  "links": 26
+  "links": 33
  },
  "asrb": {
   "failStreak": 0,
@@ -48,8 +48,9 @@
  "bseh": {
   "failStreak": 0,
   "lastChecked": "2026-12-18",
+  "lastNew": "2026-12-18",
   "lastOk": "2026-12-18",
-  "links": 6
+  "links": 8
  },
  "bseodisha": {
   "failStreak": 0,
@@ -66,8 +67,9 @@
  "bssc": {
   "failStreak": 0,
   "lastChecked": "2026-12-18",
+  "lastNew": "2026-12-18",
   "lastOk": "2026-12-18",
-  "links": 838
+  "links": 839
  },
  "btsc": {
   "failStreak": 0,
@@ -130,16 +132,16 @@
  "esic": {
   "failStreak": 0,
   "lastChecked": "2026-12-18",
-  "lastNew": "2026-12-17",
+  "lastNew": "2026-12-18",
   "lastOk": "2026-12-18",
-  "links": 16
+  "links": 15
  },
  "gpsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-18",
-  "lastNew": "2026-12-17",
+  "lastNew": "2026-12-18",
   "lastOk": "2026-12-18",
-  "links": 86
+  "links": 89
  },
  "hcraj": {
   "failStreak": 0,
@@ -152,7 +154,7 @@
   "lastChecked": "2026-12-18",
   "lastNew": "2026-12-18",
   "lastOk": "2026-12-18",
-  "links": 27
+  "links": 30
  },
  "hssc": {
   "failStreak": 0,
@@ -254,9 +256,9 @@
  "ojas": {
   "failStreak": 0,
   "lastChecked": "2026-12-18",
-  "lastNew": "2026-12-17",
+  "lastNew": "2026-12-18",
   "lastOk": "2026-12-18",
-  "links": 15
+  "links": 16
  },
  "psssb": {
   "failStreak": 0,
@@ -269,7 +271,7 @@
   "lastChecked": "2026-12-18",
   "lastNew": "2026-12-18",
   "lastOk": "2026-12-18",
-  "links": 324
+  "links": 333
  },
  "rrb": {
   "failStreak": 0,
@@ -280,7 +282,7 @@
  "rssb": {
   "failStreak": 0,
   "lastChecked": "2026-12-18",
-  "lastNew": "2026-12-17",
+  "lastNew": "2026-12-18",
   "lastOk": "2026-12-18",
   "links": 10
  },
@@ -301,7 +303,7 @@
  "ssc": {
   "failStreak": 0,
   "lastChecked": "2026-12-18",
-  "lastNew": "2026-12-17",
+  "lastNew": "2026-12-18",
   "lastOk": "2026-12-18",
   "links": 10
  },
