@@ -60,6 +60,11 @@
   "https://apsc.nic.in/status_app_2026/AM_IT_APGCL_09_2026.pdf": "2026-12-18",
   "https://apsc.nic.in/status_app_2026/AM_Instrumentation_APGCL_09_2026.pdf": "2026-12-18",
   "https://apsc.nic.in/status_app_2026/AM_Mechanical_APGCL_09_2026.pdf": "2026-12-18",
+  "https://apsc.nic.in/status_app_2026/Jr_Mang_Civil_APGCL_10_2026.pdf": "2026-12-19",
+  "https://apsc.nic.in/status_app_2026/Jr_Mang_Electrical_APGCL_10_2026.pdf": "2026-12-19",
+  "https://apsc.nic.in/status_app_2026/Jr_Mang_IT_APGCL_10_2026.pdf": "2026-12-19",
+  "https://apsc.nic.in/status_app_2026/Jr_Mang_Instrumentation_APGCL_10_2026.pdf": "2026-12-19",
+  "https://apsc.nic.in/status_app_2026/Jr_Mang_Mechanical_APGCL_10_2026.pdf": "2026-12-19",
   "https://apsc.nic.in/status_app_2026/list_of_candidates_04-2026_signed.pdf": "2026-12-10",
   "https://apsc.nic.in/status_app_2026/list_of_candidates_05-2026_signed.pdf": "2026-12-10",
   "https://apsc.nic.in/status_app_2026/list_of_candidates_06-2026_signed.pdf": "2026-12-10",
@@ -712,7 +717,8 @@
  },
  "bsf": {
   "_source": "a73e3c666ef0",
-  "https://rectt.bsf.gov.in/static/pdf/6c5388f1-8561-43f0-ac41-ae51432b3b8b.pdf?rel=2026-11-12": "2026-12-16"
+  "https://rectt.bsf.gov.in/static/pdf/6c5388f1-8561-43f0-ac41-ae51432b3b8b.pdf?rel=2026-11-12": "2026-12-16",
+  "https://rectt.bsf.gov.in/static/pdf/c7fb8ecb-20ca-4112-bb26-ca903e51d4ed.pdf?rel=2026-12-19": "2026-12-19"
  },
  "bssc": {
   "_source": "398382ccbf86",
@@ -2081,8 +2087,10 @@
   "https://www.esic.gov.in/attachments/files/esic%20at%20a%20glance.pdf": "2026-12-16",
   "https://www.esic.gov.in/attachments/list_of_holidays/448c39d79029731de55b33a230f4a832.pdf": "2026-12-16",
   "https://www.esic.gov.in/attachments/newshighlightfile/c6b52d4431d0f41002ed9e75296c99b2.pdf": "2026-12-16",
+  "https://www.esic.gov.in/attachments/recruitmentfile/Annexure_A_1797599371.pdf": "2026-12-19",
   "https://www.esic.gov.in/attachments/recruitmentfile/Applications_Invited_for_Project_Research_Scientist_Non_Medical_and_Project_Technical_Support_Positions_at_ESIC_Medical_College_and_Hospital_Gulbarg_1797319448.pdf": "2026-12-16",
   "https://www.esic.gov.in/attachments/recruitmentfile/Applications_Invited_for_Project_Research_Scientist_Non_Medical_and_Project_Technical_Support_Positions_at_ESIC_Medical_College_and_Hospital_Gulbarga_1797416268.pdf": "2026-12-16",
+  "https://www.esic.gov.in/attachments/recruitmentfile/Corrigendum_letter_regarding_Senior_Resident_Interview_Advertisement_Esic_MC_amp_Hospital_Noida_1797599371.pdf": "2026-12-19",
   "https://www.esic.gov.in/attachments/recruitmentfile/ESULT_FOR_THE_POST_OF_CONTRACTUAL_SENIOR_RESIDENT_3_YEARS_TENURE_AND_FULL_TIME_PART_TIME_CONTRACTUAL_SPECIALISTSAT_ESIC_HOSPITAL_SONAGIRI_BHOPAL_462022_M_P_1797234598.pdf": "2026-12-16",
   "https://www.esic.gov.in/attachments/recruitmentfile/Empanelment_of_Specialist_on_case_to_case_basis_in_ESIC_Hospital_Tinsukia_for_a_period_of_one_year_through_walk_in_Interview_1797402955.pdf": "2026-12-16",
   "https://www.esic.gov.in/attachments/recruitmentfile/ICMR_Project_Interview_Result_1797595242.pdf": "2026-12-18",
@@ -2092,6 +2100,7 @@
   "https://www.esic.gov.in/attachments/recruitmentfile/RESULT_OF_THE_WALK_IN_INTERVIEW_FOR_THE_RECRUITMENT_OF_PART_TIME_FULL_TIME_SPECIALIST_AND_SENIOR_RESIDENT_1_YR_AND_3_YR_FOR_ESIC_HOSPITAL_KOLHAPUR_HELD_ON_16_12_2026_1797590333.pdf": "2026-12-18",
   "https://www.esic.gov.in/attachments/recruitmentfile/RESULT_OF_WALK_IN_INTERVIEW_FOR_ENGAGEMENT_OF_CONTRACTUAL_FULL_TIME_SPECIALIST_FTCS_PART_TIME_SPECIALIST_PTCS_AND_SENIOR_RESIDENT_ON_CONTRACT_BASIS_HELD_ON_DATED_08_12_2026_IN_ESIC_HOSPITAL_VAPI_GUJARAT_1797590444.pdf": "2026-12-18",
   "https://www.esic.gov.in/attachments/recruitmentfile/ROLLING_ADVERTISEMENT_FOR_RECRUITMENT_OF_TEACHING_FACULTY_TUTORS_AND_SENIOR_RESIDENTS_ON_CONTRACTUAL_BASIS_1797407813.pdf": "2026-12-16",
+  "https://www.esic.gov.in/attachments/recruitmentfile/Recruitment_of_Teaching_Faculty_Professor_Associate_Professor_Assistant_Professor_Senior_Residents_on_a_contract_basis_at_ESIC_Medical_College_and_Hospital_Ranchi_Jharkhand_1797599173.pdf": "2026-12-19",
   "https://www.esic.gov.in/attachments/recruitmentfile/Request_for_Institutional_Support_and_Administrative_Approval_for_Recruitment_of_Project_Manpower_under_ICMR_Small_Grant_ndash_ANVESHAN_1797319448.pdf": "2026-12-16",
   "https://www.esic.gov.in/attachments/recruitmentfile/Request_for_Senior_Resident_Interview_Advertisement_Esic_MC_amp_Hospital_Noida_1797493589.pdf": "2026-12-17",
   "https://www.esic.gov.in/attachments/recruitmentfile/Result_candidates_selected_for_the_post_of_Senior_Resident_the_interview_held_on_17_12_2026_1797595126.pdf": "2026-12-18",
@@ -2657,6 +2666,7 @@
   "https://cdnbbsr.s3waas.gov.in/s32d2ca7eedf739ef4c3800713ec482e1a/uploads/2026/12/2026121647.pdf": "2026-12-16",
   "https://cdnbbsr.s3waas.gov.in/s32d2ca7eedf739ef4c3800713ec482e1a/uploads/2026/12/2026121650.pdf": "2026-12-16",
   "https://cdnbbsr.s3waas.gov.in/s32d2ca7eedf739ef4c3800713ec482e1a/uploads/2026/12/2026121663.pdf": "2026-12-16",
+  "https://cdnbbsr.s3waas.gov.in/s32d2ca7eedf739ef4c3800713ec482e1a/uploads/2026/12/2026121857.pdf": "2026-12-19",
   "https://cdnbbsr.s3waas.gov.in/s32d2ca7eedf739ef4c3800713ec482e1a/uploads/2026/12/2026121881.pdf": "2026-12-18"
  },
  "mahapolice": {
@@ -3683,7 +3693,8 @@
   "https://nta.ac.in/Download/Notice/Notice_20261214165053.pdf": "2026-12-15",
   "https://nta.ac.in/Download/Notice/Notice_20261214174712.pdf": "2026-12-15",
   "https://nta.ac.in/Download/Notice/Notice_20261214205920.pdf": "2026-12-15",
-  "https://nta.ac.in/Download/Notice/Notice_20261216132607.pdf": "2026-12-16"
+  "https://nta.ac.in/Download/Notice/Notice_20261216132607.pdf": "2026-12-16",
+  "https://nta.ac.in/Download/Notice/Notice_20261218185711.pdf": "2026-12-19"
  },
  "ojas": {
   "_source": "8c3104cd8bf5",
@@ -4442,6 +4453,7 @@
   "https://sbi.bank.in/documents/77530/57941334/SCO_10_Select+List.pdf/b18a9527-a119-4c1d-8f46-61f63beb7e00?t=1789566290867": "2026-12-15",
   "https://sbi.bank.in/documents/77530/57941334/SCO_11_INT_SCH_30102026.pdf/9acf4f12-5d7d-fe65-b621-b18438ebaff3?t=1793341187288": "2026-12-15",
   "https://sbi.bank.in/documents/77530/57941334/SCO_13_Select+List_VP.pdf/60627ca4-d4f7-2c65-c159-01edef3ba67f?t=1795416585312": "2026-12-15",
+  "https://sbi.bank.in/documents/77530/57941334/SCO_20_INT_SCH_NEW.pdf/6eb636f3-91fc-c8f8-ac95-99de89d88da2?t=1797598436646": "2026-12-19",
   "https://sbi.bank.in/documents/77530/57941334/SCO_27_INT_SCH_DM%28CA%29+%281%29.pdf/1c443f5f-1a66-6932-c5ed-291a011205d1?t=1779351837585": "2026-12-15",
   "https://sbi.bank.in/documents/77530/57941334/SCO_27_SELECT_LIST_DM+%28CA%29.pdf/34dae537-c283-2423-ceff-d22b588f7019?t=1781865544631": "2026-12-15",
   "https://sbi.bank.in/documents/77530/57941334/UNDERTAKING_FORMAT_SCO_24.pdf/a55e8002-0400-43ed-b94e-15449b481756?t=1790691327209": "2026-12-15",
@@ -4563,6 +4575,7 @@
   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_23112026.pdf": "2026-12-16",
   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_english_17122026.pdf": "2026-12-17",
   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/noticectgd_17112026.pdf": "2026-12-16",
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/result_writeup_18122026.pdf": "2026-12-19",
   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/vacancy_27112026.pdf": "2026-12-15",
   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_03112026.pdf": "2026-12-16",
   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04112026.pdf": "2026-12-16",
