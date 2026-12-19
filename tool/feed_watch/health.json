@@ -140,9 +140,9 @@
  "gpsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-19",
-  "lastNew": "2026-12-18",
+  "lastNew": "2026-12-19",
   "lastOk": "2026-12-19",
-  "links": 89
+  "links": 88
  },
  "hcraj": {
   "failStreak": 0,
@@ -210,9 +210,9 @@
  "kpsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-19",
-  "lastNew": "2026-12-17",
+  "lastNew": "2026-12-19",
   "lastOk": "2026-12-19",
-  "links": 48
+  "links": 49
  },
  "kvs": {
   "failStreak": 0,
