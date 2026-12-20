@@ -145,8 +145,9 @@
   "links": 85
  },
  "hcraj": {
-  "failStreak": 0,
+  "failStreak": 1,
   "lastChecked": "2026-12-20",
+  "lastError": "[Errno 54] Connection reset by peer",
   "lastOk": "2026-12-20",
   "links": 42
  },
@@ -262,8 +263,9 @@
   "links": 16
  },
  "psssb": {
-  "failStreak": 0,
+  "failStreak": 1,
   "lastChecked": "2026-12-20",
+  "lastError": "Remote end closed connection without response",
   "lastOk": "2026-12-20",
   "links": 44
  },
