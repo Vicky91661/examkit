@@ -142,12 +142,11 @@
   "lastChecked": "2026-12-20",
   "lastNew": "2026-12-19",
   "lastOk": "2026-12-20",
-  "links": 85
+  "links": 81
  },
  "hcraj": {
-  "failStreak": 1,
+  "failStreak": 0,
   "lastChecked": "2026-12-20",
-  "lastError": "[Errno 54] Connection reset by peer",
   "lastOk": "2026-12-20",
   "links": 42
  },
@@ -218,7 +217,7 @@
  "kvs": {
   "failStreak": 0,
   "lastChecked": "2026-12-20",
-  "lastNew": "2026-12-19",
+  "lastNew": "2026-12-20",
   "lastOk": "2026-12-20",
   "links": 9
  },
@@ -251,9 +250,9 @@
  "nta": {
   "failStreak": 0,
   "lastChecked": "2026-12-20",
-  "lastNew": "2026-12-19",
+  "lastNew": "2026-12-20",
   "lastOk": "2026-12-20",
-  "links": 880
+  "links": 882
  },
  "ojas": {
   "failStreak": 0,
@@ -263,9 +262,8 @@
   "links": 16
  },
  "psssb": {
-  "failStreak": 1,
+  "failStreak": 0,
   "lastChecked": "2026-12-20",
-  "lastError": "Remote end closed connection without response",
   "lastOk": "2026-12-20",
   "links": 44
  },
@@ -274,7 +272,7 @@
   "lastChecked": "2026-12-20",
   "lastNew": "2026-12-18",
   "lastOk": "2026-12-20",
-  "links": 333
+  "links": 331
  },
  "rrb": {
   "failStreak": 0,
@@ -285,7 +283,7 @@
  "rssb": {
   "failStreak": 0,
   "lastChecked": "2026-12-20",
-  "lastNew": "2026-12-18",
+  "lastNew": "2026-12-20",
   "lastOk": "2026-12-20",
   "links": 10
  },
