@@ -133,7 +133,7 @@
  "esic": {
   "failStreak": 0,
   "lastChecked": "2026-12-21",
-  "lastNew": "2026-12-19",
+  "lastNew": "2026-12-21",
   "lastOk": "2026-12-21",
   "links": 15
  },
@@ -145,10 +145,9 @@
   "links": 81
  },
  "hcraj": {
-  "failStreak": 1,
+  "failStreak": 0,
   "lastChecked": "2026-12-21",
-  "lastError": "Remote end closed connection without response",
-  "lastOk": "2026-12-20",
+  "lastOk": "2026-12-21",
   "links": 42
  },
  "hpsc": {
@@ -166,8 +165,9 @@
   "links": 10
  },
  "ibps": {
-  "failStreak": 0,
+  "failStreak": 1,
   "lastChecked": "2026-12-21",
+  "lastError": "<urlopen error [SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1148)>",
   "lastOk": "2026-12-21",
   "links": 6
  },
@@ -265,6 +265,7 @@
  "psssb": {
   "failStreak": 0,
   "lastChecked": "2026-12-21",
+  "lastNew": "2026-12-21",
   "lastOk": "2026-12-21",
   "links": 44
  },
