@@ -2,7 +2,7 @@
  "allahabadhc": {
   "failStreak": 0,
   "lastChecked": "2026-12-21",
-  "lastNew": "2026-12-18",
+  "lastNew": "2026-12-21",
   "lastOk": "2026-12-21",
   "links": 20
  },
@@ -28,9 +28,9 @@
  "bceceb": {
   "failStreak": 0,
   "lastChecked": "2026-12-21",
-  "lastNew": "2026-12-17",
+  "lastNew": "2026-12-21",
   "lastOk": "2026-12-21",
-  "links": 413
+  "links": 414
  },
  "bpsc": {
   "failStreak": 0,
@@ -50,7 +50,7 @@
   "lastChecked": "2026-12-21",
   "lastNew": "2026-12-18",
   "lastOk": "2026-12-21",
-  "links": 8
+  "links": 7
  },
  "bseodisha": {
   "failStreak": 0,
@@ -126,7 +126,7 @@
  "dsssb": {
   "failStreak": 0,
   "lastChecked": "2026-12-21",
-  "lastNew": "2026-12-17",
+  "lastNew": "2026-12-21",
   "lastOk": "2026-12-21",
   "links": 10
  },
@@ -140,9 +140,9 @@
  "gpsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-21",
-  "lastNew": "2026-12-19",
+  "lastNew": "2026-12-21",
   "lastOk": "2026-12-21",
-  "links": 81
+  "links": 77
  },
  "hcraj": {
   "failStreak": 0,
@@ -153,9 +153,9 @@
  "hpsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-21",
-  "lastNew": "2026-12-18",
+  "lastNew": "2026-12-21",
   "lastOk": "2026-12-21",
-  "links": 30
+  "links": 31
  },
  "hssc": {
   "failStreak": 0,
@@ -165,11 +165,10 @@
   "links": 10
  },
  "ibps": {
-  "failStreak": 1,
+  "failStreak": 0,
   "lastChecked": "2026-12-21",
-  "lastError": "<urlopen error [SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1148)>",
   "lastOk": "2026-12-21",
-  "links": 6
+  "links": 5
  },
  "indiapost": {
   "failStreak": 0,
@@ -218,7 +217,7 @@
  "kvs": {
   "failStreak": 0,
   "lastChecked": "2026-12-21",
-  "lastNew": "2026-12-20",
+  "lastNew": "2026-12-21",
   "lastOk": "2026-12-21",
   "links": 9
  },
@@ -231,9 +230,9 @@
  "mppsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-21",
-  "lastNew": "2026-12-16",
+  "lastNew": "2026-12-21",
   "lastOk": "2026-12-21",
-  "links": 30
+  "links": 33
  },
  "navy": {
   "failStreak": 0,
@@ -251,9 +250,9 @@
  "nta": {
   "failStreak": 0,
   "lastChecked": "2026-12-21",
-  "lastNew": "2026-12-20",
+  "lastNew": "2026-12-21",
   "lastOk": "2026-12-21",
-  "links": 882
+  "links": 884
  },
  "ojas": {
   "failStreak": 0,
@@ -272,9 +271,9 @@
  "rpsc": {
   "failStreak": 0,
   "lastChecked": "2026-12-21",
-  "lastNew": "2026-12-18",
+  "lastNew": "2026-12-21",
   "lastOk": "2026-12-21",
-  "links": 331
+  "links": 334
  },
  "rrb": {
   "failStreak": 0,
@@ -285,7 +284,7 @@
  "rssb": {
   "failStreak": 0,
   "lastChecked": "2026-12-21",
-  "lastNew": "2026-12-20",
+  "lastNew": "2026-12-21",
   "lastOk": "2026-12-21",
   "links": 10
  },
@@ -306,7 +305,7 @@
  "ssc": {
   "failStreak": 0,
   "lastChecked": "2026-12-21",
-  "lastNew": "2026-12-19",
+  "lastNew": "2026-12-21",
   "lastOk": "2026-12-21",
   "links": 10
  },
