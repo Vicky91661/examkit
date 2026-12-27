@@ -1,0 +1,448 @@
+{
+  "version": 20,
+  "updated": "2026-12-25",
+  "notices": [
+    {
+      "id": "nesac-project-scientist-c-research-scientist-jrf-project-associate-202",
+      "exam": "NESAC Project Scientist-C, Research Scientist, JRF & Project Associate 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Advt No. NESAC/RMT-TEMP/WI-03/2026: Walk-in interview for 12 temporary posts",
+      "published": "2026-12-17",
+      "dates": {
+        "lastDate": "2027-01-08"
+      },
+      "sourceUrl": "https://www.isro.gov.in/NESACRecruitment25.html",
+      "job": {
+        "org": "North Eastern Space Applications Centre (NESAC), Department of Space",
+        "posts": 12,
+        "applyUrl": "https://nesac.gov.in/category/career/",
+        "fee": "Not stated (walk-in interview)",
+        "advtNo": "NESAC/RMT-TEMP/WI-03/2026",
+        "pay": "PSC-C: Rs 67,000; RS: Rs 56,100; JRF: Rs 37,000; PA-II: Rs 35,000; PA-I: Rs 31,000 /month (+ applicable HRA & medical for self)",
+        "goals": [
+          "gate",
+          "state-jobs"
+        ]
+      }
+    },
+    {
+      "id": "icar-asrb-2026-t-3-t-4-application",
+      "exam": "ICAR ASRB 2026 T-3 & T-4",
+      "year": 2026,
+      "kind": "notification",
+      "title": "T-3 & T-4",
+      "published": "2026-12-17",
+      "dates": {
+        "lastDate": "2027-01-06",
+        "feeLastDate": "2027-01-06"
+      },
+      "sourceUrl": "https://asrb.gov.in/UserDocs/__/__3b2453ea-e7b2-4e40-85ed-406a5459a35b_NotificationofCentralizedExamination2026forthepostsofT3T4inICAR.pdf",
+      "job": {
+        "org": "AGRICULTURAL SCIENTISTS RECRUITMENT BOARD",
+        "posts": 185,
+        "applyUrl": "https://apps.cbexams.com/AsrbT3T4jkljReg2026/Default.aspx",
+        "goals": [
+          "gate",
+          "agriculture"
+        ]
+      }
+    },
+    {
+      "id": "up-police-constable-2026-application",
+      "exam": "UP Police Constable 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: Constable Civil Police (men / women) and Constable Special Security Force (men) (2,954 posts)",
+      "published": "2026-12-10",
+      "dates": {
+        "lastDate": "2027-01-10",
+        "feeLastDate": "2027-01-10"
+      },
+      "sourceUrl": "https://uppbpb.gov.in/FilesUploaded/Notice/Notice_Constable_2026eb1b9005-fc79-4111-bc25-4b935dc60727.pdf",
+      "note": "Notice PRPB-B (Constable cadre)-18/2026. Constable Civil Police 2,060 posts; Constable Special Security Force 894 posts (men only). Pay level 3 (Rs 21,700-69,100). Online application and fee: 11-12-2026 to 10-01-2027. Fee reconciliation till 13-01-2027. One Time Registration is required before applying.",
+      "job": {
+        "org": "Uttar Pradesh Police Recruitment and Promotion Board",
+        "posts": 2954,
+        "applyFrom": "2026-12-11",
+        "applyUrl": "https://www.upprpb.in/",
+        "fee": "General / EWS / OBC: Rs 500. SC / ST: Rs 400.",
+        "state": "Uttar Pradesh",
+        "otr": true,
+        "goals": [
+          "police"
+        ],
+        "type": "permanent",
+        "applyUrlChecked": true
+      }
+    },
+    {
+      "id": "bpsc-2026-advt-26-daco",
+      "exam": "BPSC District Art and Culture Officer 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Advertisement 26/2026: District Art and Culture Officer (4 posts)",
+      "published": "2026-12-07",
+      "dates": {
+        "lastDate": "2027-01-22",
+        "feeLastDate": "2027-01-21"
+      },
+      "sourceUrl": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-262026-District-Art-Culture-Officer-Art-Culture-Dept_BPSC-20261207-h4xzt0.pdf",
+      "note": "Art and Culture Department, Bihar. Online application and payment open 23-12-2026. Payment closes 21-01-2027; the application closes 22-01-2027.",
+      "job": {
+        "org": "Bihar Public Service Commission",
+        "posts": 4,
+        "applyFrom": "2026-12-23",
+        "applyUrl": "https://bpsconline.bihar.gov.in/candidate/login",
+        "state": "Bihar",
+        "goals": [
+          "state-psc"
+        ]
+      }
+    },
+    {
+      "id": "up-police-si-2026-application",
+      "examId": "up-police-si",
+      "exam": "UP Police SI / Platoon Commander 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: SI Civil Police, Platoon Commander PAC / SI Armed Police, Platoon Commander / SI SSF (1,668 posts)",
+      "published": "2026-12-04",
+      "dates": {
+        "lastDate": "2027-01-04",
+        "feeLastDate": "2027-01-04"
+      },
+      "sourceUrl": "https://uppbpb.gov.in/FilesUploaded/Notice/1-%20Application%20Form%20Vigyapti%20Dated-04.12.20261e36f29e-6d40-44e1-afef-f0d3ddc6d69f.pdf",
+      "note": "Notice PRPB-B (SI cadre)-25/2026. Online application and fee: 05-12-2026 to 04-01-2027. Fee reconciliation till 07-01-2027. One Time Registration is required before applying.",
+      "job": {
+        "org": "Uttar Pradesh Police Recruitment and Promotion Board",
+        "posts": 1668,
+        "applyFrom": "2026-12-05",
+        "applyUrl": "https://www.upprpb.in/",
+        "fee": "General / EWS / OBC: Rs 500. SC / ST: Rs 400.",
+        "state": "Uttar Pradesh",
+        "otr": true,
+        "goals": [
+          "police"
+        ],
+        "applyUrlChecked": true
+      }
+    },
+    {
+      "id": "rbi-grade-a-general-py2026",
+      "exam": "RBI Officers in Grade A (General) PY 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: Officers in Grade 'A' (DR) (General), Panel Year 2026",
+      "published": "2026-12-04",
+      "dates": {
+        "lastDate": "2026-12-24",
+        "feeLastDate": "2026-12-24"
+      },
+      "sourceUrl": "https://ibpsreg.ibps.in/rbiocsgaug26/",
+      "note": "Registration and fee: 04-12-2026 to 24-12-2026 (6 PM). Editing closes 24-12-2026; print the application by 10-01-2027.",
+      "job": {
+        "org": "Reserve Bank of India",
+        "applyFrom": "2026-12-04",
+        "applyUrl": "https://ibpsreg.ibps.in/rbiocsgaug26/",
+        "goals": [
+          "banking"
+        ]
+      }
+    },
+    {
+      "id": "uksssc-2026-advt-86",
+      "exam": "UKSSSC Draughtsman, Surveyor, Cartographer and other Group C posts 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Advertisement 86/2026: Draughtsman, Surveyor, Cartographer, Technical Manager (186 posts)",
+      "published": "2026-11-30",
+      "dates": {
+        "lastDate": "2027-01-07",
+        "correctionFrom": "2027-01-11",
+        "correctionTill": "2027-01-13",
+        "examDate": "2027-05-02"
+      },
+      "tentative": true,
+      "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611301784057487.pdf",
+      "note": "Applications open 08-12-2026. Upload the high school certificate and both sides of the Aadhaar card with the form. The written exam date is provisional.",
+      "job": {
+        "org": "Uttarakhand Subordinate Service Selection Commission",
+        "posts": 186,
+        "applyFrom": "2026-12-08",
+        "applyUrl": "https://ukssscrecruitment.in/",
+        "state": "Uttarakhand",
+        "goals": [
+          "state-jobs"
+        ],
+        "applyUrlChecked": true
+      }
+    },
+    {
+      "id": "sbi-sco-rajbhasha-2026-27-32",
+      "exam": "SBI Specialist Cadre Officer (Rajbhasha Adhikari) 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Advertisement CRPD/SCO/2026-27/32: Rajbhasha Adhikari (JMGS-I), regular basis",
+      "published": "2026-11-30",
+      "dates": {
+        "lastDate": "2026-12-20",
+        "feeLastDate": "2026-12-20"
+      },
+      "sourceUrl": "https://ibpsreg.ibps.in/sbirajmoct26/",
+      "note": "Registration and fee: 30-11-2026 to 20-12-2026. Print the application by 04-01-2027.",
+      "job": {
+        "org": "State Bank of India",
+        "applyFrom": "2026-11-30",
+        "applyUrl": "https://ibpsreg.ibps.in/sbirajmoct26/",
+        "goals": [
+          "banking"
+        ]
+      }
+    },
+    {
+      "id": "bpsc-2026-advt-22-ageqd",
+      "exam": "BPSC Assistant Government Examiner of Questioned Documents 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Advertisement 22/2026: Assistant Government Examiner of Questioned Documents (6 posts)",
+      "published": "2026-11-27",
+      "dates": {
+        "lastDate": "2027-01-14",
+        "feeLastDate": "2027-01-13"
+      },
+      "sourceUrl": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-222026-Assistant-Govt.-Sandigdha-lekhya-Parikshak_BPSC-20261127-bz1fj2.pdf",
+      "note": "Home (Police) Department, Bihar. Online application and payment open 15-12-2026. Payment closes 13-01-2027; the application closes 14-01-2027.",
+      "job": {
+        "org": "Bihar Public Service Commission",
+        "posts": 6,
+        "applyFrom": "2026-12-15",
+        "applyUrl": "https://bpsconline.bihar.gov.in/candidate/login",
+        "state": "Bihar",
+        "goals": [
+          "state-psc"
+        ]
+      }
+    },
+    {
+      "id": "bpsc-2026-advt-17-21-agriculture",
+      "exam": "BPSC Agriculture Department posts 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Advertisements 17/2026 to 21/2026: Assistant Director and Assistant Controller posts, Agriculture Department (147 posts)",
+      "published": "2026-11-26",
+      "dates": {
+        "lastDate": "2027-01-12",
+        "feeLastDate": "2027-01-11"
+      },
+      "sourceUrl": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-8n7etp.pdf",
+      "note": "Assistant Director (Agricultural Engineering) 50, Assistant Director (Statistics) 36, Assistant Controller (Weights and Measures) 26, Assistant Director (Chemistry) 21, Assistant Director (Plant Protection) 14. Online application and payment open 15-12-2026. Payment closes 11-01-2027; the application closes 12-01-2027.",
+      "job": {
+        "org": "Bihar Public Service Commission",
+        "posts": 147,
+        "applyFrom": "2026-12-15",
+        "applyUrl": "https://bpsconline.bihar.gov.in/candidate/login",
+        "state": "Bihar",
+        "goals": [
+          "state-psc"
+        ]
+      }
+    },
+    {
+      "id": "bpsc-2026-advt-16-aedo",
+      "exam": "BPSC Assistant Education Development Officer 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Advertisement 16/2026: Assistant Education Development Officer (935 posts)",
+      "published": "2026-11-26",
+      "dates": {
+        "lastDate": "2026-12-31",
+        "feeLastDate": "2026-12-30"
+      },
+      "sourceUrl": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-zjoft8.pdf",
+      "note": "Education Department, Bihar. Replaces Advertisement 87/2025 of 22-08-2025, which is cancelled. Online application and payment: 01-12-2026 to 31-12-2026 (payment till 30-12-2026).",
+      "job": {
+        "org": "Bihar Public Service Commission",
+        "posts": 935,
+        "applyFrom": "2026-12-01",
+        "applyUrl": "https://bpsconline.bihar.gov.in/candidate/login",
+        "state": "Bihar",
+        "goals": [
+          "state-psc"
+        ]
+      }
+    },
+    {
+      "id": "uk-police-si-2026-advt-85",
+      "examId": "uk-police-si",
+      "exam": "Uttarakhand Police SI / Platoon Commander 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Advertisement 85/2026: applications open",
+      "published": "2026-11-25",
+      "dates": {
+        "lastDate": "2026-12-31",
+        "correctionFrom": "2027-01-04",
+        "correctionTill": "2027-01-06",
+        "examDate": "2027-04-18"
+      },
+      "tentative": true,
+      "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611251036354999.pdf",
+      "note": "Applications open 01-12-2026. The written exam date is provisional.",
+      "job": {
+        "org": "Uttarakhand Subordinate Service Selection Commission",
+        "posts": 200,
+        "applyFrom": "2026-12-01",
+        "applyUrl": "https://ukssscrecruitment.in/",
+        "state": "Uttarakhand",
+        "goals": [
+          "police"
+        ],
+        "applyUrlChecked": true
+      }
+    },
+    {
+      "id": "uppsc-pcs-j-2026-a6",
+      "examId": "uppsc-pcs-j",
+      "exam": "UP Judicial Service Civil Judge (Junior Division) 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Advertisement A-6/E-1/2026: applications open",
+      "published": "2026-11-20",
+      "dates": {
+        "lastDate": "2026-12-21",
+        "feeLastDate": "2026-12-21",
+        "correctionTill": "2026-12-28"
+      },
+      "sourceUrl": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx",
+      "note": "Application and fee: 20-11-2026 to 21-12-2026. Fee reconciliation and changes to the form till 28-12-2026. Apply with your UPPSC OTR number. New in 2026: you must be an enrolled advocate with at least one year of practice, not only an LL.B.",
+      "job": {
+        "org": "Uttar Pradesh Public Service Commission",
+        "posts": 365,
+        "advtNo": "A-6/E-1/2026",
+        "type": "permanent",
+        "pay": "Level-10 (Rs 77,840–1,36,520)",
+        "fee": "General / EWS / OBC: Rs 125. SC / ST / ex-servicemen: Rs 65. PwD: Rs 25.",
+        "applyFrom": "2026-11-20",
+        "applyUrl": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx",
+        "state": "Uttar Pradesh",
+        "otr": true,
+        "goals": [
+          "judiciary"
+        ]
+      }
+    },
+    {
+      "id": "uk-police-constable-2026-advt-84",
+      "examId": "uk-police-constable",
+      "exam": "Uttarakhand Police Constable 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Advertisement 84/2026: applications open",
+      "published": "2026-11-17",
+      "dates": {
+        "lastDate": "2026-12-25",
+        "correctionFrom": "2026-12-28",
+        "correctionTill": "2026-12-30",
+        "examDate": "2027-04-04"
+      },
+      "tentative": true,
+      "sourceUrl": "https://ukssscrecruitment.in/PDF_Documents/Adv_84.pdf",
+      "note": "Applications open 25-11-2026. The written exam date is provisional.",
+      "job": {
+        "org": "Uttarakhand Subordinate Service Selection Commission",
+        "posts": 1694,
+        "applyFrom": "2026-11-25",
+        "applyUrl": "https://ukssscrecruitment.in/",
+        "state": "Uttarakhand",
+        "goals": [
+          "police"
+        ],
+        "applyUrlChecked": true
+      }
+    },
+    {
+      "id": "rssb-jen-2026-reopened",
+      "exam": "Rajasthan Junior Engineer Combined Direct Recruitment 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications reopened: Junior Engineer (Civil / Electrical / Mechanical) (1,909 posts)",
+      "published": "2026-11-17",
+      "dates": {
+        "lastDate": "2026-12-17",
+        "feeLastDate": "2026-12-17",
+        "examDate": "2027-02-03"
+      },
+      "tentative": true,
+      "sourceUrl": "https://rssb.rajasthan.gov.in/storage/advertisement_item/1794922308.pdf",
+      "note": "Amended notice P.14(199)RSSB/2026. Posts raised from 874 to 1,909. Online application and fee: 18-11-2026 to 17-12-2026 (11:59 PM). Pay level L-10. Age 18 to 40 years on 01-01-2027. Exam proposed 03-02-2027 to 05-02-2027.",
+      "job": {
+        "org": "Rajasthan Staff Selection Board",
+        "posts": 1909,
+        "applyFrom": "2026-11-18",
+        "applyUrl": "https://sso.rajasthan.gov.in/",
+        "state": "Rajasthan",
+        "goals": [
+          "gate",
+          "state-jobs"
+        ],
+        "applyUrlChecked": true
+      }
+    },
+    {
+      "id": "nta-jee-main-2027-session-1",
+      "examId": "nta-jee-main",
+      "exam": "JEE Main 2027",
+      "year": 2027,
+      "kind": "notification",
+      "title": "Information bulletin: Session 1 (January 2027)",
+      "published": "2026-10-24",
+      "dates": {
+        "lastDate": "2026-11-22",
+        "feeLastDate": "2026-11-22",
+        "correctionFrom": "2026-11-27",
+        "correctionTill": "2026-11-29",
+        "admitCard": "2027-01-13",
+        "examDate": "2027-01-20"
+      },
+      "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+      "note": "Exam days: 20 to 24 and 28 January 2027. Late fee window 23 to 26 November (Rs 500). City intimation slip from 30-12-2026."
+    },
+    {
+      "id": "nta-jee-main-2027-session-2",
+      "examId": "nta-jee-main",
+      "exam": "JEE Main 2027",
+      "year": 2027,
+      "kind": "dates",
+      "title": "Information bulletin: Session 2 (April 2027)",
+      "published": "2026-10-24",
+      "dates": {
+        "lastDate": "2027-02-03",
+        "feeLastDate": "2027-02-03",
+        "correctionFrom": "2027-02-08",
+        "correctionTill": "2027-02-10",
+        "admitCard": "2027-03-25",
+        "examDate": "2027-04-02"
+      },
+      "applyToTracker": false,
+      "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+      "note": "Session 2 applications open 05-01-2027. Exam days: 2 to 7 April 2027."
+    },
+    {
+      "id": "upsc-cse-2027-calendar",
+      "examId": "upsc-cse",
+      "exam": "UPSC Civil Services 2027",
+      "year": 2027,
+      "kind": "calendar",
+      "title": "UPSC annual calendar 2027: Civil Services (Preliminary)",
+      "published": "2026-05-20",
+      "dates": {
+        "lastDate": "2027-02-02",
+        "examDate": "2027-05-23"
+      },
+      "tentative": true,
+      "sourceUrl": "https://www.upsc.gov.in/uploads/2026/06/AnnualCalendar-2027-Hindi-21052026_0.pdf",
+      "note": "Notification expected 13-01-2027. Mains from 20-08-2027. Calendar dates can change."
+    }
+  ]
+}
