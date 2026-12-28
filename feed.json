@@ -1,7 +1,59 @@
 {
-  "version": 21,
+  "version": 22,
   "updated": "2026-12-28",
   "notices": [
+    {
+      "id": "nta-cuet-pg-2027",
+      "exam": "CUET (PG) 2027",
+      "year": 2027,
+      "kind": "notification",
+      "title": "Applications open: CUET (PG) 2027",
+      "published": "2026-12-21",
+      "dates": {
+        "lastDate": "2027-01-11",
+        "feeLastDate": "2027-01-11",
+        "correctionFrom": "2027-01-16",
+        "correctionTill": "2027-01-18",
+        "admitCard": "2027-02-23",
+        "examDate": "2027-03-02"
+      },
+      "tentative": true,
+      "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261221224400.pdf",
+      "note": "Apply at https://nta.gov.in/exams/cuet-pg by 11-01-2027, 11:50 pm. Late applications 12 to 15 January with Rs 500 extra. Exam from 02-03-2027. City intimation 10-02-2027. NTA calls these dates tentative.",
+      "job": {
+        "org": "National Testing Agency",
+        "applyFrom": "2026-12-21",
+        "applyUrl": "https://nta.gov.in/exams/cuet-pg",
+        "goals": [
+          "cuet"
+        ]
+      }
+    },
+    {
+      "id": "up-hjs-2026",
+      "exam": "UP Higher Judicial Service 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Direct recruitment to UP Higher Judicial Service (105 posts)",
+      "published": "2026-12-24",
+      "dates": {
+        "lastDate": "2027-03-15"
+      },
+      "sourceUrl": "https://www.allahabadhighcourt.in/event/event_28021_24-12-2026.pdf",
+      "note": "Applications 15-02-2027 to 15-03-2027. For advocates with 7 years of continuous practice, and judicial officers with 7 years in all. At least 35 and under 45 years on the date of application; 3 years more for SC / ST / OBC / PwBD of UP. A detailed advertisement will follow.",
+      "job": {
+        "org": "High Court of Judicature at Allahabad",
+        "posts": 105,
+        "applyFrom": "2027-02-15",
+        "applyUrl": "https://www.allahabadhighcourt.in/",
+        "fee": "UR / OBC / EWS and all candidates of other states: Rs 2,000. SC / ST of UP: Rs 1,500. PwBD of UP: Rs 750 (UR / OBC / EWS), Rs 500 (SC / ST).",
+        "state": "Uttar Pradesh",
+        "goals": [
+          "judiciary"
+        ],
+        "pay": "Rs 1,44,840–1,94,660"
+      }
+    },
     {
       "id": "bom-generalist-officer-scale-ii-2026-27",
       "exam": "Bank of Maharashtra Generalist Officer Scale II 2026-27",
@@ -745,6 +797,7 @@
     }
   ],
   "applyHosts": [
-    "apscrecruitment.in"
+    "apscrecruitment.in",
+    "www.allahabadhighcourt.in"
   ]
 }
