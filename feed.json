@@ -1,7 +1,84 @@
 {
-  "version": 22,
+  "version": 23,
   "updated": "2026-12-28",
   "notices": [
+    {
+      "id": "bpsc-72nd-cce-prelims-date",
+      "examId": "bpsc-cce",
+      "exam": "BPSC 72nd CCE 2026",
+      "year": 2026,
+      "kind": "dates",
+      "title": "72nd Combined (Preliminary) exam on 17 January 2027",
+      "published": "2026-12-22",
+      "dates": {
+        "examDate": "2027-01-17"
+      },
+      "sourceUrl": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-Integrated-72nd-Pre-CCE-Exam_BPSC-20261222-3umnvi.pdf",
+      "note": "One sitting, 12 noon to 2 pm, in districts of Bihar."
+    },
+    {
+      "id": "kpsc-gp-2026-27-mains-date",
+      "examId": "kpsc-kas",
+      "exam": "KPSC Gazetted Probationers 2026-27",
+      "year": 2026,
+      "kind": "dates",
+      "title": "Main exam from 18 February 2027 (new date)",
+      "published": "2026-12-22",
+      "dates": {
+        "examDate": "2027-02-18"
+      },
+      "applyToTracker": false,
+      "sourceUrl": "https://kpsc.karnataka.gov.in/uploads/GP26_CandidateInformation_1797946823.pdf",
+      "note": "Replaces the dates announced earlier, for 319 Group A and B posts. The notification and timetable will follow."
+    },
+    {
+      "id": "apsc-cce-2025-interviews",
+      "examId": "apsc-cce",
+      "exam": "APSC CCE 2025",
+      "year": 2025,
+      "kind": "dates",
+      "title": "Interviews from 21 to 30 January 2027",
+      "published": "2026-12-24",
+      "dates": {},
+      "sourceUrl": "https://apsc.nic.in/notif_2026/Interview_Schedule_CCE_2025_01_2026.pdf",
+      "note": "At the APSC office, Khanapara, Guwahati. Document verification is at 11 am on an earlier day. Find your roll number, date and time in the notice."
+    },
+    {
+      "id": "apsc-cce-2025-mains-result",
+      "examId": "apsc-cce",
+      "exam": "APSC CCE 2025",
+      "year": 2025,
+      "kind": "result",
+      "title": "Main exam result: candidates called for interview",
+      "published": "2026-12-23",
+      "dates": {},
+      "sourceUrl": "https://apsc.nic.in/misc_2026/CCE(Main)_2025_01_2026.pdf",
+      "note": "For the main exam held on 9, 10 and 11 October 2026. The notice lists the qualified roll numbers."
+    },
+    {
+      "id": "rpsc-ras-2026-prelims-result",
+      "examId": "rpsc-ras",
+      "exam": "RPSC RAS 2026",
+      "year": 2026,
+      "kind": "result",
+      "title": "Prelims result and cut-off marks",
+      "published": "2026-12-21",
+      "dates": {},
+      "sourceUrl": "https://rpsc.rajasthan.gov.in/Static/Result/A17B4A5C196C4398B7AF55B72032616D.pdf",
+      "note": "For the prelims held on 6 December 2026. The notice lists the roll numbers provisionally qualified for mains, and the cut-offs."
+    },
+    {
+      "id": "ssc-gd-2026-dme-dv-shortlist",
+      "examId": "ssc-gd",
+      "exam": "SSC GD Constable 2026",
+      "year": 2026,
+      "kind": "result",
+      "title": "Shortlist for medical exam and document verification",
+      "published": "2026-12-24",
+      "dates": {},
+      "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_ctgd2026_24122026.pdf",
+      "note": "For candidates who qualified in PET / PST. 3,638 women and 43,657 men are listed. CRPF will put the call letters and schedule on its website, crpf.gov.in."
+    },
     {
       "id": "nta-cuet-pg-2027",
       "exam": "CUET (PG) 2027",
