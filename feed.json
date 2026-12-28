@@ -1,7 +1,93 @@
 {
-  "version": 23,
+  "version": 24,
   "updated": "2026-12-28",
   "notices": [
+    {
+      "id": "nta-ugc-net-dec-2026-answer-key",
+      "exam": "UGC-NET December 2026",
+      "year": 2026,
+      "kind": "answerKey",
+      "title": "Provisional answer key: challenge by 29 December 2026",
+      "published": "2026-12-27",
+      "dates": {
+        "answerKey": "2026-12-27"
+      },
+      "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261227162701.pdf",
+      "note": "Challenge and pay by 29-12-2026, 11:50 pm, at https://ugcnet.nta.nic.in/. Rs 200 for each question, refunded if the challenge is accepted."
+    },
+    {
+      "id": "psssb-2026-advt-07-je-mechanical-exam",
+      "exam": "PSSSB Junior Engineer (Mechanical) 2026",
+      "year": 2026,
+      "kind": "dates",
+      "title": "Written exam on 3 January 2027",
+      "published": "2026-12-24",
+      "dates": {
+        "examDate": "2027-01-03"
+      },
+      "sourceUrl": "https://sssb.punjab.gov.in/wp-content/uploads/2026/12/Public-Notice-dated-24.12.2026-Advt-No-7-of-2026-JE-Mech.pdf",
+      "note": "Advertisement 07/2026, Group B. The Board asks candidates to keep checking its website."
+    },
+    {
+      "id": "gpsc-2026-27-exam-schedule",
+      "exam": "GPSC exams 2026-27",
+      "year": 2026,
+      "kind": "dates",
+      "title": "Updated exam schedule, January and February 2027",
+      "published": "2026-12-23",
+      "dates": {},
+      "sourceUrl": "https://gpsc.gujarat.gov.in/Documents/ES-23-12-20261.pdf",
+      "note": "Class 1-2 mains (Advt 5, 218 posts): 16 to 21-01-2027. Gujarati Reporter mains: 9 and 10-01-2027. Subject papers for 13 other posts run from 03-01-2027 to 06-02-2027; their general studies paper is on 24-01-2027 or 28-02-2027."
+    },
+    {
+      "id": "rssb-cet-graduate-2026-exam",
+      "exam": "RSSB CET (Graduate Level) 2026",
+      "year": 2026,
+      "kind": "dates",
+      "title": "Exam on 16, 17 and 18 January 2027",
+      "published": "2026-12-17",
+      "dates": {
+        "examDate": "2027-01-16"
+      },
+      "sourceUrl": "https://rssb.rajasthan.gov.in/storage/news_item/1797489616.pdf",
+      "note": "9 am to 12 noon on all three days, and also 2:30 to 5:30 pm on 16 and 17 January. If the photo on your ID is 3 years old or more, update it. The admit card date will be announced."
+    },
+    {
+      "id": "rssb-lab-attendant-2025-exam",
+      "exam": "RSSB Laboratory Attendant 2025",
+      "year": 2025,
+      "kind": "dates",
+      "title": "Exam proposed for 25 January 2027 (54 posts)",
+      "published": "2026-12-16",
+      "dates": {
+        "examDate": "2027-01-25"
+      },
+      "tentative": true,
+      "sourceUrl": "https://rssb.rajasthan.gov.in/storage/news_item/1797443264.pdf",
+      "note": "Public Health Engineering Department, advertisement 04/2025. The exam will be held in 14 districts."
+    },
+    {
+      "id": "rssb-driver-2024-document-check",
+      "exam": "RSSB Vehicle Driver 2024",
+      "year": 2024,
+      "kind": "dates",
+      "title": "Document verification from 4 January to 10 February 2027",
+      "published": "2026-12-21",
+      "dates": {},
+      "sourceUrl": "https://rssb.rajasthan.gov.in/storage/news_item/1797837669.pdf",
+      "note": "For the 4,508 listed candidates, from 10 am at State Motor Garage, 22 Godam, Sahakar Marg, Jaipur. Find your date by roll number in the notice. If you miss it: 11, 12 and 15-02-2027."
+    },
+    {
+      "id": "ssc-steno-2026-cbe-result",
+      "exam": "SSC Stenographer Grade C and D 2026",
+      "year": 2026,
+      "kind": "result",
+      "title": "Computer-based exam result: list for the skill test",
+      "published": "2026-12-23",
+      "dates": {},
+      "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_steno_2026_23122026.pdf",
+      "note": "Provisionally qualified: 5,744 for Grade C and 18,666 for Grade D. The skill test is tentatively in the last week of January 2027."
+    },
     {
       "id": "bpsc-72nd-cce-prelims-date",
       "examId": "bpsc-cce",
