@@ -1,7 +1,306 @@
 {
-  "version": 20,
-  "updated": "2026-12-25",
+  "version": 21,
+  "updated": "2026-12-28",
   "notices": [
+    {
+      "id": "bom-generalist-officer-scale-ii-2026-27",
+      "exam": "Bank of Maharashtra Generalist Officer Scale II 2026-27",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: Generalist Officers in Scale II, Project 2026-27",
+      "published": "2026-12-16",
+      "dates": {
+        "lastDate": "2026-12-31",
+        "feeLastDate": "2026-12-31"
+      },
+      "sourceUrl": "https://ibpsreg.ibps.in/bomgeooct26/",
+      "note": "Registration, editing and fee: 16-12-2026 to 31-12-2026. Print the application by 15-01-2027. Check posts, age and fee in the bank's notification.",
+      "job": {
+        "org": "Bank of Maharashtra",
+        "applyFrom": "2026-12-16",
+        "applyUrl": "https://ibpsreg.ibps.in/bomgeooct26/",
+        "goals": [
+          "banking"
+        ]
+      }
+    },
+    {
+      "id": "rcf-2026-advt-05122026-various",
+      "exam": "RCF Various Posts 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: Crane Operator, Nurse, X-Ray Technician, Boiler Operator (7 posts)",
+      "published": "2026-12-19",
+      "dates": {
+        "lastDate": "2027-01-02",
+        "feeLastDate": "2027-01-02"
+      },
+      "sourceUrl": "https://ibpsreg.ibps.in/rcflvapdec26/",
+      "note": "Closes 02-01-2027 at 5 pm. Equipment Attendant (Crane Operator) 3, Nurse 1, X-Ray Technician 1, Boiler Operator 2. Each post needs its own licence, diploma or certificate. Upper age (unreserved) 30 or 31 years on 01-12-2026, by post. Full advertisement: rcfltd.com, Recruitment.",
+      "job": {
+        "org": "Rashtriya Chemicals and Fertilizers Limited",
+        "posts": 7,
+        "applyFrom": "2026-12-19",
+        "applyUrl": "https://ibpsreg.ibps.in/rcflvapdec26/",
+        "fee": "General / OBC / EWS: Rs 700 plus bank charges and GST. SC / ST / Female / PwBD / Ex-servicemen: nil.",
+        "qualification": "c10",
+        "goals": [
+          "state-jobs"
+        ],
+        "advtNo": "05122026",
+        "pay": "Rs 18,000–42,000 to Rs 22,000–60,000, by post"
+      }
+    },
+    {
+      "id": "rcf-2026-advt-10122026-operator-chemical",
+      "exam": "RCF Operator (Chemical) Trainee 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: Operator (Chemical) Trainee (50 posts)",
+      "published": "2026-12-23",
+      "dates": {
+        "lastDate": "2027-01-06",
+        "feeLastDate": "2027-01-06"
+      },
+      "sourceUrl": "https://ibpsreg.ibps.in/rcflocedec26/",
+      "note": "Closes 06-01-2027 at 5 pm. B.Sc. (Chemistry) with NCVT AO(CP), or a Diploma in Chemical Engineering with the training the notice asks for. Upper age on 01-12-2026: UR / EWS 30, OBC 33, SC / ST 35. 21 of the 50 posts are backlog posts. Full advertisement: rcfltd.com, Recruitment.",
+      "job": {
+        "org": "Rashtriya Chemicals and Fertilizers Limited",
+        "posts": 50,
+        "applyFrom": "2026-12-23",
+        "applyUrl": "https://ibpsreg.ibps.in/rcflocedec26/",
+        "fee": "General / OBC / EWS: Rs 700 plus bank charges and GST. SC / ST / Female / PwBD / Ex-servicemen: nil.",
+        "goals": [
+          "state-jobs"
+        ],
+        "advtNo": "10122026",
+        "pay": "Stipend Rs 22,000 during training, then Rs 22,000–60,000"
+      }
+    },
+    {
+      "id": "mppsc-sse-2027-advt-15",
+      "examId": "mppsc-sse",
+      "exam": "MPPSC State Service Examination 2027",
+      "year": 2027,
+      "kind": "notification",
+      "title": "Applications open: State Service Examination 2027 (361 posts)",
+      "published": "2026-12-24",
+      "dates": {
+        "lastDate": "2027-01-08",
+        "admitCard": "2027-01-28",
+        "examDate": "2027-02-07"
+      },
+      "sourceUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_State_Service_Exam_2027_Dated_24_12_2026.pdf",
+      "note": "Prelims on 07-02-2027. Late applications 09-01-2027 to 12-01-2027 with a late fee of Rs 3,000. Age is counted on 01-01-2027. Corrections 28-12-2026 to 13-01-2027, Rs 50 each time.",
+      "job": {
+        "org": "Madhya Pradesh Public Service Commission",
+        "posts": 361,
+        "applyFrom": "2026-12-26",
+        "applyUrl": "https://www.mponline.gov.in/portal/",
+        "fee": "SC / ST / OBC / EWS / PwD of Madhya Pradesh: Rs 250. All others: Rs 500. Portal fee Rs 40 extra.",
+        "state": "Madhya Pradesh",
+        "goals": [
+          "state-psc"
+        ],
+        "advtNo": "15/2026"
+      }
+    },
+    {
+      "id": "mppsc-sfs-2027-advt-16",
+      "exam": "MPPSC State Forest Service Examination 2027",
+      "year": 2027,
+      "kind": "notification",
+      "title": "Applications open: Assistant Conservator of Forests (2) and Forest Ranger (34)",
+      "published": "2026-12-24",
+      "dates": {
+        "lastDate": "2027-01-08",
+        "admitCard": "2027-01-28",
+        "examDate": "2027-02-07"
+      },
+      "sourceUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_State_Forest_Service_Examination_2027_Dated_24_12_2026.pdf",
+      "note": "Uses the same prelims as the State Service Examination, 07-02-2027. Degree in science, engineering or technology. Forest Ranger: only SC / ST candidates of Madhya Pradesh will be considered. Late applications 09-01-2027 to 12-01-2027 with Rs 3,000. Corrections 28-12-2026 to 13-01-2027.",
+      "job": {
+        "org": "Madhya Pradesh Public Service Commission",
+        "posts": 36,
+        "applyFrom": "2026-12-26",
+        "applyUrl": "https://www.mponline.gov.in/portal/",
+        "state": "Madhya Pradesh",
+        "goals": [
+          "state-psc"
+        ],
+        "advtNo": "16/2026",
+        "type": "permanent",
+        "pay": "ACF: Rs 56,100–1,77,500. Forest Ranger: Rs 9,300–34,800 + 3,600"
+      }
+    },
+    {
+      "id": "gpssb-2026-27-advt-09-ra-sa",
+      "exam": "GPSSB Research Assistant and Statistical Assistant 2026-27",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: Research Assistant (6) and Statistical Assistant (73)",
+      "published": "2026-12-24",
+      "dates": {
+        "lastDate": "2027-01-08",
+        "feeLastDate": "2027-01-08"
+      },
+      "sourceUrl": "https://ojas.gujarat.gov.in/ojas1/AdvtDetailFiles/GPSSB_202627_9.pdf",
+      "note": "Closes 08-01-2027 at 11:59 pm. Degree with Statistics, Economics or Mathematics as the main subject, basic computer knowledge, and Gujarati or Hindi. Not more than 37 years on 08-01-2027; the notice gives the relaxations. Final-year students cannot apply.",
+      "job": {
+        "org": "Gujarat Panchayat Service Selection Board",
+        "posts": 79,
+        "applyFrom": "2026-12-25",
+        "applyUrl": "https://ojas.gujarat.gov.in/",
+        "fee": "General: Rs 100 plus service charge. SC / ST / SEBC / EWS / PwD / Ex-servicemen: nil.",
+        "qualification": "ug",
+        "state": "Gujarat",
+        "goals": [
+          "state-jobs"
+        ],
+        "advtNo": "09/2026-27"
+      }
+    },
+    {
+      "id": "rcf-2026-advt-10112026-officer-finance",
+      "exam": "RCF Officer (Finance) 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: Officer (Finance), E1 grade (10 posts)",
+      "published": "2026-12-24",
+      "dates": {
+        "lastDate": "2027-01-09",
+        "feeLastDate": "2027-01-09"
+      },
+      "sourceUrl": "https://ibpsreg.ibps.in/rcffodec26/",
+      "note": "Closes 09-01-2027 at 5 pm. CA / CMA, or a commerce degree with a full-time MBA or equivalent in Finance, and 2 years of experience. The notice counts age and experience on 01-02-2025: upper age UR / EWS 34, OBC 37, SC 39. Full advertisement: rcfltd.com, Recruitment.",
+      "job": {
+        "org": "Rashtriya Chemicals and Fertilizers Limited",
+        "posts": 10,
+        "applyFrom": "2026-12-24",
+        "applyUrl": "https://ibpsreg.ibps.in/rcffodec26/",
+        "fee": "Rs 1,000 plus bank charges and GST. SC / ST / PwBD / Ex-servicemen / Female: nil.",
+        "goals": [
+          "state-jobs"
+        ],
+        "advtNo": "10112026",
+        "pay": "E1 (Rs 40,000–1,40,000)"
+      }
+    },
+    {
+      "id": "nabard-grade-a-2026",
+      "exam": "NABARD Assistant Manager Grade A 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: Assistant Manager in Grade 'A' (RDBS / Rajbhasha / Protocol & Security Service)",
+      "published": "2026-12-23",
+      "dates": {
+        "lastDate": "2027-01-11",
+        "feeLastDate": "2027-01-11"
+      },
+      "sourceUrl": "https://ibpsreg.ibps.in/nabrdamdec26/",
+      "note": "Registration, editing and fee: 23-12-2026 to 11-01-2027. Print the application by 26-01-2027. Check posts, age and fee in NABARD's notification.",
+      "job": {
+        "org": "National Bank for Agriculture and Rural Development",
+        "applyFrom": "2026-12-23",
+        "applyUrl": "https://ibpsreg.ibps.in/nabrdamdec26/",
+        "goals": [
+          "banking",
+          "agriculture"
+        ]
+      }
+    },
+    {
+      "id": "up-police-si-confidential-asi-2026",
+      "exam": "UP Police SI (Confidential), ASI (Clerk) and ASI (Accounts) 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: SI Confidential (29), ASI Clerk (104), ASI Accounts (18)",
+      "published": "2026-12-17",
+      "dates": {
+        "lastDate": "2027-01-17",
+        "feeLastDate": "2027-01-17"
+      },
+      "sourceUrl": "https://uppbpb.gov.in/FilesUploaded/Notice/vig_17122026468041f3-100b-42af-b723-4af0beba2241.pdf",
+      "note": "One Time Registration is required first. Fee adjustment till 20-01-2027. Degree (commerce degree or accountancy PG diploma for ASI Accounts), typing, and NIELIT O level or equivalent. SI Confidential also needs Hindi shorthand. Final-year students cannot apply.",
+      "job": {
+        "org": "Uttar Pradesh Police Recruitment and Promotion Board",
+        "posts": 151,
+        "applyFrom": "2026-12-18",
+        "applyUrl": "https://www.upprpb.in/",
+        "fee": "General / EWS / OBC: Rs 500. SC / ST: Rs 400.",
+        "qualification": "ug",
+        "age": {
+          "cutoff": "2026-07-01",
+          "bornNotBefore": "1998-07-01",
+          "bornNotAfter": "2005-07-01",
+          "relaxation": {
+            "SC": 5,
+            "ST": 5,
+            "OBC (NCL)": 5
+          },
+          "pwd": 0,
+          "domicile": "Uttar Pradesh",
+          "label": "21–28 on 01.07.2026"
+        },
+        "state": "Uttar Pradesh",
+        "otr": true,
+        "goals": [
+          "police"
+        ],
+        "advtNo": "PRPB-B (Li.Sam.)-01/2026",
+        "pay": "SI: Level 6 (Rs 35,400–1,12,400). ASI: Level 5 (Rs 29,200–92,300)"
+      }
+    },
+    {
+      "id": "apsc-2026-advt-14-aao-apgcl",
+      "exam": "APSC Assistant Accounts Officer (APGCL) 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: Assistant Accounts Officer, APGCL (12 posts)",
+      "published": "2026-12-21",
+      "dates": {
+        "lastDate": "2027-01-20",
+        "feeLastDate": "2027-01-22"
+      },
+      "sourceUrl": "https://apsc.nic.in/advt_2026/Advt_14_2026_APGCL.pdf",
+      "note": "For permanent residents of Assam. B.Com, or B.Sc. / B.A. with Mathematics or Statistics, with 55% (50% for SC / ST), and a 3-month computer diploma. Age 21 to 38 on 01-01-2026; up to 41 for OBC / MOBC, 43 for SC / ST.",
+      "job": {
+        "org": "Assam Public Service Commission",
+        "posts": 12,
+        "applyFrom": "2026-12-21",
+        "applyUrl": "https://apscrecruitment.in/",
+        "fee": "General: Rs 297.20. OBC / MOBC: Rs 197.20. SC / ST / BPL / PwBD: Rs 47.20.",
+        "qualification": "ug",
+        "state": "Assam",
+        "otr": true,
+        "goals": [
+          "state-psc"
+        ],
+        "advtNo": "14/2026",
+        "pay": "Rs 25,000–92,000, grade pay Rs 11,000"
+      }
+    },
+    {
+      "id": "navy-ssc-officers-jan-2028",
+      "exam": "Indian Navy SSC Officers, January 2028 course",
+      "year": 2028,
+      "kind": "notification",
+      "title": "Short Service Commission Officers, various entries (ST 28 course)",
+      "published": "2026-12-24",
+      "dates": {
+        "lastDate": "2027-02-04"
+      },
+      "sourceUrl": "https://www.joinindiannavy.gov.in/files/SSC_Jan_28_Notification.pdf",
+      "note": "Applications 01-01-2027 to 04-02-2027. For unmarried men and women. Most entries need BE / B.Tech with 60%; Logistics, Education and Law differ. Final-year degree students can apply. Birth-date limits differ by branch: see the notice.",
+      "job": {
+        "org": "Indian Navy",
+        "applyFrom": "2027-01-01",
+        "applyUrl": "https://www.joinindiannavy.gov.in/",
+        "goals": [
+          "defence"
+        ]
+      }
+    },
     {
       "id": "nesac-project-scientist-c-research-scientist-jrf-project-associate-202",
       "exam": "NESAC Project Scientist-C, Research Scientist, JRF & Project Associate 2026",
@@ -444,5 +743,8 @@
       "sourceUrl": "https://www.upsc.gov.in/uploads/2026/06/AnnualCalendar-2027-Hindi-21052026_0.pdf",
       "note": "Notification expected 13-01-2027. Mains from 20-08-2027. Calendar dates can change."
     }
+  ],
+  "applyHosts": [
+    "apscrecruitment.in"
   ]
 }
