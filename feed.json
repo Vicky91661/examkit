@@ -1,7 +1,158 @@
 {
-  "version": 25,
+  "version": 26,
   "updated": "2026-12-29",
   "notices": [
+    {
+      "id": "otet-2027-application",
+      "examId": "otet",
+      "exam": "OTET 2027",
+      "year": 2027,
+      "kind": "notification",
+      "title": "Applications open: last date extended to 5 January 2027",
+      "published": "2026-12-28",
+      "dates": {
+        "lastDate": "2027-01-05",
+        "admitCard": "2027-01-22",
+        "examDate": "2027-01-31"
+      },
+      "sourceUrl": "https://bseodisha.nic.in/wp-content/uploads/2026/12/Whiteboard-28-Dec-2026.pdf",
+      "note": "Extended from 28-12-2026 for both papers. The extension notice does not mention the fee, so pay when you apply. Exam on 31-01-2027: Paper I 9:00 to 11:30 am, Paper II 1:30 to 4:00 pm. Details cannot be changed after you submit.",
+      "job": {
+        "org": "Board of Secondary Education, Odisha",
+        "applyFrom": "2026-12-14",
+        "applyUrl": "https://bseodisha.ac.in/testotett2026/",
+        "state": "Odisha",
+        "goals": [
+          "teaching"
+        ],
+        "advtNo": "3619/Conf-I"
+      }
+    },
+    {
+      "id": "nsc-2026-advt-02-various",
+      "exam": "National Seeds Corporation Various Posts 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: Trainee, Management Trainee and Junior Officer (177 posts)",
+      "published": "2026-12-09",
+      "dates": {
+        "lastDate": "2027-01-08",
+        "feeLastDate": "2027-01-08"
+      },
+      "sourceUrl": "https://ibpsreg.ibps.in/nseclnove26/",
+      "note": "Trainee 141 (Agriculture 87, Marketing 39, Accounts 11, Quality Control 4), Management Trainee 14, Diploma Trainee 12, Junior Officer (Official Language) 10. Final-year students cannot apply. Upper age on 08-01-2027: 27 years, Junior Officer 30; the notice gives the relaxations. Computer-based test on 21-02-2027 (tentative). Full advertisement: indiaseeds.com, Current Vacancy.",
+      "job": {
+        "org": "National Seeds Corporation Limited",
+        "posts": 177,
+        "applyFrom": "2026-12-09",
+        "applyUrl": "https://ibpsreg.ibps.in/nseclnove26/",
+        "fee": "UR / EWS / OBC: Rs 1,350. SC / ST / PwBD / Ex-servicemen / Women: Rs 500.",
+        "goals": [
+          "agriculture",
+          "state-jobs"
+        ],
+        "advtNo": "RECTT/2/NSC/2026",
+        "pay": "Stipend: Trainee Rs 27,047, Diploma Trainee Rs 35,002, Management Trainee Rs 63,640. Junior Officer: Rs 22,000–77,000"
+      }
+    },
+    {
+      "id": "navy-btech-cadet-july-2027",
+      "exam": "Indian Navy 10+2 (B.Tech) Cadet Entry, July 2027 course",
+      "year": 2027,
+      "kind": "notification",
+      "title": "Applications open: 10+2 (B.Tech) Cadet Entry, Permanent Commission (60 vacancies)",
+      "published": "2026-12-18",
+      "dates": {
+        "lastDate": "2027-01-11"
+      },
+      "sourceUrl": "https://www.joinindiannavy.gov.in/files/10+2_B.Tech_Jul_27_Notification.pdf",
+      "note": "For unmarried men and women born from 02-01-2008 to 01-07-2010 who took JEE (Main) 2026. Class 12 with 70% in Physics, Chemistry and Maths together, and 50% in English in Class 10 or 12. Shortlisted for SSB by JEE (Main) 2026 rank; SSB from March 2027. At most 8 vacancies are for women.",
+      "job": {
+        "org": "Indian Navy",
+        "posts": 60,
+        "applyFrom": "2026-12-18",
+        "applyUrl": "https://www.joinindiannavy.gov.in/",
+        "goals": [
+          "defence"
+        ]
+      }
+    },
+    {
+      "id": "bpsc-2026-advt-27-exploration-excavation-officer",
+      "exam": "BPSC Exploration and Excavation Officer 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Advertisement 27/2026: Exploration and Excavation Officer / Assistant Director (Conservation) / Conservation Officer (2 posts)",
+      "published": "2026-12-07",
+      "dates": {
+        "lastDate": "2027-01-22",
+        "feeLastDate": "2027-01-21"
+      },
+      "sourceUrl": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-272026-Exploration-Excavation-Officer-Art-Culture-Dept_BPSC-20261207-k1n7fl.pdf",
+      "note": "Bihar Archaeology Service, Art and Culture Department: 1 unreserved and 1 backward class post. Online application and payment open 23-12-2026. Payment closes 21-01-2027; the application closes 22-01-2027.",
+      "job": {
+        "org": "Bihar Public Service Commission",
+        "posts": 2,
+        "applyFrom": "2026-12-23",
+        "applyUrl": "https://bpsconline.bihar.gov.in/candidate/login",
+        "state": "Bihar",
+        "goals": [
+          "state-psc"
+        ],
+        "advtNo": "27/2026"
+      }
+    },
+    {
+      "id": "apsc-2026-advt-13-lecturer-botany",
+      "exam": "APSC Lecturer (Botany) 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: Lecturer (Botany), Sericultural Training Institute, Titabor (1 post)",
+      "published": "2026-12-08",
+      "dates": {
+        "lastDate": "2027-01-07",
+        "feeLastDate": "2027-01-10"
+      },
+      "sourceUrl": "https://apsc.nic.in/advt_2026/Advt_13_2026.pdf",
+      "note": "For permanent residents of Assam. M.Sc. in Botany, or M.Sc. in Sericulture / Sericulture Technology with specialisation in Agronomy. Age 21 to 38 on 01-01-2026; up to 41 for OBC / MOBC, 43 for SC / ST.",
+      "job": {
+        "org": "Assam Public Service Commission",
+        "posts": 1,
+        "applyFrom": "2026-12-08",
+        "applyUrl": "https://apscrecruitment.in/",
+        "fee": "General: Rs 297.20. OBC / MOBC: Rs 197.20. SC / ST / BPL / PwBD: Rs 47.20.",
+        "qualification": "pg",
+        "state": "Assam",
+        "otr": true,
+        "goals": [
+          "state-psc"
+        ],
+        "advtNo": "13/2026",
+        "pay": "Rs 22,000–97,000, grade pay Rs 11,800"
+      }
+    },
+    {
+      "id": "dpa-2026-aee-atm",
+      "exam": "Deendayal Port Authority AEE and ATM 2026",
+      "year": 2026,
+      "kind": "notification",
+      "title": "Applications open: Assistant Executive Engineer (Mechanical / Civil) and Assistant Traffic Manager Gr-I",
+      "published": "2026-12-05",
+      "dates": {
+        "lastDate": "2027-01-04",
+        "feeLastDate": "2027-01-04"
+      },
+      "sourceUrl": "https://ibpsreg.ibps.in/dpaaaesep26/",
+      "note": "Registration, editing and fee: 05-12-2026 to 04-01-2027. Print the application by 19-01-2027. Check posts, age, qualification and fee in the port's advertisement at deendayalport.gov.in.",
+      "job": {
+        "org": "Deendayal Port Authority",
+        "applyFrom": "2026-12-05",
+        "applyUrl": "https://ibpsreg.ibps.in/dpaaaesep26/",
+        "goals": [
+          "state-jobs"
+        ]
+      }
+    },
     {
       "id": "sbi-specialist-cadre-officer-rajbhasha-adhikari-2026-dates",
       "exam": "SBI Specialist Cadre Officer (Rajbhasha Adhikari) 2026",
