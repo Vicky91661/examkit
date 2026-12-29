@@ -1,7 +1,21 @@
 {
-  "version": 24,
-  "updated": "2026-12-28",
+  "version": 25,
+  "updated": "2026-12-29",
   "notices": [
+    {
+      "id": "sbi-specialist-cadre-officer-rajbhasha-adhikari-2026-dates",
+      "exam": "SBI Specialist Cadre Officer (Rajbhasha Adhikari) 2026",
+      "year": 2026,
+      "kind": "dates",
+      "title": "Last date of Online Application has been extended from 20.12.2026 to 30.12.2026.",
+      "published": "2026-12-29",
+      "dates": {
+        "lastDate": "2026-12-30",
+        "feeLastDate": "2026-12-30"
+      },
+      "sourceUrl": "https://sbi.bank.in/documents/77530/57941334/Corrigendum.pdf/62c3df6f-8289-1272-474c-75c18b61b2e3?t=1798007146478",
+      "updates": "sbi-sco-rajbhasha-2026-27-32"
+    },
     {
       "id": "nta-ugc-net-dec-2026-answer-key",
       "exam": "UGC-NET December 2026",
