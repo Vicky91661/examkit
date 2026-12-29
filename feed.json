@@ -1,7 +1,140 @@
 {
-  "version": 26,
+  "version": 27,
   "updated": "2026-12-29",
   "notices": [
+    {
+      "id": "htet-2026-answer-key",
+      "examId": "htet",
+      "exam": "HTET 2026",
+      "year": 2026,
+      "kind": "answerKey",
+      "title": "Draft answer key: objections until 30 December 2026, 5 pm",
+      "published": "2026-12-28",
+      "dates": {
+        "answerKey": "2026-12-27"
+      },
+      "sourceUrl": "https://bseh.org.in/uploads/files/e704dda9f1901af44a713b3f79af9800.pdf",
+      "note": "For Levels 1, 2 and 3, held on 26 and 27-12-2026. File objections online at www.bseh.org.in with proof. Rs 1,000 for each question, refunded if the objection is accepted."
+    },
+    {
+      "id": "rpsc-lecturer-special-education-2026-objections-reopened",
+      "exam": "RPSC Lecturer (Special Education) 2026",
+      "year": 2026,
+      "kind": "answerKey",
+      "title": "Model answer key: objections open again, 29 to 31 December 2026",
+      "published": "2026-12-28",
+      "dates": {
+        "answerKey": "2026-12-21"
+      },
+      "sourceUrl": "https://rpsc.rajasthan.gov.in/Static/PressNotes/5298DCEC-B42D-4C46-9262-FAF93E599B86.pdf",
+      "note": "Reopened because the server was down from 22 to 24-12-2026. For Paper I and Paper II, held on 08-12-2026. File through the SSO Portal, Recruitment Portal, with proof. Rs 100 for each question plus service charge, not refunded. No need to file the same objection again."
+    },
+    {
+      "id": "nta-cmat-2027-correction",
+      "exam": "CMAT 2027",
+      "year": 2027,
+      "kind": "correction",
+      "title": "Correct your application form: 29 to 31 December 2026",
+      "published": "2026-12-28",
+      "dates": {
+        "correctionFrom": "2026-12-29",
+        "correctionTill": "2026-12-31",
+        "examDate": "2027-02-11"
+      },
+      "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261228183106.pdf",
+      "note": "Until 31-12-2026, 11:50 pm, at https://cmat.nta.nic.in/. One correction only. Mobile number, email, address and photograph cannot be changed."
+    },
+    {
+      "id": "nta-army-cadet-college-jan-2027-admit-card",
+      "exam": "Army Cadet College Entrance (ACC CEE) January 2027",
+      "year": 2027,
+      "kind": "admitCard",
+      "title": "Admit cards out: exam on 4 January 2027",
+      "published": "2026-12-28",
+      "dates": {
+        "admitCard": "2026-12-28",
+        "examDate": "2027-01-04"
+      },
+      "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261228203515.pdf",
+      "note": "Exam 12 noon to 3 pm, on computer. Download with your application number and password at https://exams.nta.nic.in/acccee/."
+    },
+    {
+      "id": "kpsc-gp-2026-27-mains-application",
+      "examId": "kpsc-kas",
+      "exam": "KPSC Gazetted Probationers 2026-27",
+      "year": 2026,
+      "kind": "dates",
+      "title": "Main exam: apply from 30 December 2026 to 13 January 2027",
+      "published": "2026-12-28",
+      "dates": {
+        "lastDate": "2027-01-13",
+        "feeLastDate": "2027-01-15",
+        "examDate": "2027-02-18"
+      },
+      "applyToTracker": false,
+      "sourceUrl": "https://kpsc.karnataka.gov.in/uploads/GP-2026_Mains_Notification_1798473727.pdf",
+      "note": "Only for candidates who qualified in the prelims. KPSC says the last date will not be extended. Fee Rs 500; SC / ST / Category-1 / Ex-servicemen / PwD Rs 300. Exam on 18, 19, 21 and 23-02-2027 (tentative), in Bengaluru and Dharwad."
+    },
+    {
+      "id": "dsssb-asst-superintendent-32-25-e-dossier",
+      "exam": "DSSSB Assistant Superintendent, Delhi Prisons (32/25)",
+      "year": 2025,
+      "kind": "result",
+      "title": "Physical test result: 206 candidates to upload documents, 5 to 19 January 2027",
+      "published": "2026-12-28",
+      "dates": {
+        "result": "2026-12-28"
+      },
+      "sourceUrl": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result_upload.pdf",
+      "note": "Shortlisted candidates must upload their e-dossier from 05-01-2027 to 19-01-2027; those who do not will be rejected. Cut-off out of 200: UR 169.76, EWS 166.60, OBC 161.80, SC 156.33, ST 148.55."
+    },
+    {
+      "id": "hpsc-exam-calendar-jan-apr-2027",
+      "exam": "HPSC exams, January to April 2027",
+      "year": 2027,
+      "kind": "calendar",
+      "title": "Exam calendar: January to April 2027",
+      "published": "2026-12-28",
+      "dates": {},
+      "sourceUrl": "https://hpsc.gov.in/Portals/0/Ann_Calender_Exam_28_12_2026.pdf",
+      "note": "21-01: Curator, Numismatic Officer, Assistant Director (Tourism). 07-02: HSIIDC manager posts and others. 14-02: Ayush Readers. 21-02: Food Safety Officer and Executive Officer screening. 25 and 26-02: technical education Lecturers. 21-03: Assistant Engineer (Civil). 18 and 25-04: subject tests."
+    },
+    {
+      "id": "mppsc-prelims-2027-exam-day-notice",
+      "examId": "mppsc-sse",
+      "exam": "MPPSC State Service and State Forest Service Prelims 2027",
+      "year": 2027,
+      "kind": "other",
+      "title": "Prelims on 7 February 2027: reach the centre 90 minutes early",
+      "published": "2026-12-28",
+      "dates": {},
+      "sourceUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Notice_Vigyapti_SSE_And_SFS_Prelims_Examination_2027_Dated_28_12_2026.pdf",
+      "note": "There will be frisking and a biometric check. Sessions: 10:30 am to 12:30 pm and 2:45 to 4:45 pm. Candidates who belong to Madhya Pradesh get a centre in their home district. Applications close 08-01-2027."
+    },
+    {
+      "id": "ssc-cht-2026-paper-1-marks-final-key",
+      "exam": "SSC Combined Hindi Translators Examination 2026",
+      "year": 2026,
+      "kind": "answerKey",
+      "title": "Paper I: marks and final answer key, until 27 January 2027",
+      "published": "2026-12-28",
+      "dates": {
+        "answerKey": "2026-12-28"
+      },
+      "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_CHTE2026_28122026.pdf",
+      "note": "Log in at https://ssc.gov.in to see your marks, final answer key and response sheet. Save or print them before 27-01-2027, 11 pm; they are not available after that."
+    },
+    {
+      "id": "ssc-selection-posts-phase-xiv-2026-corrigendum",
+      "exam": "SSC Selection Posts Phase XIV 2026",
+      "year": 2026,
+      "kind": "correction",
+      "title": "Corrigendum: how many candidates are shortlisted for scrutiny",
+      "published": "2026-12-28",
+      "dates": {},
+      "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_selectionposts2026_28122026.pdf",
+      "note": "Paragraph 19.8 is reworded. Up to 5 vacancies: 30 candidates for each. More than 5: 15 for each, at least 150. Vacancies reserved for a horizontal category: 30 for each, where the notice earlier shortlisted every qualifying PwBD and ex-servicemen candidate."
+    },
     {
       "id": "otet-2027-application",
       "examId": "otet",
