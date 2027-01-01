@@ -8,7 +8,7 @@
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com https://*.github.io; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="examkit-repo" content="Vicky91661/examkit-app">
-<title>ExamKit job checker</title>
+<title>Fillwick job checker</title>
 <style>
   :root { --navy: #001f54; --amber: #ffb703; --bg: #f4f6f9; --line: #d8dde6; --ink: #1c2333; --quiet: #5b6577;
           --bad: #b3261e; --badbg: #fde7e5; --good: #1b7f3b; --goodbg: #dcf3e3; --warn: #8a5a00; --warnbg: #fff4d6; }
@@ -96,7 +96,7 @@
 </head>
 <body>
 <header>
-  <h1>ExamKit job checker</h1>
+  <h1>Fillwick job checker</h1>
   <span class="who" id="who"></span>
   <button id="signout" class="hidden">Sign out</button>
 </header>
@@ -109,8 +109,8 @@
     <div class="help">
       <ol>
         <li>On github.com, open your picture (top right) → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
-        <li>Name: <i>ExamKit checker</i>. Expiration: <i>90 days</i>.</li>
-        <li>Repository access: <b>Only select repositories</b> → pick the ExamKit project.</li>
+        <li>Name: <i>Fillwick checker</i>. Expiration: <i>90 days</i>.</li>
+        <li>Repository access: <b>Only select repositories</b> → pick the Fillwick project.</li>
         <li>Permissions → Repository permissions: <b>Contents</b>, <b>Issues</b> and <b>Actions</b>, each set to <b>Read and write</b>. Leave the rest.</li>
         <li>Click <b>Generate token</b>, copy it and paste it below. GitHub shows it only once.</li>
       </ol>
@@ -568,7 +568,7 @@ function applyLinkCheck(u, sites = applySites()) {
   const host = httpsHost(u);
   if (!host) return { level: 'bad', text: 'The link must start with https://' };
   if (!canApplyOn(u, sites)) return { level: 'bad', unknownHost: host, text: `The app doesn't know "${host}" yet, so it would hide the Apply button. If the notice or the official website sends students there to apply, press "Allow Apply on ${host}" below. Otherwise leave the link empty.` };
-  const noFill = isTrusted(u) ? '' : ' ExamKit can open this website but won\'t fill in students\' details there.';
+  const noFill = isTrusted(u) ? '' : ' Fillwick can open this website but won\'t fill in students\' details there.';
   const x = new URL(u), path = x.pathname.toLowerCase().replace(/\/+$/, '');
   if (/\.pdf$/.test(path)) return { level: 'warn', text: 'This is a document (PDF), not the page where students apply.' };
   if (!x.search && HOME_PATHS.includes(path)) return { level: 'warn', text: 'This is the website\'s home page. Students would have to search for the apply button. Please paste the registration / apply page instead.' };
@@ -1059,7 +1059,7 @@ function buildFormChrome() {
   $('allowHost').onclick = () => {
     const host = httpsHost($('f_applyUrl').value.trim());
     if (!host || !HOST_RE.test(host)) return toast('This link has no website name the app can use.');
-    if (!confirm(`Allow the Apply button on ${host}?\n\nDo this only when the official notice or the official website sends students to ${host} to apply.\n\nStudents can open it from the app, but ExamKit will not fill in their details there. It is added to the app when you publish.`)) return;
+    if (!confirm(`Allow the Apply button on ${host}?\n\nDo this only when the official notice or the official website sends students to ${host} to apply.\n\nStudents can open it from the app, but Fillwick will not fill in their details there. It is added to the app when you publish.`)) return;
     allowedHost = host; dirty = true; scheduleDraft(); applyCheckUpdate(); preview();
   };
   $('testApply').onclick = () => { const u = $('f_applyUrl').value.trim(); if (httpsHost(u)) window.open(u, '_blank', 'noopener,noreferrer'); else toast('Paste a link starting with https:// first.'); };
@@ -1863,7 +1863,7 @@ async function signIn() {
   } catch (e) {
     token = '';
     $('loginMsg').textContent = e.status === 401 ? 'This key is not valid or has expired. Make a new one (steps above).'
-      : e.status === 404 ? 'The key can\'t see the project. When making the key, pick the ExamKit project under "Only select repositories".'
+      : e.status === 404 ? 'The key can\'t see the project. When making the key, pick the Fillwick project under "Only select repositories".'
       : e.message;
   } finally { $('signin').disabled = false; }
 }
