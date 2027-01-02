@@ -1,6 +1,6 @@
 {
-  "version": 27,
-  "updated": "2026-12-29",
+  "version": 28,
+  "updated": "2027-01-02",
   "notices": [
     {
       "id": "htet-2026-answer-key",
@@ -186,28 +186,6 @@
         ],
         "advtNo": "RECTT/2/NSC/2026",
         "pay": "Stipend: Trainee Rs 27,047, Diploma Trainee Rs 35,002, Management Trainee Rs 63,640. Junior Officer: Rs 22,000–77,000"
-      }
-    },
-    {
-      "id": "navy-btech-cadet-july-2027",
-      "exam": "Indian Navy 10+2 (B.Tech) Cadet Entry, July 2027 course",
-      "year": 2027,
-      "kind": "notification",
-      "title": "Applications open: 10+2 (B.Tech) Cadet Entry, Permanent Commission (60 vacancies)",
-      "published": "2026-12-18",
-      "dates": {
-        "lastDate": "2027-01-11"
-      },
-      "sourceUrl": "https://www.joinindiannavy.gov.in/files/10+2_B.Tech_Jul_27_Notification.pdf",
-      "note": "For unmarried men and women born from 02-01-2008 to 01-07-2010 who took JEE (Main) 2026. Class 12 with 70% in Physics, Chemistry and Maths together, and 50% in English in Class 10 or 12. Shortlisted for SSB by JEE (Main) 2026 rank; SSB from March 2027. At most 8 vacancies are for women.",
-      "job": {
-        "org": "Indian Navy",
-        "posts": 60,
-        "applyFrom": "2026-12-18",
-        "applyUrl": "https://www.joinindiannavy.gov.in/",
-        "goals": [
-          "defence"
-        ]
       }
     },
     {
@@ -1200,45 +1178,6 @@
         ],
         "applyUrlChecked": true
       }
-    },
-    {
-      "id": "nta-jee-main-2027-session-1",
-      "examId": "nta-jee-main",
-      "exam": "JEE Main 2027",
-      "year": 2027,
-      "kind": "notification",
-      "title": "Information bulletin: Session 1 (January 2027)",
-      "published": "2026-10-24",
-      "dates": {
-        "lastDate": "2026-11-22",
-        "feeLastDate": "2026-11-22",
-        "correctionFrom": "2026-11-27",
-        "correctionTill": "2026-11-29",
-        "admitCard": "2027-01-13",
-        "examDate": "2027-01-20"
-      },
-      "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
-      "note": "Exam days: 20 to 24 and 28 January 2027. Late fee window 23 to 26 November (Rs 500). City intimation slip from 30-12-2026."
-    },
-    {
-      "id": "nta-jee-main-2027-session-2",
-      "examId": "nta-jee-main",
-      "exam": "JEE Main 2027",
-      "year": 2027,
-      "kind": "dates",
-      "title": "Information bulletin: Session 2 (April 2027)",
-      "published": "2026-10-24",
-      "dates": {
-        "lastDate": "2027-02-03",
-        "feeLastDate": "2027-02-03",
-        "correctionFrom": "2027-02-08",
-        "correctionTill": "2027-02-10",
-        "admitCard": "2027-03-25",
-        "examDate": "2027-04-02"
-      },
-      "applyToTracker": false,
-      "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
-      "note": "Session 2 applications open 05-01-2027. Exam days: 2 to 7 April 2027."
     },
     {
       "id": "upsc-cse-2027-calendar",
